@@ -1213,6 +1213,7 @@ html .card.jhero,html[data-tema=ciruela] .card.jhero{background-image:none!impor
 @media(max-width:700px){.modal .sheet:has(#apt){height:calc(100dvh - 24px);max-height:none}}
 .mver{white-space:nowrap;flex:none}.mact .row.between{gap:10px;align-items:flex-start}
 .mvedit{display:flex;gap:8px;align-items:center}.mvchk.pen{background:#eadee9;color:#711943;font-size:18px;border:1px solid #e3d1d9}
+select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 </style>
 </head>
 <body>
@@ -5340,6 +5341,7 @@ const ACTS={
   yoga:{ic:ico('act-yoga','mi'),t:'Yoga / pilates',k:'int',met:{Suave:2.5,Media:3,Alta:4}},
   otro:{ic:ico('act-tiempo','mi'),t:'Otra actividad',k:'int',met:{Suave:3.5,Media:5,Alta:7}},
   mancuernas:{ic:ico('act-fuerza','mi'),t:'Mancuernas / pesas libres',k:'fuerza'},
+  gomas:{ic:ico('act-fuerza','mi'),t:'Bandas elásticas / gomas',k:'fuerza'},
   calistenia:{ic:ico('act-fuerza','mi'),t:'Calistenia / peso corporal',k:'fuerza'},
   futbol:{ic:ico('act-alta','mi'),t:'Fútbol',k:'int',met:{Suave:5,Media:7,Alta:9}},
   baloncesto:{ic:ico('act-alta','mi'),t:'Baloncesto',k:'int',met:{Suave:4.5,Media:6.5,Alta:8}},
@@ -5358,16 +5360,16 @@ const ACTS={
   otro_f:{ic:ico('act-fuerza','mi'),t:'Otra fuerza',k:'fuerza',cu:1,cat:'f',hid:1},
   // Adaptadas (valores MET orientativos; para silla de ruedas, Wheelchair Compendium 2024)
   estirar:{ic:ico('act-yoga','mi'),t:'Estiramientos / movilidad',k:'int',met:{Suave:2,Media:2.3,Alta:2.8},ad:1},
-  sentado:{ic:ico('act-fuerza','mi'),t:'Entreno sentado / gomas',k:'int',met:{Suave:2,Media:3,Alta:4},ad:1},
+  sentado:{ic:ico('act-fuerza','mi'),t:'Entreno sentado',k:'int',met:{Suave:2,Media:3,Alta:4},ad:1},
   agua:{ic:ico('act-ligera','mi'),t:'Agua / aquagym',k:'int',met:{Suave:3,Media:4,Alta:5.5},ad:1},
   brazos:{ic:ico('act-bici-estatica','mi'),t:'Handbike / ergómetro de brazos',k:'int',met:{Suave:2.5,Media:4,Alta:6},ad:1},
   silla:{ic:ico('act-tiempo','mi'),t:'Desplazarme en silla',k:'int',met:{Suave:2,Media:3,Alta:4.5},ad:1,silla:1}
 };
 const CARDIO=['otro_c','cinta','caminar','correr','bici','eliptica','escaladora','remo','spinning','hiit','brazos','agua'];
-const L_FUERZA=['fuerza','mancuernas','calistenia','sentado'],L_CARDIO=['cinta','caminar','correr','bici','eliptica','escaladora','remo','spinning','hiit','brazos','agua'],
+const L_FUERZA=['fuerza','mancuernas','gomas','calistenia','sentado'],L_CARDIO=['cinta','caminar','correr','bici','eliptica','escaladora','remo','spinning','hiit','brazos','agua'],
   L_DEP=['futbol','baloncesto','padel','natacion','senderismo','baile','ciclismo','boxeo','voleibol','patinaje','artes','escalada','clase','yoga','estirar','silla'];
 const MUS=['Pierna','Glúteo','Pecho','Espalda','Hombro','Brazos','Core','Cuerpo completo'];
-const A_SUB={fuerza:'Máquinas, pesas y ejercicios',mancuernas:'En casa o en el gimnasio',calistenia:'Flexiones, dominadas, plancha…',sentado:'Gomas y movilidad',cinta:'Velocidad e inclinación',caminar:'Velocidad y distancia',correr:'Velocidad y distancia',bici:'Nivel y vatios',eliptica:'Nivel de resistencia',escaladora:'Nivel de resistencia',remo:'Nivel y vatios',spinning:'Por intensidad',hiit:'Por intensidad',brazos:'Por intensidad',agua:'Por intensidad'};
+const A_SUB={fuerza:'Máquinas, pesas y ejercicios',mancuernas:'Series, repeticiones, peso y músculo',gomas:'Resistencia estimada, series y reps',calistenia:'Flexiones, dominadas, plancha…',sentado:'Movilidad y entreno sentado',cinta:'Velocidad e inclinación',caminar:'Velocidad y distancia',correr:'Velocidad y distancia',bici:'Nivel y vatios',eliptica:'Nivel de resistencia',escaladora:'Nivel de resistencia',remo:'Nivel y vatios',spinning:'Por intensidad',hiit:'Por intensidad',brazos:'Por intensidad',agua:'Por intensidad'};
 const ACT_PIE=['cinta','caminar','correr','escaladora','eliptica'];
 function actsOrden(pf){
   const all=Object.keys(ACTS).filter(k=>!(esSilla(pf)&&ACT_PIE.includes(k))&&!(ACTS[k].silla&&!esSilla(pf)));
@@ -5377,6 +5379,11 @@ function actsOrden(pf){
 const MAQUINAS=['Prensa de piernas','Sentadilla','Hip thrust','Peso muerto rumano','Zancadas','Extensión de cuádriceps','Curl femoral','Abductores (máquina)','Aductores (máquina)','Patada de glúteo en polea',
   'Press banca','Press inclinado','Aperturas / pec deck','Jalón al pecho','Remo sentado en polea','Remo con mancuerna','Press de hombro','Elevaciones laterales','Face pull',
   'Curl de bíceps','Tríceps en polea','Fondos asistidos','Dominadas asistidas','Crunch abdominal','Plancha','Elevación de piernas'];
+const EJ_MANC=[['Press de pecho con mancuernas','Pecho'],['Press inclinado con mancuernas','Pecho'],['Aperturas con mancuernas','Pecho'],['Remo con mancuerna','Espalda'],['Remo inclinado con dos mancuernas','Espalda'],['Pullover con mancuerna','Espalda'],['Press de hombro con mancuernas','Hombro'],['Elevaciones laterales','Hombro'],['Elevaciones frontales','Hombro'],['Pájaros (deltoide posterior)','Hombro'],['Curl de bíceps','Brazos'],['Curl martillo','Brazos'],['Extensión de tríceps sobre la cabeza','Brazos'],['Patada de tríceps','Brazos'],['Sentadilla goblet','Pierna'],['Peso muerto rumano con mancuernas','Pierna'],['Zancadas con mancuernas','Pierna'],['Sentadilla búlgara','Pierna'],['Step-up con mancuernas','Pierna'],['Hip thrust con mancuerna','Glúteo'],['Puente de glúteo con peso','Glúteo'],['Giro ruso con mancuerna','Core'],['Farmer walk','Cuerpo completo'],['Thruster','Cuerpo completo']];
+const EJ_GOMA=[['Sentadilla con goma','Pierna'],['Peso muerto con goma','Pierna'],['Caminata lateral con goma','Glúteo'],['Puente de glúteo con goma','Glúteo'],['Patada de glúteo con goma','Glúteo'],['Abducción de cadera con goma','Glúteo'],['Clamshell con goma','Glúteo'],['Remo con goma','Espalda'],['Jalón con goma','Espalda'],['Press de pecho con goma','Pecho'],['Aperturas con goma','Pecho'],['Press de hombro con goma','Hombro'],['Elevaciones laterales con goma','Hombro'],['Face pull con goma','Hombro'],['Curl de bíceps con goma','Brazos'],['Extensión de tríceps con goma','Brazos'],['Pallof press con goma','Core']];
+const EJ_CALI=[['Flexiones','Pecho'],['Dominadas','Espalda'],['Fondos','Brazos'],['Plancha','Core'],['Sentadillas','Pierna'],['Zancadas','Pierna'],['Crunch abdominal','Core'],['Elevación de piernas','Core'],['Puente de glúteo','Glúteo'],['Burpees','Cuerpo completo']];
+const BANDS=[['Muy ligera',2],['Ligera',4],['Media',8],['Fuerte',12],['Muy fuerte',18]];
+const exList=t=>t==='mancuernas'?EJ_MANC:t==='gomas'?EJ_GOMA:t==='calistenia'?EJ_CALI:MAQUINAS.map(n=>[n,null]);
 const MET_FUERZA={Suave:3,Media:3.5,Alta:5};
 function vo2Kcal(v,inc,min,kg){const S=v*1000/60,G=(inc||0)/100;
   const vo2=v<7?0.1*S+1.8*S*G+3.5:0.2*S+0.9*S*G+3.5;return vo2*kg/1000*5*min}
@@ -5622,7 +5629,7 @@ function openActividad(editIdx,pre){
     ${musCard()}
     <div class="fzc"><span class="fzl">${ico('act-fuerza','mi')}Ejercicios <small class="muted" style="font-weight:500;font-size:14px">(opcional)</small></span>
       <div id="ejl" class="fzlist">${st.ej.map((e,i)=>`<div class="fzrow ${e.o?'open':''}" data-ej="${i}"><div class="fzrh" data-fzo="${i}"><span class="fzei">${ico('act-fuerza','mi')}</span><b>${esc(e.n)}</b><button class="x" data-ejx="${i}" aria-label="Quitar">✕</button></div>
-        <div class="fzdet"><label><small>Series</small><input class="in dec es" inputmode="numeric" placeholder="3" value="${esc(dec(e.s??''))}"></label><label><small>Reps</small><input class="in dec er" inputmode="numeric" placeholder="12" value="${esc(dec(e.r??''))}"></label><label><small>kg</small><input class="in dec ek" inputmode="decimal" placeholder="20" value="${esc(dec(e.kg??''))}"></label></div></div>`).join('')}</div>
+        <div class="fzdet"><label><small>Series</small><input class="in dec es" inputmode="numeric" placeholder="3" value="${esc(dec(e.s??''))}"></label><label><small>Reps</small><input class="in dec er" inputmode="numeric" placeholder="12" value="${esc(dec(e.r??''))}"></label>${st.tipo==='gomas'?`<label><small>Banda (~kg)</small><select class="in ek"><option value="">Elige</option>${BANDS.map(([l,k])=>`<option value="${k}" ${+e.kg===k?'selected':''}>${l} · ${k}</option>`).join('')}</select></label>`:`<label><small>${st.tipo==='mancuernas'?'kg por mancuerna':'kg'}</small><input class="in dec ek" inputmode="decimal" placeholder="20" value="${esc(dec(e.kg??''))}"></label>`}</div></div>`).join('')}</div>
       <button class="fzadd" id="fzadd">+ Añadir ejercicio</button>
       ${st.ej.length?'<p class="tiny muted" style="margin-top:8px">Toca un ejercicio para anotar series, repeticiones y peso.</p>':''}</div>
     <div class="fzc fzr"><span class="fzl"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2 0-3-1-5 1-8z"/></svg>Calorías estimadas</span><div class="fzkc" id="apv"></div></div>
@@ -5633,9 +5640,9 @@ function openActividad(editIdx,pre){
   const fzPick=()=>{read();
     const pm=modal(`<div class="top"><b>Añadir ejercicio</b><button class="close">✕</button></div><input class="in" id="fzq" placeholder="Busca o escribe un ejercicio" style="margin-top:12px"><div id="fzpl" style="margin-top:8px"></div><button class="btn block" id="fzok" style="margin-top:12px">Listo</button>`,'fzpick');
     const draw=()=>{const q=pm.querySelector('#fzq').value.trim(),ql=q.toLowerCase(),has=n=>st.ej.some(e=>e.n===n);
-      const L=MAQUINAS.filter(x=>!ql||x.toLowerCase().includes(ql));
-      pm.querySelector('#fzpl').innerHTML=(q&&!MAQUINAS.some(x=>x.toLowerCase()===ql)?`<button class="fzpi" data-fzn="${esc(q)}"><span>+ Añadir «${esc(q)}»</span></button>`:'')+L.map(x=>`<button class="fzpi ${has(x)?'on':''}" data-fzn="${esc(x)}"><span>${esc(x)}</span><i>${has(x)?'✓':'+'}</i></button>`).join('');
-      pm.querySelectorAll('[data-fzn]').forEach(b=>b.onclick=()=>{const n=b.dataset.fzn,i=st.ej.findIndex(e=>e.n===n);if(i>=0)st.ej.splice(i,1);else st.ej.push({n,o:true});draw()})};
+      const EX=exList(st.tipo),L=EX.map(x=>x[0]).filter(x=>!ql||x.toLowerCase().includes(ql));
+      pm.querySelector('#fzpl').innerHTML=(q&&!EX.some(x=>x[0].toLowerCase()===ql)?`<button class="fzpi" data-fzn="${esc(q)}"><span>+ Añadir «${esc(q)}»</span></button>`:'')+L.map(x=>`<button class="fzpi ${has(x)?'on':''}" data-fzn="${esc(x)}"><span>${esc(x)}</span><i>${has(x)?'✓':'+'}</i></button>`).join('');
+      pm.querySelectorAll('[data-fzn]').forEach(b=>b.onclick=()=>{const n=b.dataset.fzn,i=st.ej.findIndex(e=>e.n===n);if(i>=0)st.ej.splice(i,1);else{st.ej.push({n,o:true});const hit=exList(st.tipo).find(x=>x[0]===n);if(hit&&hit[1]&&!st.mus.includes(hit[1]))st.mus.push(hit[1])}draw()})};
     pm.querySelector('#fzq').oninput=draw;draw();
     pm.querySelector('#fzok').onclick=()=>{pm.remove();form()};
     pm.addEventListener('click',e=>{if(e.target===pm)form()})};
