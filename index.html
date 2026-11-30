@@ -5497,6 +5497,7 @@ function maybeTip(next){
 const ACT_H={agua:1,spinning:1,brazos:1,remo:1,futbol:1,hiit:1};
 function actH(k){try{const u=me();return ACT_H[k]&&u&&u.profile&&u.profile.sexo==='Hombre'?'-h':''}catch(e){return ''}}
 const ejSlug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const ejH=()=>{try{const u=me();return u&&u.profile&&u.profile.sexo==='Hombre'?'-h':''}catch(e){return ''}};
 function maybeWelcome(){
   const u=me();if(!u||!u.profile)return;
   if(WELCOME_DONE)return;WELCOME_DONE=true;
@@ -5848,7 +5849,7 @@ function openActividad(editIdx,pre){
     const pm=modal(`<div class="top"><b>Añadir ejercicio</b><button class="close">✕</button></div><input class="in" id="fzq" placeholder="Busca o escribe un ejercicio" style="margin-top:12px"><div id="fzpl" style="margin-top:8px"></div><button class="btn block" id="fzok" style="margin-top:12px">Listo</button>`,'fzpick');
     const draw=()=>{const q=pm.querySelector('#fzq').value.trim(),ql=q.toLowerCase(),has=n=>st.ej.some(e=>e.n===n);
       const EX=exList(st.tipo),L=EX.map(x=>x[0]).filter(x=>!ql||x.toLowerCase().includes(ql));
-      pm.querySelector('#fzpl').innerHTML=(q&&!EX.some(x=>x[0].toLowerCase()===ql)?`<button class="fzpi" data-fzn="${esc(q)}"><span>+ Añadir «${esc(q)}»</span></button>`:'')+L.map(x=>`<button class="fzpi ${has(x)?'on':''}" data-fzn="${esc(x)}"><span class="fzth"><img src="img/ej/${st.tipo}/${ejSlug(x)}.webp" alt="" loading="lazy" onerror="this.parentNode.remove()"></span><span class="fzpn">${esc(x)}</span><i>${has(x)?'✓':'+'}</i></button>`).join('');
+      pm.querySelector('#fzpl').innerHTML=(q&&!EX.some(x=>x[0].toLowerCase()===ql)?`<button class="fzpi" data-fzn="${esc(q)}"><span>+ Añadir «${esc(q)}»</span></button>`:'')+L.map(x=>`<button class="fzpi ${has(x)?'on':''}" data-fzn="${esc(x)}"><span class="fzth"><img src="img/ej/${st.tipo}/${ejSlug(x)}${ejH()}.webp" alt="" loading="lazy" onerror="if(!this.dataset.f&&this.src.includes('-h.webp')){this.dataset.f=1;this.src='img/ej/${st.tipo}/${ejSlug(x)}.webp'}else{this.parentNode.remove()}"></span><span class="fzpn">${esc(x)}</span><i>${has(x)?'✓':'+'}</i></button>`).join('');
       pm.querySelectorAll('[data-fzn]').forEach(b=>b.onclick=()=>{const n=b.dataset.fzn,i=st.ej.findIndex(e=>e.n===n);if(i>=0)st.ej.splice(i,1);else{st.ej.push({n,o:true});const hit=exList(st.tipo).find(x=>x[0]===n);if(hit&&hit[1]&&!st.mus.includes(hit[1]))st.mus.push(hit[1])}draw()})};
     pm.querySelector('#fzq').oninput=draw;draw();
     pm.querySelector('#fzok').onclick=()=>{pm.remove();form()};
