@@ -5492,6 +5492,8 @@ function maybeTip(next){
   m.querySelector('#tpshare').onclick=()=>compartirTip(T);
   const obs=new MutationObserver(()=>{if(!document.body.contains(m)){obs.disconnect();setTimeout(next,250)}});obs.observe(document.body,{childList:true});
 }
+const ACT_H={agua:1,spinning:1,brazos:1,remo:1,futbol:1,hiit:1};
+function actH(k){try{const u=me();return ACT_H[k]&&u&&u.profile&&u.profile.sexo==='Hombre'?'-h':''}catch(e){return ''}}
 function maybeWelcome(){
   const u=me();if(!u||!u.profile)return;
   if(WELCOME_DONE)return;WELCOME_DONE=true;
@@ -5765,7 +5767,7 @@ function openActividad(editIdx,pre){
     const mis=pfl.misAct||[],TABS=[['fuerza','Fuerza'],['cardio','Cardio'],['deportes','Deportes'],['recientes','Recientes']],CAT={fuerza:'f',cardio:'c',deportes:'d'};
     const norm=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     const rowK=k=>`<button class="apr" data-ak="${k}"><span class="apri">${ACTS[k].ic}</span><div><b>${esc(ACTS[k].t)}</b>${A_SUB[k]?`<small>${A_SUB[k]}</small>`:''}</div><i>›</i></button>`;
-    const tileK=k=>`<button class="apt" data-ak="${k}"><span class="aptp"><span class="apti">${ACTS[k].ic}</span><img src="img/act/${k}.webp" alt="" loading="lazy" onerror="this.remove()"></span><b>${esc(ACTS[k].t)}</b></button>`;
+    const tileK=k=>`<button class="apt" data-ak="${k}"><span class="aptp"><span class="apti">${ACTS[k].ic}</span><img src="img/act/${k}${actH(k)}.webp" alt="" loading="lazy" onerror="if(this.dataset.f||!this.src.includes('-h.')){this.remove()}else{this.dataset.f=1;this.src='img/act/${k}.webp'}"></span><b>${esc(ACTS[k].t)}</b></button>`;
     const tileM=(x,i)=>`<div class="apt" data-am="${i}" role="button" tabindex="0"><span class="aptp"><span class="apti">${ACTS['otro_'+x.cat].ic}</span></span><b>${esc(x.n)}</b><button class="apx" data-amx="${i}" aria-label="Quitar">✕</button></div>`;
     const tileO=c=>`<button class="apt apo" data-ao="${c}"><span class="aptp"><span class="apti" style="font-size:34px;font-weight:700">+</span></span><b>Otro</b></button>`;
     const rowM=(x,i)=>`<div class="apr" data-am="${i}" role="button" tabindex="0"><span class="apri">${ACTS['otro_'+x.cat].ic}</span><div><b>${esc(x.n)}</b><small>Tu actividad${x.min?' · '+x.min+' min':''}${x.kcalMaq?' · '+fmt(x.kcalMaq)+' kcal':''}</small></div><button class="apx" data-amx="${i}" aria-label="Quitar">✕</button></div>`;
