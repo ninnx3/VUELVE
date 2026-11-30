@@ -1,12 +1,16 @@
 // Vuelve · notificaciones push (Web Push con VAPID)
 // GET  -> devuelve la clave pública VAPID (la crea la primera vez; la privada nunca sale del servidor)
 // POST -> llamado solo desde la base de datos (cabecera x-hook) para enviar avisos
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import webpush from "npm:web-push@3.6.7";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "content-type, authorization, apikey, x-client-info", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const TOQUES: Record<string, string> = { vamos: "¡Vamos, tú puedes!", cierra: "Cierra tu día, que ya queda poco", orgullo: "Estoy orgullosa de ti", mueve: "¿Nos movemos hoy?", agua: "Acuérdate de beber agua", juntas: "Juntas es más fácil" };
+// Tip del mes (el pop-up de la app lleva el texto completo; aquí solo el aviso). Clave: año-mes.
+const TIPS: Record<string, { title: string; body: string }> = {
+  "2026-12": { title: "Tip de diciembre 🍞", body: "Pan de molde High Protein de Dia: 20 g de proteína y unas 80 kcal por rebanada. Míralo en la app." },
+};
 const json = (d: unknown, s = 200) => new Response(JSON.stringify(d), { status: s, headers: { ...CORS, "Content-Type": "application/json" } });
 
 async function cfg() {
@@ -115,6 +119,28 @@ Deno.serve(async (req) => {
       const total = (lista as any)?.total;
       const cuando = new Intl.DateTimeFormat("es-ES", { timeZone: "Europe/Madrid", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(new Date(u?.user?.created_at || Date.now()));
       const n = await enviar(c, (ad || []).map((x: any) => x.user_id).filter((id: string) => id !== b.user_id), { title: "Vuelve", body: `Nueva usuaria: ${corta(nom, 40)} 🎉${total ? ` Ya sois ${total}.` : ""} · ${cuando}`, tag: "nueva-" + b.user_id, url: "./?v=diario" });
+      return json({ ok: true, n });
+    }
+    if (b.tabla === "tips") {
+      // Día 1 de cada mes: aviso del tip del mes a quien tiene los avisos activados (una sola vez por usuaria y tip)
+      const mes = hoy(0).slice(0, 7), tip = TIPS[mes];
+      if (!tip) return json({ ok: true, n: 0 });
+      const { data: cola, error } = await sb.rpc("push_consejos_cola");
+      if (error) throw error;
+      let n = 0;
+      for (const u of (cola || []) as any[]) {
+        if ((u.enviados || []).includes("tip-" + mes)) continue;
+        const ok = await enviar(c, [u.user_id], { title: tip.title, body: tip.body, tag: "tip-" + mes, url: "./?v=diario" });
+        if (ok > 0) { await sb.from("push_consejos").insert({ user_id: u.user_id, aviso: "tip-" + mes }); n += ok; }
+      }
+      return json({ ok: true, n });
+    }
+    if (b.tabla === "tip_likes") {
+      // Me gusta al tip del mes: aviso a las administradoras
+      const [{ data: ad }, { data: u }] = await Promise.all([sb.from("admins").select("user_id"), sb.auth.admin.getUserById(b.user_id)]);
+      const nom = (u?.user?.user_metadata?.nombre || u?.user?.email?.split("@")[0] || "Una usuaria") as string;
+      const tip = TIPS[String(b.tip_id)];
+      const n = await enviar(c, (ad || []).map((x: any) => x.user_id), { title: "Vuelve", body: `A ${corta(nom, 40)} le ha gustado vuestra publicación del mes 💜${tip ? " · " + tip.title : ""}`, tag: "tiplike-" + b.user_id, url: "./?v=diario" });
       return json({ ok: true, n });
     }
     return json({ ok: true, n: 0 });
