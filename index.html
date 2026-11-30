@@ -4839,13 +4839,21 @@ function openAdd(meal0){
       bindRes();
       mb.querySelector('#txgo').onclick=()=>{txT=ta.value;if(txT.trim().length<2){toast('Escribe qué has comido');return}txRes=txParse(txT,pool);mb.querySelector('#txres').innerHTML=txRes.items.length||txRes.miss.length?res():'<p class="small muted" style="margin-top:12px">No he entendido ningún alimento. Prueba con algo como «150 g de arroz y 2 huevos».</p>';bindRes()};
       const mic=mb.querySelector('#txmic');
-      if(mic)mic.onclick=()=>{if(recog){try{recog.stop()}catch(e){}return}
-        const r=new SR();recog=r;r.lang=LANG==='en'?'en-US':'es-ES';r.interimResults=true;r.continuous=true;const base=ta.value?ta.value.trim()+' ':'';
-        mic.textContent='⏹ Parar';
-        r.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;ta.value=base+t;txT=ta.value};
-        r.onerror=()=>{toast('No he podido usar el micrófono. Prueba con el del teclado.')};
-        r.onend=()=>{recog=null;if(mic.isConnected)mic.textContent='🎙️ Dictar'};
-        try{r.start()}catch(e){recog=null}};
+      if(mic)mic.onclick=()=>{
+        if(recog){recog._stop=true;try{recog.stop()}catch(e){}return}
+        let acc=ta.value?ta.value.trim()+' ':'';
+        const go=()=>{const r=new SR();recog=r;r.lang=LANG==='en'?'en-US':'es-ES';r.interimResults=true;r.continuous=false;let got=false;const t0=Date.now();
+          mic.textContent='⏹ Parar';
+          r.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;got=true;ta.value=acc+t;txT=ta.value;r._last=t};
+          r.onerror=ev=>{const e=ev&&ev.error;r._stop=true;
+            toast(e==='not-allowed'||e==='service-not-allowed'?'Permite el micrófono para Vuelve en los ajustes del navegador.':e==='no-speech'?'No te he oído. Acércate un poco y prueba otra vez.':e==='network'?'Sin conexión para dictar. Usa el micrófono del teclado.':'El dictado ha fallado. Usa el micrófono del teclado.')};
+          r.onend=()=>{
+            if(r._last){acc=ta.value.trim()+' ';r._last=''}
+            // El navegador corta solo tras un silencio: si no has pulsado Parar, seguimos escuchando
+            if(!r._stop&&Date.now()-t0>800&&mic.isConnected&&mode==='texto'){try{go();return}catch(e){}}
+            recog=null;if(mic.isConnected)mic.textContent='🎙️ Dictar'};
+          try{r.start()}catch(e){recog=null;mic.textContent='🎙️ Dictar'}};
+        go()};
       mb.querySelector('#bk').onclick=()=>{mode='menu';draw()};
       return;
     }
