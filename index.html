@@ -1216,27 +1216,43 @@ html .card.jhero,html[data-tema=ciruela] .card.jhero{background-image:none!impor
 select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 #txt{font-family:inherit;font-size:15px;line-height:1.4}
 /* Tip del mes */
-.modal .sheet.tipm{max-width:440px;padding:0;overflow-y:auto;background:#fefdfc;position:relative;border-radius:26px}
-.tpx{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:0;background:#faf6ef;color:#551332;font-size:15px;cursor:pointer;z-index:6}
-.tph{display:flex;align-items:center;justify-content:space-between;padding:16px 56px 10px 18px}
-.tplogo{display:inline-flex;color:#551332}.tplogo .wm{height:20px;width:auto}
-.tpchip{font-size:11px;font-weight:700;background:#f8eedd;color:#551332;padding:6px 11px;border-radius:99px}
-.tpgal{position:relative;margin:0 14px}
-.tpsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:20px;scrollbar-width:none;background:#f8eedd}.tpsl::-webkit-scrollbar{display:none}
-.tps{min-width:100%;scroll-snap-align:center;height:300px;display:flex;align-items:center;justify-content:center;position:relative;padding:14px}.tps img{max-height:100%;max-width:100%;object-fit:contain;border-radius:10px}
-.tpbr{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:7px;background:#551332;color:#fff;padding:6px 12px 6px 10px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.3px}.tpbr .tplogo{color:#fff}.tpbr .wm{height:13px}
-.tpar{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.93);color:#551332;font-size:18px;font-weight:700;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);z-index:3}.tpar.l{left:8px}.tpar.r{right:8px}.tpar:disabled{opacity:.3}
-.tpth{display:flex;gap:10px;padding:10px 14px 0}.tpth button{width:62px;height:62px;border-radius:14px;border:2px solid #e3d1d9;background:#f8eedd;padding:3px;cursor:pointer;opacity:.7}.tpth button.on{border-color:#551332;opacity:1}.tpth img{width:100%;height:100%;object-fit:cover;border-radius:9px}
-.tpb{padding:14px 18px 6px}.tpcat{font-size:11px;font-weight:700;color:#8d4769;text-transform:uppercase;letter-spacing:.6px;margin:0 0 4px}.tpb h2{font-size:21px;line-height:1.2;font-weight:800;color:#551332;margin:0 0 8px}.tpb p{font-size:14px;line-height:1.5;color:#3a3538;margin:0 0 10px}
-.tpseg{display:flex;background:#eadee9;border-radius:99px;padding:3px;margin:12px 0 8px}.tpseg button{flex:1;border:0;background:none;font:700 12px Montserrat,sans-serif;padding:8px 6px;border-radius:99px;color:#551332;cursor:pointer}.tpseg button.on{background:#551332;color:#fff}
-.tpms{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
-.tpm{border-radius:14px;padding:10px 2px 8px;text-align:center;color:#fff}.tpm b{display:block;font-size:16px;font-weight:800;line-height:1.1}.tpm b small{font-size:10px;font-weight:700}.tpm span{display:block;font-size:9.5px;font-weight:700;margin-top:3px;opacity:.95}
-.tpm.k{background:#edc488;color:#3a3538}.tpm.p{background:#711943}.tpm.c{background:#8d3d89}.tpm.g{background:#f2a15d;color:#3a3538}.tpm.f{background:#285958}
-.tpd{background:#faf6ef;border:1px solid #e3d1d9;border-radius:14px;margin:4px 0 10px}.tpd summary{padding:11px 14px;font-size:13px;font-weight:700;color:#551332;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.tpd summary::-webkit-details-marker{display:none}.tpd summary::after{content:'＋'}.tpd[open] summary::after{content:'－'}
-.tpd table{width:100%;border-collapse:collapse;font-size:12.5px}.tpd th,.tpd td{padding:6px 14px;text-align:right;border-top:1px solid #e3d1d9}.tpd th:first-child,.tpd td:first-child{text-align:left}.tpd thead th{font-size:11px;color:#5d4a59;border-top:0}.tpd td.sub{padding-left:26px;color:#5d4a59}
-.tpb .tpfn{font-size:10.5px;color:#5d4a59;padding:6px 14px 10px;margin:0}
-.tpa{display:flex;gap:8px;padding:6px 18px 18px;align-items:center}.tpib{width:46px;height:46px;border-radius:50%;border:1.5px solid #e3d1d9;background:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#551332;flex:none}.tpib.on{background:#f6dddf;border-color:#8d4769}.tpa .tpgo{flex:1;margin:0;height:46px;border-radius:99px!important;background:#551332!important;color:#fff!important;border:0!important;font-weight:700;font-size:14px;position:static!important;width:auto!important;box-shadow:none!important}
-@media(max-width:640px){.modal:has(.sheet.tipm){padding:10px;align-items:center}.modal .sheet.tipm{max-height:calc(100dvh - 20px)}.tps{height:270px}}
+.modal .sheet.tipm{max-width:760px;width:100%;padding:0;background:#fefdfc;position:relative;border-radius:28px;display:flex;flex-direction:column;overflow:hidden;max-height:calc(100dvh - 40px)}
+.tph{display:flex;align-items:center;gap:14px;padding:18px 22px 14px}
+.tplogo{display:inline-flex;color:#551332}.tplogo .wm{height:30px;width:auto}
+.tpdiv{width:1px;height:24px;background:#d8d7d7}
+.tpttl{font-size:17px;font-weight:800;color:#551332;flex:1}
+.tpx{width:40px;height:40px;border-radius:50%;border:0;background:#f8eedd;color:#551332;font-size:17px;cursor:pointer;flex:none}
+.tptabs{display:flex;gap:6px;padding:0 22px 12px;border-bottom:1px solid #eadee9;border-top:1px solid #eadee9;padding-top:12px;overflow-x:auto;scrollbar-width:none}.tptabs::-webkit-scrollbar{display:none}
+.tptabs button{border:0;background:none;font:700 14px Montserrat,sans-serif;color:#551332;padding:10px 20px;border-radius:99px;cursor:pointer;white-space:nowrap}.tptabs button.on{background:#711943;color:#fff}
+.tpscroll{overflow-y:auto;padding:18px 22px 6px;flex:1}
+.tpp[hidden]{display:none}
+.tpp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;align-items:start}
+.tpmed{grid-column:1;grid-row:1 / span 2;background:#f8eedd;border-radius:24px;padding:14px;position:sticky;top:0}
+.tphd{grid-column:2;grid-row:1}.tpbd{grid-column:2;grid-row:2}
+.tphd h2{font-size:30px;line-height:1.12;font-weight:800;color:#551332;margin:0 0 10px}.tphd p{font-size:16px;line-height:1.45;color:#5d4a59;margin:0 0 16px}
+.tpsl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}.tpsl::-webkit-scrollbar{display:none}
+.tps{min-width:100%;scroll-snap-align:center;height:320px;display:flex;align-items:center;justify-content:center}.tps img{max-height:100%;max-width:100%;object-fit:contain;border-radius:12px}
+.tps.ph{font-size:96px;height:320px}.tps.ph img{max-width:90%}
+.tpimgt{display:flex;justify-content:center;margin-top:12px}.tpimgt{background:#eadee9;border-radius:99px;padding:4px;width:max-content;margin-left:auto;margin-right:auto}
+.tpimgt button{border:0;background:none;font:700 13px Montserrat,sans-serif;color:#551332;padding:8px 18px;border-radius:99px;cursor:pointer}.tpimgt button.on{background:#711943;color:#fff}
+.tpseg{display:flex;background:#eadee9;border-radius:99px;padding:4px;margin:0 0 14px}.tpseg button{flex:1;border:0;background:none;font:700 14px Montserrat,sans-serif;padding:11px 8px;border-radius:99px;color:#551332;cursor:pointer}.tpseg button.on{background:#f4e5cb}
+.tpms{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #e3d1d9;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.tpm{padding:14px 2px 12px;text-align:center;color:#551332;border-left:1px solid #e3d1d9}.tpm:first-child{border-left:0}
+.tpm b{display:block;font-size:19px;font-weight:800;line-height:1.1}.tpm b small{font-size:15px;font-weight:800}.tpm span{display:block;font-size:12px;font-weight:500;margin-top:4px;color:#5d4a59}
+.tpm.p{background:#f6dddf}.tpm.p b{color:#711943}
+.tpnote{display:flex;gap:12px;align-items:center;background:#f8eedd;border-radius:16px;padding:14px 16px;margin-bottom:14px;color:#551332}.tpnote>span{flex:none;font-size:22px;display:flex}.tpnote p{margin:0;font-size:14px;line-height:1.45;color:#3a3538}
+.tpli{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}.tpli li{position:relative;padding:12px 14px 12px 42px;background:#faf6ef;border:1px solid #eadee9;border-radius:14px;font-size:14px;line-height:1.45;color:#3a3538}.tpli li::before{content:'✓';position:absolute;left:14px;top:11px;width:20px;height:20px;border-radius:50%;background:#711943;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tpd{border:1px solid #e3d1d9;border-radius:16px;margin:0 0 12px;background:#fff}.tpd summary{padding:14px 16px;font-size:14px;font-weight:700;color:#551332;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}.tpd summary::-webkit-details-marker{display:none}.tpd summary::after{content:'';width:9px;height:9px;border-right:2px solid #551332;border-bottom:2px solid #551332;transform:rotate(45deg);margin-right:4px;transition:transform .15s}.tpd[open] summary::after{transform:rotate(-135deg)}
+.tpwhy{margin:0;padding:0 16px 14px;font-size:14px;line-height:1.5;color:#3a3538}
+.tpd table{width:100%;border-collapse:collapse;font-size:13px}.tpd th,.tpd td{padding:7px 16px;text-align:right;border-top:1px solid #e3d1d9}.tpd th:first-child,.tpd td:first-child{text-align:left}.tpd thead th{font-size:12px;color:#5d4a59}.tpd td.sub{padding-left:28px;color:#5d4a59}
+.tpfn{font-size:11px;color:#5d4a59;padding:8px 16px 12px;margin:0}
+.tpa{display:flex;gap:10px;padding:14px 22px 18px;align-items:center;border-top:1px solid #eadee9;background:#fefdfc}.tpsp{flex:1}
+.tpib{width:44px;height:44px;border-radius:50%;border:1.5px solid #e3d1d9;background:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#551332;flex:none}.tpib.on{background:#f6dddf;border-color:#8d4769}
+.tpa .tpgo{margin:0;height:46px;padding:0 34px;border-radius:99px!important;background:#711943!important;color:#fff!important;border:0!important;font-weight:700;font-size:14px;position:static!important;width:auto!important;box-shadow:none!important}
+@media(max-width:640px){.modal:has(.sheet.tipm){padding:10px;align-items:center}.modal .sheet.tipm{max-height:calc(100dvh - 20px);border-radius:24px}
+ .tph{padding:14px 16px 12px}.tplogo .wm{height:26px}.tpttl{font-size:15px}.tptabs{padding:10px 12px}.tptabs button{padding:9px 14px;font-size:13px}
+ .tpscroll{padding:14px 16px 4px}.tpp{display:flex;flex-direction:column;align-items:stretch}.tphd{order:1}.tpmed{order:2;position:static;margin-bottom:16px}.tpbd{order:3;width:100%}
+ .tphd h2{font-size:24px}.tphd p{font-size:14px;margin-bottom:14px}.tps,.tps.ph{height:250px}.tpa{padding:12px 16px 14px}.tpm b{font-size:17px}.tpm b small{font-size:13px}.tpm span{font-size:11px}}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -4091,6 +4107,7 @@ function toggleDD(){
   dd.innerHTML=`<div class="me"><div class="avatar" style="box-shadow:none;${avStyle(u)}">${avInner(u)}</div><div><b>${esc(u.nombre)}</b><small>${esc(u.email)}</small></div></div>
     <button class="it" data-go="avisos"><span class="ic" style="background:var(--lilac)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div>Notificaciones${avisosN(u)?` <span class="avn">${avisosN(u)}</span>`:''}<small>Consejos y novedades para ti</small></div></button>
     <button class="it" data-go="ejercicios"><span class="ic" style="background:var(--lilac)">${ico('act-clase')}</span><div>Ejercicios<small>Rutinas en casa, paso a paso</small></div></button>
+    <button class="it" data-go="tips"><span class="ic" style="background:var(--pink)">💡</span><div>Consejos del mes<small>Nutrición, entrenamiento y bienestar</small></div></button>
     <button class="it" data-go="espacio"><span class="ic" style="background:var(--lilac)">${ico('menu-espacio')}</span><div>Mi Espacio<small>Tus datos, compromiso y copias</small></div></button>
     <button class="it" data-go="invitar"><span class="ic" style="background:var(--pink)">${ico('menu-invitar')}</span><div>Añadir amigo a Vuelve<small>Invítale a un reto en conjunto</small></div></button>
     <button class="it" data-go="tienda"><span class="ic" style="background:var(--pink)">${ico('menu-tienda')}</span><div>Tienda<small>Recetas, rutinas y merch</small></div></button>
@@ -4113,7 +4130,7 @@ function toggleDD(){
     else if(g==='usuarias')openUsuarias();else if(g==='visitas')openVisitas();
     else if(g==='invitar'){UI.rtab='inv';UI.view='retos';renderApp();scrollTo(0,0);if(SERVER)sbLoadRetos().then(()=>{if(UI.view==='retos')renderApp()})}
     else if(g==='cambiar'){d.session=null;save();renderAuth('login')}
-    else if(g==='salir')logout()});
+    else if(g==='tips')abrirTip(null,true);else if(g==='salir')logout()});
 }
 
 
@@ -5435,57 +5452,81 @@ function modoVuelve(u){
    Un tip por mes (clave año-mes). Sale como pop-up al entrar, una sola vez por usuaria, y el día 1 también como notificación (función "push").
    Para añadir el del mes siguiente: una entrada más aquí y su aviso en TIPS de supabase/functions/push. */
 const TIPS={
- '2026-12':{id:'2026-12',emoji:'🍞',cat:{es:'Tip de comida',en:'Food tip'},mes:{es:'Tip de diciembre',en:'December tip'},
-  t:{es:'Pan de molde High Protein de Dia',en:'Dia High Protein sandwich bread'},
-  d:{es:'Un pan que suma proteína y fibra sin pasarse de calorías: una rebanada son unas 80 kcal y trae 6 g de proteína. Es una base muy completa para tus tostadas.',
-     en:'A bread that adds protein and fibre without overdoing the calories: one slice is about 80 kcal with 6 g of protein. A very complete base for your toast.'},
-  d2:{es:'Comparado con los picos de pan (390 kcal y 11,5 g de proteína por 100 g), tiene un 30 % menos de calorías y casi el doble de proteína.',
-      en:'Compared with breadsticks (390 kcal and 11.5 g of protein per 100 g), it has 30% fewer calories and almost double the protein.'},
-  fotos:['img/tips/2026-12/pan-1.jpg','img/tips/2026-12/pan-2.jpg'],gr:30,
-  m:{k:267,p:20.1,c:22.4,g:9.2,f:7.3,az:1.2,sat:0.9,sal:0.9},
-  nota:{es:'Datos de la etiqueta. Paquete de 400 g, 14 rebanadas. Contiene gluten, soja, sésamo, mostaza, huevo y leche (trazas).',en:'Label data. 400 g pack, 14 slices. Contains gluten, soy, sesame, mustard, egg and milk (traces).'},
-  push:{es:'Pan de molde High Protein de Dia: 20 g de proteína y unas 80 kcal por rebanada.',en:'Dia High Protein sandwich bread: 20 g of protein and about 80 kcal per slice.'}}
+ '2026-12':{id:'2026-12',mes:{es:'Consejos de diciembre',en:'December tips'},
+  push:{es:'Pan de molde High Protein de Dia: 20 g de proteína y unas 80 kcal por rebanada.',en:'Dia High Protein sandwich bread: 20 g of protein and about 80 kcal per slice.'},
+  tabs:[
+   {k:'nutri',tab:{es:'Nutrición',en:'Nutrition'},
+    t:{es:'Pan de molde High Protein de Dia',en:'Dia High Protein sandwich bread'},
+    sub:{es:'Una forma fácil de sumar proteína y fibra a tus tostadas.',en:'An easy way to add protein and fibre to your toast.'},
+    fotos:[{s:'img/tips/2026-12/pan-1.jpg',l:{es:'Producto',en:'Product'}},{s:'img/tips/2026-12/pan-2.jpg',l:{es:'Etiqueta',en:'Label'}}],gr:30,
+    m:{k:267,p:20.1,c:22.4,g:9.2,f:7.3,az:1.2,sat:0.9,sal:0.9},
+    nota:{es:'Pruébalo con tomate y huevo para una tostada salada.',en:'Try it with tomato and egg for a savoury toast.'},
+    why:{es:'Una rebanada son unas 80 kcal y trae 6 g de proteína. Comparado con los picos de pan (390 kcal y 11,5 g de proteína por 100 g), tiene un 30 % menos de calorías y casi el doble de proteína, y sacia más.',
+         en:'One slice is about 80 kcal with 6 g of protein. Compared with breadsticks (390 kcal and 11.5 g of protein per 100 g), it has 30% fewer calories and almost double the protein, and keeps you fuller.'},
+    fn:{es:'Datos de la etiqueta. Paquete de 400 g, 14 rebanadas. Contiene gluten, soja, sésamo, mostaza, huevo y leche (trazas).',en:'Label data. 400 g pack, 14 slices. Contains gluten, soy, sesame, mustard, egg and milk (traces).'}},
+   {k:'entreno',tab:{es:'Entrenamiento',en:'Training'},emoji:'💪',img:'img/act/mancuernas.webp',
+    t:{es:'Sube un poquito cada semana',en:'Add a little each week'},
+    sub:{es:'Ganar fuerza no va de hacer más cada día, sino de progresar poco a poco.',en:'Getting stronger is not about doing more every day, but about progressing little by little.'},
+    li:{es:['Anota series, repeticiones y peso: lo que se mide, mejora.','Cuando completes todas las repeticiones con buena técnica, sube 1–2 kg o añade 1–2 repeticiones.','Descansa entre 1 y 2 minutos entre series de fuerza.'],
+        en:['Log sets, reps and weight: what you measure improves.','When you finish all your reps with good form, add 1–2 kg or 1–2 reps.','Rest 1 to 2 minutes between strength sets.']},
+    nota:{es:'Registra tu entreno en Movimiento y mira cuántas calorías gastas.',en:'Log your workout in Movement and see how many calories you burn.'}},
+   {k:'bien',tab:{es:'Bienestar',en:'Wellbeing'},emoji:'🌙',
+    t:{es:'Dormir bien también es parte del plan',en:'Good sleep is part of the plan'},
+    sub:{es:'Dormir poco aumenta el hambre y baja la energía para entrenar.',en:'Sleeping little increases hunger and lowers your energy to train.'},
+    li:{es:['Intenta acostarte y levantarte a horas parecidas.','Evita pantallas y cenas copiosas la hora antes de dormir.','Sal a la calle por la mañana: la luz natural ayuda a regular tu reloj interno.'],
+        en:['Try to go to bed and get up at similar times.','Avoid screens and heavy dinners in the hour before bed.','Get outside in the morning: natural light helps regulate your body clock.']},
+    nota:{es:'Prueba una semana y fíjate en cómo cambian tu hambre y tu energía.',en:'Try it for a week and notice how your hunger and energy change.'}}
+  ]}
 };
 const tipActual=()=>TIPS[today().slice(0,7)]||null;
 const SHARE_ICO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
+const BREAD_ICO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9c-1.7 0-3-1.3-3-3s1.3-3 3-3h12c1.7 0 3 1.3 3 3s-1.3 3-3 3v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/></svg>';
+function tipPanel(P,T){
+  const L=LANG==='en'?'en':'es',f1=x=>dec(Math.round(x*10)/10);
+  let media='',body='';
+  if(P.fotos){media=`<div class="tpmed"><div class="tpsl" data-sl>${P.fotos.map(f=>`<div class="tps"><img src="${f.s}" alt="" loading="lazy"></div>`).join('')}</div>
+      <div class="tpimgt" data-imgt>${P.fotos.map((f,i)=>`<button class="${i?'':'on'}" data-i="${i}">${f.l[L]}</button>`).join('')}</div></div>`}
+  else media=`<div class="tpmed"><div class="tps ph">${P.img?`<img src="${P.img}" alt="" onerror="this.replaceWith(document.createTextNode('${P.emoji}'))">`:`<span class="tpbig">${P.emoji}</span>`}</div></div>`;
+  if(P.m){const M=P.m,r=P.gr/100;
+    const cell=(c,v,u,l)=>`<div class="tpm ${c}"><b>${v}<small>${u}</small></b><span>${l}</span></div>`;
+    const cells=(k)=>{const x=k?r:1;return cell('k',fmt(M.k*x),'','kcal')+cell('p',f1(M.p*x),' g',L==='en'?'Protein':'Proteína')+cell('c',f1(M.c*x),' g',L==='en'?'Carbs':'Hidratos')+cell('g',f1(M.g*x),' g',L==='en'?'Fat':'Grasas')+cell('f',f1(M.f*x),' g',L==='en'?'Fibre':'Fibra')};
+    const row=(n,a,b,sub)=>`<tr><td class="${sub?'sub':''}">${n}</td><td>${a}</td><td>${b}</td></tr>`,fm=(v,u)=>[f1(v)+' '+u,f1(v*r)+' '+u];
+    const nutr=[[L==='en'?'Energy':'Energía',[fmt(M.k)+' kcal',fmt(M.k*r)+' kcal'],0],[L==='en'?'Fat':'Grasas',fm(M.g,'g'),0],[L==='en'?'saturated':'saturadas',fm(M.sat,'g'),1],[L==='en'?'Carbohydrates':'Hidratos',fm(M.c,'g'),0],[L==='en'?'sugars':'azúcares',fm(M.az,'g'),1],[L==='en'?'Fibre':'Fibra',fm(M.f,'g'),0],[L==='en'?'Protein':'Proteínas',fm(M.p,'g'),0],[L==='en'?'Salt':'Sal',[dec(M.sal.toFixed(2))+' g',dec((M.sal*r).toFixed(2))+' g'],0]];
+    body=`<div class="tpseg" data-seg><button class="on" data-u="1">${L==='en'?`Per slice (${P.gr} g)`:`Por rebanada (${P.gr} g)`}</button><button data-u="0">${L==='en'?'Per 100 g':'Por 100 g'}</button></div>
+      <div class="tpms" data-ms>${cells(1)}</div>
+      <div class="tpnote"><span>${BREAD_ICO}</span><p>${P.nota[L]}</p></div>
+      ${P.why?`<details class="tpd"><summary>${L==='en'?'Why we recommend it':'Por qué te lo recomendamos'}</summary><p class="tpwhy">${P.why[L]}</p></details>`:''}
+      <details class="tpd"><summary>${L==='en'?'See nutrition facts':'Ver información nutricional'}</summary>
+      <table><thead><tr><th></th><th>100 g</th><th>${L==='en'?'Slice':'Rebanada'} ${P.gr} g</th></tr></thead><tbody>${nutr.map(x=>row(x[0],x[1][0],x[1][1],x[2])).join('')}</tbody></table><p class="tpfn">${P.fn[L]}</p></details>`}
+  else body=`<ul class="tpli">${P.li[L].map(x=>`<li>${x}</li>`).join('')}</ul><div class="tpnote"><span>${P.emoji}</span><p>${P.nota[L]}</p></div>`;
+  return `<section class="tpp" data-p="${P.k}" hidden><div class="tphd"><h2>${P.t[L]}</h2><p>${P.sub[L]}</p></div>${media}<div class="tpbd">${body}</div></section>`}
 function tipHTML(T){
-  const L=LANG==='en'?'en':'es',M=T.m,r=T.gr/100,f1=x=>dec(Math.round(x*10)/10);
-  const tile=(cls,v,u,l)=>`<div class="tpm ${cls}"><b>${v}<small>${u}</small></b><span>${l}</span></div>`;
-  const tiles=(k)=>{const x=k?r:1;return tile('k',fmt(M.k*x),'',L==='en'?'kcal':'kcal')+tile('p',f1(M.p*x),' g',L==='en'?'Protein':'Proteína')+tile('c',f1(M.c*x),' g',L==='en'?'Carbs':'Hidratos')+tile('g',f1(M.g*x),' g',L==='en'?'Fat':'Grasas')+tile('f',f1(M.f*x),' g',L==='en'?'Fibre':'Fibra')};
-  const row=(n,a,b,sub)=>`<tr><td class="${sub?'sub':''}">${n}</td><td>${a}</td><td>${b}</td></tr>`;
-  const tr=(a,k)=>row(a,k[0],k[1]);
-  const fm=(v,u)=>[f1(v)+' '+u,f1(v*r)+' '+u];
-  const nutr=[[L==='en'?'Energy':'Energía',[fmt(M.k)+' kcal',fmt(M.k*r)+' kcal'],0],[L==='en'?'Fat':'Grasas',fm(M.g,'g'),0],[L==='en'?'saturated':'saturadas',fm(M.sat,'g'),1],[L==='en'?'Carbohydrates':'Hidratos',fm(M.c,'g'),0],[L==='en'?'sugars':'azúcares',fm(M.az,'g'),1],[L==='en'?'Fibre':'Fibra',fm(M.f,'g'),0],[L==='en'?'Protein':'Proteínas',fm(M.p,'g'),0],[L==='en'?'Salt':'Sal',[dec(M.sal.toFixed(2))+' g',dec((M.sal*r).toFixed(2))+' g'],0]];
-  return `<button class="tpx close" aria-label="${L==='en'?'Close':'Cerrar'}">✕</button>
-  <div class="tph"><span class="tplogo">${LOGO}</span><span class="tpchip">${T.emoji} ${T.mes[L]}</span></div>
-  <div class="tpgal"><div class="tpsl" id="tpsl">${T.fotos.map((s,i)=>`<div class="tps"><img src="${s}" alt="" ${i?'loading="lazy"':''}>${i===0?`<span class="tpbr"><span class="tplogo">${LOGO}</span>${L==='en'?'TIP OF THE MONTH':'TIP DEL MES'}</span>`:''}</div>`).join('')}</div>
-    <button class="tpar l" id="tppv" aria-label="${L==='en'?'Previous photo':'Foto anterior'}">‹</button><button class="tpar r" id="tpnx" aria-label="${L==='en'?'Next photo':'Foto siguiente'}">›</button></div>
-  <div class="tpth">${T.fotos.map((s,i)=>`<button data-tpi="${i}" class="${i?'':'on'}" aria-label="${L==='en'?'Photo':'Foto'} ${i+1}"><img src="${s}" alt=""></button>`).join('')}</div>
-  <div class="tpb"><p class="tpcat">${T.cat[L]}</p><h2>${T.t[L]}</h2><p>${T.d[L]}</p>
-    <div class="tpseg" id="tpseg"><button class="on" data-tpu="1">${L==='en'?`Per slice (${T.gr} g)`:`Por rebanada (${T.gr} g)`}</button><button data-tpu="0">${L==='en'?'Per 100 g':'Por 100 g'}</button></div>
-    <div class="tpms" id="tpms">${tiles(1)}</div>
-    <p>${T.d2[L]}</p>
-    <details class="tpd"><summary>${L==='en'?'See nutrition facts':'Ver información nutricional'}</summary>
-      <table><thead><tr><th></th><th>100 g</th><th>${L==='en'?'Slice':'Rebanada'} ${T.gr} g</th></tr></thead><tbody>${nutr.map(x=>row(x[0],x[1][0],x[1][1],x[2])).join('')}</tbody></table><p class="tpfn">${T.nota[L]}</p></details></div>
-  <div class="tpa"><button class="tpib" id="tplike" aria-label="${L==='en'?'Like':'Me gusta'}">♡</button><button class="tpib" id="tpshare" aria-label="${L==='en'?'Share':'Compartir'}">${SHARE_ICO}</button><button class="btn tpgo close">${L==='en'?'Got it':'Entendido'}</button></div>`}
+  const L=LANG==='en'?'en':'es';
+  return `<div class="tph"><span class="tplogo">${LOGO}</span><span class="tpdiv"></span><b class="tpttl">${T.mes[L]}</b><button class="tpx close" aria-label="${L==='en'?'Close':'Cerrar'}">✕</button></div>
+  <div class="tptabs" role="tablist">${T.tabs.map((P,i)=>`<button role="tab" data-tab="${P.k}" class="${i?'':'on'}">${P.tab[L]}</button>`).join('')}</div>
+  <div class="tpscroll">${T.tabs.map(P=>tipPanel(P,T)).join('')}</div>
+  <div class="tpa"><button class="tpib" id="tplike" aria-label="${L==='en'?'Like':'Me gusta'}">♡</button><button class="tpib" id="tpshare" aria-label="${L==='en'?'Share':'Compartir'}">${SHARE_ICO}</button><span class="tpsp"></span><button class="btn tpgo close">${L==='en'?'Close':'Cerrar'}</button></div>`}
 function compartirTip(T){
-  const L=LANG==='en'?'en':'es',url='https://vuelvehaciati.com/',txt=`${T.mes[L]} · ${T.t[L]}: ${T.push[L]}`;
+  const L=LANG==='en'?'en':'es',url='https://vuelvehaciati.com/',txt=`${T.mes[L]} · ${T.tabs[0].t[L]}: ${T.push[L]}`;
   if(navigator.share){navigator.share({title:'Vuelve',text:txt,url}).catch(()=>{});return}
   const m=modal(`<div class="top"><b>${L==='en'?'Share':'Compartir'}</b><button class="close">✕</button></div>
     <a class="btn block" style="margin-top:14px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}">WhatsApp</a>
     <button class="btn ghost block" style="margin-top:8px" id="tpcp">${L==='en'?'Copy link':'Copiar enlace'}</button>`);
   m.querySelector('#tpcp').onclick=()=>{try{navigator.clipboard.writeText(txt+' '+url);toast(L==='en'?'Link copied ✓':'Enlace copiado ✓')}catch(e){toast(url)}m.remove()}}
-function maybeTip(next){
+function abrirTip(next,force){
   const u=me(),T=tipActual();next=next||(()=>{});
-  if(!u||!u.profile||!T||u.tipVisto===T.id||document.querySelector('.modal')){next();return}
+  if(!u||!T||(!force&&(!u.profile||u.tipVisto===T.id||document.querySelector('.modal')))){next();return}
   u.tipVisto=T.id;save();
   const L=LANG==='en'?'en':'es',m=modal(tipHTML(T),'tipm');
-  const sl=m.querySelector('#tpsl'),th=[...m.querySelectorAll('[data-tpi]')],n=T.fotos.length;
-  const cur=()=>Math.round(sl.scrollLeft/sl.clientWidth),mark=i=>{th.forEach((b,k)=>b.classList.toggle('on',k===i));m.querySelector('#tppv').disabled=i<=0;m.querySelector('#tpnx').disabled=i>=n-1};
-  const go=i=>{i=Math.max(0,Math.min(n-1,i));sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});mark(i)};
-  m.querySelector('#tppv').onclick=()=>go(cur()-1);m.querySelector('#tpnx').onclick=()=>go(cur()+1);th.forEach(b=>b.onclick=()=>go(+b.dataset.tpi));sl.addEventListener('scroll',()=>mark(cur()));mark(0);
-  m.querySelectorAll('[data-tpu]').forEach(b=>b.onclick=()=>{m.querySelectorAll('[data-tpu]').forEach(x=>x.classList.toggle('on',x===b));const k=b.dataset.tpu==='1',x=k?T.gr/100:1,f1=v=>dec(Math.round(v*10)/10),M=T.m;
-    const vals=[[fmt(M.k*x),''],[f1(M.p*x),' g'],[f1(M.c*x),' g'],[f1(M.g*x),' g'],[f1(M.f*x),' g']];m.querySelectorAll('#tpms .tpm b').forEach((e,i)=>e.innerHTML=vals[i][0]+(vals[i][1]?`<small>${vals[i][1]}</small>`:''))});
+  const show=k=>{m.querySelectorAll('.tpp').forEach(p=>p.hidden=p.dataset.p!==k);m.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));m.querySelector('.tpscroll').scrollTop=0};
+  m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));show(T.tabs[0].k);
+  const sl=m.querySelector('[data-sl]'),bt=[...m.querySelectorAll('[data-imgt] button')];
+  if(sl){const mark=i=>bt.forEach((b,k)=>b.classList.toggle('on',k===i));
+    bt.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'});mark(i)});
+    sl.addEventListener('scroll',()=>mark(Math.round(sl.scrollLeft/sl.clientWidth)))}
+  const P0=T.tabs[0];
+  m.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{m.querySelectorAll('[data-u]').forEach(x=>x.classList.toggle('on',x===b));const x=b.dataset.u==='1'?P0.gr/100:1,f1=v=>dec(Math.round(v*10)/10),M=P0.m;
+    const vals=[[fmt(M.k*x),''],[f1(M.p*x),' g'],[f1(M.c*x),' g'],[f1(M.g*x),' g'],[f1(M.f*x),' g']];m.querySelectorAll('[data-ms] .tpm b').forEach((e,i)=>e.innerHTML=vals[i][0]+(vals[i][1]?`<small>${vals[i][1]}</small>`:''))});
   const lk=m.querySelector('#tplike'),setLk=on=>{lk.classList.toggle('on',on);lk.textContent=on?'❤️':'♡'};
   u.tipLike=u.tipLike||{};setLk(!!u.tipLike[T.id]);
   lk.onclick=async()=>{const on=!u.tipLike[T.id];u.tipLike[T.id]=on;save();setLk(on);
@@ -5494,6 +5535,7 @@ function maybeTip(next){
   m.querySelector('#tpshare').onclick=()=>compartirTip(T);
   const obs=new MutationObserver(()=>{if(!document.body.contains(m)){obs.disconnect();setTimeout(next,250)}});obs.observe(document.body,{childList:true});
 }
+const maybeTip=next=>abrirTip(next,false);
 const ACT_H={agua:1,spinning:1,brazos:1,remo:1,futbol:1,hiit:1};
 function actH(k){try{const u=me();return ACT_H[k]&&u&&u.profile&&u.profile.sexo==='Hombre'?'-h':''}catch(e){return ''}}
 const ejSlug=n=>n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
