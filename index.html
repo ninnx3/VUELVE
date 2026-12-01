@@ -1274,6 +1274,7 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .dmeals .meal.open .h::before,.v-diario .dmeals .meal.open .h::before{transform:rotate(180deg)}
 .dmeals .meal.vacia .h::before,.v-diario .dmeals .meal.vacia .h::before{background:#eeecec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0aeaf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") center/18px no-repeat}
 .dmeals .meal.vacia .h{cursor:default}.dmeals .meal .h:focus:not(:focus-visible){outline:none}
+.fzdet .fzk{grid-column:1/-1;margin:2px 0 0;font-weight:700;color:var(--plum)}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -5671,7 +5672,7 @@ const ACTS={
   otro_f:{ic:ico('act-fuerza','mi'),t:'Otra fuerza',k:'fuerza',cu:1,cat:'f',hid:1},
   // Adaptadas (valores MET orientativos; para silla de ruedas, Wheelchair Compendium 2024)
   estirar:{ic:ico('act-yoga','mi'),t:'Estiramientos / movilidad',k:'int',met:{Suave:2,Media:2.3,Alta:2.8},ad:1},
-  sentado:{ic:ico('act-fuerza','mi'),t:'Entreno sentado',k:'int',met:{Suave:2,Media:3,Alta:4},ad:1},
+  sentado:{ic:ico('act-fuerza','mi'),t:'Entreno sentado',k:'fuerza',met:{Suave:2,Media:3,Alta:4},ad:1},
   agua:{ic:ico('act-ligera','mi'),t:'Agua / aquagym',k:'int',met:{Suave:3,Media:4,Alta:5.5},ad:1},
   brazos:{ic:ico('act-bici-estatica','mi'),t:'Handbike / ergómetro de brazos',k:'int',met:{Suave:2.5,Media:4,Alta:6},ad:1},
   silla:{ic:ico('act-tiempo','mi'),t:'Desplazarme en silla',k:'int',met:{Suave:2,Media:3,Alta:4.5},ad:1,silla:1}
@@ -5694,10 +5695,17 @@ const EJ_MANC=[['Press de pecho con mancuernas','Pecho'],['Press inclinado con m
 const EJ_GOMA=[['Sentadilla con goma','Pierna'],['Peso muerto con goma','Pierna'],['Caminata lateral con goma','Glúteo'],['Puente de glúteo con goma','Glúteo'],['Patada de glúteo con goma','Glúteo'],['Abducción de cadera con goma','Glúteo'],['Clamshell con goma','Glúteo'],['Remo con goma','Espalda'],['Jalón con goma','Espalda'],['Press de pecho con goma','Pecho'],['Aperturas con goma','Pecho'],['Press de hombro con goma','Hombro'],['Elevaciones laterales con goma','Hombro'],['Face pull con goma','Hombro'],['Curl de bíceps con goma','Brazos'],['Extensión de tríceps con goma','Brazos'],['Pallof press con goma','Core']];
 const EJ_CALI=[['Flexiones','Pecho'],['Dominadas','Espalda'],['Fondos','Brazos'],['Plancha','Core'],['Sentadillas','Pierna'],['Zancadas','Pierna'],['Crunch abdominal','Core'],['Elevación de piernas','Core'],['Puente de glúteo','Glúteo'],['Burpees','Cuerpo completo']];
 const BANDS=[['Muy ligera',2],['Ligera',4],['Media',8],['Fuerte',12],['Muy fuerte',18]];
-const exList=t=>t==='mancuernas'?EJ_MANC:t==='gomas'?EJ_GOMA:t==='calistenia'?EJ_CALI:MAQUINAS.map(n=>[n,null]);
+const EJ_SENT=[['Press de pecho sentado con mancuernas','Pecho'],['Aperturas sentado con mancuernas','Pecho'],['Remo sentado con goma','Espalda'],['Jalón sentado con goma','Espalda'],['Press de hombro sentado con mancuernas','Hombro'],['Elevaciones laterales sentado','Hombro'],['Elevaciones frontales sentado','Hombro'],['Curl de bíceps sentado','Brazos'],['Extensión de tríceps sentado','Brazos'],['Extensión de rodilla sentada','Pierna'],['Elevación de piernas sentado','Core'],['Giro de tronco sentado con peso','Core']];
+const exList=t=>t==='sentado'?EJ_SENT:t==='mancuernas'?EJ_MANC:t==='gomas'?EJ_GOMA:t==='calistenia'?EJ_CALI:MAQUINAS.map(n=>[n,null]);
 const MET_FUERZA={Suave:3,Media:3.5,Alta:5};
 function vo2Kcal(v,inc,min,kg){const S=v*1000/60,G=(inc||0)/100;
   const vo2=v<7?0.1*S+1.8*S*G+3.5:0.2*S+0.9*S*G+3.5;return vo2*kg/1000*5*min}
+function fzEj(tipo,e,kg){
+  const carga=(e.kg||0)*(tipo==='mancuernas'?2:1),rel=kg>0?carga/kg:0;
+  let met=tipo==='calistenia'?5:rel>=0.5?6:rel>=0.25?5:rel>0?4:3.5;
+  if(tipo==='sentado')met=Math.max(2.5,met-1.5);
+  const w=e.s*e.r*3,r=Math.max(0,e.s-1)*(e.d>0?e.d:60);
+  return {w,r,k:met*kg*w/3600+1.5*kg*r/3600}}
 function movKcal(m,kg){
   if(m.kcalMaq>0)return m.kcalMaq;
   const A=ACTS[m.tipo],h=(m.min||0)/60;
@@ -5705,13 +5713,11 @@ function movKcal(m,kg){
   const lvl=(rng)=>rng[0]+(rng[1]-rng[0])*(Math.min(Math.max(m.nivel||8,1),20)-1)/19;
   switch(A.k){
     case 'fuerza':{
-      // Con series y repeticiones: tiempo de trabajo (≈3 s por repetición, según la carga respecto a tu peso) + descansos entre series (MET 1,5) + el resto de la sesión (cambios de máquina, MET 2,5)
+      // Con series, repeticiones y peso: tiempo de trabajo (≈3 s por repetición, MET según la carga respecto a tu peso) + descansos entre series (MET 1,5) + el resto de la sesión (cambios de máquina, MET 2,5)
       const ex=(m.ej||[]).filter(e=>e.s>0&&e.r>0);
-      if(!ex.length)return MET_FUERZA[m.int||'Media']*kg*h;
+      if(!ex.length)return (A.met?A.met[m.int||'Media']:MET_FUERZA[m.int||'Media'])*kg*h;
       let tw=0,tr=0,k=0;
-      ex.forEach(e=>{const carga=(e.kg||0)*(m.tipo==='mancuernas'?2:1),rel=kg>0?carga/kg:0,
-        met=m.tipo==='calistenia'?5:rel>=0.5?6:rel>=0.25?5:rel>0?4:3.5,w=e.s*e.r*3,r=Math.max(0,e.s-1)*(e.d>0?e.d:60);
-        tw+=w;tr+=r;k+=met*kg*w/3600+1.5*kg*r/3600});
+      ex.forEach(e=>{const x=fzEj(m.tipo,e,kg);tw+=x.w;tr+=x.r;k+=x.k});
       return k+2.5*kg*Math.max(0,(m.min||0)*60-tw-tr)/3600}
     case 'cinta':return vo2Kcal(m.vel||5,m.inc||0,m.min||0,kg);
     case 'aire':return vo2Kcal(m.vel||A.v,0,m.min||0,kg);
@@ -5727,7 +5733,7 @@ function movDetail(m){
   if(m.km>0&&A&&!(A.k==='cinta'||A.k==='aire'))p.push(`${fmt1(m.km)} km`,`${fmt1(m.km/(m.min/60))} km/h`);
   if(A&&(A.k==='nivel'||((A.k==='bici'||A.k==='remo')&&!(m.watts>0))))p.push(`nivel ${m.nivel||8}`);
   if(m.watts>0)p.push(`${m.watts} W`);
-  if(m.int&&(!A||A.k==='int'||A.k==='fuerza'))p.push(m.int.toLowerCase());
+  if(m.int&&(!A||A.k==='int'||(A.k==='fuerza'&&!(m.ej&&m.ej.some(e=>e.s>0&&e.r>0)))))p.push(m.int.toLowerCase());
   if(m.mus&&m.mus.length)p.push(m.mus.join('/').toLowerCase());
   if(m.kcalMaq>0)p.push('kcal de la máquina');
   return p.join(' · ');
@@ -5920,7 +5926,7 @@ function openActividad(editIdx,pre){
     if((A.k==='cinta'||A.k==='aire')&&st.min>0&&st.vel>0)extra=`${fmt1(st.vel*st.min/60)} km · ${dec(Math.round(st.vel*10)/10)} km/h · ritmo ${pace(st.vel)} min/km`;
     if((A.k==='nivel'||A.k==='bici'||A.k==='remo')&&st.min>0&&st.km>0)extra=`${fmt1(st.km)} km · ${fmt1(st.km/(st.min/60))} km/h de media`;
     if(A.k==='fuerza'){const vol=st.ej.reduce((a,e)=>a+(e.s||0)*(e.r||0)*(e.kg||0),0);extra=(vol?`Volumen total: ${fmt(vol)} kg levantados · `:'')+`calculado con tu peso actual (${fmt1(kg)} kg), tus series, repeticiones, peso y descansos`}
-    ab().querySelector('#apv').innerHTML=`≈ ${fmt(k)} kcal`;const pe=ab().querySelector('#apx');if(pe)pe.remove();if(extra){const c=ab().querySelector('#apv').closest('.fzc');c.insertAdjacentHTML('afterend',`<p class="small muted" id="apx" style="margin:6px 6px 0">${extra}</p>`)}};
+    ab().querySelector('#apv').innerHTML=`≈ ${fmt(k)} kcal`;if(A.k==='fuerza')ab().querySelectorAll('[data-ej]').forEach(r=>{const e=st.ej[+r.dataset.ej],p=r.querySelector('.fzk');if(!p)return;if(e&&e.s>0&&e.r>0){const x=fzEj(st.tipo,e,kg);p.textContent=`${e.s} × ${e.r}${e.kg>0?' con '+dec(e.kg)+' kg':''} · ≈ ${fmt(Math.round(x.k))} kcal`}else p.textContent=''});const pe=ab().querySelector('#apx');if(pe)pe.remove();if(extra){const c=ab().querySelector('#apv').closest('.fzc');c.insertAdjacentHTML('afterend',`<p class="small muted" id="apx" style="margin:6px 6px 0">${extra}</p>`)}};
   const SV=(d,x='')=>`<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`;
   const I={clock:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),pin:SV('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),bars:SV('<path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/>'),bolt:SV('<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>'),flame:SV('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.200 1 2 2 2 0-3-1-5 1-8z"/>'),note:SV('<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>'),speed:SV('<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>'),incl:SV('<path d="M3 19h18L3 8z"/>')};
   const stepCard=(cls='')=>`<div class="fzc ${cls}"><span class="fzl">${I.clock}Duración</span><div class="fzstep" style="margin-top:12px"><button id="fzm" aria-label="Menos">−</button><input class="in dec" id="amin" type="text" inputmode="numeric" value="${esc(dec(st.min))}"><em>min</em><button id="fzp" aria-label="Más">+</button></div></div>`;
@@ -5948,13 +5954,12 @@ function openActividad(editIdx,pre){
   const fzHTML=()=>`<div class="fzhead"><button class="fzback" id="aback" aria-label="Volver">←</button><span class="fzt">${ico('act-fuerza','mi')}</span><div><h2>${st.tipo==='fuerza'?'Gimnasio · Fuerza':esc(ACTS[st.tipo].cu?'Otra fuerza':ACTS[st.tipo].t)}</h2><small>Registra tu entrenamiento</small></div><button class="fzx" id="fzx" aria-label="Cerrar">✕</button></div>
     ${ACTS[st.tipo].cu?nameCard():''}
     <div class="fzc fzr"><span class="fzl"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Duración</span><div class="fzstep"><button id="fzm" aria-label="Menos">−</button><input class="in dec" id="amin" type="text" inputmode="numeric" value="${esc(dec(st.min))}"><em>min</em><button id="fzp" aria-label="Más">+</button></div></div>
-    <div class="fzc fzr"><span class="fzl"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4" opacity=".9"/></svg>Intensidad</span><div class="seg fzseg">${['Suave','Media','Alta'].map(x=>`<button class="${st.int===x?'on':''}" data-ai="${x}">${x}</button>`).join('')}</div></div>
     ${musCard()}
-    <div class="fzc"><span class="fzl">${ico('act-fuerza','mi')}Ejercicios <small class="muted" style="font-weight:500;font-size:14px">(opcional)</small></span>
-      <div id="ejl" class="fzlist">${st.ej.map((e,i)=>`<div class="fzrow ${e.o?'open':''}" data-ej="${i}"><div class="fzrh" data-fzo="${i}"><span class="fzei">${ico('act-fuerza','mi')}</span><b>${esc(e.n)}</b><button class="x" data-ejx="${i}" aria-label="Quitar">✕</button></div>
-        <div class="fzdet"><label><small>Series</small><input class="in dec es" inputmode="numeric" placeholder="3" value="${esc(dec(e.s??''))}"></label><label><small>Reps</small><input class="in dec er" inputmode="numeric" placeholder="12" value="${esc(dec(e.r??''))}"></label>${st.tipo==='gomas'?`<label><small>Banda (~kg)</small><select class="in ek"><option value="">Elige</option>${BANDS.map(([l,k])=>`<option value="${k}" ${+e.kg===k?'selected':''}>${l} · ${k}</option>`).join('')}</select></label>`:`<label><small>${st.tipo==='mancuernas'?'kg por mancuerna':'kg'}</small><input class="in dec ek" inputmode="decimal" placeholder="20" value="${esc(dec(e.kg??''))}"></label>`}<label><small>Descanso entre series (seg)</small><input class="in dec ed" inputmode="numeric" placeholder="60" value="${esc(dec(e.d??''))}"></label></div></div>`).join('')}</div>
+    <div class="fzc"><span class="fzl">${ico('act-fuerza','mi')}Ejercicios</span><p class="small muted" style="margin:2px 0 10px">Anota el peso, las repeticiones y las series de cada ejercicio: con eso y tu peso calculamos las calorías.</p>
+      <div id="ejl" class="fzlist">${st.ej.map((e,i)=>`<div class="fzrow ${e.o||!(e.s>0&&e.r>0)?'open':''}" data-ej="${i}"><div class="fzrh" data-fzo="${i}"><span class="fzei">${ico('act-fuerza','mi')}</span><b>${esc(e.n)}</b><button class="x" data-ejx="${i}" aria-label="Quitar">✕</button></div>
+        <div class="fzdet">${st.tipo==='gomas'?`<label><small>Banda (~kg)</small><select class="in ek"><option value="">Elige</option>${BANDS.map(([l,k])=>`<option value="${k}" ${+e.kg===k?'selected':''}>${l} · ${k}</option>`).join('')}</select></label>`:`<label><small>${st.tipo==='mancuernas'?'Peso por mancuerna (kg)':st.tipo==='calistenia'?'Lastre (kg, opcional)':'Peso (kg)'}</small><input class="in dec ek" inputmode="decimal" placeholder="${st.tipo==='calistenia'?'0':'20'}" value="${esc(dec(e.kg??''))}"></label>`}<label><small>Repeticiones</small><input class="in dec er" inputmode="numeric" placeholder="12" value="${esc(dec(e.r??''))}"></label><label><small>Series</small><input class="in dec es" inputmode="numeric" placeholder="3" value="${esc(dec(e.s??''))}"></label><label><small>Descanso entre series (seg)</small><input class="in dec ed" inputmode="numeric" placeholder="60" value="${esc(dec(e.d??''))}"></label><p class="fzk tiny muted"></p></div></div>`).join('')}</div>
       <button class="fzadd" id="fzadd">+ Añadir ejercicio</button>
-      ${st.ej.length?'<p class="tiny muted" style="margin-top:8px">Toca un ejercicio para anotar series, repeticiones y peso.</p>':''}</div>
+      ${st.ej.length?'':'<p class="tiny muted" style="margin-top:8px">Sin ejercicios, calculamos las calorías de forma aproximada. Añádelos para que sea más exacto.</p>'}</div>
     <div class="fzc fzr"><span class="fzl"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 2 2 2 0-3-1-5 1-8z"/></svg>Calorías estimadas</span><div class="fzkc" id="apv"></div></div>
     <details class="fzc fzmore" ${st.kcalMaq?'open':''}><summary>¿Tu reloj o máquina marca calorías?</summary>${field('akm','Calorías (opcional)',st.kcalMaq,'Si las sabes, usamos estas','numeric')}</details>
     ${ACTS[st.tipo].cu?saveCard():''}
