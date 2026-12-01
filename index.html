@@ -1367,6 +1367,10 @@ header.app .hico{display:none;width:36px;height:36px;border-radius:11px;flex-shr
 .wfoto.cargando{background-image:none!important;background-color:#eadee9;animation:wfpulse 1.2s ease-in-out infinite alternate}
 @keyframes wfpulse{from{background-color:#eadee9}to{background-color:#f6dddf}}
 .phero{background-color:#eadee9}.hasfoto,.rthumb,.p2img{background-color:#f4e8dc}
+/* Sin título repetido en las pantallas con pestañas: las pestañas ya dicen dónde estás */
+#view.v-diario>.hero,#view.v-movimiento>.mvh,#view.v-ciclo>.hero,#view.v-progreso>.hero,#view.v-retos>.hero{display:none}
+#view.v-diario>.strip{margin-top:4px}
+.datenav .t .hoy2{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:#fefdfc;color:#711943;font:700 12px Montserrat,sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -4834,7 +4838,7 @@ function vDiario(){
   else if(!nunca&&!u.primeraComida)u.primeraComida=today();
   if(UI.date===today()&&log.foods.length&&tg.p&&tt.p>=tg.p*0.95&&!log.protOk){log.protOk=true;save();buzz(20);setTimeout(()=>celebrate('celebrar-trofeo','¡Proteína del día cumplida!',LANG==='en'?`${fmt(tt.p)} g of ${tg.p} g. Your muscles thank you.`:`${fmt(tt.p)} g de ${tg.p} g. Tus músculos te lo agradecen.`,{n:90,ms:3400}),400)}
   $('#view').innerHTML=head+`
-  ${CT==='mac'?'':`<div class="datenav"><button class="ar" id="dp">←</button><div class="t"><b>${dateTitle(UI.date)}</b><small>${UI.date===today()?'Tu resumen de hoy':'Tu resumen del día'}</small></div><button class="ar" id="dn">→</button></div>`}
+  ${CT==='mac'?'':`<div class="datenav"><button class="ar" id="dp">←</button><div class="t"><b>${dateTitle(UI.date)}</b>${UI.date===today()?'<small>Tu resumen de hoy</small>':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn">→</button></div>`}
   ${CT==='cal'?DAYC:CT==='mac'?MACC:''}
   ${CT==='mic'?microCardHTML(u,log):''}
   ${CT==='cal'?animoCardHTML(u,UI.date):''}
@@ -4877,7 +4881,8 @@ function vDiario(){
 function bindRange(){
   if($('#strip'))$('#strip').onclick=openAjuste;
   $$('[data-ct]').forEach(b=>b.onclick=()=>{UI.ctab=b.dataset.ct;vDiario()});
-  $('#hoy').onclick=()=>{UI.date=today();vDiario()};
+  if($('#hoy'))$('#hoy').onclick=()=>{UI.date=today();vDiario()};
+  if($('#hoy2'))$('#hoy2').onclick=()=>{UI.date=today();vDiario()};
 }
 const semIni=()=>{try{const v=me()?.profile?.semIni;return v==null||isNaN(+v)?1:+v}catch(e){return 1}};
 function weekStart(s){const d=parse(s),w=(d.getDay()-semIni()+7)%7;d.setDate(d.getDate()-w);return iso(d)}
