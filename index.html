@@ -1253,6 +1253,7 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
  .tph{padding:14px 16px 12px}.tplogo .wm{height:26px}.tpttl{font-size:15px}.tptabs{padding:10px 12px}.tptabs button{padding:9px 14px;font-size:13px}
  .tpscroll{padding:14px 16px 4px}.tpp{display:flex;flex-direction:column;align-items:stretch}.tphd{order:1}.tpmed{order:2;position:static;margin-bottom:16px}.tpbd{order:3;width:100%}
  .tphd h2{font-size:24px}.tphd p{font-size:14px;margin-bottom:14px}.tps,.tps.ph{height:250px}.tpa{padding:12px 16px 14px}.tpm b{font-size:17px}.tpm b small{font-size:13px}.tpm span{font-size:11px}}
+.avsec{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--plum-d);margin:18px 4px 8px}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -4082,7 +4083,10 @@ function vAvisos(){
   if(SERVER&&!COM.loaded&&!UI._avl){UI._avl=1;cmLoad().then(()=>{UI._avl=0;if(UI.view==='avisos')vAvisos();renderNavDot()}).catch(()=>{UI._avl=0})}
   const IV=SERVER&&COM.loaded&&COM.inv?COM.retos.filter(r=>!COM.mios[r.id]&&!r.oculto&&COM.inv[r.id]):[];
   const IVH=IV.map(r=>`<div class="card avi nuevo avinv"><button class="avih" data-ivr="${r.id}"><span class="cmi">${ico(r.icono,'mi')}</span><div style="flex:1;min-width:0"><b>${esc(cmNom(COM.inv[r.id]))} te invita a «${esc(r.titulo)}»</b><small><em class="avnew">NUEVO</em></small></div><i class="avpm">›</i></button></div>`).join('');
-  $('#view').innerHTML=H+IVH+(L.length||IV.length?L.map(({x,a})=>{const c=LANG==='en'?a.en:a.es,open=UI.avOpen===x.id;
+  const TK=Object.keys(TIPS).filter(k=>k<=today().slice(0,7)).sort().reverse(),cT=tipActual();
+  const TIPH=TK.length?`<h3 class="avsec">${LANG==='en'?'Tips of the month':'Consejos del mes'}</h3>`+TK.map(k=>{const T=TIPS[k],l=LANG==='en'?'en':'es',nuevo=cT&&T.id===cT.id&&u.tipVisto!==T.id;
+    return `<div class="card avi${nuevo?' nuevo':''}"><button class="avih" data-tipk="${k}"><span class="cmi">💡</span><div style="flex:1;min-width:0"><b>${T.mes[l]}</b><small>${T.tabs.map(x=>x.tab[l]).join(' · ')}${nuevo?` <em class="avnew">${LANG==='en'?'NEW':'NUEVO'}</em>`:''}</small></div><i class="avpm">›</i></button></div>`}).join('')+(L.length||IV.length?`<h3 class="avsec">${LANG==='en'?'Notifications':'Avisos'}</h3>`:''):'';
+  $('#view').innerHTML=H+TIPH+IVH+(L.length||IV.length?L.map(({x,a})=>{const c=LANG==='en'?a.en:a.es,open=UI.avOpen===x.id;
     return `<div class="avwrap" data-avw="${x.id}">${open?'':`<button class="avdel" data-avdel="${x.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>${LANG==='en'?'Delete':'Eliminar'}</span></button>`}<div class="card avi${open?' open':''}${x.l?'':' nuevo'}">${open?`<img class="avimg" src="img/avisos/${x.id}.jpg" alt="">`:''}<button class="avih" data-av="${x.id}">${open?'':`<span class="avth"><img src="img/avisos/${x.id}.jpg" alt="" loading="lazy"><i class="avpt"></i></span>`}<div style="flex:1;min-width:0"><b>${c.t}</b>${x.l?'':`<small><em class="avnew">${LANG==='en'?'NEW':'NUEVO'}</em></small>`}</div><i class="avpm">${open?'−':'+'}</i></button>
       ${open?`<div class="avib"><p>${c.i}</p>${c.w?`<p class="avw"><b>${LANG==='en'?'Why?':'¿Por qué?'}</b> ${c.w}</p>`:''}${c.s.length?`<ol>${c.s.map(z=>`<li>${z}</li>`).join('')}</ol>`:''}<div class="avact"><button class="btn sm" data-avgo="${a.v}">${c.b}</button><button class="btn ghost sm" data-avdel="${x.id}">${LANG==='en'?'Delete':'Eliminar'}</button></div></div>`:''}</div></div>`}).join('')
     :`<div class="card" style="text-align:center;padding:30px 20px"><p class="muted">Aún no tienes avisos.</p></div>`);
@@ -4096,6 +4100,7 @@ function vAvisos(){
   $$('[data-av]').forEach(b=>b.onclick=e=>{const w0=b.closest('.avwrap'),c0=w0.querySelector('.card');if(c0._moved&&Date.now()-c0._moved<350)return;if(w0._x){w0._set(0,true);return}const id=b.dataset.av,x=u.inbox.find(z=>z.id===id);UI.avOpen=UI.avOpen===id?null:id;if(x&&!x.l&&UI.avOpen===id){x.l=1;save();renderApp();return}vAvisos()});
   $$('[data-avdel]').forEach(b=>b.onclick=()=>{const x=u.inbox.find(z=>z.id===b.dataset.avdel);if(x){x.b=1;x.l=1;save()}UI.avOpen=null;toast(LANG==='en'?'Notification deleted':'Aviso eliminado');renderApp()});
   $$('[data-avgo]').forEach(b=>b.onclick=()=>{UI.view=b.dataset.avgo;renderApp();scrollTo(0,0)});
+  $$('[data-tipk]').forEach(b=>b.onclick=()=>abrirTip(()=>{if(UI.view==='avisos')vAvisos()},true,TIPS[b.dataset.tipk]));
   $$('[data-ivr]').forEach(b=>b.onclick=()=>cmRetoInfo(b.dataset.ivr,()=>vAvisos()));
 }
 /* ---------- Menú del avatar ---------- */
@@ -5513,10 +5518,10 @@ function compartirTip(T){
     <a class="btn block" style="margin-top:14px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}">WhatsApp</a>
     <button class="btn ghost block" style="margin-top:8px" id="tpcp">${L==='en'?'Copy link':'Copiar enlace'}</button>`);
   m.querySelector('#tpcp').onclick=()=>{try{navigator.clipboard.writeText(txt+' '+url);toast(L==='en'?'Link copied ✓':'Enlace copiado ✓')}catch(e){toast(url)}m.remove()}}
-function abrirTip(next,force){
-  const u=me(),T=tipActual();next=next||(()=>{});
+function abrirTip(next,force,T0){
+  const u=me(),T=T0||tipActual(),cur=tipActual();next=next||(()=>{});
   if(!u||!T||(!force&&(!u.profile||u.tipVisto===T.id||document.querySelector('.modal')))){next();return}
-  u.tipVisto=T.id;save();
+  if(cur&&T.id===cur.id){u.tipVisto=T.id;save()}
   const L=LANG==='en'?'en':'es',m=modal(tipHTML(T),'tipm');
   const show=k=>{m.querySelectorAll('.tpp').forEach(p=>p.hidden=p.dataset.p!==k);m.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===k));m.querySelector('.tpscroll').scrollTop=0};
   m.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));show(T.tabs[0].k);
