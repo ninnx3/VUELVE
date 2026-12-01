@@ -4783,11 +4783,32 @@ function txParse(text,pool){
   const tk=s=>nz(s).split(/[^a-z0-9ñ%\/]+/).filter(Boolean).map(sg);
   const idx=pool.map(f=>({f,nt:tk(f.n+' '+(f.un||'')+' '+(f.unp||''))}));
   const find=qt=>{
-    const ok=nt=>qt.every(t=>t.length<=3?nt.includes(t):synOf(t).some(v=>nt.some(w=>w.startsWith(v))));
+    const stem=v=>v.length>5&&/[aoe]$/.test(v)?v.slice(0,-1):v;
+    const ok=nt=>qt.every(t=>t.length<=3?nt.includes(t):synOf(t).some(v=>nt.some(w=>w.startsWith(stem(v)))));
     const hit=idx.filter(x=>ok(x.nt));if(!hit.length)return null;
     const sc=x=>{const n=nz(x.f.n),exact=qt.every(t=>new RegExp('(^|[^a-z0-9])'+t,'i').test(n))?0:1,con=/ con /.test(n)&&!qt.includes('con')?2:0,len=tk(x.f.n).length-qt.length,off=x.f.src==='off'?3:0;return exact*2+con+off+len*.3+pool.indexOf(x.f)*1e-5};
     hit.sort((a,b)=>sc(a)-sc(b));return hit[0].f};
-  const segs=String(text||'').replace(/\n/g,',').split(/,|;| y | e | más | mas | \+ | luego | después | despues | también | tambien /i).map(s=>s.trim()).filter(Boolean);
+  const GW=/^(g|gr|grs|gramos?|kg|kilos?|ml|mililitros?)$/;
+  const isNumTok=(w,nx)=>/^\d+(\.\d+)?(g|gr|grs|kg|ml)?$/.test(w)||(TX_NUM[w]!==undefined&&!(w==='un'&&nx==='poco'))||w==='par';
+  const contentTok=ws=>ws.filter((w,i)=>!isNumTok(w,ws[i+1])&&!TX_STOP.has(w)&&!GW.test(w)).map(sg);
+  // Al dictar no hay comas: «dos huevos medio caqui una rebanada de pan» → 3 alimentos. Un número tras una palabra de comida abre un alimento nuevo.
+  const splitQty=seg=>{
+    const ws=nz(seg).replace(/[.!?¿¡]/g,' ').replace(/(\d),(\d)/g,'$1.$2').split(/\s+/).filter(Boolean);
+    const pcs=[[]];let cont=false;
+    ws.forEach((w,i)=>{const nx=ws[i+1];
+      if(isNumTok(w,nx)&&cont){
+        const dig=/^\d/.test(w),withU=/(g|gr|grs|kg|ml)$/.test(w),gramy=dig&&(withU||GW.test(nx||'')),after=dig&&!withU?ws[i+2]:nx;
+        if(!(gramy&&after!=='de')){pcs.push([]);cont=false}}
+      pcs[pcs.length-1].push(w);
+      if(!isNumTok(w,nx)&&!TX_STOP.has(w)&&!GW.test(w))cont=true});
+    const outp=[];
+    pcs.forEach(pc=>{const ct=contentTok(pc),prev=outp[outp.length-1];
+      if(prev&&!ct.length){prev.push(...pc);return}
+      if(prev&&ct.length===1&&isNumTok(pc[0],pc[1])){const f=find(contentTok(prev));
+        if(f&&[f.un,f.unp].some(x=>x&&tk(x).includes(ct[0]))){prev.push(...pc);return}}
+      outp.push(pc.slice())});
+    return outp.map(a=>a.join(' '))};
+  const segs=String(text||'').replace(/\n/g,',').split(/,|;| y | e | más | mas | \+ | luego | después | despues | también | tambien /i).map(s=>s.trim()).filter(Boolean).flatMap(splitQty);
   const out=[],miss=[];
   segs.forEach(seg=>{
     let words=nz(seg).replace(/[.!?¿¡]/g,' ').replace(/(\d),(\d)/g,'$1.$2').split(/\s+/).filter(Boolean);
@@ -4810,7 +4831,7 @@ function txParse(text,pool){
       else if(f.ug)g=f.ug;
       else{g=100;approx=true}
       out.push({f,g:Math.round(g*10)/10,approx,src:seg})};
-    const look=q=>{let f=find(q),ap=false;if(!f&&q.length>1){const alt=[...q].filter(w=>w!=='con').sort((a,b)=>b.length-a.length);for(const t of alt){f=find([t]);if(f){ap=true;break}}}return [f,ap]};
+    const look=q=>{let f=find(q),ap=false;if(!f&&q.length>2){for(let i=0;i<q.length&&!f;i++){const r=find(q.filter((_,j)=>j!==i));if(r){f=r;ap=true}}}if(!f&&q.length>1){const alt=[...q].filter(w=>w!=='con').sort((a,b)=>b.length-a.length);for(const t of alt){f=find([t]);if(f){ap=true;break}}}return [f,ap]};
     let [f,approx]=qt.length?[find(qt),false]:[null,false];
     if(!f&&qt.includes('con')){
       // «dos tostadas con jamón»: si no existe como plato, lo separamos en sus partes
