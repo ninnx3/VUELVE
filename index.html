@@ -1272,6 +1272,8 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .meal .h{gap:12px}
 .dmeals .meal .h::before,.v-diario .dmeals .meal .h::before{content:'';flex:none;width:32px;height:32px;border-radius:50%;margin-right:0;font-size:0;background:var(--lilac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23711943' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s}
 .dmeals .meal.open .h::before,.v-diario .dmeals .meal.open .h::before{transform:rotate(180deg)}
+.dmeals .meal.vacia .h::before,.v-diario .dmeals .meal.vacia .h::before{background:#eeecec url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b0aeaf' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 9.5l5.5 5.5 5.5-5.5'/%3E%3C/svg%3E") center/18px no-repeat}
+.dmeals .meal.vacia .h{cursor:default}.dmeals .meal .h:focus:not(:focus-visible){outline:none}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -4585,7 +4587,7 @@ function vDiario(){
     <div class="card dmeals"><div class="dmh"><h2>Comidas de hoy</h2><b>${fmt(tt.k)} / ${fmt(tg.kcal)} kcal</b></div>
     <div id="meals">
       ${MEAL_NAMES.map(m=>{const it=log.foods.map((f,i)=>({...f,i})).filter(f=>f.meal===m||(m==='Snack'&&!MEAL_NAMES.includes(f.meal))),mt=totals(it);
-        const op=!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}"><div class="h" data-mt="${m}" role="button" tabindex="0" aria-expanded="${op}"><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal</small></span></span><button class="plus" data-meal="${m}">+</button></div>
+        const vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}${vac?' vacia':''}"><div class="h" data-mt="${m}" role="button" tabindex="${vac?'-1':'0'}" aria-expanded="${op}"${vac?' aria-disabled="true"':''}><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal</small></span></span><button class="plus" data-meal="${m}">+</button></div>
         <div class="mitems">${it.map(f=>`<div class="item editable" data-ed="${f.i}"><div class="n">${esc(f.n)}<small>${f.uq?dec(f.uq)+' '+esc(Math.abs(f.uq-1)<1e-9?f.un:f.unp)+' ('+fmt1(f.q)+' g) · ':f.q?fmt1(f.q)+' g · ':''}P ${fmt1(f.p)} · C ${fmt1(f.c)} · G ${fmt1(f.g)}</small></div><span class="k">${fmt(f.k)} kcal</span><button class="x" data-edb="${f.i}" title="Editar" aria-label="Editar">✎</button><button class="x" data-del="${f.i}" title="Eliminar" aria-label="Eliminar">✕</button></div>`).join('')}</div></div>`}).join('')}
     </div>
     </div>
@@ -4634,7 +4636,7 @@ function vDiario(){
   if($('#dp'))bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vDiario);
   if(CT==='mac')vPlan($('#planm'));
   if($('#add'))$('#add').onclick=()=>openAdd(null);
-  $$('#meals .meal .h').forEach(h=>{const tg=()=>{const m=h.dataset.mt;UI.om=UI.om||{};UI.om[m]=!UI.om[m];const el=h.closest('.meal');el.classList.toggle('open',UI.om[m]);h.setAttribute('aria-expanded',UI.om[m])};h.onclick=e=>{if(e.target.closest('.plus'))return;tg()};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.plus')){e.preventDefault();tg()}}});
+  $$('#meals .meal .h').forEach(h=>{const tg=()=>{if(h.closest('.meal').classList.contains('vacia'))return;const m=h.dataset.mt;UI.om=UI.om||{};UI.om[m]=!UI.om[m];const el=h.closest('.meal');el.classList.toggle('open',UI.om[m]);h.setAttribute('aria-expanded',UI.om[m])};h.onclick=e=>{if(e.target.closest('.plus'))return;tg()};h.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('.plus')){e.preventDefault();tg()}}});
   if($('#aned'))$('#aned').onclick=()=>preguntarDia(UI.date);
   if($('#cerrar'))$('#cerrar').onclick=()=>{const lg=dayLog(u,UI.date),st=dayStatus(u,UI.date),t=totals(lg.foods).k,tg2=targetFor(u,UI.date).kcal;
     lg.cerrado=true;if(UI.date===addDays(today(),-1))u.celebrado=UI.date;save();vDiario();
