@@ -1311,7 +1311,7 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .cmhero{background:linear-gradient(135deg,#fefdfc,#f8eedd)}.cmhero .cmhr{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .cmhero .cmhi{background:#fefdfc;border-radius:16px;padding:12px 14px;border:1px solid var(--line)}.cmhero .cmhi small{display:block;color:var(--muted);font-weight:600;font-size:12px}
 .cmhero .cmhi b{display:block;font-size:30px;font-weight:800;color:#3a3538;line-height:1.15}.cmhero .cmhi b span{font-size:14px;font-weight:600}
-.cmhero .cmhi em{display:inline-block;margin-top:4px;font-style:normal;font-size:12px;font-weight:800;padding:2px 8px;border-radius:99px;background:#eadee9;color:#6a2e67}
+.cmhero .cmhi em{display:inline-block;margin-top:6px;font-style:normal;font-size:11px;line-height:1.3;font-weight:700;padding:4px 10px;border-radius:99px;background:#eadee9;color:#6a2e67;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}.cmhero .cmhi em.ini{background:#f4e8dc;color:#8a7f84;font-weight:600}
 .cmhero .cmhi em.dn{background:#e3ebe9;color:#285958}.cmhero .cmhi em.up{background:#fbddc1;color:#8a4b17}
 .wcyc{display:flex;gap:8px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:14px;background:#eadee9;color:#6a2e67;font-size:12.5px;font-weight:600;line-height:1.4}.wcyc svg{width:18px;height:18px;flex-shrink:0}
 .stk{display:inline-flex;align-items:center;gap:3px;height:34px;padding:0 10px 0 7px;margin-right:8px;border-radius:99px;border:1px solid #f7c79e;background:#fbddc1;color:#711943;font:800 14px Montserrat,sans-serif;cursor:pointer}
@@ -6492,7 +6492,7 @@ function cmHeroHTML(u){
   if(!M.length)return box(`<h2 class="ct" style="margin-top:4px">Lo que ve el espejo</h2><p class="small muted" style="margin-top:6px">Mídete la cintura y la cadera. Es lo que más se nota en la ropa, y a veces cambia aunque la báscula no se mueva.</p>`,`<button class="btn sm" id="cmh1">+ <span>Medirme</span></button>`);
   const fo=id=>M.find(x=>x[id]!=null),lo=id=>[...M].reverse().find(x=>x[id]!=null);
   const it=(id,lab)=>{const a=fo(id),b=lo(id);if(!b)return '';const df=a&&a!==b?Math.round((b[id]-a[id])*10)/10:null;
-    return `<div class="cmhi"><small>${lab}</small><b>${fmt1(b[id])}<span> cm</span></b>${df!=null?`<em class="${df<=0?'dn':'up'}">${df>0?'+':''}${decL(df)} cm</em>`:`<em>${L2('punto de partida','starting point')}</em>`}</div>`};
+    return `<div class="cmhi"><small>${lab}</small><b>${fmt1(b[id])}<span> cm</span></b>${df!=null?`<em class="${df<=0?'dn':'up'}">${df>0?'+':''}${decL(df)} cm</em>`:`<em class="ini">${L2('punto de partida','starting point')}</em>`}</div>`};
   const f0=M[0].date;
   return box(`<div class="cmhr">${it('cintura','Cintura')}${it('cadera','Cadera')}</div><p class="tiny muted" style="margin-top:8px">${M.length>1?`${L2('Desde el','Since')} ${parse(f0).getDate()} ${MONX()[parse(f0).getMonth()]}.`:''} ${L2('Mídete cada 2 semanas, siempre a la misma hora.','Measure every 2 weeks, always at the same time.')}</p>`,`<button class="btn soft sm" id="cmh2">${L2('Ver todas','See all')}</button>`);
 }
