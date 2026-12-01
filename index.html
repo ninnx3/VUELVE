@@ -1343,6 +1343,16 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .seo h1{font-size:34px;line-height:1.1;font-weight:800;margin-top:10px}.seo h1 span{color:#711943;font-weight:500}
 .seo .seo-d{margin-top:14px;color:#635b5e;line-height:1.5}.seo ul{margin:18px 0 0 18px;line-height:1.5;color:#635b5e;font-size:14px}.seo li{margin-top:6px}.seo li b{color:#3a3538}
 .seo .seo-l{margin-top:22px;font-weight:700;color:#711943}.seo .seo-f{margin-top:18px;font-size:12px}.seo a{color:#711943}
+.silwrap{max-width:420px;margin:14px auto 0}
+.silf{position:relative;width:100%}.silf>svg{position:absolute;left:0;top:0;overflow:visible}
+.silr{position:absolute;left:var(--sw);right:0;height:52px;display:flex;align-items:center}
+.silv{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:6px;width:100%;padding:6px 10px;border-radius:14px;background:#faf6ef;border:1px solid var(--line)}
+.silv small{grid-column:1/-1;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#711943}
+.silv b{font-size:20px;font-weight:800;color:#3a3538;line-height:1.15}.silv b i{font-style:normal;font-size:12px;font-weight:600}
+.silv em{align-self:center;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px}
+.silv em.dn{background:#e3ebe9;color:#285958}.silv em.up{background:#fbddc1;color:#8a4b17}.silv.vacio b{color:#b0aeaf}
+.silin{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:6px 8px 6px 12px;border-radius:14px;background:#faf6ef;border:1px solid var(--line)}
+.silin span{font-size:12px;font-weight:700}.silin .mi{display:flex;align-items:center;gap:4px}.silin .mi{flex:0 0 auto;width:auto!important;margin:0!important}.silin .mi input.in{width:64px!important;min-width:0;padding:8px!important;text-align:right}.silin span{flex:1;min-width:0}.silin .mi small{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -6476,26 +6486,45 @@ function pesoCicloNota(u){
   return '';
 }
 const MEDIDAS=[['pecho','Pecho',88,110],['brazo','Brazo',118,122,111.5],['cintura','Cintura',148,99],['cadera','Cadera',185,110],['muslo','Pierna',232,104,84]];
+const SIL={
+ Mujer:{
+  body:'M100,62 L106,62 C107,69 109,73 116,76 C124,79 130,80 133,87 C134,93 130,99 128,105 C129,112 131,120 128,130 C125,140 119,148 116,157 C115,166 119,176 126,188 C132,199 135,210 134,224 C133,242 129,260 126,278 C124,296 121,312 119,328 C118,343 121,358 120,373 C119,384 118,391 117,396 C120,398 123,400 123,403 L106,403 L106,396 C105,384 104,368 104,350 C104,322 103,292 101,256 L100,244 Z',
+  arm:'M133,87 C140,92 142,104 143,120 C144,136 146,150 148,165 C150,181 153,197 155,213 C156,222 155,230 151,231 C148,230 147,223 146,215 C143,199 140,185 138,171 C136,156 134,141 132,126 C131,117 130,110 128,105 Z',
+  head:[100,37,18,22],
+  m:{pecho:[118,129.5],brazo:[124,143.6,132.6],cintura:[157,116],cadera:[212,134.5],muslo:[262,128.5,102]}
+ },
+ Hombre:{
+  body:'M100,62 L108,62 C109,69 112,73 122,76 C134,79 143,82 146,91 C147,98 142,104 138,111 C139,124 137,140 132,156 C128,166 126,176 127,190 C128,202 129,214 129,228 C128,250 125,270 123,290 C121,306 120,320 119,334 C119,349 121,362 120,377 C119,386 118,392 117,397 C120,399 124,401 124,404 L106,404 L106,397 C105,385 104,369 104,352 C104,324 103,294 101,258 L100,246 Z',
+  arm:'M146,91 C153,99 156,111 157,127 C158,141 159,154 160,167 C162,183 164,199 165,214 C166,223 165,231 161,232 C158,231 157,224 156,216 C153,201 150,187 148,173 C146,158 144,143 142,128 C141,121 140,116 138,111 Z',
+  head:[100,36,19,22],
+  m:{pecho:[122,138.5],brazo:[128,157,142],cintura:[166,126.8],cadera:[210,129],muslo:[268,124.5,102]}
+ }
+};
+const SIL_SLOTS=[92,150,208,266,324];
+function silFig(sx,rows,H=380){
+  const G=SIL[sx]||SIL.Mujer,fem=sx!=='Hombre',x0=30,w=170,k=H/410,sw=Math.round(w*k),gid='sg'+(fem?'f':'m')+Math.random().toString(36).slice(2,6);
+  const mir=p=>`<path d="${p}" transform="translate(200,0) scale(-1,1)"/>`;
+  const ids=MEDIDAS.map(m=>m[0]);
+  const ring=id=>{const [y,x,inn]=G.m[id];return inn!=null?`<ellipse cx="${(x+inn)/2}" cy="${y}" rx="${(x-inn)/2+2}" ry="3.4"/>`:`<ellipse cx="100" cy="${y}" rx="${x-100+2}" ry="4.6"/>`};
+  const lead=(id,i)=>{const [y,x]=G.m[id],sy=SIL_SLOTS[i];return `<path d="M${x+2},${y} L${x+8},${y} L194,${sy} L200,${sy}"/><circle cx="${x+2}" cy="${y}" r="2.2" fill="#711943" stroke="none"/>`};
+  return `<div class="silf" style="height:${H}px;--sw:${sw}px">
+    <svg viewBox="${x0} 0 ${w} 410" width="${sw}" height="${H}" aria-hidden="true">
+      <defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="405">${fem?'<stop offset="0" stop-color="#f6dddf"/><stop offset="1" stop-color="#e3d1d9"/>':'<stop offset="0" stop-color="#e3ebe9"/><stop offset="1" stop-color="#bfcfcb"/>'}</linearGradient></defs>
+      <g fill="url(#${gid})" stroke="${fem?'#c69dc3':'#5e867d'}" stroke-width="1.3" stroke-linejoin="round">
+        <path d="${G.arm}"/>${mir(G.arm)}<path d="${G.body}"/>${mir(G.body)}
+        <rect x="97.5" y="56" width="5" height="${G.m.muslo[0]-80}" stroke="none"/>
+        <ellipse cx="${G.head[0]}" cy="${G.head[1]}" rx="${G.head[2]}" ry="${G.head[3]}"/>
+      </g>
+      <g fill="none" stroke="#711943" stroke-width="1.5" stroke-dasharray="3 2.4">${ids.map(ring).join('')}</g>
+      <g fill="none" stroke="#8d4769" stroke-width="1" opacity=".75">${ids.map(lead).join('')}</g>
+    </svg>
+    ${rows.map((r,i)=>`<div class="silr" style="top:${Math.round(SIL_SLOTS[i]*k)-26}px">${r}</div>`).join('')}
+  </div>`;
+}
 const SIL_H=396;
 function siluetaHTML(prev){
-  const k=SIL_H/360;
-  const half='M80,62 C90,62 96,64 100,66 C108,68 114,72 114,82 L110,108 C108,125 100,135 99,147 C99,160 110,170 110,185 C110,210 106,235 102,260 C100,280 99,300 97,320 L95,345 L104,352 L86,352 L87,320 C87,290 86,260 84,230 C83,215 82,205 80,200 Z';
-  const arm='M114,80 C120,95 122,120 123,150 C124,175 126,195 127,210 C127,218 121,219 119,212 C117,195 115,175 113,155 C112,135 111,115 110,100 Z';
-  return `<div class="silu" style="height:${SIL_H}px">
-    <svg viewBox="0 0 160 360" width="${Math.round(160*k)}" height="${SIL_H}" aria-hidden="true">
-      <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6f3"/><stop offset="1" stop-color="#e2d3e6"/></linearGradient></defs>
-      <g fill="url(#sg)" stroke="#b79bb2" stroke-width="1.4" stroke-linejoin="round">
-        <circle cx="80" cy="34" r="20"/><rect x="73" y="50" width="14" height="16" rx="5" stroke="none"/>
-        <path d="${half}"/><path d="${half}" transform="translate(160,0) scale(-1,1)"/>
-        <path d="${arm}"/><path d="${arm}" transform="translate(160,0) scale(-1,1)"/>
-        <rect x="76" y="64" width="8" height="134" stroke="none"/>
-      </g>
-      ${MEDIDAS.map(([id,,y,x,inn])=>inn?`<ellipse cx="${(x+inn)/2}" cy="${y}" rx="${(x-inn)/2+2}" ry="4" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="3 2.5"/>`
-        :`<ellipse cx="80" cy="${y}" rx="${x-80+2}" ry="5" fill="none" stroke="var(--plum)" stroke-width="1.6" stroke-dasharray="3 2.5"/>`).join('')}
-    </svg>
-    ${MEDIDAS.map(([id,lab,y,x])=>`<div class="mrow" style="top:${Math.round(y*k)-16}px"><i style="left:${Math.round((x+2)*k)}px"></i>
-      <label><span>${lab}</span><div class="mi"><input class="in dec" type="text" inputmode="decimal" data-med="${id}" placeholder="${prev&&prev[id]?dec(prev[id]):'—'}"><small>cm</small></div></label></div>`).join('')}
-  </div>`;
+  const sx=me()?.profile?.sexo==='Hombre'?'Hombre':'Mujer';
+  return silFig(sx,MEDIDAS.map(([id,lab])=>`<label class="silin"><span>${lab}</span><div class="mi"><input class="in dec" type="text" inputmode="decimal" data-med="${id}" placeholder="${prev&&prev[id]?dec(prev[id]):'—'}"><small>cm</small></div></label>`),400);
 }
 function checkinDue(u){
   const fri=addDays(today(),-((parse(today()).getDay()-5+7)%7));
@@ -6543,9 +6572,10 @@ function medidasCard(u){
   if(!M.length)return `<div class="card"><div class="row between"><p class="eyebrow">Medidas</p><button class="btn soft sm" id="ci2">${ico('medidas','mi')} Añadir</button></div><p class="muted small" style="margin-top:10px">Cada viernes te recordaremos pesarte y medirte. Las medidas enseñan cambios que la báscula no ve.</p></div>`;
   const firstOf=id=>M.find(x=>x[id]!=null),lastOf=id=>[...M].reverse().find(x=>x[id]!=null);
   return `<div class="card"><div class="row between" style="align-items:center"><h2 class="ct mtit">${ico('medidas','mi')} Medidas</h2><button class="btn soft sm" id="ci2">${ico('medidas','mi')} Añadir</button></div>
-    <div class="grid4 medgrid" style="margin-top:12px">${MEDIDAS.map(([id,lab])=>{const a=firstOf(id),b=lastOf(id);if(!b)return `<div class="stat"><b>—</b><small>${lab}</small></div>`;
+    <div class="silwrap">${silFig(u.profile?.sexo==='Hombre'?'Hombre':'Mujer',MEDIDAS.map(([id,lab])=>{const a=firstOf(id),b=lastOf(id);
+      if(!b)return `<div class="silv vacio"><small>${lab}</small><b>—</b></div>`;
       const df=a&&a!==b?Math.round((b[id]-a[id])*10)/10:null;
-      return `<div class="stat"><b>${fmt1(b[id])}<span style="font-size:12px;font-weight:600"> cm</span></b><small>${lab}</small>${df!=null?`<small style="color:${df<=0?'var(--green)':'#a86a2d'};font-weight:700">${df>0?'+':''}${dec(df)} cm</small>`:''}</div>`}).join('')}</div>
+      return `<div class="silv"><small>${lab}</small><b>${fmt1(b[id])}<i> cm</i></b>${df?`<em class="${df<0?'dn':'up'}">${df>0?'+':''}${decL(df)} cm</em>`:''}</div>`}))}</div>
     <div class="row between" style="align-items:center;margin-top:20px"><p class="msub">${UI.medOpen||M.length<2?'Historial':'Última medida'}</p>${M.length>1?`<button class="btn ghost sm" id="medtog">${UI.medOpen?'Ocultar historial':'Ver historial ('+M.length+')'}</button>`:''}</div>
     <div class="blist mlist">${M.slice().reverse().slice(0,UI.medOpen?52:1).map((x,i,arr)=>{const d=parse(x.date),prev=M[M.length-2-i];
       return `<div class="bday ${i===0?'hoy':''}"><div class="bd"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div>
