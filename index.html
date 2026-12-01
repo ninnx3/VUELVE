@@ -1358,10 +1358,6 @@ header.app .hico{display:none;width:36px;height:36px;border-radius:11px;flex-shr
 @media(max-width:640px){
   header.app .logo>div{display:none}
   header.app .logo .wm{height:32px;transition:opacity .18s}
-  header.app .in2{transition:height .2s ease}
-  header.app.compact .in2{height:58px}
-  header.app.compact .logo .wm{display:none}
-  header.app.compact .hico{display:block;animation:hicoIn .2s ease}
 }
 @keyframes hicoIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
 .wfoto.cargando{background-image:none!important;background-color:#eadee9;animation:wfpulse 1.2s ease-in-out infinite alternate}
@@ -1371,6 +1367,7 @@ header.app .hico{display:none;width:36px;height:36px;border-radius:11px;flex-shr
 #view.v-diario>.hero,#view.v-movimiento>.mvh,#view.v-ciclo>.hero,#view.v-progreso>.hero,#view.v-retos>.hero{display:none}
 #view.v-diario>.strip{margin-top:4px}
 .datenav .t .hoy2{display:inline-block;margin-top:4px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:#fefdfc;color:#711943;font:700 12px Montserrat,sans-serif;cursor:pointer}
+html:not([data-oscuro="1"]) .card.ctop{background:#fefdfc!important;background-image:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 90px)!important;border:1px solid var(--bd)!important}
 </style>
 </head>
 <body>
@@ -4264,7 +4261,7 @@ function renderApp(){
   const u=me();avisosSync(u);
   $('#root').innerHTML=`
   <header class="app"><div class="in2">
-    <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<img class="hico" src="icon-192.png?v=3" alt="" aria-hidden="true"><div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>
+    <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>
     <div class="row" style="gap:0"><span id="sync" class="${CLOUD.state}">${SYNC_TXT[CLOUD.state]}</span>
       ${rachaChip(u)}<div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" style="${avStyle(u)}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
@@ -4994,7 +4991,7 @@ function tick(){
 }
 
 /* ---------- Modal ---------- */
-function stickySync(){const h=document.querySelector('header.app');if(h){const c=innerWidth<=640&&scrollY>40;if(h.classList.contains('compact')!==c)h.classList.toggle('compact',c)}const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
+function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
   document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
