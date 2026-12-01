@@ -1224,6 +1224,11 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .tpx{width:40px;height:40px;border-radius:50%;border:0;background:#f8eedd;color:#551332;font-size:17px;cursor:pointer;flex:none}
 .tptabs{display:flex;gap:6px;padding:0 22px 12px;border-bottom:1px solid #eadee9;border-top:1px solid #eadee9;padding-top:12px;overflow-x:auto;scrollbar-width:none}.tptabs::-webkit-scrollbar{display:none}
 .tptabs button{border:0;background:none;font:700 14px Montserrat,sans-serif;color:#551332;padding:10px 20px;border-radius:99px;cursor:pointer;white-space:nowrap}.tptabs button.on{background:#711943;color:#fff}
+.tpmed{position:relative}.tpshr{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#551332;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(85,19,50,.18);z-index:6}
+.tplens{position:absolute;width:160px;height:160px;border-radius:50%;border:3px solid #711943;box-shadow:0 6px 18px rgba(0,0,0,.28);background-color:#fff;background-repeat:no-repeat;pointer-events:none;z-index:7}
+.tps{overflow:hidden}
+.tptabs{display:flex;align-items:center;gap:6px;padding:12px 22px;border-bottom:1px solid #eadee9;border-top:1px solid #eadee9;overflow:visible}
+.tptabs button{flex:none;height:42px;display:inline-flex;align-items:center;justify-content:center;line-height:1;padding:0 20px}
 .tpscroll{overflow-y:auto;padding:18px 22px 6px;flex:1}
 .tpp[hidden]{display:none}
 .tpp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:28px;align-items:start}
@@ -1250,8 +1255,9 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .tpib{width:44px;height:44px;border-radius:50%;border:1.5px solid #e3d1d9;background:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#551332;flex:none}.tpib.on{background:#f6dddf;border-color:#8d4769}
 .tpa .tpgo{margin:0;height:46px;padding:0 34px;border-radius:99px!important;background:#711943!important;color:#fff!important;border:0!important;font-weight:700;font-size:14px;position:static!important;width:auto!important;box-shadow:none!important}
 @media(max-width:640px){.modal:has(.sheet.tipm){padding:10px;align-items:center}.modal .sheet.tipm{max-height:calc(100dvh - 20px);border-radius:24px}
- .tph{padding:14px 16px 12px}.tplogo .wm{height:26px}.tpttl{font-size:15px}.tptabs{padding:10px 12px}.tptabs button{padding:9px 14px;font-size:13px}
- .tpscroll{padding:14px 16px 4px}.tpp{display:flex;flex-direction:column;align-items:stretch}.tphd{order:1}.tpmed{order:2;position:static;margin-bottom:16px}.tpbd{order:3;width:100%}
+ .tph{padding:14px 16px 12px}
+ .tptabs{padding:10px 12px;gap:4px}.tptabs button{flex:1;min-width:0;padding:0 6px;font-size:13px}.tplogo .wm{height:26px}.tpttl{font-size:15px}
+ .tpscroll{padding:14px 16px 4px}.tpp{display:flex;flex-direction:column;align-items:stretch}.tphd{order:1}.tpmed{order:2;position:relative;margin-bottom:16px}.tpbd{order:3;width:100%}
  .tphd h2{font-size:24px}.tphd p{font-size:14px;margin-bottom:14px}.tps,.tps.ph{height:250px}.tpa{padding:12px 16px 14px}.tpm b{font-size:17px}.tpm b small{font-size:13px}.tpm span{font-size:11px}}
 .avsec{font-size:13px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--plum-d);margin:18px 4px 8px}
 /* Selector de actividad con fotos */
@@ -4111,7 +4117,6 @@ function toggleDD(){
   const dd=document.createElement('div');dd.className='dd';
   dd.innerHTML=`<div class="me"><div class="avatar" style="box-shadow:none;${avStyle(u)}">${avInner(u)}</div><div><b>${esc(u.nombre)}</b><small>${esc(u.email)}</small></div></div>
     <button class="it" data-go="avisos"><span class="ic" style="background:var(--lilac)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div>Notificaciones${avisosN(u)?` <span class="avn">${avisosN(u)}</span>`:''}<small>Consejos y novedades para ti</small></div></button>
-    <button class="it" data-go="ejercicios"><span class="ic" style="background:var(--lilac)">${ico('act-clase')}</span><div>Ejercicios<small>Rutinas en casa, paso a paso</small></div></button>
     <button class="it" data-go="tips"><span class="ic" style="background:var(--pink)">💡</span><div>Consejos del mes<small>Nutrición, entrenamiento y bienestar</small></div></button>
     <button class="it" data-go="espacio"><span class="ic" style="background:var(--lilac)">${ico('menu-espacio')}</span><div>Mi Espacio<small>Tus datos, compromiso y copias</small></div></button>
     <button class="it" data-go="invitar"><span class="ic" style="background:var(--pink)">${ico('menu-invitar')}</span><div>Añadir amigo a Vuelve<small>Invítale a un reto en conjunto</small></div></button>
@@ -5489,9 +5494,9 @@ const BREAD_ICO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" str
 function tipPanel(P,T){
   const L=LANG==='en'?'en':'es',f1=x=>dec(Math.round(x*10)/10);
   let media='',body='';
-  if(P.fotos){media=`<div class="tpmed"><div class="tpsl" data-sl>${P.fotos.map(f=>`<div class="tps"><img src="${f.s}" alt="" loading="lazy"></div>`).join('')}</div>
+  if(P.fotos){media=`<div class="tpmed"><button class="tpshr" data-tpshare aria-label="${L==='en'?'Share':'Compartir'}">${SHARE_ICO}</button><div class="tpsl" data-sl>${P.fotos.map(f=>`<div class="tps"><img src="${f.s}" alt="" loading="lazy"></div>`).join('')}</div>
       <div class="tpimgt" data-imgt>${P.fotos.map((f,i)=>`<button class="${i?'':'on'}" data-i="${i}">${f.l[L]}</button>`).join('')}</div></div>`}
-  else media=`<div class="tpmed"><div class="tps ph">${P.img?`<img src="${P.img}" alt="" onerror="this.replaceWith(document.createTextNode('${P.emoji}'))">`:`<span class="tpbig">${P.emoji}</span>`}</div></div>`;
+  else media=`<div class="tpmed"><button class="tpshr" data-tpshare aria-label="${L==='en'?'Share':'Compartir'}">${SHARE_ICO}</button><div class="tps ph">${P.img?`<img src="${P.img}" alt="" onerror="this.replaceWith(document.createTextNode('${P.emoji}'))">`:`<span class="tpbig">${P.emoji}</span>`}</div></div>`;
   if(P.m){const M=P.m,r=P.gr/100;
     const cell=(c,v,u,l)=>`<div class="tpm ${c}"><b>${v}<small>${u}</small></b><span>${l}</span></div>`;
     const cells=(k)=>{const x=k?r:1;return cell('k',fmt(M.k*x),'','kcal')+cell('p',f1(M.p*x),' g',L==='en'?'Protein':'Proteína')+cell('c',f1(M.c*x),' g',L==='en'?'Carbs':'Hidratos')+cell('g',f1(M.g*x),' g',L==='en'?'Fat':'Grasas')+cell('f',f1(M.f*x),' g',L==='en'?'Fibre':'Fibra')};
@@ -5510,7 +5515,7 @@ function tipHTML(T){
   return `<div class="tph"><span class="tplogo">${LOGO}</span><span class="tpdiv"></span><b class="tpttl">${T.mes[L]}</b><button class="tpx close" aria-label="${L==='en'?'Close':'Cerrar'}">✕</button></div>
   <div class="tptabs" role="tablist">${T.tabs.map((P,i)=>`<button role="tab" data-tab="${P.k}" class="${i?'':'on'}">${P.tab[L]}</button>`).join('')}</div>
   <div class="tpscroll">${T.tabs.map(P=>tipPanel(P,T)).join('')}</div>
-  <div class="tpa"><button class="tpib" id="tplike" aria-label="${L==='en'?'Like':'Me gusta'}">♡</button><button class="tpib" id="tpshare" aria-label="${L==='en'?'Share':'Compartir'}">${SHARE_ICO}</button><span class="tpsp"></span><button class="btn tpgo close">${L==='en'?'Close':'Cerrar'}</button></div>`}
+  <div class="tpa"><button class="tpib" id="tplike" aria-label="${L==='en'?'Like':'Me gusta'}">♡</button><span class="tpsp"></span><button class="btn tpgo close">${L==='en'?'Close':'Cerrar'}</button></div>`}
 function compartirTip(T){
   const L=LANG==='en'?'en':'es',url='https://vuelvehaciati.com/',txt=`${T.mes[L]} · ${T.tabs[0].t[L]}: ${T.push[L]}`;
   if(navigator.share){navigator.share({title:'Vuelve',text:txt,url}).catch(()=>{});return}
@@ -5518,6 +5523,25 @@ function compartirTip(T){
     <a class="btn block" style="margin-top:14px;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt+' '+url)}">WhatsApp</a>
     <button class="btn ghost block" style="margin-top:8px" id="tpcp">${L==='en'?'Copy link':'Copiar enlace'}</button>`);
   m.querySelector('#tpcp').onclick=()=>{try{navigator.clipboard.writeText(txt+' '+url);toast(L==='en'?'Link copied ✓':'Enlace copiado ✓')}catch(e){toast(url)}m.remove()}}
+function tipLupa(img){
+  const box=img.parentNode,Z=2.6,R=80;box.style.position='relative';
+  const lens=document.createElement('div');lens.className='tplens';box.appendChild(lens);
+  img.style.cursor='zoom-in';
+  const mv=e=>{const r=img.getBoundingClientRect(),b=box.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(x<0||y<0||x>r.width||y>r.height){lens.style.display='none';return}
+    lens.style.display='block';lens.style.left=(e.clientX-b.left-R)+'px';lens.style.top=(e.clientY-b.top-R)+'px';
+    lens.style.backgroundImage=`url("${img.currentSrc||img.src}")`;lens.style.backgroundSize=(r.width*Z)+'px '+(r.height*Z)+'px';lens.style.backgroundPosition=(-(x*Z-R))+'px '+(-(y*Z-R))+'px'};
+  img.addEventListener('mousemove',mv);img.addEventListener('mouseleave',()=>lens.style.display='none');lens.style.display='none'}
+function tipPinch(img){
+  let d0=0,s=1,cx0=0,cy0=0,on=false;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY),ctr=t=>[(t[0].clientX+t[1].clientX)/2,(t[0].clientY+t[1].clientY)/2];
+  img.style.touchAction='pan-x';img.style.transformOrigin='center';
+  const box=img.parentNode;
+  box.addEventListener('touchstart',e=>{if(e.touches.length===2){on=true;d0=dist(e.touches);[cx0,cy0]=ctr(e.touches);img.style.transition='none';const r=img.getBoundingClientRect();img.style.transformOrigin=(cx0-r.left)+'px '+(cy0-r.top)+'px'}},{passive:true});
+  box.addEventListener('touchmove',e=>{if(!on||e.touches.length!==2)return;e.preventDefault();
+    s=Math.max(1,Math.min(4,dist(e.touches)/d0));const [cx,cy]=ctr(e.touches);img.style.transform=`translate(${cx-cx0}px,${cy-cy0}px) scale(${s})`;img.style.position='relative';img.style.zIndex=5},{passive:false});
+  const end=e=>{if(!on||e.touches.length>=2)return;on=false;img.style.transition='transform .25s ease';img.style.transform='';setTimeout(()=>{img.style.zIndex=''},260)};
+  box.addEventListener('touchend',end);box.addEventListener('touchcancel',end)}
 function abrirTip(next,force,T0){
   const u=me(),T=T0||tipActual(),cur=tipActual();next=next||(()=>{});
   if(!u||!T||(!force&&(!u.profile||u.tipVisto===T.id||document.querySelector('.modal')))){next();return}
@@ -5537,7 +5561,9 @@ function abrirTip(next,force,T0){
   lk.onclick=async()=>{const on=!u.tipLike[T.id];u.tipLike[T.id]=on;save();setLk(on);
     if(on)toast(L==='en'?'Thank you! We\'ll let the team know 💜':'¡Gracias! Se lo contamos al equipo 💜');
     if(SERVER&&SB&&SBUID){try{if(on){const {error}=await SB.from('tip_likes').insert({tip_id:T.id});if(error&&error.code!=='23505')console.warn(error.message)}else await SB.from('tip_likes').delete().eq('tip_id',T.id).eq('user_id',SBUID)}catch(e){}}};
-  m.querySelector('#tpshare').onclick=()=>compartirTip(T);
+  m.querySelectorAll('[data-tpshare]').forEach(b=>b.onclick=()=>compartirTip(T));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches)m.querySelectorAll('.tps img').forEach(tipLupa);
+  m.querySelectorAll('.tps img').forEach(tipPinch);
   const obs=new MutationObserver(()=>{if(!document.body.contains(m)){obs.disconnect();setTimeout(next,250)}});obs.observe(document.body,{childList:true});
 }
 const maybeTip=next=>abrirTip(next,false);
