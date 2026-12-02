@@ -1329,6 +1329,22 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .sxl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.sxl>div{flex:1;min-width:0}.sxl b{display:block;font-size:14.5px}.sxl .small{color:var(--plum);font-weight:700;border:0;background:none}
 .mml p{font-size:12.5px;line-height:1.4;margin:0 0 8px}.mml i.dp{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--plum);margin-right:6px}.mml i.dp.s{opacity:.35}.mml i.dp.g{background:#dcd5cf}.mml span{color:var(--muted)}
 .qback{border:0;background:none;color:var(--plum);font:inherit;font-weight:700;padding:4px 8px 4px 0;cursor:pointer}.vpc.mchk{margin-bottom:8px}.vpc.mchk em{margin-left:auto;font-style:normal;color:var(--plum);font-weight:800;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:14px}.vpc.mchk.on{border-color:var(--plum);background:rgba(113,25,67,.06)}.vpc.mchk.on em{background:var(--plum);border-color:var(--plum);color:#fff}
+
+/* Bienvenida en ordenador: texto a la izquierda, ilustración a la derecha */
+@media(min-width:900px){
+html:has(.intro) body{background:#f3efe9}
+html body .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr repeat(5,auto) 1fr;column-gap:40px;align-items:start;width:min(1120px,calc(100vw - 80px));max-width:none;height:auto;min-height:min(640px,calc(100dvh - 64px));margin:32px auto;padding:30px 56px 44px;border-radius:30px;border:1px solid var(--line);background:#faf6ef;box-shadow:0 30px 70px -40px rgba(60,30,55,.35);overflow:visible}
+html body .intro .ihead{grid-column:1/-1;grid-row:1;width:100%;max-width:none;background:transparent}
+html body .intro .ihead>.row{width:100%}
+html body .intro .introc,html body .intro .ifoot{display:contents}
+html body .intro .introc>.eyebrow{grid-column:1;grid-row:3;margin:0 0 14px;align-self:end}
+html body .intro .introc>.h1{grid-column:1;grid-row:4;margin:0!important;font-size:46px;line-height:1.08}
+html body .intro .introc>.ilead{grid-column:1;grid-row:5;margin:18px 0 0;max-width:430px;font-size:16px}
+html body .intro .idots{grid-column:1;grid-row:6;margin:34px 0 0;justify-content:flex-start;display:flex}
+html body .intro .ibtns{grid-column:1;grid-row:7;align-self:start;align-items:center;display:flex;flex-direction:row;gap:12px;margin-top:22px;width:auto;justify-content:flex-start}
+html body .intro .ibtns .btn,html body .intro .ibtns .btn.block{width:auto;flex:0 0 auto!important;min-width:0;padding:15px 36px;margin:0;height:auto;min-height:0;font-size:15px}
+html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;justify-self:center;width:100%;height:auto;max-height:480px;margin:0;object-fit:contain;flex:none}
+}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -3388,7 +3404,7 @@ function renderIntro(i=0,dest){
     <p class="eyebrow">${x.ey}</p><h1 class="h1" style="margin-top:8px">${x.t} <span>${x.s}</span></h1><p class="ilead">${x.d}</p>${x.im?`<img class="iimg" src="img/intro/${x.im}-2.webp" alt="">`:''}</div>
     <div class="ifoot"><div class="idots">${INTRO.map((_,k)=>`<i class="${k===i?'on':''}" data-ig="${k}"></i>`).join('')}</div>
     <div class="ibtns">${ult?`<button class="btn block" id="ireg">Calcular mi plan gratis →</button><button class="btn ghost block" id="ilog">Ya tengo cuenta</button>`
-      :`${i?'<button class="btn ghost" id="iprev">Atrás</button>':''}<button class="btn" id="inext" style="flex:1">Siguiente</button>`}</div></div></div>`;
+      :`${i?'<button class="btn ghost" id="iprev">Atrás</button>':''}<button class="btn" id="inext" style="flex:1">Siguiente →</button>`}</div></div></div>`;
   const introFit=()=>{const c=document.querySelector('.introc');if(!c||innerWidth>=900)return;let k=1;c.style.setProperty('--k',1);
     while(c.scrollHeight>c.clientHeight+1&&k>0.62){k=Math.round((k-0.04)*100)/100;c.style.setProperty('--k',k)}};
   introFit();requestAnimationFrame(introFit);try{document.fonts&&document.fonts.ready.then(introFit)}catch(e){}
