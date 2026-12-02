@@ -1350,6 +1350,18 @@ html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;just
 /* Hoy: menú de arriba (Comidas/Ejercicio/Ciclo) sobre la misma banda blanca que Menú, Progreso y Retos */
 .subnav{position:sticky!important;top:var(--hh,84px);z-index:13;background:#fefdfc;box-shadow:0 0 0 100vmax #fefdfc;clip-path:inset(0 -100vmax);margin-bottom:0!important;padding-bottom:12px!important}
 #view>.seg{top:calc(var(--hh,84px) + var(--snh,0px) + 12px)}
+
+.wkc{margin:14px 0 4px;background:#fefdfc;border:1px solid var(--line);border-radius:22px;padding:12px 12px 10px}.wkh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.wks,.wkb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fefdfc;border-radius:99px;padding:6px 12px;font:700 12.5px Montserrat,sans-serif;color:var(--plum);cursor:pointer}.wks svg{width:18px;height:18px}.wks span{font-weight:600;color:var(--muted)}.wkb .mi{width:18px;height:18px}
+.wkr{display:flex;align-items:center;gap:4px}.wkd{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.wka{border:0;background:none;font-size:22px;color:var(--plum);padding:4px 6px;cursor:pointer}.wka:disabled{opacity:.25}
+.wkday{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;border-radius:99px;border:1.5px solid transparent;background:#f6f1ee;color:var(--ink);font:inherit;cursor:pointer;position:relative}.wkday small{font-size:11px;font-weight:600;color:var(--muted)}.wkday b{font-size:15px}.wkday i{width:6px;height:6px;border-radius:50%;background:transparent;margin-top:1px}
+.wkday.reg i{background:var(--base,#285958)}.wkday.hoy{border:1.5px dashed var(--plum);background:#fefdfc}.wkday.sel{background:var(--plum);color:#fff;border-color:var(--plum)}.wkday.sel small{color:rgba(255,255,255,.8)}.wkday.sel.reg i{background:#fff}.wkday.fut{opacity:.4}
+.dmeals .meal .h .cam{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--lilac);color:var(--plum);display:grid;place-items:center;margin-left:auto;margin-right:6px;cursor:pointer}.dmeals .meal .h .cam .mi{width:17px;height:17px}.dmeals .meal .h .cam+.plus{margin-left:0}
+.mph{display:inline-flex;margin-left:8px;align-items:center}.mph img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #faf6ef;margin-left:-8px;background:var(--lilac)}.mph img:first-child{margin-left:0}.mph em{font-style:normal;font-size:11px;font-weight:700;color:var(--plum);margin-left:4px}
+.fdbig figure{margin:0 0 14px}.fdbig img{width:100%;border-radius:16px;display:block;background:var(--lilac);min-height:160px;object-fit:cover}.fdbig figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-weight:700;font-size:13px}.fdbig .small{color:var(--warn,#a8412d);border:0;background:none;font-weight:700}
+.fdgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fdc{position:relative;border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;background:var(--lilac);cursor:pointer}.fdc img{width:100%;height:100%;object-fit:cover;display:block}.fdc span{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.88);color:var(--plum);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+@media(min-width:700px){.fdgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.wkc+.strip{margin-bottom:22px}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -4423,7 +4435,7 @@ function renderApp(){
   <header class="app"><div class="in2">
     <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>
     <div class="row" style="gap:0"><span id="sync" class="${CLOUD.state}">${SYNC_TXT[CLOUD.state]}</span>
-      ${rachaChip(u)}<div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" style="${avStyle(u)}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
+      <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" style="${avStyle(u)}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
   ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['movimiento',ico('nav-movimiento','mi'),'Ejercicio'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
   <main class="wrap v-${UI.view}" id="view"></main>
@@ -4927,11 +4939,62 @@ async function openAyunoRomper(u){
   body.querySelectorAll('[data-ayr]').forEach(b=>b.onclick=()=>{const r=pool[+b.dataset.ayr];m.remove();openRecipe(libScale(r,kc,'ay_'+r.id))});
 }
 
+/* ---------- Semana registrada + diario de fotos de comidas ---------- */
+const FD_DIR=()=>'privadas/'+SBUID+'/comidas';
+const CAM_ICO='<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.6"/></svg>';
+const WK_L=['D','L','M','X','J','V','S'];
+function weekStripHTML(u){
+  const ws=weekStart(UI.date),days=[...Array(7)].map((_,i)=>addDays(ws,i)),r=rachaReg(u),nf=days.reduce((a,d)=>a+(((u.logs[d]||{}).fotos||[]).length),0);
+  const has=d=>((u.logs[d]||{}).foods||[]).length>0;
+  return `<div class="wkc"><div class="wkh"><button class="wks" id="wkstk" aria-label="Tu racha">${FLAME}<b>${r.n}</b><span>${r.n===1?'día seguido':'días seguidos'}</span></button><button class="wkb" id="wkgal">${CAM_ICO}<span>Diario de fotos</span></button></div>
+  <div class="wkr"><button class="wka" id="wkp" aria-label="Semana anterior">‹</button><div class="wkd">${days.map(d=>{const fut=d>today(),dt=parse(d);return `<button class="wkday ${d===UI.date?'sel':''} ${d===today()?'hoy':''} ${has(d)?'reg':''} ${fut?'fut':''}" data-wd="${d}" ${fut?'disabled':''}><small>${WK_L[dt.getDay()]}</small><b>${dt.getDate()}</b><i></i></button>`}).join('')}</div><button class="wka" id="wkn" aria-label="Semana siguiente" ${addDays(ws,7)>today()?'disabled':''}>›</button></div></div>`}
+function weekStripBind(u){
+  $$('[data-wd]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.wd;vDiario()});
+  if($('#wkp'))$('#wkp').onclick=()=>{UI.date=addDays(UI.date,-7);vDiario()};
+  if($('#wkn'))$('#wkn').onclick=()=>{const d=addDays(UI.date,7);UI.date=d>today()?today():d;vDiario()};
+  if($('#wkstk'))$('#wkstk').onclick=()=>rachaInfo(u);
+  if($('#wkgal'))$('#wkgal').onclick=()=>fotosComidaDiario();
+}
+async function fdUrls(paths){const falta=[...new Set(paths)].filter(p=>p&&!FP.urls[p]);
+  if(falta.length&&SB){try{for(let i=0;i<falta.length;i+=80){const {data}=await SB.storage.from('fotos').createSignedUrls(falta.slice(i,i+80),60*60*6);(data||[]).forEach(x=>{if(x.signedUrl&&x.path)FP.urls[x.path]=x.signedUrl})}}catch(e){console.warn(e)}}}
+function fdThumbsHTML(log,m){const L=(log.fotos||[]).filter(f=>f.m===m);if(!L.length)return '';
+  return `<span class="mph">${L.slice(0,3).map(f=>`<img data-fp="${esc(f.p)}" alt="" ${FP.urls[f.p]?`src="${esc(FP.urls[f.p])}"`:''}>`).join('')}${L.length>3?`<em>+${L.length-3}</em>`:''}</span>`}
+async function fdPinta(){const u=me(),log=peekLog(u,UI.date);const ps=(log.fotos||[]).map(f=>f.p);if(!ps.length)return;await fdUrls(ps);
+  $$('[data-fp]').forEach(i=>{const s=FP.urls[i.dataset.fp];if(s&&!i.getAttribute('src'))i.src=s})}
+function fdBind(){
+  $$('[data-cam]').forEach(b=>b.onclick=e=>{e.stopPropagation();fdSubir(b.dataset.cam)});
+  $$('.mph').forEach(s=>s.onclick=e=>{e.stopPropagation();const m=s.closest('.meal').querySelector('[data-mt]').dataset.mt;fdVer(UI.date,m)});
+  fdPinta()}
+function fdSubir(meal,fecha){
+  if(!SERVER||!SB||!SBUID){toast('Las fotos se guardan en tu cuenta online de Vuelve');return}
+  const d=fecha||UI.date,inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return;toast('Guardando tu foto…');
+    try{const blob=await fotoComprimir(f,1100);const name=`${d}_${ejSlug(meal)}_${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.jpg`,path=FD_DIR()+'/'+name;
+      const {error}=await SB.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg',upsert:false});if(error)throw error;
+      const u=me(),lg=dayLog(u,d);(lg.fotos=lg.fotos||[]).push({p:path,m:meal,t:Date.now()});save();toast('Foto guardada ✓');if(UI.view==='diario')vDiario()}
+    catch(e){console.warn(e);toast(sbErr(e))}};
+  inp.click()}
+function fdVer(d,m){const u=me(),lg=dayLog(u,d),L=(lg.fotos||[]).filter(f=>!m||f.m===m);if(!L.length)return;
+  const mm=modal(`<div class="top"><b>${m?esc(m):'Fotos'} · ${cap(DOWL[parse(d).getDay()])} ${parse(d).getDate()} ${MON[parse(d).getMonth()]}</b><button class="close">✕</button></div>
+    <div class="fdbig">${L.map(f=>`<figure><img data-fp="${esc(f.p)}" alt="" ${FP.urls[f.p]?`src="${esc(FP.urls[f.p])}"`:''}><figcaption><span>${esc(f.m)}</span><button class="small" data-fdd="${esc(f.p)}">Borrar</button></figcaption></figure>`).join('')}</div>
+    <button class="btn soft block" id="fdmas" style="margin-top:12px">${CAM_ICO} Añadir otra foto</button>`);
+  fdUrls(L.map(f=>f.p)).then(()=>mm.querySelectorAll('[data-fp]').forEach(i=>{const s=FP.urls[i.dataset.fp];if(s)i.src=s}));
+  mm.querySelector('#fdmas').onclick=()=>{mm.remove();fdSubir(m||L[0].m,d)};
+  mm.querySelectorAll('[data-fdd]').forEach(b=>b.onclick=async()=>{if(!confirmar('¿Borrar esta foto? No se puede deshacer.'))return;const p=b.dataset.fdd;
+    const {error}=await SB.storage.from('fotos').remove([p]);if(error)return toast(sbErr(error));lg.fotos=(lg.fotos||[]).filter(f=>f.p!==p);save();mm.remove();toast('Foto borrada');if(UI.view==='diario')vDiario()})}
+function fotosComidaDiario(){const u=me();
+  const L=[];Object.keys(u.logs).forEach(d=>(u.logs[d].fotos||[]).forEach(f=>L.push({...f,d})));L.sort((a,b)=>b.d.localeCompare(a.d)||(b.t||0)-(a.t||0));
+  const mm=modal(`<div class="top"><b>Diario de fotos</b><button class="close">✕</button></div>${L.length?'':`<p class="muted" style="margin:14px 0">Aquí verás lo que vas comiendo. Haz una foto desde el icono de cámara de cada comida.</p>`}<div id="fdg"></div>`,'wide');
+  const por={};L.forEach(f=>(por[f.d]=por[f.d]||[]).push(f));
+  mm.querySelector('#fdg').innerHTML=Object.keys(por).map(d=>{const dt=parse(d);return `<p class="eyebrow" style="margin:16px 0 8px">${cap(DOWL[dt.getDay()])} ${dt.getDate()} ${MON[dt.getMonth()]}</p><div class="fdgrid">${por[d].map(f=>`<button class="fdc" data-fdv="${d}|${esc(f.m)}"><img data-fp="${esc(f.p)}" alt="" ${FP.urls[f.p]?`src="${esc(FP.urls[f.p])}"`:''}><span>${esc(f.m)}</span></button>`).join('')}</div>`}).join('');
+  fdUrls(L.map(f=>f.p)).then(()=>mm.querySelectorAll('[data-fp]').forEach(i=>{const s=FP.urls[i.dataset.fp];if(s)i.src=s}));
+  mm.querySelectorAll('[data-fdv]').forEach(b=>b.onclick=()=>{const [d,m]=b.dataset.fdv.split('|');mm.remove();fdVer(d,m)})}
 function vDiario(){
   const u=me(),pf=u.profile;UI.range='dia';const CT=UI.ctab||'cal';
   const right=`<button class="btn ghost" id="hoy">Ir a hoy</button>`;
   let head=heroHTML('Tus comidas','Hoy','cuenta.',right);
   const tg0=targetFor(u,UI.date);
+  head+=weekStripHTML(u);
   head+=`<div class="strip" id="strip" style="cursor:pointer" title="Ajustar calorías"><span>${esc(u.nombre)} · ${fmt(tg0.kcal)} kcal / día${tg0.ciclo?` <small style="color:#285958;font-weight:600">(${fmt(tg0.kcal-100)} + 100 por tu ciclo)</small>`:''} <b style="color:var(--plum)">· Ajustar</b></span><small>${pf.meta?'Meta · '+parse(pf.meta).getDate()+' '+MON[parse(pf.meta).getMonth()]:ENFOQUES[pf.enfoque].t}</small></div>
   <div class="seg ctabs" id="ctabs">${[['cal','Calorías'],['mac','Macros'],['mic','Micros']].map(([k,t])=>`<button data-ct="${k}" class="${CT===k?'on':''}">${t}</button>`).join('')}</div>`;
   const log=peekLog(u,UI.date),tg=tg0,tt=totals(log.foods);
@@ -4961,7 +5024,7 @@ function vDiario(){
     <div class="card dmeals"><div class="dmh"><h2>Comidas de hoy</h2><b>${fmt(tt.k)} / ${fmt(tg.kcal)} kcal</b></div>
     <div id="meals">
       ${MEAL_NAMES.map(m=>{const it=log.foods.map((f,i)=>({...f,i})).filter(f=>f.meal===m||(m==='Snack'&&!MEAL_NAMES.includes(f.meal))),mt=totals(it);
-        const vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}${vac?' vacia':''}"><div class="h" data-mt="${m}" role="button" tabindex="${vac?'-1':'0'}" aria-expanded="${op}"${vac?' aria-disabled="true"':''}><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal</small></span></span><button class="plus" data-meal="${m}">+</button></div>
+        const vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}${vac?' vacia':''}"><div class="h" data-mt="${m}" role="button" tabindex="${vac?'-1':'0'}" aria-expanded="${op}"${vac?' aria-disabled="true"':''}><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal</small></span>${fdThumbsHTML(log,m)}</span><button class="cam" data-cam="${m}" aria-label="Foto de ${m}">${CAM_ICO}</button><button class="plus" data-meal="${m}">+</button></div>
         <div class="mitems">${it.map(f=>`<div class="item editable" data-ed="${f.i}"><div class="n">${esc(f.n)}<small>${f.uq?dec(f.uq)+' '+esc(Math.abs(f.uq-1)<1e-9?f.un:f.unp)+' ('+fmt1(f.q)+' g) · ':f.q?fmt1(f.q)+' g · ':''}P ${fmt1(f.p)} · C ${fmt1(f.c)} · G ${fmt1(f.g)}</small></div><span class="k">${fmt(f.k)} kcal</span><button class="x" data-edb="${f.i}" title="Editar" aria-label="Editar">✎</button><button class="x" data-del="${f.i}" title="Eliminar" aria-label="Eliminar">✕</button></div>`).join('')}</div></div>`}).join('')}
     </div>
     </div>
@@ -5029,6 +5092,7 @@ function vDiario(){
     else celebrate('corazon','Día cerrado',`Te has pasado ${fmt(t-tg2)} kcal. No pasa nada: un día no define nada. Mañana, vuelve.`,{n:0,ms:4500});
     preguntarDia(UI.date,{tras:st==='ok'?4700:4600})};
   $$('[data-meal]').forEach(b=>b.onclick=()=>openAdd(b.dataset.meal));
+  weekStripBind(u);fdBind();
   $$('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();dayLog(u,UI.date).foods.splice(+b.dataset.del,1);save();vDiario()});
   $$('[data-ed]').forEach(r=>r.onclick=()=>editFood(UI.date,+r.dataset.ed));
   $$('[data-t]').forEach(b=>b.onclick=()=>{dayLog(u,UI.date).tipo=b.dataset.t;save();vDiario()});
