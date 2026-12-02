@@ -1380,7 +1380,6 @@ html #view.v-diario>.hero{display:block;grid-column:1;grid-row:2;margin:0;paddin
 #view.v-diario>.seg.ctabs{grid-row:1;margin:0!important;top:calc(var(--hh,84px) + var(--snh,0px))!important}
 #view.v-diario>.seg.ctabs button{padding:16px 8px!important}
 #view.v-diario>.seg.ctabs::before{top:0!important;bottom:0!important}
-.v-diario .subnav,html:has(#view.v-diario) .subnav{padding-bottom:0!important}
 #view.v-diario>.hero,#view.v-diario>.datenav,#view.v-diario>.strip{margin-top:22px!important}
 #view.v-diario>.datenav .t{display:flex;align-items:center;gap:12px;white-space:nowrap}#view.v-diario>.datenav .t b{display:inline}#view.v-diario>.datenav .t .hoy2{margin:0}
 #view.v-diario>.wkc{grid-row:3}
@@ -1453,7 +1452,9 @@ html #view.v-diario>.hero{display:block;grid-column:1;grid-row:2;margin:0;paddin
 html .subnav .snb{border:1px solid var(--bd);padding:4px;gap:0}
 html .subnav button{min-height:0;padding:10px!important;font:600 12px Montserrat,sans-serif!important;border-bottom:0!important;margin-bottom:0;gap:6px}
 html .subnav button.on{font-weight:600!important}
-@media(min-width:1100px){html .subnav{max-width:none;box-sizing:border-box;margin-left:var(--snl,272px);margin-right:0;width:var(--snw,auto);padding:14px 40px 0}html .subnav .snb{max-width:none}}
+html body .subnav{padding-top:12px!important;padding-bottom:11px!important}
+@media(max-width:640px){html body .subnav{padding-left:16px;padding-right:16px}}
+@media(min-width:1100px){html .subnav{max-width:none;box-sizing:border-box;margin-left:var(--snl,272px);margin-right:0;width:var(--snw,auto);padding:12px 40px 11px!important}html .subnav .snb{max-width:none}}
 .dex>summary.dexs{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:700;font-size:14px}
 .dex>summary.dexs::-webkit-details-marker{display:none}.dex>summary.dexs b{color:#711943;display:flex;align-items:center;gap:8px}
 .dex>summary.dexs b::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
