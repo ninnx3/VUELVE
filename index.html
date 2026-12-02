@@ -6471,7 +6471,7 @@ function caminoA(){
   m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rd]'))return;const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
   m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rd,1);save();m.remove();caminoA()})}
 /* Camino B: dime qué hacer hoy */
-const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['mat','¿Con qué material cuentas?',[['cuerpo','Peso corporal'],['bandas','Bandas elásticas'],['mancu','Mancuernas'],['gym','Gimnasio'],['mezcla','Una mezcla de todo'],['sentada','Entreno sentada']],1],['min','¿Cuánto tiempo tienes normalmente?',[[15,'15 minutos'],[30,'30 minutos'],[45,'45 minutos']]]];
+const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['mat','¿Cómo vas a entrenar?',[['cuerpo','Sin material'],['bandas','Con gomas'],['mancu','Con mancuernas'],['gym','En el gimnasio'],['sentada','Sentada']],1],['min','¿Cuánto tiempo tienes normalmente?',[[15,'15 minutos'],[30,'30 minutos'],[45,'45 minutos']]]];
 const MAT_T={cuerpo:['calistenia'],bandas:['gomas'],mancu:['mancuernas'],gym:['fuerza','mancuernas','calistenia'],mezcla:['calistenia','gomas','mancuernas','fuerza'],sentada:['sentado']};
 const matDe=(u,P)=>P.mat&&P.mat.length?P.mat:P.lugar==='gym'?['gym']:P.lugar==='material'?['bandas','mancu','cuerpo']:P.lugar==='sentada'||(!P.lugar&&esSilla(u.profile))?['sentada']:['cuerpo'];
 function entrenoPool(u,P){const M=matDe(u,P),T=new Set();M.forEach(k=>(MAT_T[k]||[]).forEach(t=>T.add(t)));
@@ -6494,13 +6494,13 @@ const TREN={sup:['pressH','pullH','pressV','pullV','delt','arms'],inf:['squat','
 const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%100/100};
 const ACC_SLOT=new Set(['delt','arms','glute','acc','core']);
 function entrenoGen(u,P,min,seed,tren,prev){
-  const pool=entrenoPool(u,P),names=new Set(pool.map(x=>x.n)),N={15:3,30:4,45:6}[min]||4,plan=[],used=new Set();let tipo0=(matDe(u,P).length===1&&matDe(u,P)[0]==='gym')?'fuerza':null;
+  const pool=entrenoPool(u,P),names=new Set(pool.map(x=>x.n)),N={15:3,30:4,45:6}[min]||4,plan=[],used=new Set();let tipo0=null;const gymMix=matDe(u,P).includes('gym');
   const R=musRecencia(u,today());
   const tr=tren||'mix';
   const slots=(TREN[tr]||TREN.mix).slice(),pick=(slot,k)=>{
     let C=PAT[slot].filter(n=>names.has(n)&&!used.has(n));if(!C.length)return null;
     const fresh=C.filter(n=>!(prev||[]).includes(n));if(fresh.length)C=fresh;
-    const same=tipo0?C.filter(n=>exTipo(n)===tipo0):[];if(same.length)C=same;
+    const same=tipo0&&!gymMix?C.filter(n=>exTipo(n)===tipo0):[];if(same.length)C=same;
     return C[Math.floor(hsh(slot+k+today()+seed)*C.length)]};
   for(const s of slots){if(plan.length>=N)break;const n=pick(s,plan.length);if(!n)continue;if(!tipo0)tipo0=exTipo(n);used.add(n);plan.push({n,t:exTipo(n),slot:s})}
   // si faltan (poco material), completa con lo que más descanso tenga
