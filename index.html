@@ -1328,6 +1328,7 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 .sres{display:flex;gap:12px;align-items:center;margin-top:12px}.sres .mm{width:110px;flex:none}.schk{display:flex;gap:8px;align-items:center;margin-top:14px;font-weight:600}.schk input{width:18px;height:18px;accent-color:var(--plum)}
 .sxl{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}.sxl>div{flex:1;min-width:0}.sxl b{display:block;font-size:14.5px}.sxl .small{color:var(--plum);font-weight:700;border:0;background:none}
 .mml p{font-size:12.5px;line-height:1.4;margin:0 0 8px}.mml i.dp{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--plum);margin-right:6px}.mml i.dp.s{opacity:.35}.mml i.dp.g{background:#dcd5cf}.mml span{color:var(--muted)}
+.qback{border:0;background:none;color:var(--plum);font:inherit;font-weight:700;padding:4px 8px 4px 0;cursor:pointer}.vpc.mchk{margin-bottom:8px}.vpc.mchk em{margin-left:auto;font-style:normal;color:var(--plum);font-weight:800;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;display:grid;place-items:center;font-size:14px}.vpc.mchk.on{border-color:var(--plum);background:rgba(113,25,67,.06)}.vpc.mchk.on em{background:var(--plum);border-color:var(--plum);color:#fff}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -6470,46 +6471,84 @@ function caminoA(){
   m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rd]'))return;const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
   m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rd,1);save();m.remove();caminoA()})}
 /* Camino B: dime qué hacer hoy */
-const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['lugar','¿Dónde vas a entrenar?',[['casa','En casa, sin material'],['material','En casa, con gomas o mancuernas'],['gym','En el gimnasio'],['sentada','Sentada']]],['min','¿Cuánto tiempo tienes normalmente?',[[15,'15 minutos'],[30,'30 minutos'],[45,'45 minutos']]]];
-function entrenoPool(u,P){const l=P.lugar||(esSilla(u.profile)?'sentada':'casa');
-  const T=l==='sentada'?['sentado']:l==='gym'?['fuerza','mancuernas','calistenia']:l==='material'?['mancuernas','gomas','calistenia']:['calistenia'];
-  return ALLEX().filter(x=>T.includes(x.t)&&!(l!=='gym'&&['Dominadas','Fondos'].includes(x.n)))}
+const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['mat','¿Con qué material cuentas?',[['cuerpo','Peso corporal'],['bandas','Bandas elásticas'],['mancu','Mancuernas'],['gym','Gimnasio'],['mezcla','Una mezcla de todo'],['sentada','Entreno sentada']],1],['min','¿Cuánto tiempo tienes normalmente?',[[15,'15 minutos'],[30,'30 minutos'],[45,'45 minutos']]]];
+const MAT_T={cuerpo:['calistenia'],bandas:['gomas'],mancu:['mancuernas'],gym:['fuerza','mancuernas','calistenia'],mezcla:['calistenia','gomas','mancuernas','fuerza'],sentada:['sentado']};
+const matDe=(u,P)=>P.mat&&P.mat.length?P.mat:P.lugar==='gym'?['gym']:P.lugar==='material'?['bandas','mancu','cuerpo']:P.lugar==='sentada'||(!P.lugar&&esSilla(u.profile))?['sentada']:['cuerpo'];
+function entrenoPool(u,P){const M=matDe(u,P),T=new Set();M.forEach(k=>(MAT_T[k]||[]).forEach(t=>T.add(t)));
+  const L=ALLEX().filter(x=>T.has(x.t));return M.includes('gym')||M.includes('mezcla')?L:L.filter(x=>x.n!=='Dominadas')}
+/* Plantillas por patrón de movimiento (como en las rutinas populares: empuje/tirón de tren superior, sentadilla/bisagra de tren inferior, core) */
+const PAT={pressH:['Press de pecho con mancuernas','Press inclinado con mancuernas','Press de pecho con goma','Flexiones','Press banca','Press inclinado','Press de pecho sentado con mancuernas'],
+ pullH:['Remo con mancuerna','Remo inclinado con dos mancuernas','Remo con goma','Remo sentado en polea','Remo sentado con goma','Dominadas'],
+ pressV:['Press de hombro con mancuernas','Press de hombro con goma','Press de hombro','Press de hombro sentado con mancuernas'],
+ pullV:['Jalón con goma','Jalón al pecho','Dominadas asistidas','Jalón sentado con goma','Pullover con mancuerna','Dominadas'],
+ delt:['Elevaciones laterales','Elevaciones laterales con goma','Pájaros (deltoide posterior)','Face pull con goma','Face pull','Elevaciones laterales sentado','Elevaciones frontales','Aperturas con mancuernas','Aperturas con goma','Aperturas / pec deck'],
+ arms:['Curl de bíceps','Curl martillo','Extensión de tríceps sobre la cabeza','Patada de tríceps','Curl de bíceps con goma','Extensión de tríceps con goma','Tríceps en polea','Curl de bíceps sentado','Extensión de tríceps sentado','Fondos'],
+ squat:['Sentadilla goblet','Sentadilla con goma','Sentadillas','Sentadilla','Prensa de piernas','Sentadilla búlgara','Extensión de rodilla sentada'],
+ hinge:['Peso muerto rumano con mancuernas','Peso muerto con goma','Peso muerto rumano','Hip thrust con mancuerna','Hip thrust','Puente de glúteo con peso','Puente de glúteo con goma','Puente de glúteo'],
+ uni:['Zancadas con mancuernas','Zancadas','Step-up con mancuernas','Sentadilla búlgara'],
+ glute:['Hip thrust con mancuerna','Hip thrust','Puente de glúteo con peso','Puente de glúteo con goma','Patada de glúteo con goma','Patada de glúteo en polea','Caminata lateral con goma','Abducción de cadera con goma','Clamshell con goma','Abductores (máquina)','Puente de glúteo','Curl femoral'],
+ acc:['Extensión de cuádriceps','Curl femoral','Aductores (máquina)','Abductores (máquina)','Extensión de rodilla sentada','Caminata lateral con goma'],
+ core:['Plancha','Crunch abdominal','Elevación de piernas','Giro ruso con mancuerna','Pallof press con goma','Elevación de piernas sentado','Giro de tronco sentado con peso'],
+ full:['Thruster','Burpees','Farmer walk']};
+const TREN={sup:['pressH','pullH','pressV','pullV','delt','arms'],inf:['squat','hinge','uni','glute','core','acc'],mix:['squat','pressH','pullH','hinge','core','pressV']};
 const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%100/100};
-function entrenoGen(u,P,min,seed){
-  const R=musRecencia(u,today()),val=k=>{const r=R[k];return r>=7?6:[-3,-1,2,3,4,5,5][r]},pool=entrenoPool(u,P),N={15:3,30:4,45:6}[min]||4,plan=[],cov=new Set();
-  const sc=x=>{const m=ejMus(x.n);return m.p.reduce((a,k)=>a+val(k)-(cov.has(k)?4:0),0)+m.s.reduce((a,k)=>a+val(k)*.3,0)+hsh(x.n+today()+seed)*1.5};
-  while(plan.length<N&&plan.length<pool.length){const c=pool.filter(x=>!plan.includes(x)).sort((a,b)=>sc(b)-sc(a))[0];plan.push(c);ejMus(c.n).p.forEach(k=>cov.add(k))}
-  plan.sort((a,b)=>(ejMus(b.n).p.length+ejMus(b.n).s.length)-(ejMus(a.n).p.length+ejMus(a.n).s.length));return plan}
-function entrenoDef(P,inten){const b={tonificar:{s:3,r:12},fuerza:{s:4,r:8},moverme:{s:2,r:15}}[P.obj||'tonificar'];let s=b.s;if(P.dias===0)s--;if(inten==='Suave')s--;if(inten==='Alta')s++;return {s:Math.min(5,Math.max(2,s)),r:b.r}}
+const ACC_SLOT=new Set(['delt','arms','glute','acc','core']);
+function entrenoGen(u,P,min,seed,tren,prev){
+  const pool=entrenoPool(u,P),names=new Set(pool.map(x=>x.n)),N={15:3,30:4,45:6}[min]||4,plan=[],used=new Set();let tipo0=(matDe(u,P).length===1&&matDe(u,P)[0]==='gym')?'fuerza':null;
+  const R=musRecencia(u,today());
+  const tr=tren||'mix';
+  const slots=(TREN[tr]||TREN.mix).slice(),pick=(slot,k)=>{
+    let C=PAT[slot].filter(n=>names.has(n)&&!used.has(n));if(!C.length)return null;
+    const fresh=C.filter(n=>!(prev||[]).includes(n));if(fresh.length)C=fresh;
+    const same=tipo0?C.filter(n=>exTipo(n)===tipo0):[];if(same.length)C=same;
+    return C[Math.floor(hsh(slot+k+today()+seed)*C.length)]};
+  for(const s of slots){if(plan.length>=N)break;const n=pick(s,plan.length);if(!n)continue;if(!tipo0)tipo0=exTipo(n);used.add(n);plan.push({n,t:exTipo(n),slot:s})}
+  // si faltan (poco material), completa con lo que más descanso tenga
+  if(plan.length<N){const val=k=>{const r=R[k];return r>=7?6:[-3,-1,2,3,4,5,5][r]},UP=['pe','ho','bi','tr','es','an'],LO=['cu','is','gl','ad','ge'],want=tr==='sup'?UP:tr==='inf'?LO:null;
+    const rest=pool.filter(x=>!used.has(x.n)&&(!want||ejMus(x.n).p.some(k=>want.includes(k)))).sort((a,b)=>(ejMus(b.n).p.reduce((s,k)=>s+val(k),0)+hsh(b.n+seed)*2)-(ejMus(a.n).p.reduce((s,k)=>s+val(k),0)+hsh(a.n+seed)*2));
+    rest.slice(0,N-plan.length).forEach(x=>plan.push({n:x.n,t:x.t,slot:'x'}))}
+  return plan}
+function entrenoDef(P,inten,slot){const b={tonificar:{s:3,r:12},fuerza:{s:4,r:8},moverme:{s:2,r:15}}[P.obj||'tonificar'];let s=b.s,r=b.r;if(P.dias===0)s--;if(inten==='Suave')s--;if(inten==='Alta')s++;if(ACC_SLOT.has(slot)){r=Math.min(15,r+3);if(P.obj==='fuerza')s=Math.max(2,s-1)}return {s:Math.min(5,Math.max(2,s)),r}}
 function caminoB(forzar){
   const u=me(),P=u.profile.entreno;
   if(!P||forzar){
-    let i=0;const A={},m=modal(`<div id="eq"></div>`);
-    const q=()=>{const [k,t,O]=ENT_Q[i];m.querySelector('#eq').innerHTML=`<div class="top"><b>Dime qué hacer hoy</b><button class="close">✕</button></div><p class="eyebrow" style="margin-top:14px">Pregunta ${i+1} de ${ENT_Q.length}</p><h3 class="h2" style="font-size:20px;margin:4px 0 14px">${t}</h3>
-      ${O.map(([v,l])=>`<button class="vpc" data-qv="${v}"><div><b>${l}</b></div></button>`).join('')}<button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`;
+    let i=0;const A=forzar&&P?{...P}:{},m=modal(`<div id="eq"></div>`);let ms=[];
+    const next=()=>{if(++i<ENT_Q.length)q();else{A.mat=A.mat||(A.lugar?undefined:['cuerpo']);delete A.lugar;u.profile.entreno=A;save();m.remove();caminoB()}};
+    const q=()=>{const [k,t,O,multi]=ENT_Q[i];
+      m.querySelector('#eq').innerHTML=`<div class="top"><b>Dime qué hacer hoy</b><button class="close">✕</button></div><div class="row" style="margin-top:14px;gap:8px">${i?'<button class="qback" id="qb">← Atrás</button>':''}<p class="eyebrow" style="margin:0">Pregunta ${i+1} de ${ENT_Q.length}</p></div><h3 class="h2" style="font-size:20px;margin:8px 0 14px">${t}</h3>
+      ${multi?O.map(([v,l])=>`<button class="vpc mchk ${ms.includes(v)?'on':''}" data-mv="${v}"><div><b>${l}</b></div><em>${ms.includes(v)?'✓':''}</em></button>`).join('')+`<button class="btn block" id="qok" style="margin-top:6px" ${ms.length?'':'disabled'}>Continuar</button><button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`
+      :O.map(([v,l])=>`<button class="vpc" data-qv="${v}"><div><b>${l}</b></div></button>`).join('')+`<button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`}`;
       m.querySelector('.close').onclick=()=>m.remove();
-      m.querySelectorAll('[data-qv]').forEach(b=>b.onclick=()=>{const v=b.dataset.qv;A[k]=v===''?null:(isNaN(+v)?v:+v);if(++i<ENT_Q.length)q();else{u.profile.entreno=A;save();m.remove();caminoB()}})};q();return}
-  let min=P.min||30,seed=0,inten=null,plan=null;const cd=u.profile.sexo==='Mujer'?cicloDia(u,today()):null,FL={menstrual:'menstrual',folicular:'folicular',ovulatoria:'ovulatoria',lutea:'lútea'};
+      const qb=m.querySelector('#qb');if(qb)qb.onclick=()=>{i--;q()};
+      m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const v=b.dataset.mv;
+        if(v==='sentada'||v==='mezcla')ms=ms.includes(v)?[]:[v];else{ms=ms.filter(x=>x!=='sentada'&&x!=='mezcla');ms=ms.includes(v)?ms.filter(x=>x!==v):[...ms,v]}q()});
+      const ok=m.querySelector('#qok');if(ok)ok.onclick=()=>{A[k]=[...ms];next()};
+      m.querySelectorAll('[data-qv]').forEach(b=>b.onclick=()=>{const v=b.dataset.qv;A[k]=v===''?(multi?['cuerpo']:null):(isNaN(+v)?v:+v);next()})};
+    if(A.mat)ms=[...A.mat];q();return}
+  let min=P.min||30,seed=0,inten=null,plan=null,tren=P.tren||'mix';const cd=u.profile.sexo==='Mujer'?cicloDia(u,today()):null,FL={menstrual:'menstrual',folicular:'folicular',ovulatoria:'ovulatoria',lutea:'lútea'};
   const sug=cd?{menstrual:'Suave',lutea:'Media',folicular:'Alta',ovulatoria:'Alta'}[cd.f]:'Media';inten=sug;
   const m=modal(`<div id="eb"></div>`,'cmdet');
-  const dr=()=>{if(!plan)plan=entrenoGen(u,P,min,seed);const mu=musUnion(plan.map(x=>x.n)),def=entrenoDef(P,inten);
+  const dr=()=>{if(!plan)plan=entrenoGen(u,P,min,seed,tren,[]);plan.forEach(x=>x.def=entrenoDef(P,inten,x.slot));const mu=musUnion(plan.map(x=>x.n));
     m.querySelector('#eb').innerHTML=`<div style="padding:20px 20px 24px"><div class="top"><b>Tu entreno de hoy</b><button class="close">✕</button></div>
-      <p class="muted small" style="margin:6px 0 10px">${plan.length} ejercicios · unos ${min} minutos · ${def.s} series</p>
-      <div class="optc three">${[15,30,45].map(n=>`<button class="tag ${min===n?'on':''}" data-tm="${n}">${n} min</button>`).join('')}</div>
+      <p class="muted small" style="margin:6px 0 10px">${plan.length} ejercicios · unos ${min} minutos</p>
+      <p class="small muted" style="margin:0 0 6px">Qué entrenar</p><div class="optc three">${[['sup','Tren superior'],['inf','Tren inferior'],['mix','Mixto']].map(([k,l])=>`<button class="tag ${tren===k?'on':''}" data-tr="${k}">${l}</button>`).join('')}</div>
+      <p class="small muted" style="margin:12px 0 6px">Tiempo</p><div class="optc three">${[15,30,45].map(n=>`<button class="tag ${min===n?'on':''}" data-tm="${n}">${n} min</button>`).join('')}</div>
       ${cd?`<p class="small" style="margin:12px 0 6px">Hoy estás en fase ${FL[cd.f]} (día ${cd.dia}). Te propongo intensidad ${sug.toLowerCase()}; tú decides.</p>`:'<p class="small muted" style="margin:12px 0 6px">Intensidad</p>'}
       <div class="optc three">${['Suave','Media','Alta'].map(n=>`<button class="tag ${inten===n?'on':''}" data-ti="${n}">${n}</button>`).join('')}</div>
       <div class="fzmap" style="margin-top:14px">${musMap(mu.p,mu.s)}<p><b>Trabajas</b><br>${esc(musNames(mu.p))}${mu.s.length?`<br><span class="muted">Ayudan: ${esc(musNames(mu.s))}</span>`:''}</p></div>
-      ${plan.map((x,i)=>`<div class="sxl"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div><b>${esc(x.n)}</b><small class="mln">${esc(musNames(ejMus(x.n).p))} · ${def.s} × ${def.r}</small></div><button class="small" data-cg="${i}">cambiar</button></div>`).join('')}
+      ${plan.map((x,i)=>`<div class="sxl"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div><b>${esc(x.n)}</b><small class="mln">${esc(musNames(ejMus(x.n).p))} · ${x.def.s} × ${x.def.r}</small></div><button class="small" data-cg="${i}">cambiar</button></div>`).join('')}
       <button class="btn block" id="ego" style="margin-top:16px">Empezar entreno</button>
-      <button class="btn ghost block" id="eotra" style="margin-top:8px">Otra propuesta</button><button class="btn ghost block" id="eyo" style="margin-top:8px">Prefiero elegir yo</button>
-      <p class="eyebrow" style="margin:20px 0 8px">O una rutina guiada en casa</p>${GUIAS.map(g=>`<button class="vpc" data-gd="${g.id}"><span class="vpi">${ico('act-clase','mi')}</span><div><b>${g.t}</b><small>${g.e} · ${g.min} min</small></div><i>›</i></button>`).join('')}
-      <button class="small" id="eres" style="margin-top:14px;color:var(--plum);font-weight:700">Cambiar mis respuestas</button></div>`;
+      <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost" id="eotra" style="flex:1;padding-left:8px;padding-right:8px">Otra propuesta</button><button class="btn ghost" id="eres" style="flex:1;padding-left:8px;padding-right:8px">Cambiar respuestas</button></div>
+      <button class="btn ghost block" id="eyo" style="margin-top:8px">Prefiero elegir yo</button>
+      <p class="eyebrow" style="margin:20px 0 8px">O una rutina guiada en casa</p>${GUIAS.map(g=>`<button class="vpc" data-gd="${g.id}"><span class="vpi">${ico('act-clase','mi')}</span><div><b>${g.t}</b><small>${g.e} · ${g.min} min</small></div><i>›</i></button>`).join('')}</div>`;
     m.querySelector('.close').onclick=()=>m.remove();
+    m.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{tren=b.dataset.tr;P.tren=tren;save();plan=null;dr()});
     m.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{min=+b.dataset.tm;P.min=min;save();plan=null;dr()});
     m.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{inten=b.dataset.ti;dr()});
-    m.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cg,old=plan[i],op=ejMus(old.n).p,pool=entrenoPool(u,P).filter(x=>!plan.includes(x)),pr=pool.filter(x=>ejMus(x.n).p.some(k=>op.includes(k))),C=(pr.length?pr:pool);if(!C.length){toast('No hay más opciones');return}plan[i]=C[Math.floor(hsh(old.n+(++seed))*C.length)];dr()});
-    m.querySelector('#ego').onclick=()=>{m.remove();sesion({n:'Entreno de hoy',ej:plan.map(x=>({n:x.n,t:x.t,def}))})};
-    m.querySelector('#eotra').onclick=()=>{seed++;plan=null;dr()};
+    m.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cg,old=plan[i],pool=entrenoPool(u,P),nm=new Set(plan.map(x=>x.n)),C=(PAT[old.slot]||[]).filter(n=>pool.some(x=>x.n===n)&&!nm.has(n)),C2=C.length?C:pool.filter(x=>!nm.has(x.n)&&ejMus(x.n).p.some(k=>ejMus(old.n).p.includes(k))).map(x=>x.n);
+      if(!C2.length){toast('No hay más opciones');return}const n=C2[Math.floor(Math.random()*C2.length)];plan[i]={n,t:exTipo(n),slot:old.slot};dr()});
+    m.querySelector('#ego').onclick=()=>{m.remove();sesion({n:'Entreno de hoy',ej:plan.map(x=>({n:x.n,t:x.t,def:x.def}))})};
+    m.querySelector('#eotra').onclick=()=>{const prev=plan.map(x=>x.n);seed=Math.floor(Math.random()*1e6);plan=entrenoGen(u,P,min,seed,tren,prev);dr()};
     m.querySelector('#eyo').onclick=()=>{m.remove();caminoA()};
     m.querySelector('#eres').onclick=()=>{m.remove();caminoB(true)};
     m.querySelectorAll('[data-gd]').forEach(b=>b.onclick=()=>guiaDetalle(b.dataset.gd))};dr()}
@@ -6534,9 +6573,9 @@ function vMov(){
     <button class="vpc" id="pB"><span class="vpi">${ico('act-tiempo','mi')}</span><div><b>Dime qué hacer hoy</b><small>Te propongo un entreno según el tiempo que tengas.</small></div><i>›</i></button>
     <div class="vpc vpcc"><span class="vpi">${ico('editar','mi')}</span><div><b>Solo apunto lo que hice</b><small>Minutos, intensidad y una nota.</small></div>
       <div class="mquick mq3" id="madd">${[['fuerza','act-fuerza','Fuerza'],['cardio','act-ligera','Cardio'],['deportes','act-alta','Deporte']].map(([k,ic,l])=>`<button data-qa="${k}">${ico(ic,'mi')}<span>${l}</span></button>`).join('')}</div></div></div>
-  <div class="card mact"><div class="row between"><h2 class="ct">${UI.date===today()?'Tu actividad de hoy':'Tu actividad del día'}</h2><button class="mver" id="mver">Ver más ›</button></div>
+${log.mov.length?`  <div class="card mact"><div class="row between"><h2 class="ct">${UI.date===today()?'Tu actividad de hoy':'Tu actividad del día'}</h2><button class="mver" id="mver">Ver más ›</button></div>
     ${log.mov.length?log.mov.map((x,i)=>{const A=ACTS[x.tipo];return `<button class="mitem" data-edm="${i}"><span class="mic">${A?A.ic:ico('act-ligera','mi')}</span><div><b>${esc(nom(x))}</b><small>${esc(det(x))}</small></div><em>${fmt(x.min||0)} min</em><i>›</i></button>`}).join(''):'<p class="muted small" style="margin-top:8px">Aún no hay nada. ¡Hasta un paseo cuenta!</p>'}
-  </div>
+  </div>`:''}
 ${musCardHTML(u,UI.date)}
 ${esSilla(u.profile)?`  <div class="card" style="padding:18px">
     <div class="row between"><p class="eyebrow">${ico('act-tiempo','mi')} Minutos activos</p><button class="small" id="mobj" style="color:var(--plum);font-weight:700">Objetivo: ${objM} min</button></div>
