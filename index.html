@@ -1391,6 +1391,13 @@ html #view.v-diario>.hero{display:block;grid-column:1;grid-row:2;margin:0;paddin
 @media(max-width:640px){.dmeals .meal .mhl{gap:8px!important}.dmeals .meal .mhl .mi,.dmeals .meal .mhl svg{width:26px;height:26px}
 .dmeals .meal .mhl{flex-wrap:wrap}.mph{flex:0 0 100%;margin:6px 0 0;padding-left:4px}.mph img{width:28px;height:28px;margin-left:-8px}.mph em{display:inline}
 .dmeals .meal .h .cam{width:30px;height:30px;margin-right:4px}.dmeals .meal .h .plus{flex:none}}
+
+.mslide{padding:6px 2px 0}.mslide .mv{text-align:center;font:800 30px Montserrat,sans-serif;color:var(--plum);letter-spacing:-.5px;margin-bottom:10px}
+.mslide input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;outline:0;border:0;padding:0;background:linear-gradient(90deg,var(--plum) var(--p,40%),#e9dfe6 var(--p,40%));cursor:pointer;touch-action:none}
+.mslide input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fefdfc;border:3px solid var(--plum);box-shadow:0 3px 10px -2px rgba(60,30,55,.4)}
+.mslide input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fefdfc;border:3px solid var(--plum);box-shadow:0 3px 10px -2px rgba(60,30,55,.4)}
+.mslide .mtk{display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--muted)}
+.ejinfo-h{display:flex;align-items:center;gap:14px;margin-top:12px}.ejinfo-ph{width:96px;height:96px;flex:none;border-radius:18px;overflow:hidden}.ejinfo-ph>*{width:100%;height:100%;object-fit:cover}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -6590,7 +6597,10 @@ function caminoA(){
   m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rd]'))return;const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
   m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rd,1);save();m.remove();caminoA()})}
 /* Camino B: dime qué hacer hoy */
-const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['mat','¿Cómo vas a entrenar?',[['cuerpo','Sin material'],['bandas','Con gomas'],['mancu','Con mancuernas'],['gym','En el gimnasio'],['sentada','Sentada']],1],['min','¿Cuánto tiempo tienes normalmente?',[[15,'15 minutos'],[30,'30 minutos'],[45,'45 minutos']]]];
+const minTxt=n=>n>=60?(Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'')):n+' min';
+const minSlider=(id,v)=>`<div class="mslide"><div class="mv" id="${id}v">${minTxt(v)}</div><input type="range" id="${id}" min="5" max="120" step="5" value="${v}" style="--p:${(v-5)/115*100}%"><div class="mtk"><span>5 min</span><span>1 h</span><span>2 h</span></div></div>`;
+const minBind=(root,id,fn)=>{const r=root.querySelector('#'+id),l=root.querySelector('#'+id+'v');r.oninput=()=>{const v=+r.value;l.textContent=minTxt(v);r.style.setProperty('--p',(v-5)/115*100+'%');if(fn.live)fn.live(v)};r.onchange=()=>fn(+r.value)};
+const ENT_Q=[['obj','¿Qué buscas con tu entreno?',[['tonificar','Tonificar'],['fuerza','Ganar fuerza'],['moverme','Moverme más']]],['dias','¿Cuántos días entrenaste la semana pasada?',[[0,'Ninguno'],[2,'1 o 2'],[3,'3 o más']]],['mat','¿Cómo vas a entrenar?',[['cuerpo','Sin material'],['bandas','Con gomas'],['mancu','Con mancuernas'],['gym','En el gimnasio'],['sentada','Sentada']],1],['min','¿Cuánto tiempo vas a entrenar?','slider']];
 const MAT_T={cuerpo:['calistenia'],bandas:['gomas'],mancu:['mancuernas'],gym:['fuerza','mancuernas','calistenia'],mezcla:['calistenia','gomas','mancuernas','fuerza'],sentada:['sentado']};
 const matDe=(u,P)=>P.mat&&P.mat.length?P.mat:P.lugar==='gym'?['gym']:P.lugar==='material'?['bandas','mancu','cuerpo']:P.lugar==='sentada'||(!P.lugar&&esSilla(u.profile))?['sentada']:['cuerpo'];
 function entrenoPool(u,P){const M=matDe(u,P),T=new Set();M.forEach(k=>(MAT_T[k]||[]).forEach(t=>T.add(t)));
@@ -6613,7 +6623,7 @@ const TREN={sup:['pressH','pullH','pressV','pullV','delt','arms'],inf:['squat','
 const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h%100/100};
 const ACC_SLOT=new Set(['delt','arms','glute','acc','core']);
 function entrenoGen(u,P,min,seed,tren,prev){
-  const pool=entrenoPool(u,P),names=new Set(pool.map(x=>x.n)),N={15:3,30:4,45:6}[min]||4,plan=[],used=new Set();let tipo0=null;const gymMix=matDe(u,P).includes('gym');
+  const pool=entrenoPool(u,P),names=new Set(pool.map(x=>x.n)),N=Math.max(3,Math.min(14,Math.round((min||30)/7.5))),plan=[],used=new Set();let tipo0=null;const gymMix=matDe(u,P).includes('gym');
   const R=musRecencia(u,today());
   const tr=tren||'mix';
   const slots=(TREN[tr]||TREN.mix).slice(),pick=(slot,k)=>{
@@ -6628,6 +6638,100 @@ function entrenoGen(u,P,min,seed,tren,prev){
     rest.slice(0,N-plan.length).forEach(x=>plan.push({n:x.n,t:x.t,slot:'x'}))}
   return plan}
 function entrenoDef(P,inten,slot){const b={tonificar:{s:3,r:12},fuerza:{s:4,r:8},moverme:{s:2,r:15}}[P.obj||'tonificar'];let s=b.s,r=b.r;if(P.dias===0)s--;if(inten==='Suave')s--;if(inten==='Alta')s++;if(ACC_SLOT.has(slot)){r=Math.min(15,r+3);if(P.obj==='fuerza')s=Math.max(2,s-1)}return {s:Math.min(5,Math.max(2,s)),r}}
+const EJD={
+'Press de pecho con mancuernas':['Tumbada en un banco (o en el suelo) con una mancuerna en cada mano a la altura del pecho. Empuja hacia arriba hasta estirar los brazos y baja despacio.','Codos a unos 45° del cuerpo, no abiertos del todo; baja en 2–3 segundos.'],
+'Press inclinado con mancuernas':['En un banco inclinado, empuja las mancuernas desde la parte alta del pecho hacia arriba, juntándolas ligeramente arriba.','Trabaja más la parte superior del pecho y el hombro. Inclinación suave (30–45°).'],
+'Aperturas con mancuernas':['Tumbada, brazos casi estirados con una ligera flexión de codos. Abre en arco hasta sentir estirar el pecho y vuelve como si abrazaras un árbol.','Peso ligero y movimiento controlado: el codo se mantiene siempre igual de flexionado.'],
+'Remo con mancuerna':['Apoya una mano y una rodilla en un banco, espalda recta. Tira de la mancuerna hacia la cadera llevando el codo hacia atrás y baja con control.','Imagina que guardas la mancuerna en el bolsillo del pantalón; no gires el tronco.'],
+'Remo inclinado con dos mancuernas':['Inclina el torso con la espalda neutra y las rodillas ligeramente flexionadas. Tira de las dos mancuernas hacia las costillas y aprieta los omóplatos.','Mantén el cuello alineado con la espalda; mira al suelo.'],
+'Pullover con mancuerna':['Tumbada, sujeta una mancuerna con las dos manos sobre el pecho. Llévala hacia atrás por encima de la cabeza con los brazos casi estirados y vuelve.','Siente el estiramiento en el costado de la espalda; no arquees la zona lumbar.'],
+'Press de hombro con mancuernas':['De pie o sentada, mancuernas a la altura de los hombros. Empuja hacia arriba sin bloquear los codos y baja hasta las orejas.','Abdomen firme para no arquear la espalda.'],
+'Elevaciones laterales':['Brazos a los lados con una ligera flexión de codos. Sube las mancuernas hacia los lados hasta la altura de los hombros y baja despacio.','Usa poco peso: sube “derramando agua” con el meñique algo más alto que el pulgar.'],
+'Elevaciones frontales':['Mancuernas delante de los muslos. Sube un brazo (o los dos) al frente hasta la altura del hombro y baja con control.','Sin balancear el cuerpo; si lo haces, baja el peso.'],
+'Pájaros (deltoide posterior)':['Inclina el torso hacia delante con la espalda recta. Abre los brazos hacia los lados hasta la altura de los hombros.','Piensa en juntar los omóplatos, no en subir el peso con el cuello.'],
+'Curl de bíceps':['De pie, codos pegados al cuerpo. Flexiona los codos subiendo las mancuernas hacia los hombros y baja despacio.','Evita balancear el tronco; el codo no se adelanta.'],
+'Curl martillo':['Igual que el curl, pero con las palmas mirándose entre sí (agarre neutro). Sube y baja con control.','Trabaja también el antebrazo; ideal para dar más agarre.'],
+'Extensión de tríceps sobre la cabeza':['Sujeta una mancuerna con las dos manos detrás de la cabeza. Estira los brazos hacia arriba sin mover los codos y vuelve a bajar.','Codos apuntando al frente y cerca de la cabeza.'],
+'Patada de tríceps':['Torso inclinado, codo pegado al costado y flexionado a 90°. Estira el brazo hacia atrás y vuelve.','Solo se mueve el antebrazo; el brazo queda quieto.'],
+'Sentadilla goblet':['Sujeta una mancuerna contra el pecho. Baja con la cadera hacia atrás y las rodillas siguiendo la línea de los pies, y sube empujando el suelo.','Pecho alto y talones apoyados; baja hasta donde mantengas la espalda recta.'],
+'Peso muerto rumano con mancuernas':['De pie con mancuernas delante de los muslos. Lleva la cadera hacia atrás con las rodillas casi estiradas, baja las mancuernas pegadas a las piernas y sube apretando glúteos.','Espalda recta siempre: baja hasta notar estiramiento detrás del muslo.'],
+'Zancadas con mancuernas':['Da un paso largo al frente y baja hasta que ambas rodillas formen unos 90°. Empuja con el pie delantero para volver.','Rodilla delantera sobre el tobillo; torso erguido.'],
+'Sentadilla búlgara':['Apoya el pie trasero en un banco o sofá. Baja con la pierna delantera hasta que el muslo quede casi paralelo al suelo y sube.','Ejercicio exigente: empieza sin peso. Da un paso largo para cargar el glúteo.'],
+'Step-up con mancuernas':['Sube a un escalón o banco con un pie, impúlsate con esa pierna hasta estirarla y baja con control.','Empuja con el talón de la pierna que sube, no con la que queda abajo.'],
+'Hip thrust con mancuerna':['Espalda alta apoyada en un banco y mancuerna sobre la cadera. Sube la cadera apretando los glúteos hasta alinear rodillas, cadera y hombros.','Barbilla hacia el pecho y pausa de 1 segundo arriba.'],
+'Puente de glúteo con peso':['Tumbada boca arriba con rodillas flexionadas y una mancuerna sobre la cadera. Sube la pelvis apretando glúteos y baja sin apoyar del todo.','No arquees la zona lumbar al subir: el empuje es del glúteo.'],
+'Giro ruso con mancuerna':['Sentada con el torso inclinado y los pies en el suelo (o elevados). Gira el tronco a un lado y a otro llevando la mancuerna.','Gira desde las costillas, no solo con los brazos.'],
+'Farmer walk':['Camina con una mancuerna en cada mano, hombros hacia atrás y abdomen firme, durante el tiempo o la distancia marcada.','Pasos cortos y controlados; no te inclines hacia un lado.'],
+'Thruster':['Haz una sentadilla con las mancuernas a la altura de los hombros y, al subir, empuja las mancuernas sobre la cabeza en un solo movimiento fluido.','Ejercicio de cuerpo entero: usa el impulso de las piernas.'],
+'Sentadilla con goma':['Con la goma sobre los muslos o bajo los pies, baja con la cadera hacia atrás y empuja las rodillas ligeramente hacia fuera.','La goma debe quedar tensa todo el rato.'],
+'Peso muerto con goma':['Pisa la goma y sujétala con las manos. Con la espalda recta, lleva la cadera atrás para bajar y sube apretando los glúteos.','Mantén la goma pegada a las piernas.'],
+'Caminata lateral con goma':['Con la goma sobre las rodillas o tobillos y las rodillas algo flexionadas, da pasos laterales sin juntar los pies del todo.','Mantén la tensión en cada paso; no te balancees.'],
+'Puente de glúteo con goma':['Tumbada con la goma sobre los muslos. Sube la pelvis y empuja las rodillas hacia fuera contra la goma.','Aprieta glúteos arriba durante 1 segundo.'],
+'Patada de glúteo con goma':['A cuatro apoyos con la goma en el pie o sobre los muslos. Lleva una pierna hacia atrás y arriba y vuelve sin apoyar.','No arquees la espalda: el movimiento sale de la cadera.'],
+'Abducción de cadera con goma':['De pie o tumbada de lado con la goma sobre las rodillas. Separa la pierna hacia fuera y vuelve despacio.','Cadera estable; no gires el cuerpo.'],
+'Clamshell con goma':['Tumbada de lado con rodillas flexionadas y la goma sobre ellas. Abre la rodilla de arriba como una concha sin mover la pelvis.','Pelvis quieta: si se mueve, usa menos tensión.'],
+'Remo con goma':['Con la goma anclada delante, tira de ella hacia el abdomen llevando los codos hacia atrás y juntando los omóplatos.','Hombros lejos de las orejas.'],
+'Jalón con goma':['Con la goma anclada arriba, tira hacia el pecho llevando los codos hacia abajo y atrás.','Pecho alto y sin balancear el tronco.'],
+'Press de pecho con goma':['Con la goma por la espalda, empuja los brazos hacia delante hasta estirarlos y vuelve despacio.','Codos ligeramente por debajo de los hombros.'],
+'Aperturas con goma':['Brazos a los lados sujetando la goma por detrás. Junta los brazos delante del pecho con una ligera flexión de codos.','Movimiento controlado, sin encoger los hombros.'],
+'Press de hombro con goma':['Pisa la goma y empuja las manos desde los hombros hacia arriba hasta estirar los brazos.','Abdomen firme para no arquear la espalda.'],
+'Elevaciones laterales con goma':['Pisa la goma y sube los brazos a los lados hasta la altura de los hombros.','Sube con suavidad y baja más despacio de lo que subes.'],
+'Face pull con goma':['Con la goma anclada a la altura de la cara, tira hacia la frente abriendo los codos y juntando los omóplatos.','Gran ejercicio para la postura y la parte trasera del hombro.'],
+'Curl de bíceps con goma':['Pisa la goma y flexiona los codos subiendo las manos hacia los hombros, con los codos pegados al cuerpo.','Controla la bajada, la goma tira de ti.'],
+'Extensión de tríceps con goma':['Con la goma anclada arriba o detrás de la espalda, estira los codos hasta extender los brazos y vuelve.','Codos fijos; solo se mueve el antebrazo.'],
+'Pallof press con goma':['De lado a la goma anclada, sujétala al pecho y estira los brazos al frente resistiendo que te gire. Vuelve despacio.','Ejercicio anti-rotación: abdomen firme y caderas quietas.'],
+'Flexiones':['Manos bajo los hombros y cuerpo en línea recta. Baja el pecho hacia el suelo con los codos a unos 45° y empuja para subir. Puedes apoyar las rodillas o las manos en un banco.','Abdomen y glúteos apretados: el cuerpo se mueve como una tabla.'],
+'Dominadas':['Cuélgate de una barra con las manos algo más abiertas que los hombros y sube hasta pasar la barbilla; baja controlando.','Empieza el movimiento llevando los omóplatos hacia abajo.'],
+'Fondos':['Con las manos en paralelas o en un banco, baja flexionando los codos hasta unos 90° y empuja para subir.','Codos hacia atrás y hombros lejos de las orejas.'],
+'Plancha':['Apoya antebrazos y puntas de los pies; cuerpo recto de cabeza a talones. Mantén la posición el tiempo indicado.','Aprieta abdomen y glúteos; no dejes caer la cadera.'],
+'Sentadillas':['Pies a la anchura de los hombros. Baja llevando la cadera atrás y las rodillas alineadas con los pies; sube empujando el suelo.','Talones apoyados y pecho alto.'],
+'Zancadas':['Da un paso al frente y baja hasta formar unos 90° con ambas rodillas; empuja para volver.','Torso erguido y rodilla delantera sobre el tobillo.'],
+'Crunch abdominal':['Tumbada con rodillas flexionadas, sube hombros y parte alta de la espalda contrayendo el abdomen y baja con control.','No tires del cuello: la mirada va hacia el techo.'],
+'Elevación de piernas':['Tumbada boca arriba (o colgada), sube las piernas casi rectas hasta la vertical y baja sin tocar el suelo.','Zona lumbar pegada al suelo; si se despega, flexiona las rodillas.'],
+'Puente de glúteo':['Tumbada boca arriba con rodillas flexionadas. Sube la pelvis apretando glúteos y baja despacio.','Pausa de 1 segundo arriba sin arquear la lumbar.'],
+'Burpees':['Desde de pie, baja a apoyar las manos, lleva los pies atrás (plancha), vuelve a recoger y salta hacia arriba.','Ve a tu ritmo; puedes quitar el salto o la flexión.'],
+'Prensa de piernas':['Sentada en la máquina con la espalda apoyada, empuja la plataforma estirando las piernas sin bloquear rodillas y vuelve despacio.','Pies a la anchura de los hombros; la zona lumbar no se despega del respaldo.'],
+'Sentadilla':['Baja con la cadera atrás y el pecho alto hasta que el muslo quede casi paralelo al suelo; sube empujando con todo el pie.','Rodillas siguiendo la línea de los pies y espalda neutra.'],
+'Hip thrust':['Con la espalda alta apoyada en un banco, sube la cadera con carga hasta alinear rodillas, cadera y hombros apretando glúteos.','Barbilla al pecho y pausa de 1 segundo arriba.'],
+'Peso muerto rumano':['Con la barra delante de los muslos, lleva la cadera atrás con las rodillas casi estiradas y baja pegado a las piernas; sube apretando los glúteos.','Espalda recta y siente el estiramiento detrás del muslo.'],
+'Extensión de cuádriceps':['Sentada en la máquina, estira las rodillas levantando el rodillo y baja despacio.','No bloquees de golpe la rodilla; controla la bajada.'],
+'Curl femoral':['En la máquina (tumbada o sentada), flexiona las rodillas llevando el rodillo hacia los glúteos y vuelve con control.','Cadera pegada a la máquina.'],
+'Abductores (máquina)':['Sentada, separa las piernas contra las almohadillas y vuelve despacio.','Espalda apoyada; evita rebotes.'],
+'Aductores (máquina)':['Sentada, junta las piernas contra las almohadillas y vuelve despacio.','Movimiento lento, sin impulso.'],
+'Patada de glúteo en polea':['Con el tobillo enganchado a la polea, lleva la pierna hacia atrás y arriba y vuelve sin soltar la tensión.','Mantén el torso firme y no arquees la espalda.'],
+'Press banca':['Tumbada con los pies firmes, baja la barra (o mancuernas) hasta rozar el pecho y empuja hacia arriba.','Omóplatos juntos y apoyados en el banco.'],
+'Press inclinado':['En banco inclinado, baja la barra hacia la parte alta del pecho y empuja hacia arriba.','Trabaja más la parte alta del pecho.'],
+'Aperturas / pec deck':['Sentada en la máquina, junta los brazos delante del pecho y vuelve controlando.','Pecho alto y hombros hacia atrás.'],
+'Jalón al pecho':['Sentada, agarra la barra más ancha que los hombros y tira hacia la parte alta del pecho llevando los codos abajo.','No te balancees: la espalda hace el trabajo, no los brazos.'],
+'Remo sentado en polea':['Sentada con el pecho alto, tira del agarre hacia el abdomen juntando los omóplatos y vuelve estirando los brazos con control.','Tronco quieto, sin tirar con la espalda baja.'],
+'Press de hombro':['Sentada con la espalda apoyada, empuja los agarres hacia arriba hasta estirar los brazos y baja controlando.','Sin arquear la espalda baja.'],
+'Face pull':['Con la cuerda a la altura de la cara, tira hacia la frente abriendo los codos y juntando omóplatos.','Ideal para postura y hombro posterior.'],
+'Tríceps en polea':['Codos pegados al cuerpo, empuja el agarre hacia abajo hasta estirar los brazos y vuelve controlando.','Solo se mueve el antebrazo.'],
+'Fondos asistidos':['En la máquina asistida, baja flexionando los codos y empuja para subir; el contrapeso te ayuda con tu peso corporal.','A más contrapeso, más fácil: ve reduciéndolo con el tiempo.'],
+'Dominadas asistidas':['En la máquina asistida, tira del cuerpo hacia arriba hasta pasar la barbilla de la barra y baja controlando.','El contrapeso resta tu peso; ve reduciéndolo poco a poco.'],
+'Press de pecho sentado con mancuernas':['Sentada con la espalda apoyada, empuja las mancuernas al frente desde el pecho hasta estirar los brazos y vuelve.','Ejercicio sin levantarte: ideal si entrenas sentada.'],
+'Aperturas sentado con mancuernas':['Sentada, brazos casi estirados a los lados y mancuernas a la altura del pecho; junta los brazos delante y abre de nuevo con control.','Peso ligero y codos ligeramente flexionados.'],
+'Remo sentado con goma':['Sentada con la goma en los pies, tira hacia el abdomen juntando los omóplatos y vuelve despacio.','Espalda recta, hombros lejos de las orejas.'],
+'Jalón sentado con goma':['Sentada con la goma anclada arriba, tira hacia el pecho llevando los codos abajo.','Pecho alto y sin encoger hombros.'],
+'Press de hombro sentado con mancuernas':['Sentada con la espalda apoyada, empuja las mancuernas desde los hombros hacia arriba y baja controlando.','Abdomen activo para proteger la espalda.'],
+'Elevaciones laterales sentado':['Sentada, sube las mancuernas hacia los lados hasta la altura de los hombros y baja despacio.','Poco peso y sin balanceo.'],
+'Elevaciones frontales sentado':['Sentada, sube las mancuernas al frente hasta la altura del hombro y baja con control.','No te inclines hacia atrás.'],
+'Curl de bíceps sentado':['Sentada con los codos pegados al cuerpo, flexiona los codos subiendo las mancuernas hacia los hombros y baja despacio.','Evita impulsarte con el tronco.'],
+'Extensión de tríceps sentado':['Sentada, sujeta una mancuerna con las dos manos detrás de la cabeza y estira los brazos hacia arriba; vuelve despacio.','Codos cerca de la cabeza.'],
+'Extensión de rodilla sentada':['Sentada en una silla, estira una rodilla levantando el pie hasta alinear la pierna y baja controlando.','Aprieta el muslo arriba durante 1 segundo.'],
+'Elevación de piernas sentado':['Sentada en el borde de la silla, sube las rodillas hacia el pecho y baja sin apoyar los pies.','Espalda erguida y abdomen activo.'],
+'Giro de tronco sentado con peso':['Sentada con un peso en las manos delante del pecho, gira el tronco a un lado y a otro sin mover las caderas.','Mira hacia donde giras y mantén la espalda recta.']};
+const TIPO_ET={mancuernas:'Con mancuernas',gomas:'Con gomas',calistenia:'Con tu peso corporal',fuerza:'Máquina / gimnasio',sentado:'Sentada'};
+function ejInfo(n,tipo){
+  const d=EJD[n]||['Realiza el movimiento de forma lenta y controlada, sin dolor y respirando con normalidad.','Si notas molestia, reduce el peso o el recorrido.'],tt=tipo||exTipo(n);
+  const m=modal(`<div style="padding:20px 20px 24px"><div class="top"><b>${esc(n)}</b><button class="close">✕</button></div>
+  <div class="ejinfo-h"><span class="sxp fzth ejinfo-ph">${ejVis(n,tt)}</span><div><span class="tag on" style="pointer-events:none">${TIPO_ET[tt]||'Ejercicio'}</span></div></div>
+  <p class="eyebrow" style="margin:16px 0 6px">Cómo se hace</p><p style="margin:0;font-size:14.5px;line-height:1.5">${esc(d[0])}</p>
+  <p class="eyebrow" style="margin:16px 0 6px">Consejo</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">${esc(d[1])}</p>
+  <p class="eyebrow" style="margin:16px 0 0">Músculos que trabajas</p>${musMapEj(n,tt)}
+  <button class="btn block" id="ejok" style="margin-top:14px">Entendido</button></div>`,'cmdet');
+  m.querySelector('.close').onclick=()=>m.remove();m.querySelector('#ejok').onclick=()=>m.remove()}
+
 function caminoB(forzar){
   const u=me(),P=u.profile.entreno;
   if(!P||forzar){
@@ -6635,9 +6739,11 @@ function caminoB(forzar){
     const next=()=>{if(++i<ENT_Q.length)q();else{A.mat=A.mat||(A.lugar?undefined:['cuerpo']);delete A.lugar;u.profile.entreno=A;save();m.remove();caminoB()}};
     const q=()=>{const [k,t,O,multi]=ENT_Q[i];
       m.querySelector('#eq').innerHTML=`<div class="top"><b>Dime qué hacer hoy</b><button class="close">✕</button></div><div class="row" style="margin-top:14px;gap:8px">${i?'<button class="qback" id="qb">← Atrás</button>':''}<p class="eyebrow" style="margin:0">Pregunta ${i+1} de ${ENT_Q.length}</p></div><h3 class="h2" style="font-size:20px;margin:8px 0 14px">${t}</h3>
-      ${multi?O.map(([v,l])=>`<button class="vpc mchk ${ms.includes(v)?'on':''}" data-mv="${v}"><div><b>${l}</b></div><em>${ms.includes(v)?'✓':''}</em></button>`).join('')+`<button class="btn block" id="qok" style="margin-top:6px" ${ms.length?'':'disabled'}>Continuar</button><button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`
+      ${O==='slider'?minSlider('qs',A[k]||30)+'<button class="btn block" id="qsok" style="margin-top:14px">Continuar</button>':''}
+      ${O==='slider'?'':multi?O.map(([v,l])=>`<button class="vpc mchk ${ms.includes(v)?'on':''}" data-mv="${v}"><div><b>${l}</b></div><em>${ms.includes(v)?'✓':''}</em></button>`).join('')+`<button class="btn block" id="qok" style="margin-top:6px" ${ms.length?'':'disabled'}>Continuar</button><button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`
       :O.map(([v,l])=>`<button class="vpc" data-qv="${v}"><div><b>${l}</b></div></button>`).join('')+`<button class="vpc nols" data-qv="">${'<div><b>No lo sé</b></div>'}</button>`}`;
       m.querySelector('.close').onclick=()=>m.remove();
+      if(O==='slider'){const qs=m.querySelector('#qs');minBind(m,'qs',Object.assign(()=>{},{}));m.querySelector('#qsok').onclick=()=>{A[k]=+qs.value;next()}}
       const qb=m.querySelector('#qb');if(qb)qb.onclick=()=>{i--;q()};
       m.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const v=b.dataset.mv;
         if(v==='sentada'||v==='mezcla')ms=ms.includes(v)?[]:[v];else{ms=ms.filter(x=>x!=='sentada'&&x!=='mezcla');ms=ms.includes(v)?ms.filter(x=>x!==v):[...ms,v]}q()});
@@ -6649,20 +6755,21 @@ function caminoB(forzar){
   const m=modal(`<div id="eb"></div>`,'cmdet');
   const dr=()=>{if(!plan)plan=entrenoGen(u,P,min,seed,tren,[]);plan.forEach(x=>x.def=entrenoDef(P,inten,x.slot));const mu=musUnion(plan.map(x=>x.n));
     m.querySelector('#eb').innerHTML=`<div style="padding:20px 20px 24px"><div class="top"><b>Tu entreno de hoy</b><button class="close">✕</button></div>
-      <p class="muted small" style="margin:6px 0 10px">${plan.length} ejercicios · unos ${min} minutos</p>
+      <p class="muted small" style="margin:6px 0 10px">${plan.length} ejercicios · unos ${minTxt(min)}</p>
       <p class="small muted" style="margin:0 0 6px">Qué entrenar</p><div class="optc three">${[['sup','Tren superior'],['inf','Tren inferior'],['mix','Mixto']].map(([k,l])=>`<button class="tag ${tren===k?'on':''}" data-tr="${k}">${l}</button>`).join('')}</div>
-      <p class="small muted" style="margin:12px 0 6px">Tiempo</p><div class="optc three">${[15,30,45].map(n=>`<button class="tag ${min===n?'on':''}" data-tm="${n}">${n} min</button>`).join('')}</div>
+      <p class="small muted" style="margin:12px 0 6px">Tiempo</p>${minSlider('pms',min)}
       ${cd?`<p class="small" style="margin:12px 0 6px">Hoy estás en fase ${FL[cd.f]} (día ${cd.dia}). Te propongo intensidad ${sug.toLowerCase()}; tú decides.</p>`:'<p class="small muted" style="margin:12px 0 6px">Intensidad</p>'}
       <div class="optc three">${['Suave','Media','Alta'].map(n=>`<button class="tag ${inten===n?'on':''}" data-ti="${n}">${n}</button>`).join('')}</div>
       <div class="fzmap" style="margin-top:14px">${musMap(mu.p,mu.s)}<p><b>Trabajas</b><br>${esc(musNames(mu.p))}${mu.s.length?`<br><span class="muted">Ayudan: ${esc(musNames(mu.s))}</span>`:''}</p></div>
-      ${plan.map((x,i)=>`<div class="sxl"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div><b>${esc(x.n)}</b><small class="mln">${esc(musNames(ejMus(x.n).p))} · ${x.def.s} × ${x.def.r}</small></div><button class="small" data-cg="${i}">cambiar</button></div>`).join('')}
+      ${plan.map((x,i)=>`<div class="sxl"><span class="sxp fzth fzsv" data-ei="${i}" style="cursor:pointer">${ejVis(x.n,x.t)}</span><div data-ei="${i}" style="cursor:pointer"><b>${esc(x.n)}</b> <span class="muted" style="font-size:12px">ⓘ</span><small class="mln">${esc(musNames(ejMus(x.n).p))} · ${x.def.s} × ${x.def.r}</small></div><button class="small" data-cg="${i}">cambiar</button></div>`).join('')}
       <button class="btn block" id="ego" style="margin-top:16px">Empezar entreno</button>
       <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost" id="eotra" style="flex:1;padding-left:8px;padding-right:8px">Otra propuesta</button><button class="btn ghost" id="eres" style="flex:1;padding-left:8px;padding-right:8px">Cambiar respuestas</button></div>
       <button class="btn ghost block" id="eyo" style="margin-top:8px">Prefiero elegir yo</button>
       <p class="eyebrow" style="margin:20px 0 8px">O una rutina guiada en casa</p>${GUIAS.map(g=>`<button class="vpc" data-gd="${g.id}"><span class="vpi">${ico('act-clase','mi')}</span><div><b>${g.t}</b><small>${g.e} · ${g.min} min</small></div><i>›</i></button>`).join('')}</div>`;
     m.querySelector('.close').onclick=()=>m.remove();
     m.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{tren=b.dataset.tr;P.tren=tren;save();plan=null;dr()});
-    m.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>{min=+b.dataset.tm;P.min=min;save();plan=null;dr()});
+    {const ps=m.querySelector('#pms');if(ps)minBind(m,'pms',v=>{min=v;P.min=min;save();plan=null;dr()})}
+    m.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>{const x=plan[+b.dataset.ei];ejInfo(x.n,x.t)});
     m.querySelectorAll('[data-ti]').forEach(b=>b.onclick=()=>{inten=b.dataset.ti;dr()});
     m.querySelectorAll('[data-cg]').forEach(b=>b.onclick=()=>{const i=+b.dataset.cg,old=plan[i],pool=entrenoPool(u,P),nm=new Set(plan.map(x=>x.n)),C=(PAT[old.slot]||[]).filter(n=>pool.some(x=>x.n===n)&&!nm.has(n)),C2=C.length?C:pool.filter(x=>!nm.has(x.n)&&ejMus(x.n).p.some(k=>ejMus(old.n).p.includes(k))).map(x=>x.n);
       if(!C2.length){toast('No hay más opciones');return}const n=C2[Math.floor(Math.random()*C2.length)];plan[i]={n,t:exTipo(n),slot:old.slot};dr()});
