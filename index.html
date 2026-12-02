@@ -1346,6 +1346,10 @@ html body .intro .ibtns{grid-column:1;grid-row:7;align-self:start;align-items:ce
 html body .intro .ibtns .btn,html body .intro .ibtns .btn.block{width:auto;flex:0 0 auto!important;min-width:0;padding:15px 36px;margin:0;height:auto;min-height:0;font-size:15px}
 html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;justify-self:center;width:100%;height:auto;max-height:min(560px,62dvh);margin:0;object-fit:contain;flex:none}
 }
+
+/* Hoy: menú de arriba (Comidas/Ejercicio/Ciclo) sobre la misma banda blanca que Menú, Progreso y Retos */
+.subnav{position:sticky!important;top:var(--hh,84px);z-index:13;background:#fefdfc;box-shadow:0 0 0 100vmax #fefdfc;clip-path:inset(0 -100vmax);margin-bottom:0!important;padding-bottom:12px!important}
+#view>.seg{top:calc(var(--hh,84px) + var(--snh,0px) + 12px)}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -5149,7 +5153,8 @@ function tick(){
 /* ---------- Modal ---------- */
 function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
-  document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+13);
+  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');
+  document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+snh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
 /* pestañas superiores: siempre encima del título, bajo la barra del logo */
