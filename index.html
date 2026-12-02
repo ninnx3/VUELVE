@@ -1369,16 +1369,20 @@ html nav.tabs button.on,html[data-tema] nav.tabs button.on{background:#f3e6ee!im
 html nav.tabs button.on svg,html nav.tabs button.on svg path{color:var(--plum);fill:var(--plum)!important}
 #view.v-diario{display:grid;grid-template-columns:auto auto 1fr;column-gap:16px;align-items:center}
 #view.v-diario>*{grid-column:1/-1}
-html #view.v-diario>.hero{display:block;grid-column:1;grid-row:1;margin:0;padding:0}
+html #view.v-diario>.hero{display:block;grid-column:1;grid-row:2;margin:0;padding:0}
 #view.v-diario>.hero .eyebrow,#view.v-diario>.hero .h1 span,#view.v-diario>.hero>:not(:first-child){display:none}
 #view.v-diario>.hero .h1{font-size:40px;margin:0}
-#view.v-diario>.datenav{grid-column:2;grid-row:1;margin:0;gap:8px;justify-content:flex-start}
+#view.v-diario>.datenav{grid-column:2;grid-row:2;margin:0;gap:8px;justify-content:flex-start}
 #view.v-diario>.datenav .t{background:#fefdfc;border:1px solid var(--line);border-radius:99px;padding:8px 22px;box-shadow:0 2px 8px -4px rgba(60,30,55,.2)}
 #view.v-diario>.datenav .t b{font-size:16px;font-weight:700}#view.v-diario>.datenav .t small{display:none}#view.v-diario>.datenav .ar{border-radius:50%;width:34px;height:34px}
-#view.v-diario>.strip{grid-column:3;grid-row:1;justify-self:end;background:none;border:0;box-shadow:none;padding:0;margin:0;width:auto;font-weight:700}
+#view.v-diario>.strip{grid-column:3;grid-row:2;justify-self:end;background:none;border:0;box-shadow:none;padding:0;margin:0;width:auto;font-weight:700}
 #view.v-diario>.strip small{display:none}#view.v-diario>.strip span{font-size:14px}
-#view.v-diario>.seg.ctabs{grid-row:2;margin-top:38px!important}
-#view.v-diario>.hero,#view.v-diario>.datenav,#view.v-diario>.strip{margin-top:14px!important}
+#view.v-diario>.seg.ctabs{grid-row:1;margin:0!important;top:calc(var(--hh,84px) + var(--snh,0px))!important}
+#view.v-diario>.seg.ctabs button{padding:16px 8px!important}
+#view.v-diario>.seg.ctabs::before{top:0!important;bottom:0!important}
+.v-diario .subnav,html:has(#view.v-diario) .subnav{padding-bottom:0!important}
+#view.v-diario>.hero,#view.v-diario>.datenav,#view.v-diario>.strip{margin-top:22px!important}
+#view.v-diario>.datenav .t{display:flex;align-items:center;gap:12px;white-space:nowrap}#view.v-diario>.datenav .t b{display:inline}#view.v-diario>.datenav .t .hoy2{margin:0}
 #view.v-diario>.wkc{grid-row:3}
 .dsumt{display:block;font-size:20px;font-weight:700;margin:0 0 14px}
 }
@@ -1439,6 +1443,10 @@ html #view.v-diario>.hero{display:block;grid-column:1;grid-row:1;margin:0;paddin
 @media(max-width:640px){.subnav{padding:4px 16px 0}.subnav button{font-size:12.5px;gap:5px}}
 @media(min-width:1100px){.subnav{max-width:1180px;margin-left:max(272px,calc((100vw - 1180px)/2 + 116px));margin-right:auto;padding:14px 40px 0}.subnav .snb{max-width:520px}}
 @media(min-width:1500px){.subnav{max-width:1280px;margin-left:max(272px,calc((100vw - 1280px)/2 + 116px))}}
+html .subnav .snb{border:1px solid var(--bd);padding:4px;gap:0}
+html .subnav button{min-height:0;padding:10px!important;font:600 12px Montserrat,sans-serif!important;border-bottom:0!important;margin-bottom:0;gap:6px}
+html .subnav button.on{font-weight:600!important}
+@media(min-width:1100px){html .subnav{max-width:none;box-sizing:border-box;margin-left:var(--snl,272px);margin-right:0;width:var(--snw,auto);padding:14px 40px 0}html .subnav .snb{max-width:none}}
 .dex>summary.dexs{display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;list-style:none;font-weight:700;font-size:14px}
 .dex>summary.dexs::-webkit-details-marker{display:none}.dex>summary.dexs b{color:#711943;display:flex;align-items:center;gap:8px}
 .dex>summary.dexs b::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
@@ -5242,7 +5250,7 @@ function tick(){
 /* ---------- Modal ---------- */
 function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
-  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');
+  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
   document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+snh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
