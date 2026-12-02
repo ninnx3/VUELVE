@@ -1332,18 +1332,19 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 
 /* Bienvenida en ordenador: texto a la izquierda, ilustración a la derecha */
 @media(min-width:900px){
-html:has(.intro) body{background:#f3efe9}
-html body .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr repeat(5,auto) 1fr;column-gap:40px;align-items:start;width:min(1120px,calc(100vw - 80px));max-width:none;height:auto;min-height:min(640px,calc(100dvh - 64px));margin:32px auto;padding:30px 56px 44px;border-radius:30px;border:1px solid var(--line);background:#faf6ef;box-shadow:0 30px 70px -40px rgba(60,30,55,.35);overflow:visible}
+html:has(.intro) body{background:#faf6ef}
+html body .intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr repeat(5,auto) 1fr;column-gap:40px;align-items:start;width:100%;max-width:none;height:auto;min-height:100dvh;margin:0;padding:32px max(56px,calc((100vw - 1280px)/2)) 56px;border-radius:0;border:0;background:#faf6ef;box-shadow:none;overflow:visible}
 html body .intro .ihead{grid-column:1/-1;grid-row:1;width:100%;max-width:none;background:transparent}
 html body .intro .ihead>.row{width:100%}
 html body .intro .introc,html body .intro .ifoot{display:contents}
 html body .intro .introc>.eyebrow{grid-column:1;grid-row:3;margin:0 0 14px;align-self:end}
-html body .intro .introc>.h1{grid-column:1;grid-row:4;margin:0!important;font-size:46px;line-height:1.08}
+html body .intro .introc>.h1{grid-column:1;grid-row:4;margin:0!important;font-size:clamp(46px,3.6vw,60px);line-height:1.08}
+html body .intro .introc>.h1 span{display:block}
 html body .intro .introc>.ilead{grid-column:1;grid-row:5;margin:18px 0 0;max-width:430px;font-size:16px}
 html body .intro .idots{grid-column:1;grid-row:6;margin:34px 0 0;justify-content:flex-start;display:flex}
 html body .intro .ibtns{grid-column:1;grid-row:7;align-self:start;align-items:center;display:flex;flex-direction:row;gap:12px;margin-top:22px;width:auto;justify-content:flex-start}
 html body .intro .ibtns .btn,html body .intro .ibtns .btn.block{width:auto;flex:0 0 auto!important;min-width:0;padding:15px 36px;margin:0;height:auto;min-height:0;font-size:15px}
-html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;justify-self:center;width:100%;height:auto;max-height:480px;margin:0;object-fit:contain;flex:none}
+html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;justify-self:center;width:100%;height:auto;max-height:min(560px,62dvh);margin:0;object-fit:contain;flex:none}
 }
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
