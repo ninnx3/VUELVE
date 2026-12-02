@@ -1285,6 +1285,18 @@ select.ek{font-size:13px;padding-left:8px;padding-right:2px}
 #view>.seg.ctabs button{background:transparent!important;box-shadow:none!important;border-radius:0!important;color:var(--muted);font-size:13px;font-weight:600;padding:13px 8px;position:relative}
 #view>.seg.ctabs button.on{color:var(--plum)!important;font-weight:700}
 #view>.seg.ctabs button.on::after{content:'';position:absolute;left:12%;right:12%;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--plum)}
+.ctop{position:relative}
+.ctopb{position:absolute;top:14px;right:14px;display:flex;gap:8px}
+.ctopb button{width:40px;height:40px;border-radius:50%;border:1px solid var(--bd);background:#fefdfc;color:var(--plum);display:grid;place-items:center;box-shadow:0 3px 10px -4px rgba(60,30,55,.28)}
+.ctopb button .mi{width:20px;height:20px}
+.cregc .cregh{display:flex;justify-content:space-between;align-items:center;gap:8px}.cregs{font-size:12px;font-weight:700;color:#285958}
+.crstrip{display:flex;gap:6px;margin:12px 0 2px;overflow-x:auto;padding-bottom:2px}
+.crd{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 8px;border-radius:12px;border:1px solid transparent;background:none;color:var(--muted)}.crd.on{border-color:#c69dc3;background:#faf6ef;color:var(--plum)}.crd small{font-size:11px;font-weight:700}
+.crdot{width:22px;height:22px;border-radius:50%;border:1.5px solid #c69dc3;background:#fefdfc;display:block}.crdot.l1{background:#f2cdce;border-color:#e9abae}.crdot.l2{background:#e9abae;border-color:#e9abae}.crdot.l3{background:#8d4769;border-color:#8d4769}.crdot.l4{background:#551332;border-color:#551332}
+.crl{font-size:13px;font-weight:700;color:var(--plum);margin:14px 0 6px}
+.crchips{display:flex;flex-wrap:wrap;gap:6px}
+.crtips{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f8eedd;font-size:13.5px;line-height:1.45}.crtips b{display:block;margin-bottom:4px;color:#285958}.crtips p{margin:6px 0 0}
+.cundo{display:block;margin:14px auto 0;font-size:12.5px;color:var(--muted);text-decoration:underline;background:none;border:0}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -1830,7 +1842,7 @@ function semanaCardHTML(u){
   if(!(dow===0||dow===1))return '';const S=semanaDatos(u,ws);if(!S.reg)return '';
   return `<div class="card wkcard"><p class="cj">${dow===1?L2('Tu semana pasada','Your last week'):L2('Tu semana','Your week')}</p><h2 class="ct">${S.reg} ${L2('de','of')} ${S.n} ${L2('días registrados','days logged')}</h2>
     <div class="wkst"><div><b>${S.ok}</b><small>${L2('en objetivo','on target')}</small></div><div><b>${S.movD}</b><small>${L2('con movimiento','with movement')}</small></div><div><b>${S.wd==null?'—':(S.wd>0?'+':'')+decL(S.wd)}</b><small>kg</small></div></div>
-    <button class="btn block" style="margin-top:14px" id="wkshare" data-ws="${ws}">${ico('compartido','mi')} ${L2('Compartir mi semana','Share my week')}</button></div>`;
+    <button class="btn block" style="margin-top:14px" id="wkshare" data-ws="${ws}">${SHARE_ICO} ${L2('Compartir mi semana','Share my week')}</button></div>`;
 }
 function semanaShareDraw(ctx,S,u){
   const W=1080,H=1350,P=72,FN='Montserrat,sans-serif';
@@ -4143,6 +4155,45 @@ function cicloICS(u){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='vuelve-ciclo.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
   toast('Ábrelo para añadir los avisos a tu calendario ✓');
 }
+const GEAR_ICO='<svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37 1 .608 2.296.07 2.572-1.065z"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/></svg>';
+const CR_FL=[['Nada',0],['Manchado',1],['Ligero',2],['Medio',3],['Abundante',4]],CR_DL=['Sin dolor','Leve','Moderado','Fuerte'];
+const CR_SINT=['Cólicos','Dolor de cabeza','Dolor lumbar','Hinchazón','Cansancio','Náuseas','Mareos','Pecho sensible','Antojos','Irritabilidad','Ansiedad','Tristeza','Acné','Insomnio'];
+const CR_TIP={'Cólicos':'Calor en el vientre 15–20 minutos, una infusión de jengibre o manzanilla y movimiento suave (caminar o estirar).','Dolor de cabeza':'Bebe agua, come algo cada pocas horas y baja la luz y las pantallas un rato.','Dolor lumbar':'Calor en la zona lumbar y estiramientos suaves: postura del niño o rodillas al pecho.','Hinchazón':'Menos sal y ultraprocesados, más agua e infusiones digestivas como hinojo o menta.','Cansancio':'Prioriza dormir y comer hierro (lentejas, carne roja, espinacas) con vitamina C. Hoy vale entrenar suave.','Náuseas':'Come poco y a menudo; el jengibre o unas galletas saladas ayudan. Evita grasas fuertes.','Mareos':'Levántate despacio, hidrátate y come algo con sal y hierro. Si se repite o te desmayas, consúltalo.','Pecho sensible':'Un sujetador cómodo y menos cafeína pueden aliviarlo.','Antojos':'Un poco de chocolate negro o fruta con frutos secos suele calmarlo sin pasarte.','Irritabilidad':'Es hormonal y pasa. Un paseo al aire libre y bajar la exigencia hoy ayudan.','Ansiedad':'Respira lento (4 segundos dentro, 6 fuera) y reduce la cafeína hoy.','Tristeza':'Sé amable contigo: luz natural, algo caliente de comer y hablar con alguien de confianza.','Acné':'Limpieza suave y sin tocar; suele mejorar al avanzar el ciclo.','Insomnio':'Cena ligera, habitación fresca y oscura y sin pantallas antes de dormir.'};
+function cicloRegTips(r){const o=[];
+  if(r.fl>=4)o.push('Con flujo abundante cuida el hierro (lentejas, carne roja, espinacas con limón) y bebe más agua. Si empapas una compresa o un tampón cada hora durante varias horas, o salen coágulos grandes, consulta con tu ginecóloga.');
+  if(r.dl>=3)o.push('Un dolor fuerte que no te deja hacer vida normal no hay que aguantarlo: coméntalo con tu ginecóloga o tu médica.');
+  else if(r.dl===2)o.push('Con dolor moderado: calor, descanso y movimiento muy suave suelen ayudar.');
+  (r.s||[]).forEach(s=>{if(CR_TIP[s]&&o.length<4)o.push(CR_TIP[s])});return o.slice(0,4)}
+function cicloRegHTML(u,c,cd){
+  const menst=cd.f==='menstrual'&&!cd.tarde;
+  return `<div class="card cregc" id="creg"><div class="cregh"><p class="cj" id="crt"></p><span class="cregs" id="cregs"></span></div>
+    <div id="crdays"></div>
+    <div id="crbody"></div>
+    ${menst&&(c.inicios||[]).includes(today())?`<button class="lnk cundo" id="cundo">¿Fue sin querer? Quitar el día 1</button>`:''}</div>`}
+function cicloRegBind(root,u,c,cd){
+  const menst=cd.f==='menstrual'&&!cd.tarde;let cur=today();
+  const get=d=>((c.regs||{})[d])||{},put=(d,v)=>{c.regs=c.regs||{};const k=Object.keys(c.regs).sort();if(k.length>120)delete c.regs[k[0]];c.regs[d]=v;save()};
+  const nDays=menst?Math.min(cd.dia,cd.reg+3):0,days=[];for(let i=0;i<nDays;i++)days.push(addDays(cd.L,i));
+  const drawDays=()=>{root.querySelector('#crdays').innerHTML=menst?`<div class="crstrip">${days.map((d,i)=>{const r=get(d),lv=r.fl||0;return `<button class="crd ${d===cur?'on':''}" data-d="${d}" aria-label="Día ${i+1}"><i class="crdot l${lv}"></i><small>${i+1}</small></button>`}).join('')}</div>`:'';
+    root.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{cur=b.dataset.d;draw()})};
+  const tips=()=>{const o=cicloRegTips(get(cur));root.querySelector('#crtips').innerHTML=o.length?`<div class="crtips"><b>Para cuidarte hoy</b>${o.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`:''};
+  let tm;const saved=()=>{const s=root.querySelector('#cregs');s.textContent='Guardado ✓';clearTimeout(tm);tm=setTimeout(()=>s.textContent='',1400)};
+  const draw=()=>{const r=get(cur),i=days.indexOf(cur),isT=cur===today();
+    root.querySelector('#crt').textContent=menst?(isT?`Hoy · día ${cd.dia} de tu regla`:`Día ${i+1} de tu regla`):'Cómo te sientes hoy';
+    const chips=(g,arr,sel)=>`<div class="crchips" data-g="${g}">${arr.map(([l,v])=>`<button type="button" class="tag ${sel(v)?'on':''}" data-v="${esc(String(v))}">${l}</button>`).join('')}</div>`;
+    root.querySelector('#crbody').innerHTML=`${menst?`<p class="crl">Flujo</p>${chips('fl',CR_FL,v=>r.fl===v)}<p class="crl">Dolor</p>${chips('dl',CR_DL.map((l,i)=>[l,i]),v=>r.dl===v)}`:''}
+      <p class="crl">Síntomas</p>${chips('s',CR_SINT.map(x=>[x,x]),v=>(r.s||[]).includes(v))}
+      <input class="in" id="crn" placeholder="Algo más que quieras apuntar" value="${esc(r.n||'')}" style="margin-top:12px">
+      <div id="crtips"></div>`;
+    drawDays();tips();
+    root.querySelectorAll('.crchips').forEach(w=>w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=w.dataset.g,x=Object.assign({},get(cur));
+      if(g==='s'){const s=new Set(x.s||[]);s.has(b.dataset.v)?s.delete(b.dataset.v):s.add(b.dataset.v);x.s=[...s];b.classList.toggle('on')}
+      else{const v=+b.dataset.v;x[g]=x[g]===v?undefined:v;w.querySelectorAll('button').forEach(o=>o.classList.toggle('on',+o.dataset.v===x[g]))}
+      put(cur,x);drawDays();tips();saved()}));
+    root.querySelector('#crn').oninput=e=>{const x=Object.assign({},get(cur));x.n=e.target.value;put(cur,x);saved()}};
+  draw();
+  const un=root.querySelector('#cundo');if(un)un.onclick=()=>{c.inicios=(c.inicios||[]).filter(d=>d!==today());c.ultFase=null;save();toast('Quitado');vCiclo()};
+}
 function vCiclo(){
   if(etapaDe(me())==='post')return vEtapa();
   if(etapaDe(me())==='embarazo')return vEmbarazo();
@@ -4154,14 +4205,16 @@ function vCiclo(){
   }
   if(c.anti){$('#view').innerHTML=H+`<div class="card"><p>Con anticoncepción hormonal no hay fases naturales, así que no mostramos predicciones.</p><button class="btn soft" id="cadj3" style="margin-top:12px">Ajustar mi ciclo</button></div>`;$('#cadj3').onclick=()=>openCicloAjustes(vCiclo);return}
   const F=cd.F,chip=n=>FOODS.find(x=>x.n===n)?`<span class="cchip">${esc(n.replace(/ \(.*\)$/,''))}</span>`:'';
-  const fases=['menstrual','folicular','ovulatoria','lutea'],pt=cicloPatrones(u);
+  const fases=['menstrual','folicular','ovulatoria','lutea'],pt=cicloPatrones(u),menst=cd.f==='menstrual'&&!cd.tarde;
   $('#view').innerHTML=H+`
   <div class="card ctop" style="--fc:${F.col};--fb:${F.bg}">
     <div class="ctopw">${cicloRueda(cd,190)}</div>
     <div class="ctopt"><p class="cj" style="color:#6a2e67">Fase ${F.n.toLowerCase()}${cd.pre?' · premenstrual':''}</p><h2 class="h2">${esc(cd.tarde?'Tu regla podría llegar ya':F.lema)}</h2>
       <p class="small muted" style="margin-top:6px">${cd.tarde?`Esperábamos tu regla el ${fmtD(cd.prox)}.`:cd.faltan===0?'Tu regla podría llegar hoy':`Próxima regla en <b>${cd.faltan} día${cd.faltan>1?'s':''}</b>, hacia el ${fmtD(cd.prox)}`} · ciclo de ${cd.dur} días${cd.f==='lutea'&&c.ajusta&&!cd.tarde?' · <b style="color:#285958">+100 kcal hoy</b>':''}</p>
-      <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" id="cbaja2">${ico('corazon','mi')} Me ha bajado hoy</button><button class="btn ghost" id="cadj2b">Ajustar mi ciclo</button><button class="btn soft" id="cshare">Compartir con alguien</button></div></div>
+      ${menst?'':`<div class="row" style="gap:8px;margin-top:14px;justify-content:center"><button class="btn" id="cbaja2">${ico('corazon','mi')} Me ha bajado hoy</button></div>`}</div>
+    <div class="ctopb"><button id="cshare" aria-label="Compartir con alguien" title="Compartir con alguien">${SHARE_ICO}</button><button id="cadj2b" aria-label="Ajustar mi ciclo" title="Ajustar mi ciclo">${GEAR_ICO}</button></div>
   </div>
+  ${menst||cd.pre?cicloRegHTML(u,c,cd):''}
   ${cicloHighlights(cd)}
   ${c.etapa==='peri'?`<div class="card etperi">${ico('aviso','mi')}<p><b>Perimenopausia.</b> Tus ciclos pueden alargarse, acortarse o saltarse, así que las fases y la fecha de tu próxima regla son orientativas. Cada vez que marques «Me ha bajado hoy» afinamos.</p></div>${etSintHTML(u)}${etPatronesHTML(u)}${etObjetivosHTML(u)}${etAvisoHTML()}`:''}
   ${cd.faltan>=0&&cd.faltan<=3&&!cd.tarde?`<div class="card cwarn"><span class="cic">${ico('aviso','mi')}</span><div style="flex:1"><b>${cd.faltan===0?'Tu regla podría llegar hoy':`Tu regla podría llegar en ${cd.faltan} día${cd.faltan>1?'s':''}`}</b><p class="small muted">Lleva lo que necesites en el bolso, bebe agua y prioriza alimentos ricos en hierro y magnesio.</p></div></div>`:''}
@@ -4177,7 +4230,8 @@ function vCiclo(){
   <p class="tiny muted" style="margin-top:14px">Las fases son una estimación a partir de tus fechas: cada cuerpo y cada ciclo es distinto. Son consejos orientativos, no médicos. Si tienes dolor intenso, ciclos muy irregulares o síntomas que te preocupan, consulta con tu ginecóloga. Vuelve no es un método anticonceptivo.</p>`;
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);
   $('#cshare').onclick=()=>cicloShare(cd);
-  $('#cbaja2').onclick=()=>{const t=today();if(!(c.inicios||[]).includes(t))c.inicios=[...(c.inicios||[]),t].sort().slice(-24);const med=cicloMedia(c.inicios);if(med)c.dur=Math.min(40,Math.max(21,med));c.ultFase=t+'|menstrual';save();toast('Anotado ✓ · Día 1 de tu ciclo'+(med?' · media '+c.dur+' días':''));vCiclo()};
+  if($('#cbaja2'))$('#cbaja2').onclick=()=>{const t=today();if(!(c.inicios||[]).includes(t))c.inicios=[...(c.inicios||[]),t].sort().slice(-24);const med=cicloMedia(c.inicios);if(med)c.dur=Math.min(40,Math.max(21,med));c.ultFase=t+'|menstrual';save();toast('Anotado ✓ · Día 1 de tu ciclo'+(med?' · media '+c.dur+' días':''));vCiclo()};
+  if($('#creg'))cicloRegBind($('#creg'),u,c,cd);
   $('#cics').onclick=()=>cicloICS(u);
   $('#cmp').onclick=()=>{MP.tab='semana';MP.prefs=mpDefaults(u);MP.prefs.fase=cd.f;MP.step=0;MP.screen='wizard';UI.view='menu';renderApp();scrollTo(0,0)};
   $('#ccm').onclick=()=>{MP.tab='comida';CM.fase=cd.f;UI.view='menu';renderApp();scrollTo(0,0)};
@@ -4508,7 +4562,7 @@ function inviteText(u,r,para){
   `Únete aquí y crea tu cuenta ${para?'con tu email '+para:'con el email con el que te he invitado'}: ${APP_URL}\n\nVuelve por encima de perfección. Un día a la vez. 💜`;
 }
 const CAN_SHARE=!!navigator.share&&!IN_CLAUDE;
-function shareHTML(mailto){return `${CAN_SHARE?'<button class="btn block" style="margin-top:14px" id="shr">'+ico('compartir','mi')+' Compartir invitación</button>':''}
+function shareHTML(mailto){return `${CAN_SHARE?'<button class="btn block" style="margin-top:14px" id="shr">'+SHARE_ICO+' Compartir invitación</button>':''}
   <a class="btn ${CAN_SHARE?'soft':''} block" style="margin-top:${CAN_SHARE?8:14}px;text-decoration:none;${CAN_SHARE?'':''}" id="wa" target="_blank" rel="noopener">${ico('chat','mi')} Enviar por WhatsApp</a>
   <a class="btn soft block" style="margin-top:8px;text-decoration:none" href="${mailto}" target="_blank" rel="noopener">${ico('email','mi')} Abrir en mi correo</a>
   <button class="btn ghost block" style="margin-top:8px" id="cpi">Copiar invitación</button>`}
@@ -5811,7 +5865,7 @@ const TIPS={
   ]}
 };
 const tipActual=()=>TIPS[today().slice(0,7)]||null;
-const SHARE_ICO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
+const SHARE_ICO='<svg class="mi" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M8.5 6.5L12 3l3.5 3.5"/><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg>';
 const BREAD_ICO='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9c-1.7 0-3-1.3-3-3s1.3-3 3-3h12c1.7 0 3 1.3 3 3s-1.3 3-3 3v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/></svg>';
 function tipPanel(P,T){
   const L=LANG==='en'?'en':'es',f1=x=>dec(Math.round(x*10)/10);
@@ -6521,7 +6575,7 @@ function vProgreso(){
   ${PT==='medidas'?`${medidasCard(u)}<div id="fpcard"></div>`:''}
   ${PT==='semana'?`  <div class="card"><p class="eyebrow">Últimas 8 semanas · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${bars}
     <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${goal} días</span></div>
-    <button class="btn soft block" style="margin-top:14px" id="wkshare">${ico('compartido','mi')} ${L2('Compartir mi semana','Share my week')}</button></div>
+    <button class="btn soft block" style="margin-top:14px" id="wkshare">${SHARE_ICO} ${L2('Compartir mi semana','Share my week')}</button></div>
   <div class="card" id="balcard"><p class="eyebrow">${ico('notas','mi')} Tu semana en notas</p><div id="balb"></div></div>`:''}
   ${PT==='mes'?mesBody(u):''}`;
   if(PT==='mes')mesBind();
