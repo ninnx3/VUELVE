@@ -4965,7 +4965,7 @@ const imgBase=()=>/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)?''
 function heroHTML(eyebrow,a,b,right=''){
   return `<div class="hero"><div><p class="eyebrow">${eyebrow}</p><h1 class="h1">${a} <span>${b}</span></h1></div>${right}</div>`;
 }
-function dateTitle(s){const d=parse(s);return cap(DOWL[d.getDay()])+', '+d.getDate()+' De '+cap(MONL[d.getMonth()])}
+function dateTitle(s){const d=parse(s);return cap(DOWL[d.getDay()])+', '+d.getDate()+' de '+cap(MONL[d.getMonth()])}
 function dateShort(s){const d=parse(s);return cap(DOWL[d.getDay()].slice(0,3))+', '+d.getDate()+' '+MON[d.getMonth()]}
 function bindArrows(prev,next,fn){$('#dp').onclick=()=>{prev();fn()};$('#dn').onclick=()=>{next();fn()}}
 
