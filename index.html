@@ -165,7 +165,6 @@ html[data-oscuro="1"] .mbar i,html[data-oscuro="1"] .mrow.full .mbar i,html[data
 html[data-oscuro="1"] .mrow.over .mbar i{background:var(--warn)!important}
 html[data-oscuro="1"] .wm,html[data-oscuro="1"] .logo .wm{color:rgb(247,238,214)!important}
 html[data-oscuro="1"] .logo small{color:rgb(214,206,190)}
-html[data-gris="1"] .wm,html[data-gris="1"] .logo .wm{color:#3a3538!important}
 @media(max-width:400px){.logo .wm{height:28px}.logo>div{padding-left:9px}}
 .logo>div{border-left:1px solid var(--line);padding-left:12px;margin-left:2px}
 .logo small{display:block;font-size:9px;letter-spacing:1.3px;color:var(--muted);text-transform:uppercase;font-weight:600;margin-top:2px}
@@ -1415,6 +1414,11 @@ html[data-tema] body .rsdots i.no{background:#f2f1f1!important}
 html[data-tema] body .wcard{background:#fefdfc!important;background-image:none!important;border-color:var(--line)}
 html[data-tema] body .cd div:nth-child(1),html[data-tema] body .cd div:nth-child(4){color:rgb(248,238,221)!important}
 html[data-tema] body .wcyc{background:linear-gradient(110deg,rgba(248,214,230,.9),rgba(228,216,248,.9) 52%,rgba(253,226,208,.9))!important;color:#711943!important}
+/* Estilo BRUMA: fondo en grises suaves y tarjetas de cristal. Rosas y lilas apenas aparecen. */
+html[data-gris="1"]{background:#f3f2f0}
+html[data-gris="1"] body{background-color:#f3f2f0;background-image:radial-gradient(70% 50% at 0% 0%,rgba(255,255,255,1),transparent 74%),radial-gradient(46% 40% at 60% 0%,rgba(255,255,255,.9),transparent 72%),radial-gradient(48% 50% at 100% 10%,rgba(214,206,196,.62),transparent 74%),radial-gradient(52% 38% at 8% 50%,rgba(196,208,203,.5),transparent 74%),radial-gradient(46% 38% at 100% 58%,rgba(255,255,255,.85),transparent 72%),radial-gradient(52% 42% at 92% 92%,rgba(194,192,198,.5),transparent 74%),radial-gradient(42% 30% at 36% 100%,rgba(226,215,198,.5),transparent 74%)!important}
+html[data-gris="1"] .card{background:rgba(254,253,252,.74);border-color:rgba(216,215,215,.75);-webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 10px 30px -14px rgba(58,53,56,.2)}
+html[data-gris="1"] body .wcyc{background:linear-gradient(110deg,rgba(232,226,220,.95),rgba(214,224,219,.9) 52%,rgba(240,229,208,.92))!important}
 /* Selector de actividad con fotos */
 .apg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 @media(min-width:700px){.apg{grid-template-columns:repeat(4,1fr);gap:14px}}
@@ -1554,16 +1558,16 @@ const themeMapStr=t=>t.replace(THEME_RE,m=>THEME_MAP[m.toLowerCase()]||m);
 let THEME_ORIG=null,THEME_OBS=null;
 const GRAFITO_VISIBLE=true;
 function themeKey(){let t=null;try{t=localStorage.getItem('vuelve_tema')}catch(e){}
-  if(t==='grafito')t='sobrio';
+  if(t==='grafito'||t==='sobrio')t='bruma';
   if(t)return t;
-  try{const u=typeof me==='function'?me():null;if(u&&u.profile&&u.profile.sexo==='Hombre')return 'sobrio'}catch(e){}
+  try{const u=typeof me==='function'?me():null;if(u&&u.profile&&u.profile.sexo==='Hombre')return 'bruma'}catch(e){}
   return 'ciruela'}
 const themeOn=()=>themeKey()!=='clasico';
-const themeGris=()=>{try{return themeKey()==='sobrio'}catch(e){return false}};
+const themeGris=()=>{try{return themeKey()==='bruma'}catch(e){return false}};
 /* Estilo grafito: mismo tema que Jardín, pero los rosas y lilas pasan a grises azulados.
    Se conservan el vino, el verde azulado, el oliva, la mantequilla y la mostaza. */
 const _GC={};
-const GRAF_X={'#527f7e':'#1f8a66','#8aa8a6':'#5bb594','#5f9480':'#2f9a76','#faf6ef':'#fefdfc'};
+const GRAF_X={'#faf6ef':'#fefdfc'};
 function hsl2hex(H,S,L){const f=n=>{const k=(n+H/30)%12,a=S*Math.min(L,1-L);const c=L-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 function grafitoHex(h){
   h=h.toLowerCase();if(_GC[h])return _GC[h];if(GRAF_X[h])return _GC[h]=GRAF_X[h];
@@ -1575,16 +1579,13 @@ function grafitoHex(h){
   const alerta=(H>=340||H<=12)&&S>.5&&L>=.4&&L<=.6; // rojos de aviso
   let out=h;
   if(rosa&&!vino&&!alerta){
-    const lv=L>=.8?.92:L>=.62?.85:1;                    // los tintes claros se aplanan un poco
-    const Lg=L>=.8?Math.min(.97,L*.99):L*.9;           // gris con la misma luminosidad
-    const Sg=L>=.8?.07:.09,Hg=215;
-    const f=n=>{const k=(n+Hg/30)%12,a=Sg*Math.min(Lg,1-Lg);const c=Lg-a*Math.max(-1,Math.min(k-3,9-k,1));return Math.round(c*255).toString(16).padStart(2,'0')};
-    out='#'+f(0)+f(8)+f(4);
+    // rosas y lilas -> gris cálido (greige) con la misma luminosidad
+    const Lg=L>=.8?Math.min(.97,L*.99):L*.92;
+    out=hsl2hex(32,L>=.8?.06:.07,Lg);
   }
-  else if(H>=18&&H<=62&&S>.12){
-    // beiges y cremas pasan a blanco o gris; amarillos y mostazas, a oliva
-    if(L>=.84)out=L>=.965?'#fefdfc':hsl2hex(215,.05,Math.min(.97,L*.995));
-    else out=L>=.7?hsl2hex(75,.3,L):hsl2hex(75,.2,L*.97);
+  else if(H>=18&&H<=62&&S>.12&&L>=.84){
+    // cremas y beiges de fondo -> blanco o gris muy claro; dorados y naranjas se quedan
+    out=L>=.965?'#fefdfc':hsl2hex(32,.05,Math.min(.97,L*.995));
   }
   return _GC[h]=out;
 }
@@ -7267,7 +7268,7 @@ function vEspacio(){
     <div class="seg" id="modoseg" style="margin-top:12px">${[['claro','Claro'],['oscuro','Oscuro'],['auto','Auto']].map(([v,t])=>`<button data-modo="${v}" class="${(localStorage.getItem('vuelve_modo')||'claro')===v?'on':''}">${t}</button>`).join('')}</div>
     <div class="grid2 temas" style="margin-top:12px">
       <button class="tema ${themeOn()&&!themeGris()?'on':''}" data-tema="ciruela"><span class="tsw"><i style="background:#711943"></i><i style="background:#8d3d89"></i><i style="background:#285958"></i><i style="background:#edd4a9"></i></span><b>Jardín</b><small>Vino, lila y verde azulado</small></button>
-      ${GRAFITO_VISIBLE?`<button class="tema ${themeGris()?'on':''}" data-tema="sobrio"><span class="tsw"><i style="background:#711943"></i><i style="background:#6b7480"></i><i style="background:#5e867d"></i><i style="background:#1f8a66"></i></span><b>Sobrio</b><small>Vino, grises y verdes</small></button>`:''}
+      ${GRAFITO_VISIBLE?`<button class="tema ${themeGris()?'on':''}" data-tema="bruma"><span class="tsw"><i style="background:#711943"></i><i style="background:#bdb8b4"></i><i style="background:#285958"></i><i style="background:#edc488"></i></span><b>Bruma</b><small>Grises suaves, ciruela y verde</small></button>`:''}
       <button class="tema ${themeOn()?'':'on'}" data-tema="clasico"><span class="tsw"><i style="background:#8d4769"></i><i style="background:#c45c72"></i><i style="background:#faf6ef;border:1px solid #e3d1d9"></i></span><b>Clásico</b><small>Lila y rosa</small></button>
     </div></div>
   <div class="card"><p class="eyebrow">Tu semana</p><p class="small muted" style="margin-top:6px">¿Qué día cierras tu semana? Por ejemplo, el día que te pesas y te mides. Las semanas de tu progreso, tus notas y Movimiento irán hasta ese día.</p>
@@ -7303,7 +7304,7 @@ function vEspacio(){
   $$('[data-avic]').forEach(b=>b.onclick=()=>{const u=me();u.avatar=Object.assign({col:AV_COLS[0]},u.avatar||{},{ic:b.dataset.avic});save();renderApp()});
   $$('[data-avcol]').forEach(b=>b.onclick=()=>{const u=me();u.avatar=Object.assign({ic:''},u.avatar||{},{col:b.dataset.avcol});save();renderApp()});
   $$('[data-modo]').forEach(b=>b.onclick=()=>setModo(b.dataset.modo));
-  $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='sobrio'?'Estilo sobrio ✓':'Estilo clásico ✓')});
+  $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='bruma'?'Estilo bruma ✓':'Estilo clásico ✓')});
   $$('[data-semfin]').forEach(b=>b.onclick=()=>{const fin=+b.dataset.semfin;u.profile.semIni=(fin+1)%7;BAL_WS=null;save();toast('Tu semana ahora termina el '+DOWL[fin]+' ✓');vEspacio()});
 }
 
