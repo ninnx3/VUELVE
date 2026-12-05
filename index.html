@@ -2519,7 +2519,16 @@ function offMap(p){
   const g2=(key,mul)=>{const x=n[key+'_100g'];return x==null||x===''||isNaN(Number(x))?undefined:Number(x)*mul};
   const mi={};[['fib','fiber',1],['azu','sugars',1],['sat','saturated-fat',1],['sal','salt',1],['ca','calcium',1e3],['fe','iron',1e3],['mg','magnesium',1e3],['k','potassium',1e3],['zn','zinc',1e3],['va','vitamin-a',1e6],['vc','vitamin-c',1e3],['vd','vitamin-d',1e6],['ve','vitamin-e',1e3],['b12','vitamin-b12',1e6],['fol','vitamin-b9',1e6]].forEach(([a,b,m])=>{const v=g2(b,m);if(v!=null)mi[a]=Math.round(v*1000)/1000});
   return {id:'o'+p.code,code:p.code,n:name+(brand?' · '+brand.trim():''),k:Math.round(k),p:r1(n.proteins_100g),c:r1(n.carbohydrates_100g),g:r1(n.fat_100g),src:'off',...(Object.keys(mi).length?{mi}:{}),
-    ...(sq>0&&sq<2000?{ug:Math.round(sq*10)/10,un:'ración',unp:'raciones'}:{})};
+    ...(lataU(p,name,sq)||(sq>0&&sq<2000?{ug:Math.round(sq*10)/10,un:'ración',unp:'raciones'}:{}))};
+}
+// Conservas de pescado (suelen venderse en pack de 2 latas): se registran por lata, con el producto escurrido
+function lataU(p,name,sq){
+  if(!/sardin|at[uú]n|caballa|anchoa|mejill|berberech|bonito|melva/i.test(name))return null;
+  const m=String(p.quantity||'').replace(',','.').match(/(\d+)\s*[x×]\s*(\d+(?:\.\d+)?)\s*(g|gr)\b/i);
+  const G=m?Number(m[2]):0;
+  if(!(G>=40&&G<=300)&&!/lata/i.test(String(p.serving_size||'')))return null;
+  const u=sq>0&&sq<=(G||300)?sq:Math.round((G||120)*0.7);
+  return {ug:Math.round(u*10)/10,un:'lata',unp:'latas'};
 }
 const IN_PREVIEW=!!(window.claude&&window.claude.use)||/claude\.ai|claudeusercontent/.test(location.hostname)||location.protocol==='file:';
 const OFF_OFFLINE=IN_PREVIEW?'No se puede conectar con Open Food Facts desde esta vista previa. Úsalo en tu web: https://vuelvehaciati.com/':'No hemos podido conectar con Open Food Facts. Revisa tu conexión y vuelve a intentarlo en unos segundos.';
