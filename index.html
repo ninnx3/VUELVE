@@ -1570,6 +1570,56 @@ html.hoyrow #view.v-movimiento>.card.mvsum{margin-top:62px}
 .cmactr{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px}
 .novr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fefdfc;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}.novr span{width:30px;display:flex;justify-content:center;font-size:18px}.novr span .mi{width:22px;height:22px;color:#711943}.novr b{flex:1;font-size:13px;line-height:1.3}.novr i{font-style:normal;color:var(--muted);font-size:18px}
 .cdetw{margin-top:18px}.cdetw>summary{cursor:pointer;font-weight:700;font-size:13px;color:#711943;padding:12px 4px;list-style:none}.cdetw>summary::-webkit-details-marker{display:none}.cdetw>summary:after{content:' ›'}.cdetw[open]>summary:after{content:' ˅'}
+/* Mi círculo · diseño de dos columnas */
+.cir2{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;max-width:1400px;--pet:#325958;--lil:#C29CC2}
+.cir2 .card{border-radius:18px;box-shadow:0 1px 2px rgba(51,51,51,.04);border:1px solid #e6e3e3;background:#fefdfc;padding:16px}
+.cirh2{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.cirh2 h2{margin:0;font-size:22px;line-height:1.15;color:#333}.cirh2 p{margin:4px 0 0;font-size:13px;color:#6b6568}
+.cirh2 .btn{min-height:44px;padding:0 18px;white-space:nowrap}
+.cmain,.cmain2,.cside2{display:flex;flex-direction:column;gap:14px;min-width:0}.cside2{display:contents}
+.cir2>.cirh2{order:1}.cir2>.cmain{order:2}.cside2>#cirsem{order:3}.cir2>.cmain2{order:4}.cside2>.card:nth-child(2){order:5}.cside2>.card:nth-child(3){order:6}.cside2>.cprivl{order:7;align-self:flex-start}
+.cstt{margin:0 0 10px;font-size:15px;font-weight:700;color:#333}
+.choy{padding:14px 10px!important}.crow2{display:flex;gap:14px;overflow-x:auto;padding:4px 8px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.crow2::-webkit-scrollbar{display:none}
+.crow2 .cfr{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:72px;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:2px}
+.crow2 .cfr b{font-size:13px;font-weight:700;color:#333}.crow2 .cav{width:58px;height:58px}
+.cst{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:#eceaeb;color:#6b6568;white-space:nowrap}.cst.mov{background:rgba(50,89,88,.12);color:#325958}.cst.dia{background:rgba(194,156,194,.25);color:#7a4f7a}
+.crow2 .cfadd b{color:#6C2146;font-size:12px}.crow2 .cav.add{border-color:#6C2146;border-style:solid;color:#6C2146;background:#fefdfc!important}
+.cav.mov{box-shadow:0 0 0 2px #fefdfc,0 0 0 4px #325958}.cav.dia{box-shadow:0 0 0 2px #fefdfc,0 0 0 4px #C29CC2}
+.cfeed .cseh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.cpills{display:flex;gap:6px;flex-wrap:wrap}.cpills button{min-height:34px;padding:0 14px;border-radius:99px;border:1px solid #d8d4d6;background:#fefdfc;font:600 12px Montserrat,sans-serif;color:#6C2146;cursor:pointer}.cpills button.on{background:#6C2146;border-color:#6C2146;color:#fff}
+.cfl{padding:4px 16px!important}.cfl .cact{padding:14px 0;border:0;border-top:1px solid #ece9ea;margin:0;background:none;border-radius:0;box-shadow:none}.cfl .cact:first-child{border-top:0}.cfl .creac{gap:6px;margin-top:8px}.cfl .creac button{min-height:30px;padding:0 10px;font-size:13px;border-radius:99px}.cfl .cact .cactt{font-size:14px}.cfl .cacti{opacity:.5}
+.csem{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:2px}
+.csem small{display:block;font-size:12px;margin-top:3px;color:#325958}.csem small.muted{color:#8a8588}.csemn{font-size:14px;color:#325958;line-height:1.25;display:block}
+.cring{--p:0;width:78px;height:78px;border-radius:50%;background:conic-gradient(#325958 calc(var(--p)*1%),#e6e3e3 0);display:flex;align-items:center;justify-content:center;position:relative;flex:none}.cring:before{content:'';position:absolute;inset:8px;border-radius:50%;background:#fefdfc}.cring b{position:relative;font-size:13px;color:#333;text-align:center;line-height:1.1}
+.crk2{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:12px}.crk2.yo{background:rgba(194,156,194,.16)}.crk2 b{flex:1;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crk2 em{font-style:normal;font-size:12px;color:#6b6568;white-space:nowrap}
+.cpos2{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#f3e9d7;color:#6C2146;flex:none}
+.cmeds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.cmd{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.cmd small{font-size:11px;font-weight:600;color:#333;line-height:1.2}
+.cmed2{filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.12))}.cmed2:not(.on){filter:grayscale(1) opacity(.4)}
+.cmall{display:grid;gap:10px;margin-top:10px}.cmrow{display:flex;gap:12px;align-items:center}.cmrow small{display:block;font-size:12px;color:#6b6568;margin-top:2px}.cmrow.off b{color:#8a8588}
+.cvacio{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px!important}.cvacio img{max-width:240px;width:70%;height:auto}.cvacio h3{margin:4px 0 0;font-size:20px;color:#6C2146}.cvacio .btn{min-height:46px;margin-top:6px}
+.cvacc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.cvacc button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid #d8d4d6;background:#fefdfc;font:600 12px Montserrat,sans-serif;color:#6C2146;cursor:pointer}
+.cpetw{padding:6px 14px!important}.cpetw .cpet{display:flex;align-items:center;gap:10px;padding:8px 0}.cpetw .cpet small{display:block;font-size:12px;color:#6b6568}
+.cprivl{font-size:12px}
+@media(min-width:1000px){
+ .cir2{grid-template-columns:minmax(0,65fr) minmax(0,35fr);column-gap:24px;row-gap:14px;grid-auto-flow:row}
+ .cir2>.cirh2{grid-column:1/-1;order:0}.cir2>.cmain{grid-column:1;order:0}.cir2>.cmain2{grid-column:1;order:0}
+ .cside2{display:flex;flex-direction:column;gap:14px;grid-column:2;grid-row:2/4;align-self:start;min-width:0}
+ .cside2>*{order:0!important}.cside2 .cprivl{align-self:flex-start}
+}
+.hbtn{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:none;color:#6C2146;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}.hbtn:hover{background:rgba(108,33,70,.07)}
+.hbtn .hdot{position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#6C2146;border:2px solid #fefdfc}
+#npback{position:fixed;inset:0;z-index:900;background:rgba(51,51,51,.25)}
+.npanel{position:fixed;z-index:901;background:#fefdfc;border:1px solid #e6e3e3;box-shadow:0 10px 30px rgba(51,51,51,.14);display:flex;flex-direction:column;outline:0;left:0;right:0;bottom:0;max-height:82vh;border-radius:22px 22px 0 0}
+@media(min-width:700px){#npback{background:transparent}.npanel{left:auto;bottom:auto;width:380px;max-height:min(560px,80vh);border-radius:18px}}
+.nph{display:flex;align-items:center;gap:8px;padding:14px 16px 6px}.nph h3{margin:0;flex:1;font-size:17px;color:#333}.nph .close,.npb{width:36px;height:36px;border-radius:50%;border:0;background:none;font-size:18px;cursor:pointer;color:#6b6568}
+.npt{display:flex;gap:6px;padding:4px 16px 8px;flex-wrap:wrap;align-items:center}.npt button[role=tab]{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid #d8d4d6;background:#fefdfc;font:600 12px Montserrat,sans-serif;color:#6C2146;cursor:pointer}.npt button.on{background:#6C2146;border-color:#6C2146;color:#fff}
+.npall{margin-left:auto;border:0;background:none;color:#6C2146;font:700 12px Montserrat,sans-serif;cursor:pointer;min-height:32px}.npall:disabled{opacity:.4;cursor:default}
+.npl{overflow-y:auto;border-top:1px solid #efecec}.npi{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border:0;border-bottom:1px solid #f1eeee;background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative}
+.npi.un{background:rgba(194,156,194,.12)}.npi:hover{background:rgba(194,156,194,.18)}.npt2{flex:1;min-width:0}.npt2 p{margin:0;font-size:13px;line-height:1.35;color:#333}.npt2 small{font-size:11px;color:#8a8588}.npe{position:absolute;left:38px;top:34px;font-size:12px}
+.npd{width:9px;height:9px;border-radius:50%;background:#6C2146;flex:none;margin-top:6px}.npa{display:flex;gap:6px;margin-top:8px}.npe2{font-size:20px;width:34px;text-align:center}.aps{align-items:center}.apc{font-style:normal;color:#8a8588;font-size:20px}
+.npv{text-align:center;padding:30px 20px}.npv span{font-size:30px}.npv b{display:block;margin-top:6px}.npf{border:0;border-top:1px solid #efecec;background:none;padding:12px;font:700 12px Montserrat,sans-serif;color:#6C2146;cursor:pointer}
+.ccm{display:inline-flex;align-items:center;gap:4px}.ccm.on{border-color:#6C2146}
+.ccbox{margin-top:10px;padding:10px 0 0 4px;border-top:1px dashed #e6e3e3}.ccr{display:flex;gap:8px;align-items:flex-start;padding:6px 0}.ccr p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#333;word-break:break-word}.ccr b{font-size:12px}.ccr small{font-size:11px;color:#8a8588}.ccr>div{flex:1;min-width:0}.ccx{border:0;background:none;color:#8a8588;cursor:pointer;min-width:32px;min-height:32px}
+.ccf{display:flex;gap:8px;margin-top:6px}.ccf .in{flex:1;min-height:40px;font-size:13px}.ccf .btn{min-height:40px}
 /* Asistente de creación de retos */
 .wzdots{display:flex;gap:6px;margin:8px 0 14px}.wzdots i{flex:1;height:4px;border-radius:99px;background:#e9e3e6}.wzdots i.on,.wzdots i.ok{background:#711943}.wzdots i.ok{opacity:.45}
 .wzg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -3234,7 +3284,7 @@ function bindRetoSolo(u,redraw){
 /* =========================================================
    MI CÍRCULO: amigas, actividad compartida (opt-in) y reacciones
    ========================================================= */
-const CIR={loaded:false,loading:null,err:false,amigas:[],aj:{mov:false,dia:false,ranking:false},act:[],reac:{},toques:[],rank:[],logros:[]};
+const CIR={loaded:false,loading:null,err:false,amigas:[],aj:{mov:false,dia:false,ranking:false},act:[],reac:{},toques:[],rank:[],logros:[],com:{},sem:[]};
 const CIR_LOGROS_LOCAL=[['equilibrio','⚖️','Equilibrio','Has completado un reto de alimentación'],['conquistado','🏆','Reto conquistado','Has terminado un reto con el 80 % de días'],['juntos','🫶','Juntos','Has terminado un reto en equipo']];
 function cirLocal(){const o=[];try{(COM.retos||[]).filter(r=>COM.mios[r.id]).forEach(r=>{const p=cmProg(r,SBUID);if(!p||!p.fin||p.hechos<Math.ceil(r.dias*0.8))return;o.push('conquistado');if(r.n_miembros>=2)o.push('juntos');if(r.tipo==='calorias'||r.categoria==='comida')o.push('equilibrio')})}catch(e){}return o}
 const CIR_LOGROS=[['primer_paso','🌱','Primer paso','Tu primer día de movimiento'],['constancia','⭐','Constancia','Una semana con 5 días activos'],['volver','💜','Volver a empezar','Has vuelto tras una pausa'],['compi','🤝','Mejor compi','Has animado a 5 actividades']];
@@ -3253,17 +3303,19 @@ function cirTexto(a){const yo=a.user_id===SBUID,n=cirNom(a.user_id);
 async function cirLoad(force){
   if(!cirOk())return;if(CIR.loading)return CIR.loading;if(CIR.loaded&&!force)return;
   CIR.loading=(async()=>{try{
-    const [am,aj,ac,tq]=await Promise.all([SB.from('circulo_amigas').select('*'),SB.from('circulo_ajustes').select('mov,dia,ranking').maybeSingle(),
+    const [am,aj,ac,tq]=await Promise.all([SB.from('circulo_amigas').select('*'),SB.from('circulo_ajustes').select('mov,dia,ranking,notif').maybeSingle(),
       SB.from('circulo_actividad').select('*').order('fecha',{ascending:false}).order('creado',{ascending:false}).limit(80),
       SB.from('toques').select('*').eq('para',SBUID).order('created_at',{ascending:false}).limit(10)]);
     if(am.error)throw am.error;if(ac.error)throw ac.error;
-    CIR.amigas=am.data||[];CIR.aj={mov:!!(aj.data&&aj.data.mov),dia:!!(aj.data&&aj.data.dia),ranking:!!(aj.data&&aj.data.ranking)};CIR.act=ac.data||[];
+    CIR.amigas=am.data||[];CIR.aj={mov:!!(aj.data&&aj.data.mov),dia:!!(aj.data&&aj.data.dia),ranking:!!(aj.data&&aj.data.ranking),notif:(aj.data&&aj.data.notif)||{}};CIR.act=ac.data||[];
     const amSet=new Set(cirAm());CIR.toques=((tq&&tq.data)||[]).filter(t=>amSet.has(t.de));
     const ids=CIR.act.map(a=>a.id);CIR.reac={};
     if(ids.length){const {data}=await SB.from('circulo_reacciones').select('actividad_id,user_id,emoji').in('actividad_id',ids);(data||[]).forEach(r=>(CIR.reac[r.actividad_id]=CIR.reac[r.actividad_id]||[]).push(r))}
+    const sm=await SB.rpc('circulo_semana',{p_semana:weekStart(today())});CIR.sem=(sm&&!sm.error&&Array.isArray(sm.data))?sm.data:[];
+    CIR.com={};if(ids.length){const {data}=await SB.from('circulo_comentarios').select('id,actividad_id,user_id,texto,creado').in('actividad_id',ids).order('creado');(data||[]).forEach(c=>(CIR.com[c.actividad_id]=CIR.com[c.actividad_id]||[]).push(c))}
     const [rk,lg]=await Promise.all([CIR.aj.ranking?SB.rpc('circulo_clasificacion',{p_semana:weekStart(today())}):Promise.resolve({data:[]}),SB.rpc('circulo_logros')]);
     CIR.rank=(rk&&!rk.error&&rk.data)||[];CIR.logros=(lg&&!lg.error&&lg.data)||[];
-    await cmNombres([...CIR.amigas.flatMap(a=>[a.de,a.para]),...CIR.act.map(a=>a.user_id),...CIR.toques.map(t=>t.de),...CIR.rank.map(r=>r.user_id)]);
+    await cmNombres([...CIR.amigas.flatMap(a=>[a.de,a.para]),...CIR.act.map(a=>a.user_id),...CIR.toques.map(t=>t.de),...Object.values(CIR.com).flat().map(c=>c.user_id),...CIR.rank.map(r=>r.user_id)]);
     CIR.loaded=true;CIR.err=false;cirLogrosNuevos();
   }catch(e){console.warn('circulo',e);CIR.err=true}finally{CIR.loading=null}})();
   return CIR.loading}
@@ -3296,9 +3348,18 @@ async function cirReaccion(act,emo,redraw){
 function cirActHTML(a){
   const R=CIR.reac[a.id]||[],mine=R.find(r=>r.user_id===SBUID);
   return `<div class="cact" data-act="${a.id}"><div class="cacth">${cirAv(a.user_id,'','sm')}<div style="flex:1;min-width:0"><p class="cactt">${cirTexto(a)}</p><small>${cirHora(a)}</small></div><span class="cacti">${ico(a.tipo==='mov'?'act-ligera':'dia-cerrado','mi')}</span></div>
-    <div class="creac">${CIR_RE.map(([k,e,t])=>{const n=R.filter(r=>r.emoji===k).length;return `<button class="${mine&&mine.emoji===k?'on':''}" data-re="${k}" title="${t}" aria-label="${t}" aria-pressed="${mine&&mine.emoji===k?'true':'false'}"><span>${e}</span>${n?`<b>${n}</b>`:''}</button>`}).join('')}</div></div>`}
+    <div class="creac">${CIR_RE.map(([k,e,t])=>{const n=R.filter(r=>r.emoji===k).length;return `<button class="${mine&&mine.emoji===k?'on':''}" data-re="${k}" title="${t}" aria-label="${t}" aria-pressed="${mine&&mine.emoji===k?'true':'false'}"><span>${e}</span>${n?`<b>${n}</b>`:''}</button>`}).join('')}<button class="ccm ${(UI.circ||{})[a.id]?'on':''}" data-cm="${a.id}" aria-expanded="${!!(UI.circ||{})[a.id]}" aria-label="Comentarios"><span>💬</span>${(CIR.com[a.id]||[]).length?`<b>${(CIR.com[a.id]||[]).length}</b>`:''}</button></div>${(UI.circ||{})[a.id]?cirComHTML(a.id):''}</div>`}
+function cirComHTML(id){const L=CIR.com[id]||[];
+  return `<div class="ccbox" data-cmbox="${id}">${L.map(c=>`<div class="ccr">${cirAv(c.user_id,'','sm')}<div><b>${c.user_id===SBUID?'Tú':esc(cirNom(c.user_id))}</b> <small>${notHace(c.creado)}</small><p>${esc(c.texto)}</p></div>${c.user_id===SBUID?`<button class="ccx" data-cdel="${c.id}" aria-label="Borrar comentario">✕</button>`:''}</div>`).join('')}<form class="ccf" data-cform="${id}"><input class="in" maxlength="280" placeholder="Escribe un comentario…" aria-label="Comentario" autocomplete="off"><button class="btn sm" type="submit">Enviar</button></form></div>`}
+async function cirComentar(id,texto,redraw){const t=texto.trim();if(!t)return;
+  if(/(https?:\/\/|www\.)/i.test(t))return toast('Sin enlaces, por seguridad.');
+  const {data,error}=await SB.from('circulo_comentarios').insert({actividad_id:id,user_id:SBUID,texto:t}).select().single();
+  if(error)return toast(sbErr(error));(CIR.com[id]=CIR.com[id]||[]).push(data);redraw()}
 function cirBindActs(el,redraw){
-  el.querySelectorAll('.cact').forEach(c=>c.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>cirReaccion(c.dataset.act,b.dataset.re,redraw)))}
+  el.querySelectorAll('.cact').forEach(c=>c.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>cirReaccion(c.dataset.act,b.dataset.re,redraw)));
+  el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{UI.circ=Object.assign({},UI.circ);UI.circ[b.dataset.cm]=!UI.circ[b.dataset.cm];redraw();if(UI.circ[b.dataset.cm]){const i=el.querySelector(`[data-cform="${b.dataset.cm}"] input`);i&&i.focus()}});
+  el.querySelectorAll('[data-cform]').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const i=f.querySelector('input'),btn=f.querySelector('button');btn.disabled=true;await cirComentar(f.dataset.cform,i.value,redraw);btn.disabled=false});
+  el.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=async()=>{const id=b.dataset.cdel,{error}=await SB.from('circulo_comentarios').delete().eq('id',id);if(error)return toast(sbErr(error));Object.keys(CIR.com).forEach(k=>CIR.com[k]=CIR.com[k].filter(c=>c.id!==id));redraw()})}
 function cirRowHTML(){
   const am=cirAm();
   return `<div class="crow">${am.map(id=>`<button class="cfr" data-cirf="${id}">${cirAv(id,cirEstadoHoy(id))}<small>${esc((COM.nombres[id]||'?').slice(0,9))}</small></button>`).join('')}<button class="cfr cfadd" data-ciradd="1"><span class="cav add">+</span><small>Añadir</small></button></div>`}
@@ -3318,24 +3379,49 @@ function cirRecRender(el){
   if(CIR.loaded)draw();else if(!CIR.err)cirLoad().then(()=>{if(document.body.contains(el))draw()})}
 function cirBindRow(el){
   el.querySelectorAll('[data-cirf]').forEach(b=>b.onclick=()=>cirAmigaModal(b.dataset.cirf));
-  el.querySelectorAll('[data-ciradd]').forEach(b=>b.onclick=()=>cirAnadir(()=>vRetosPage()));
+  el.querySelectorAll('[data-ciradd]').forEach(b=>b.onclick=()=>cirAnadir(()=>vRetosPage(),b.dataset.ciradd==='pend'));
   el.querySelectorAll('[data-cirgo]').forEach(b=>b.onclick=()=>{UI.rtab='circ';vRetosPage();scrollTo(0,0)})}
-function cirAnadir(done){
+function cirAnadir(done,pend){
   if(!COM.perfil)return cmElegirUsuario(()=>cirAnadir(done));
   const m=modal(`<div class="top"><b>Añadir a mi círculo</b><button class="close">✕</button></div>
-    <p class="small muted" style="margin-top:8px">Escribe su @usuario. Le llegará la petición y, cuando la acepte, os veréis en vuestros círculos.</p>
-    <label class="f"><span>@usuario</span><div class="cmat"><b>@</b><input class="in" id="cau" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mica.fit"></div></label>
+    <div id="caf"><p class="small muted" style="margin-top:8px">Escribe su @usuario. Le llegará la petición y, cuando la acepte, os veréis en vuestros círculos.</p><label class="f"><span>@usuario</span><div id="calist"></div></label>
+    <button class="btn ghost sm" id="caplus" style="margin-top:8px">+ Añadir otra persona</button>
     <div class="err" id="cae"></div><button class="btn block" id="cas" style="margin-top:8px">Enviar petición</button>
-    <button class="btn soft block" id="cash" style="margin-top:10px">Compartir el enlace de Vuelve</button>`);
-  const inp=m.querySelector('#cau'),err=t=>m.querySelector('#cae').textContent=t;
-  inp.oninput=()=>{const v=inp.value.toLowerCase().replace(/[^a-z0-9._@]/g,'');if(v!==inp.value)inp.value=v;err('')};
-  m.querySelector('.close').onclick=()=>m.remove();m.querySelector('#cash').onclick=cmShareApp;setTimeout(()=>inp.focus(),50);
-  m.querySelector('#cas').onclick=async()=>{const v=inp.value.trim().replace(/^@/,'');if(!/^[a-z0-9][a-z0-9._]{2,19}$/.test(v))return err('Escribe un @usuario válido (de 3 a 20 caracteres).');
-    const b=m.querySelector('#cas');b.disabled=true;const {data,error}=await SB.rpc('circulo_invitar',{p_usuario:v});b.disabled=false;
-    if(error)return err(sbErr(error));
-    const msg={no_existe:'No encontramos a nadie con ese @usuario.',tu_mismo:'Ese eres tú 🙂',ya_amigas:'Ya estáis en el círculo de la otra.',pendiente:'Ya le has enviado una petición. Toca esperar a que la acepte.',demasiadas:'Tienes muchas peticiones pendientes. Espera a que respondan.'}[data];
-    if(msg)return err(msg);
-    m.remove();toast(data==='aceptada'?`¡@${v} ya está en tu círculo! 💜`:`Petición enviada a @${v} 💜`);await cirLoad(true);done&&done()}}
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn soft" id="cacopy" style="flex:1">Copiar mi enlace</button><button class="btn soft" id="cash" style="flex:1">Compartir…</button></div>
+    <div id="capend"></div></div>
+    <div id="cares" style="display:none"></div>`);
+  const err=t=>m.querySelector('#cae').textContent=t,L=m.querySelector('#calist');
+  const fila=()=>{const d=document.createElement('div');d.className='cmat';d.style.marginTop='6px';d.innerHTML='<b>@</b><input class="in cau" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mica.fit">';
+    const inp=d.querySelector('input');inp.oninput=()=>{const v=inp.value.toLowerCase().replace(/[^a-z0-9._@]/g,'');if(v!==inp.value)inp.value=v;err('')};L.appendChild(d);return inp};
+  const act=()=>{const n=L.querySelectorAll('.cau').length;m.querySelector('#cas').textContent=n>1?`Enviar ${n} peticiones`:'Enviar petición';m.querySelector('#caplus').style.display=n>=5?'none':''};
+  m.querySelector('.close').onclick=()=>m.remove();m.querySelector('#cash').onclick=cmShareApp;
+  m.querySelector('#cacopy').onclick=()=>{const u=location.origin+location.pathname;try{navigator.clipboard.writeText(u);toast('Enlace copiado ✓')}catch(e){toast(u)}};
+  const pintaP=()=>{const rc=cirPendRec(),en=cirPendEnv(),B=m.querySelector('#capend');
+    B.innerHTML=(rc.length||en.length)?`<p class="eyebrow" style="margin:18px 0 6px" id="cap-t">Invitaciones pendientes</p>${rc.map(a=>`<div class="cpet">${cirAv(a.de,'','sm')}<div style="flex:1;min-width:0"><b>${esc(cirNom(a.de))}</b><small style="display:block;font-size:12px;color:#6b6568">Quiere formar parte de tu círculo</small></div><button class="btn sm" data-r1="${a.de}">Aceptar</button><button class="btn soft sm" data-r0="${a.de}">Rechazar</button></div>`).join('')}${en.map(a=>`<div class="cpet">${cirAv(a.para,'','sm')}<div style="flex:1;min-width:0"><b>${esc(cirNom(a.para))}</b><small style="display:block;font-size:12px;color:#6b6568">Esperando respuesta</small></div><button class="btn soft sm" data-rc="${a.para}">Cancelar</button></div>`).join('')}`:(pend?'<p class="small muted" style="margin-top:16px" id="cap-t">No tienes invitaciones pendientes.</p>':'');
+    B.querySelectorAll('[data-r1],[data-r0]').forEach(b=>b.onclick=async()=>{b.disabled=true;const ok=!!b.dataset.r1;await SB.rpc('circulo_responder',{p_de:b.dataset.r1||b.dataset.r0,p_aceptar:ok});await cirLoad(true);toast(ok?'¡Ya está en tu círculo! 💜':'Petición rechazada');pintaP();done&&done()});
+    B.querySelectorAll('[data-rc]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await SB.from('circulo_amigas').delete().eq('de',SBUID).eq('para',b.dataset.rc);if(error){b.disabled=false;return toast(sbErr(error))}await cirLoad(true);toast('Petición cancelada');pintaP();done&&done()})};
+  pintaP();if(pend)setTimeout(()=>{const t=m.querySelector('#cap-t');t&&t.scrollIntoView({block:'center'})},120);
+  const p0=fila();setTimeout(()=>p0.focus(),50);
+  m.querySelector('#caplus').onclick=()=>{const i=fila();i.focus();act()};
+  const MSG={no_existe:'No encontramos a nadie con ese @usuario.',tu_mismo:'Ese eres tú 🙂',ya_amigas:'Ya estáis en el círculo de la otra.',pendiente:'Ya le habías enviado una petición. Toca esperar a que la acepte.',demasiadas:'Tienes muchas peticiones pendientes. Espera a que respondan.'};
+  m.querySelector('#cas').onclick=async()=>{
+    const vs=[...new Set([...L.querySelectorAll('.cau')].map(i=>i.value.trim().replace(/^@/,'')).filter(Boolean))];
+    if(!vs.length)return err('Escribe al menos un @usuario.');
+    const mal=vs.find(v=>!/^[a-z0-9][a-z0-9._]{2,19}$/.test(v));if(mal)return err(`«@${mal}» no es un @usuario válido (de 3 a 20 caracteres).`);
+    const b=m.querySelector('#cas');b.disabled=true;b.textContent='Enviando…';err('');
+    const res=[];for(const v of vs){try{const {data,error}=await SB.rpc('circulo_invitar',{p_usuario:v});
+      if(error)res.push([v,false,sbErr(error)]);else if(data==='enviada')res.push([v,true,'Petición enviada']);else if(data==='aceptada')res.push([v,true,'¡Ya está en tu círculo!']);else res.push([v,false,MSG[data]||('Respuesta inesperada: '+data)])}
+      catch(e){res.push([v,false,'No se pudo enviar. Revisa tu conexión.'])}}
+    b.disabled=false;act();
+    const ok=res.filter(x=>x[1]).length;
+    m.querySelector('#caf').style.display='none';const R=m.querySelector('#cares');R.style.display='';
+    R.innerHTML=`<div class="cmod" style="padding:14px 0 6px"><span style="font-size:34px">${ok?'💜':'🤔'}</span><p style="font-weight:700;margin-top:6px">${ok?(ok>1?`${ok} peticiones enviadas`:'Petición enviada'):'No se pudo enviar'}</p></div>
+      ${res.map(([v,o,t])=>`<div class="novr" style="cursor:default"><span>${o?'✓':'⚠️'}</span><b>@${esc(v)}<small class="muted" style="display:block;font-weight:500">${esc(t)}</small></b></div>`).join('')}
+      <div class="row" style="gap:8px;margin-top:14px">${res.some(x=>!x[1])?'<button class="btn ghost" id="carep" style="flex:1">Volver a intentar</button>':''}<button class="btn" id="cafin" style="flex:1">Listo</button></div>`;
+    R.querySelector('#cafin').onclick=()=>m.remove();
+    const rp=R.querySelector('#carep');if(rp)rp.onclick=()=>{R.style.display='none';m.querySelector('#caf').style.display='';L.innerHTML='';const f=fila();res.filter(x=>!x[1]).forEach((x,i)=>{(i?fila():f).value=x[0]});act()};
+    if(ok)toast(ok>1?`${ok} peticiones enviadas 💜`:`Petición enviada a @${res.find(x=>x[1])[0]} 💜`);
+    await cirLoad(true);done&&done()}}
 function cirAmigaModal(id){
   const u=me(),hoy=CIR.act.filter(a=>a.user_id===id).slice(0,5);
   const m=modal(`<div class="top"><b>${esc(cirNom(id))}</b><button class="close">✕</button></div>
@@ -3358,6 +3444,52 @@ async function cirAjuste(k,on,redraw){
   if(error){CIR.aj[k]=prev;redraw();toast(sbErr(error));return}
   if(k==='ranking'){await cirLoad(true);redraw();toast(on?'¡Ya estás en la clasificación! 💜':'Has salido de la clasificación');return}
   if(on){cirAuto();toast('Listo. Solo verán que lo has hecho, nada más 💜')}else toast('Dejarás de compartirlo y lo ya compartido se ha borrado')}
+/* ---------- Mi círculo (diseño de dos columnas) ---------- */
+const CIR_MED={
+  primer_paso:{c:['#a9c5a3','#7d9f78'],g:'<path d="M32 46V29M32 35c-8 0-12-5-12-12 8 0 12 5 12 12zM32 30c0-7 4-12 12-12 0 7-4 12-12 12z"/>',t:'Primer paso',d:'Has compartido tu primer día en movimiento.',cr:'Comparte tu primer día de movimiento con tu círculo.'},
+  constancia:{c:['#ecd596','#c9a24a'],g:'<path d="M32 15l5 11 12 1.2-9 8 2.8 11.8L32 40.6 21.2 47 24 35.2l-9-8L27 26z"/>',t:'Constancia',d:'Una semana con 5 días activos.',cr:'Consigue 5 días activos en una misma semana.'},
+  compi:{c:['#a8456f','#6c2146'],g:'<path d="M25 44c-8-5-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 13z"/><path d="M39 49c-8-5-11-9-11-13a6 6 0 0 1 11-3 6 6 0 0 1 11 3c0 4-3 8-11 13z" transform="translate(0 -3)"/>',t:'Mejor compi',d:'Has animado a tu círculo con 5 reacciones.',cr:'Reacciona a 5 actividades de tu círculo.'},
+  equilibrio:{c:['#5f9693','#325958'],g:'<path d="M20 46C26 36 34 27 46 17"/><path d="M30 37c-6 1-9-2-10-7 5-1 9 1 10 7zM37 30c-1-6 2-9 8-10 1 5-2 9-8 10zM24 43c4 2 8 1 10-2"/>',t:'Equilibrio',d:'Has completado un reto de alimentación.',cr:'Termina un reto de alimentación con el 80 % de los días.'},
+  volver:{c:['#dcc0dc','#c29cc2'],g:'<path d="M17 42a15 15 0 0 1 30 0M12 46h40M32 17v6M19 23l3 4M45 23l-3 4M13 35h5M46 35h5"/>',t:'Volver a empezar',d:'Has vuelto a moverte tras una pausa.',cr:'Muévete otra vez después de 7 días sin hacerlo.'},
+  conquistado:{c:['#8a3055','#5a1535'],g:'<path d="M24 17h16v11a8 8 0 0 1-16 0zM24 21h-6c0 6 2 9 7 10M40 21h6c0 6-2 9-7 10M32 36v7M26 47h12"/>',t:'Reto conquistado',d:'Has terminado un reto con el 80 % de los días.',cr:'Termina un reto cumpliendo al menos el 80 % de los días.'},
+  juntos:{c:['#f6dddd','#e4b4b6'],g:'<path d="M13 35l9-9 8 2 8-6 11 10-11 12-8 2z"/><path d="M22 44l5 5M28 46l4 4"/>',t:'Juntos',d:'Has terminado un reto en equipo.',cr:'Termina un reto en equipo con el 80 % de los días.'}};
+const CIR_MED_K=['primer_paso','constancia','compi','equilibrio','volver','conquistado','juntos'];
+const CIR_MED_ALIAS={conquistado:'conquistado'};
+function cirMedal(k,on,sz=64){const m=CIR_MED[k];if(!m)return '';const id='mg'+k+sz,ink=k==='juntos'?'#7a2a4a':'#fff8f0';
+  return `<svg class="cmed2 ${on?'on':''}" width="${sz}" height="${sz}" viewBox="0 0 64 64" role="img" aria-label="${esc(m.t)}"><defs><radialGradient id="${id}" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="${m.c[0]}"/><stop offset="1" stop-color="${m.c[1]}"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="30" fill="url(#${id})" stroke="rgba(0,0,0,.08)"/><circle cx="32" cy="32" r="25.5" fill="none" stroke="${ink}" stroke-opacity=".55" stroke-width="1" stroke-dasharray="1.2 2.4"/><circle cx="32" cy="32" r="29" fill="none" stroke="#fff" stroke-opacity=".5"/>
+    <g fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${m.g}</g></svg>`}
+function cirTodosLogros(){const l=new Set([...(CIR.logros||[]),...cirLocal()]);
+  return CIR_MED_K.filter(k=>l.has(k))}
+function cirFechaLogro(k){try{const f=JSON.parse(localStorage.getItem('vuelve_logros_f_'+SBUID)||'{}');if(!f[k]){f[k]=today();localStorage.setItem('vuelve_logros_f_'+SBUID,JSON.stringify(f))}return f[k]}catch(e){return ''}}
+function cirMedallasModal(){const on=new Set(cirTodosLogros());
+  const m=modal(`<div class="top"><b>Tus insignias</b><button class="close">✕</button></div><div class="cmall">${CIR_MED_K.map(k=>{const x=CIR_MED[k],o=on.has(k),f=o?cirFechaLogro(k):'';return `<div class="cmrow ${o?'':'off'}">${cirMedal(k,o,56)}<div><b>${x.t}</b><small>${o?x.d:'Por conseguir'}</small><small class="muted">${o?(f?'Desbloqueada el '+parse(f).getDate()+' de '+MONL[parse(f).getMonth()]:''):'Cómo: '+x.cr}</small></div></div>`}).join('')}</div>`);
+  m.querySelector('.close').onclick=()=>m.remove()}
+function cirSemanaCalc(){const S=CIR.sem||[],h=S.reduce((a,x)=>a+Math.min(x.dias_mov,x.meta),0),t=S.reduce((a,x)=>a+x.meta,0);return {h,t,n:S.length}}
+function cirSemanaHTML(){const {h,t,n}=cirSemanaCalc(),ws=weekStart(today()),we=addDays(ws,6),f=d=>parse(d).getDate()+' '+MON[parse(d).getMonth()],p=t?Math.round(h/t*100):0;
+  return `<section class="card cside" id="cirsem"><p class="cstt">Vuestra semana</p>${t?`<button class="csem" data-semdet="1"><span class="cring" style="--p:${p}"><b>${h} de ${t}</b></span><span><b class="csemn">${h} de ${t} actividades previstas</b><small>${h>=t?'¡Objetivo semanal conseguido entre todas!':h?'Habéis avanzado juntos esta semana.':'La semana acaba de empezar. ¡A por ella!'}</small><small class="muted">${f(ws)} – ${f(we)}</small></span></button>`
+    :`<p class="small muted" style="margin:6px 0 0">Aparecerá cuando alguien del círculo comparta su movimiento.</p>`}</section>`}
+function cirSemanaDet(){const S=CIR.sem||[],m=modal(`<div class="top"><b>Vuestra semana</b><button class="close">✕</button></div><div class="cmall">${S.map(x=>`<div class="cmrow">${cirAv(x.user_id,'','sm')}<div style="flex:1"><b>${x.user_id===SBUID?'Tú':esc(cirNom(x.user_id))}</b><small>${x.dias_mov} de ${x.meta} días previstos</small><div class="bar"><i style="width:${Math.min(x.dias_mov/x.meta*100,100)}%"></i></div></div></div>`).join('')}</div><p class="tiny muted" style="margin-top:12px">Cada persona tiene su propio plan y sus días de descanso. Mover más de lo previsto no suma extra.</p>`);
+  m.querySelector('.close').onclick=()=>m.remove()}
+function cirRankHTML(){
+  if(!CIR.aj.ranking)return `<section class="card cside"><p class="cstt">Clasificación semanal</p><p class="small muted" style="margin:6px 0 10px">Es opcional y amistosa. Puntúa moverte, registrar tu día y apoyar a otras. Nunca compara comidas, peso ni calorías.</p><button class="btn soft sm" data-rankon="1">Participar</button></section>`;
+  const R=CIR.rank;
+  return `<section class="card cside"><p class="cstt">Clasificación semanal</p>${R.length?R.slice(0,5).map((r,i)=>`<div class="crk2 ${r.user_id===SBUID?'yo':''}"><span class="cpos2">${i+1}</span>${cirAv(r.user_id,'','sm')}<b>${r.user_id===SBUID?'Tú':esc(cirNom(r.user_id))}</b><em>${r.puntos} puntos</em></div>`).join(''):'<p class="small muted" style="margin:6px 0">Aún no hay puntos esta semana.</p>'}<p class="tiny muted" style="margin-top:8px">Empieza de nuevo cada lunes. <button class="cdmn" data-rankoff="1">Salir de la clasificación</button></p></section>`}
+function cirInsigniasHTML(){const on=cirTodosLogros(),show=on.slice(0,3);
+  return `<section class="card cside"><div class="cseh" style="margin:0"><p class="cstt" style="margin:0">Tus insignias</p><button class="cdmn" data-medall="1">Ver todas →</button></div>
+    <div class="cmeds">${show.length?show.map(k=>`<div class="cmd">${cirMedal(k,true,64)}<small>${CIR_MED[k].t}</small></div>`).join(''):`<p class="small muted" style="grid-column:1/-1;margin:8px 0 0">Aún no tienes insignias. La primera llega con tu primer día compartido.</p>`}</div></section>`}
+function cirFeedHTML(am){
+  const f=UI.cirf||'todo',n=UI.cirn||8,all=CIR.act.filter(a=>(a.user_id===SBUID||am.includes(a.user_id))&&(f==='todo'||a.tipo===f)),L=all.slice(0,n);
+  return `<section class="cfeed"><div class="cseh"><h3 class="cstt" style="margin:0">Actividad reciente</h3><div class="cpills">${[['todo','Todo'],['mov','Movimiento'],['dia','Registros']].map(([k,t])=>`<button class="${f===k?'on':''}" data-cf="${k}" aria-pressed="${f===k}">${t}</button>`).join('')}</div></div>
+    ${L.length?`<div class="card cfl">${L.map(cirActHTML).join('')}</div>`:`<div class="card cmintro"><p class="small muted">${f==='todo'?'Todavía no hay actividad. Cuando alguien comparta su movimiento o su día, aparecerá aquí.':'Nada de este tipo por ahora.'}</p></div>`}
+    ${all.length>n?`<button class="btn ghost sm" data-cmas="1" style="margin:10px auto 0;display:block">Ver más</button>`:''}</section>`}
+function cirHoyCard(am){
+  const est={mov:['mov','Movimiento'],dia:['dia','Registro'],'':['','Sin novedades']},yo=cirEstadoHoy(SBUID);
+  const item=(id,nom,e)=>`<button class="cfr" data-cirf="${id}">${cirAv(id,e[0])}<b>${esc(nom)}</b><small class="cst ${e[0]||'no'}">${e[1]}</small></button>`;
+  return `<section class="card choy"><div class="crow2">${item(SBUID,'Tú',est[yo])}${am.map(id=>item(id,(COM.nombres[id]||'?').slice(0,10),est[cirEstadoHoy(id)])).join('')}<button class="cfr cfadd" data-ciradd="1"><span class="cav add">+</span><b>Añadir</b></button></div></section>`}
+function cirVacioHTML(pe){
+  return `<div class="card cvacio"><img src="${imgBase()}img/intro/team-2.webp" alt="" width="260" loading="lazy"><h3>Todo empieza con alguien.</h3><p class="small muted">Invita a alguien especial y compartid vuestros pequeños logros.</p><button class="btn" data-ciradd="1">+ Invitar a mi círculo</button>
+    <div class="cvacc"><button data-ciradd="1">Buscar por @usuario</button><button data-cirshare="1">Compartir mi enlace</button><button data-ciradd="pend">Ver invitaciones pendientes${pe?` (${pe})`:''}</button></div></div>`}
 function cirRender(el){
   if(!el)return;
   if(!SERVER){el.innerHTML=`<div class="card cmintro"><p class="small muted">Mi círculo funciona con tu cuenta online de Vuelve.</p></div>`;return}
@@ -3365,26 +3497,31 @@ function cirRender(el){
     if(CIR.err){el.innerHTML=`<div class="card cmintro"><p class="small muted">No hemos podido cargar tu círculo. Revisa tu conexión e inténtalo de nuevo.</p><button class="btn sm" id="cirre" style="margin-top:10px">Reintentar</button></div>`;el.querySelector('#cirre').onclick=()=>{CIR.err=false;cirRender(el)};return}
     el.innerHTML=`<div class="card cmintro"><p class="small muted">Cargando tu círculo…</p></div>`;
     Promise.all([cmLoad(),cirLoad()]).then(()=>{if(document.body.contains(el))cirRender(el);rtabsRefresh()});return}
-  const am=cirAm(),pr=cirPendRec(),pe=cirPendEnv(),redraw=()=>cirRender(el);
-  const vistos=cirToquesNuevos();
-  const feed=CIR.act.filter(a=>a.user_id===SBUID||am.includes(a.user_id));
-  const sw=(k,t,d)=>`<label class="cswi"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-aj="${k}" ${CIR.aj[k]?'checked':''}><i></i></label>`;
-  el.innerHTML=`<div class="cirh"><div><h2 class="ct">Mi círculo</h2><p class="small muted">${am.length?am.length+(am.length===1?' amiga':' amigas'):'Aún no tienes a nadie en tu círculo'}</p></div><button class="btn sm" data-ciradd="1">+ Añadir</button></div>
-    ${vistos.length?`<div class="card cmoji">${vistos.slice(0,3).map(t=>`<p class="small">💜 <b>${esc(cirNom(t.de))}</b> te ha mandado ánimo</p>`).join('')}</div>`:''}
-    ${pr.length?`<div class="csec"><p class="eyebrow">Peticiones</p>${pr.map(a=>`<div class="card cpet">${cirAv(a.de,'','sm')}<div style="flex:1;min-width:0"><b>${esc(cirNom(a.de))}</b><small>quiere estar en tu círculo</small></div><button class="btn sm" data-cirok="${a.de}">Aceptar</button><button class="btn soft sm" data-cirno="${a.de}">Ahora no</button></div>`).join('')}</div>`:''}
-    ${am.length?`<div class="csec"><p class="eyebrow">Tu círculo hoy</p>${cirRowHTML()}</div>`:''}
-    <div class="card cpriv"><p class="eyebrow">Qué compartes</p><p class="small muted" style="margin:6px 0 4px">Tú decides. Solo se ve que lo has hecho: nunca tu peso, medidas, comidas ni calorías. Puedes apagarlo cuando quieras.</p>
-      ${sw('mov','Cuando me muevo','Tu círculo verá que has hecho ejercicio hoy')}${sw('dia','Cuando registro mi día','Tu círculo verá que has apuntado tu día')}${sw('ranking','Clasificación semanal','Suma puntos por moverte y registrar tu día. Sin comparar comidas, peso ni calorías')}</div>
-    ${pe.length?`<p class="small muted" style="margin:10px 2px">Peticiones enviadas: ${pe.map(a=>esc(cirNom(a.para))).join(', ')}</p>`:''}
-    ${am.length?`<div class="csec"><p class="eyebrow">Clasificación semanal</p>${CIR.aj.ranking&&CIR.rank.length?`<div class="card crank">${cirPodioHTML()}<p class="tiny muted" style="margin-top:12px;text-align:center">Movimiento +10 · Día registrado +5 · Objetivo semanal +20. Empieza de nuevo cada lunes.</p></div>`:`<div class="card cmintro"><p class="small muted">${CIR.aj.ranking?'Aún no hay puntos esta semana.':'Es opcional y amistosa: puntúa moverte y registrar tu día, igual para todas. Actívala arriba si quieres participar.'}</p></div>`}</div>`:''}
-    <div class="csec"><p class="eyebrow">Tus logros</p><div class="clog">${(lg=>[...CIR_LOGROS,...CIR_LOGROS_LOCAL].map(([k,e,t,d])=>`<div class="clg ${lg.includes(k)?'on':''}" title="${d}"><span>${e}</span><b>${t}</b><small>${lg.includes(k)?d:'Por conseguir'}</small></div>`).join(''))([...CIR.logros,...cirLocal()])}</div></div>
-    <div class="csec"><p class="eyebrow">Actividad</p>${feed.length?feed.map(cirActHTML).join(''):`<div class="card cmintro"><p class="small muted">${am.length||CIR.aj.mov||CIR.aj.dia?'Todavía no hay actividad. Cuando alguien se mueva o registre su día, aparecerá aquí.':'Añade a tus amigas y activa lo que quieres compartir. Así podréis celebrar juntas cada paso.'}</p></div>`}</div>`;
+  const am=cirAm(),pr=cirPendRec(),pe=cirPendEnv(),redraw=()=>cirRender(el),vistos=cirToquesNuevos(),vacio=!am.length;
+  el.innerHTML=`<div class="cir2"><header class="cirh2"><div><h2>Mi círculo</h2><p>Tu espacio para compartir, motivarte y avanzar en compañía.</p></div><button class="btn sm" data-ciradd="1">+ Invitar</button></header>
+    <div class="cmain">${vistos.length?`<div class="card cmoji">${vistos.slice(0,3).map(t=>`<p class="small">💜 <b>${esc(cirNom(t.de))}</b> te ha mandado ánimo</p>`).join('')}</div>`:''}
+      ${pr.length?`<div class="card cpetw">${pr.map(a=>`<div class="cpet">${cirAv(a.de,'','sm')}<div style="flex:1;min-width:0"><b>${esc(cirNom(a.de))}</b><small>quiere formar parte de tu círculo</small></div><button class="btn sm" data-cirok="${a.de}">Aceptar</button><button class="btn soft sm" data-cirno="${a.de}">Ahora no</button></div>`).join('')}</div>`:''}
+      ${vacio?cirVacioHTML(pe.length):cirHoyCard(am)}</div>
+    ${vacio?'':`<aside class="cside2">${cirSemanaHTML()}${cirRankHTML()}${cirInsigniasHTML()}<button class="cdmn cprivl" data-priv="1">Ajustes de privacidad</button></aside><div class="cmain2">${cirFeedHTML(am)}</div>`}</div>`;
   cirBindRow(el);cirBindActs(el,redraw);
-  el.querySelectorAll('[data-aj]').forEach(i=>i.onchange=()=>cirAjuste(i.dataset.aj,i.checked,redraw));
+  el.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{UI.cirf=b.dataset.cf;UI.cirn=8;redraw()});
+  el.querySelectorAll('[data-cmas]').forEach(b=>b.onclick=()=>{UI.cirn=(UI.cirn||8)+8;redraw()});
+  el.querySelectorAll('[data-semdet]').forEach(b=>b.onclick=cirSemanaDet);
+  el.querySelectorAll('[data-medall]').forEach(b=>b.onclick=cirMedallasModal);
+  el.querySelectorAll('[data-cirshare]').forEach(b=>b.onclick=cmShareApp);
+  el.querySelectorAll('[data-rankon]').forEach(b=>b.onclick=()=>cirAjuste('ranking',true,redraw));
+  el.querySelectorAll('[data-rankoff]').forEach(b=>b.onclick=()=>cirAjuste('ranking',false,redraw));
+  el.querySelectorAll('[data-priv]').forEach(b=>b.onclick=()=>cirPrivModal(redraw));
   el.querySelectorAll('[data-cirok]').forEach(b=>b.onclick=async()=>{b.disabled=true;await SB.rpc('circulo_responder',{p_de:b.dataset.cirok,p_aceptar:true});await cirLoad(true);redraw();rtabsRefresh()});
   el.querySelectorAll('[data-cirno]').forEach(b=>b.onclick=async()=>{b.disabled=true;await SB.rpc('circulo_responder',{p_de:b.dataset.cirno,p_aceptar:false});await cirLoad(true);redraw();rtabsRefresh()});
   if(vistos.length){const ids=vistos.map(t=>t.id);vistos.forEach(t=>t.visto=true);SB.from('toques').update({visto:true}).in('id',ids).then(()=>{},()=>{});setTimeout(rtabsRefresh,0)}
 }
+function cirPrivHTML(){const sw=(k,t,d)=>`<label class="cswi"><span><b>${t}</b><small>${d}</small></span><input type="checkbox" data-aj="${k}" ${CIR.aj[k]?'checked':''}><i></i></label>`;
+  return `<p class="small muted" style="margin:6px 0 4px">Tú decides. Solo se ve que lo has hecho: nunca tu peso, medidas, comidas ni calorías. Todo está desactivado hasta que lo actives.</p>
+    ${sw('mov','Compartir mi actividad física','Tu círculo verá que has hecho ejercicio hoy')}${sw('dia','Compartir mi registro diario','Tu círculo verá que has apuntado tu día')}${sw('ranking','Participar en la clasificación semanal','Suma puntos por moverte y registrar tu día. Sin comparar comidas, peso ni calorías')}`}
+function cirPrivModal(redraw){
+  const m=modal(`<div class="top"><b>Privacidad</b><button class="close">✕</button></div>${cirPrivHTML()}`);m.querySelector('.close').onclick=()=>m.remove();
+  m.querySelectorAll('[data-aj]').forEach(i=>i.onchange=()=>cirAjuste(i.dataset.aj,i.checked,()=>{redraw&&redraw()}))}
 /* ---------- Novedades (centro de avisos) ---------- */
 function novItems(){const it=[];try{
   if(COM.loaded){Object.keys(COM.inv||{}).forEach(id=>{const r=COM.retos.find(x=>x.id===id);if(r)it.push(['💌',`${cmNom(COM.inv[id])} te invita a «${esc(r.titulo)}»`,()=>cmRetoInfo(id,()=>vRetosPage())])});
@@ -4913,6 +5050,73 @@ const MET={Suave:3.5,Media:5.5,Alta:8};
 function exKcal(u,mov){return (mov||[]).reduce((a,m)=>a+exKcalM(u,m),0)}
 
 const HOY_V=['diario','movimiento','ciclo'];
+/* ---------- Notificaciones (campana) y ajustes (engranaje) ---------- */
+const NOT={items:[],loaded:false,loading:null,iv:null};
+const NOT_TXT={amistad:'quiere formar parte de tu círculo',acepto:'ha aceptado tu petición',reto:'te ha invitado a un reto',reaccion:'ha reaccionado a tu actividad',animo:'te ha mandado ánimo',comentario:'te ha dejado un comentario'};
+const NOT_IC={amistad:'🤝',acepto:'💜',reto:'🏁',reaccion:'❤️',animo:'💪',comentario:'💬'};
+const notSinLeer=()=>NOT.items.filter(n=>!n.leida).length;
+function notBell(){const b=document.getElementById('bell');if(!b)return;const n=notSinLeer(),u=me(),av=u?avisosN(u):0;let d=b.querySelector('.hdot');
+  if(n||av){if(!d){d=document.createElement('i');d.className='hdot';b.appendChild(d)}}else if(d)d.remove();
+  b.setAttribute('aria-label',n?`Notificaciones (${n} sin leer)`:'Notificaciones')}
+async function notLoad(force){
+  if(!cirOk())return;if(NOT.loading)return NOT.loading;if(NOT.loaded&&!force)return;
+  NOT.loading=(async()=>{try{const {data,error}=await SB.from('notificaciones').select('*').order('creado',{ascending:false}).limit(60);if(error)throw error;
+    NOT.items=data||[];await cmNombres(NOT.items.map(n=>n.de).filter(Boolean));NOT.loaded=true}catch(e){console.warn('notif',e)}finally{NOT.loading=null;notBell()}})();
+  return NOT.loading}
+function notIniciar(){if(!cirOk())return;notLoad();if(!NOT.iv)NOT.iv=setInterval(()=>{if(!document.hidden)notLoad(true).then(()=>{const p=document.getElementById('npanel');if(p)notPintar(p)})},90000)}
+function notHace(t){const s=Math.max(1,Math.round((Date.now()-new Date(t).getTime())/1000));if(s<60)return 'Ahora mismo';const m=Math.round(s/60);if(m<60)return `Hace ${m} min`;const h=Math.round(m/60);if(h<24)return `Hace ${h} h`;const d=Math.round(h/24);return d===1?'Ayer':`Hace ${d} días`}
+function notAgrupar(L){const out=[],idx={};for(const n of L){if(n.tipo==='reaccion'){const k='r'+n.ref;if(idx[k]!==undefined){const g=out[idx[k]];g.mas.push(n);g.ids.push(n.id);if(!n.leida)g.leida=false;continue}idx[k]=out.length}out.push({...n,mas:[],ids:[n.id]})}return out}
+function notTexto(g){const nom=cirNom(g.de);
+  if(g.tipo==='reaccion'&&g.mas.length)return `<b>${esc(nom)}</b> y ${g.mas.length} más han reaccionado a tu actividad`;
+  return `<b>${esc(nom)}</b> ${NOT_TXT[g.tipo]||'te ha escrito'}`}
+async function notMarcar(ids){if(!ids.length)return;NOT.items.forEach(n=>{if(ids.includes(n.id))n.leida=true});notBell();try{await SB.from('notificaciones').update({leida:true}).in('id',ids)}catch(e){}}
+function notIr(g){notMarcar(g.ids);cerrarPanel();
+  if(g.tipo==='reto'){UI.view='retos';UI.rtab='mis';renderApp();scrollTo(0,0);cmLoad().then(()=>{if(g.ref)cmRetoInfo(g.ref,()=>vRetosPage())})}
+  else{UI.view='retos';UI.rtab='circ';renderApp();scrollTo(0,0)}}
+function cerrarPanel(){document.querySelectorAll('#npanel,#npback').forEach(x=>x.remove());document.removeEventListener('keydown',notEsc);const b=document.getElementById('bell')||document.getElementById('cog');b&&b.setAttribute('aria-expanded','false')}
+function notEsc(e){if(e.key==='Escape')cerrarPanel()}
+function panelBase(id,label,anchor){
+  cerrarPanel();const back=document.createElement('div');back.id='npback';back.onclick=cerrarPanel;document.body.appendChild(back);
+  const p=document.createElement('div');p.id='npanel';p.className='npanel';p.setAttribute('role','dialog');p.setAttribute('aria-label',label);p.tabIndex=-1;
+  const r=anchor.getBoundingClientRect();if(innerWidth>=700){p.style.top=(r.bottom+10)+'px';p.style.right=Math.max(12,innerWidth-r.right-60)+'px'}
+  document.body.appendChild(p);anchor.setAttribute('aria-expanded','true');document.addEventListener('keydown',notEsc);setTimeout(()=>p.focus(),30);return p}
+function notPintar(p){
+  const tab=UI.nottab||'todas',u=me(),L=notAgrupar(NOT.items).filter(g=>tab==='todas'||!g.leida),av=u?avisosN(u):0;
+  const pendientes=new Set(cirPendRec().map(a=>a.de));
+  p.innerHTML=`<div class="nph"><h3>Notificaciones</h3><button class="close" aria-label="Cerrar">✕</button></div>
+    <div class="npt" role="tablist">${[['todas','Todas'],['sin','Sin leer'+(notSinLeer()?` (${notSinLeer()})`:'')]].map(([k,t])=>`<button role="tab" class="${tab===k?'on':''}" aria-selected="${tab===k}" data-nt="${k}">${t}</button>`).join('')}<button class="npall" id="npall" ${notSinLeer()?'':'disabled'}>Marcar todas como leídas</button></div>
+    <div class="npl">${!NOT.loaded?'<p class="small muted" style="padding:18px">Cargando…</p>':L.length?L.map((g,i)=>`<div class="npi ${g.leida?'':'un'}" data-ni="${i}" tabindex="0" role="button">${g.tipo==='logro'?'':cirAv(g.de,'','sm')}<span class="npe">${NOT_IC[g.tipo]||''}</span><div class="npt2"><p>${notTexto(g)}</p><small>${notHace(g.creado)}</small>${g.tipo==='amistad'&&pendientes.has(g.de)?`<div class="npa"><button class="btn sm" data-a1="${g.de}">Aceptar</button><button class="btn soft sm" data-a0="${g.de}">Ahora no</button></div>`:''}</div>${g.leida?'':'<i class="npd" aria-label="Sin leer"></i>'}</div>`).join(''):`<div class="npv"><span>🔔</span><b>${tab==='sin'?'Estás al día':'Aún no tienes notificaciones'}</b><p class="small muted">${tab==='sin'?'No tienes nada sin leer.':'Aquí verás invitaciones, reacciones y comentarios de tu círculo.'}</p></div>`}</div>
+    ${av?`<button class="npf" id="npav">Ver avisos de Vuelve (${av})</button>`:''}`;
+  const G=notAgrupar(NOT.items).filter(g=>tab==='todas'||!g.leida);
+  p.querySelector('.close').onclick=cerrarPanel;
+  p.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{UI.nottab=b.dataset.nt;notPintar(p)});
+  p.querySelector('#npall').onclick=async()=>{const ids=NOT.items.filter(n=>!n.leida).map(n=>n.id);await notMarcar(ids);notPintar(p)};
+  p.querySelectorAll('[data-ni]').forEach(el=>{const g=G[+el.dataset.ni];el.onclick=e=>{if(e.target.closest('button'))return;notIr(g)};el.onkeydown=e=>{if(e.key==='Enter')notIr(g)}});
+  p.querySelectorAll('[data-a1],[data-a0]').forEach(b=>b.onclick=async e=>{e.stopPropagation();b.disabled=true;const ok=!!b.dataset.a1;await SB.rpc('circulo_responder',{p_de:b.dataset.a1||b.dataset.a0,p_aceptar:ok});await cirLoad(true);toast(ok?'¡Ya está en tu círculo! 💜':'Petición rechazada');notPintar(p)});
+  const af=p.querySelector('#npav');if(af)af.onclick=()=>{cerrarPanel();UI.view='avisos';renderApp();scrollTo(0,0)}}
+async function abrirNotificaciones(anchor){
+  if(document.getElementById('npanel')&&anchor.getAttribute('aria-expanded')==='true'){cerrarPanel();return}
+  const p=panelBase('np','Notificaciones',anchor);notPintar(p);
+  if(cirOk()){await Promise.all([notLoad(true),cirLoad()]);const q=document.getElementById('npanel');if(q)notPintar(q)}}
+function ajustesPanel(anchor){
+  if(document.getElementById('npanel')&&anchor.getAttribute('aria-expanded')==='true'){cerrarPanel();return}
+  const p=panelBase('ap','Ajustes',anchor),d=load();let sec='';
+  const ir=v=>{cerrarPanel();UI.view=v;renderApp();scrollTo(0,0)};
+  const SEC=[['perfil','Mi perfil','Tus datos, tu @usuario y tu foto','👤'],['pref','Preferencias','Idioma, inicio de semana y más','⚙️'],['priv','Privacidad','Qué comparte tu círculo','🔒'],['notif','Notificaciones','Qué avisos quieres recibir','🔔'],['apar','Apariencia','Estilo y colores de la app','🎨'],['cuenta','Cuenta','Cambiar de cuenta y cerrar sesión','🚪']];
+  const draw=()=>{
+    if(!sec){p.innerHTML=`<div class="nph"><h3>Ajustes</h3><button class="close" aria-label="Cerrar">✕</button></div><div class="npl">${SEC.map(([k,t,s,e])=>`<button class="npi aps" data-s="${k}"><span class="npe2">${e}</span><div class="npt2"><p><b>${t}</b></p><small>${s}</small></div><i class="apc">›</i></button>`).join('')}</div>`;
+      p.querySelector('.close').onclick=cerrarPanel;
+      p.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(k==='perfil'||k==='pref'||k==='apar')ir('espacio');else{sec=k;draw()}});return}
+    const T=SEC.find(x=>x[0]===sec)[1];let body='';
+    if(sec==='priv'){body=cirOk()?(CIR.loaded?cirPrivHTML():'<p class="small muted">Cargando…</p>'):'<p class="small muted">La privacidad del círculo funciona con tu cuenta online de Vuelve.</p>'}
+    else if(sec==='notif'){const A=CIR.aj.notif||{};body=cirOk()?`<p class="small muted" style="margin:6px 0 4px">Elige qué avisos quieres recibir. Las invitaciones siempre se ven en tu círculo.</p>`+[['amistad','Peticiones de círculo'],['acepto','Peticiones aceptadas'],['reto','Invitaciones a retos'],['reaccion','Reacciones a mi actividad'],['comentario','Comentarios'],['animo','Ánimo de mi círculo']].map(([k,t])=>`<label class="cswi"><span><b>${t}</b></span><input type="checkbox" data-nf="${k}" ${A[k]===false?'':'checked'}><i></i></label>`).join(''):'<p class="small muted">Disponible con tu cuenta online de Vuelve.</p>'}
+    else if(sec==='cuenta'){body=`<div style="display:grid;gap:8px;margin-top:10px">${Object.keys(d.users).length>1?'<button class="btn soft" data-c="cambiar">Cambiar de cuenta</button>':''}<button class="btn ghost" data-c="salir">Cerrar sesión</button></div>`}
+    p.innerHTML=`<div class="nph"><button class="npb" aria-label="Volver">‹</button><h3>${T}</h3><button class="close" aria-label="Cerrar">✕</button></div><div class="npl" style="padding:6px 16px 16px">${body}</div>`;
+    p.querySelector('.close').onclick=cerrarPanel;p.querySelector('.npb').onclick=()=>{sec='';draw()};
+    p.querySelectorAll('[data-aj]').forEach(i=>i.onchange=()=>cirAjuste(i.dataset.aj,i.checked,()=>{}));
+    p.querySelectorAll('[data-nf]').forEach(i=>i.onchange=async()=>{CIR.aj.notif=Object.assign({},CIR.aj.notif,{[i.dataset.nf]:i.checked});const {error}=await SB.from('circulo_ajustes').upsert({user_id:SBUID,notif:CIR.aj.notif,actualizado:new Date().toISOString()},{onConflict:'user_id'});if(error){i.checked=!i.checked;toast(sbErr(error))}else toast('Guardado ✓')});
+    p.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cerrarPanel();if(b.dataset.c==='salir')logout();else{d.session=null;save();renderAuth('login')}})};
+  draw();if(cirOk()&&!CIR.loaded)cirLoad().then(()=>{if(document.getElementById('npanel')&&(sec==='priv'||sec==='notif'))draw()})}
 function renderApp(){
   SCREEN.busy=false;
   visTrack(UI.view==='retos'?'retos/'+(UI.rtab||'mis'):UI.view);
@@ -4921,6 +5125,8 @@ function renderApp(){
   <header class="app"><div class="in2">
     <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>
     <div class="row" style="gap:0"><span id="sync" class="${CLOUD.state}">${SYNC_TXT[CLOUD.state]}</span>
+      <button class="hbtn" id="bell" aria-label="Notificaciones" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
+      <button class="hbtn" id="cog" aria-label="Ajustes" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
       <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" style="${avStyle(u)}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
   ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['movimiento',ico('nav-movimiento','mi'),'Ejercicio'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
@@ -4930,6 +5136,7 @@ function renderApp(){
   </div></nav>`;
   $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
   $('#av').onclick=e=>{e.stopPropagation();toggleDD()};
+  $('#bell').onclick=e=>{e.stopPropagation();abrirNotificaciones(e.currentTarget)};$('#cog').onclick=e=>{e.stopPropagation();ajustesPanel(e.currentTarget)};notBell();notIniciar();
   if($('#stk'))$('#stk').onclick=()=>rachaInfo(u);
   $('#home').onclick=e=>{e.preventDefault();$$('.modal').forEach(m=>m.remove());UI.view='diario';UI.date=today();UI.range='dia';MP.screen=MP.screen==='gen'?'gen':'home';renderApp();scrollTo({top:0,behavior:'smooth'})};
   if(UI.view==='plan'||UI.view==='juntas')UI.view=UI.view==='plan'?'progreso':'retos';if(UI.view==='ciclo'&&me()?.profile?.sexo!=='Mujer')UI.view='diario';
