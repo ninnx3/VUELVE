@@ -1569,6 +1569,7 @@ html.hoyrow #view.v-movimiento>.card.mvsum{margin-top:62px}
 .cmwd{justify-self:center;width:18px;height:18px;border-radius:50%;border:1.5px solid #d8d0d4;display:block}.cmwd.ok{background:#711943;border-color:#711943}.cmwd.pz{border-style:dashed}.cmwd.hoy{border-color:#711943}.cmwd.fut{opacity:.3;background:none}
 .cmactr{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:13px}
 .novr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fefdfc;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:8px;font:inherit;color:inherit;cursor:pointer}.novr span{width:30px;display:flex;justify-content:center;font-size:18px}.novr span .mi{width:22px;height:22px;color:#711943}.novr b{flex:1;font-size:13px;line-height:1.3}.novr i{font-style:normal;color:var(--muted);font-size:18px}
+.cdetw{margin-top:18px}.cdetw>summary{cursor:pointer;font-weight:700;font-size:13px;color:#711943;padding:12px 4px;list-style:none}.cdetw>summary::-webkit-details-marker{display:none}.cdetw>summary:after{content:' ›'}.cdetw[open]>summary:after{content:' ˅'}
 /* Asistente de creación de retos */
 .wzdots{display:flex;gap:6px;margin:8px 0 14px}.wzdots i{flex:1;height:4px;border-radius:99px;background:#e9e3e6}.wzdots i.on,.wzdots i.ok{background:#711943}.wzdots i.ok{opacity:.45}
 .wzg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -3426,12 +3427,12 @@ function vRetosPage(){
     if(!conPareja)P.appendChild(jfrag);
     else P.insertAdjacentHTML('beforeend',`<div class="card"><p class="cj">Tu compi</p><h2 class="ct">Ya tienes a tu compi de equipo</h2><p class="small muted" style="margin-top:6px">Lo veréis en «Mis retos». Para hacer un reto con más gente, crea uno privado e invítalas por su @usuario.</p></div>`);
     const mios=COM.loaded?COM.retos.filter(r=>COM.mios[r.id]):[];
-    P.insertAdjacentHTML('beforeend',`<div class="card"><p class="cj">Invitar a un reto</p><h2 class="ct">Invita a tus amigos y amigas por su @usuario</h2>
+    P.insertAdjacentHTML('beforeend',`<details class="cdetw"><summary>Invitar a un reto o mandar Vuelve</summary><div class="card"><p class="cj">Invitar a un reto</p><h2 class="ct">Invita a tus amigos y amigas por su @usuario</h2>
       <p class="small muted" style="margin-top:6px">Sin pasaros el email: le aparecerá la invitación en «Mis retos».</p>
       ${mios.length?`<div class="rinvl">${mios.map(r=>`<div class="wk"><span><b>${esc(r.titulo)}</b> <span class="tiny muted">${r.privado?'privado':'público'} · ${r.n_miembros} en el equipo</span></span><button class="btn sm" data-rinv="${r.id}">Invitar</button></div>`).join('')}</div>`
         :`<p class="small" style="margin-top:12px">Aún no estás en ningún reto.</p>`}
       <button class="btn soft block" id="rinvnew" style="margin-top:14px">+ Crear un reto e invitar</button></div>
-      <div class="card"><p class="cj">¿Aún no tiene cuenta?</p><h2 class="ct">Mándale Vuelve</h2><p class="small muted" style="margin-top:6px">Cuando se registre y elija su @usuario, podrás invitarla a tus retos.</p><button class="btn block" id="rshare" style="margin-top:12px">Compartir el enlace de Vuelve</button></div>`);
+      <div class="card"><p class="cj">¿Aún no tiene cuenta?</p><h2 class="ct">Mándale Vuelve</h2><p class="small muted" style="margin-top:6px">Cuando se registre y elija su @usuario, podrás invitarla a tus retos.</p><button class="btn block" id="rshare" style="margin-top:12px">Compartir el enlace de Vuelve</button></div></details>`);
     P.querySelectorAll('[data-rinv]').forEach(b=>b.onclick=()=>cmInvitarModal(b.dataset.rinv));
     P.querySelector('#rinvnew').onclick=()=>COM.perfil?cmCrear(()=>vRetosPage()):cmElegirUsuario(()=>cmCrear(()=>vRetosPage()));
     P.querySelector('#rshare').onclick=cmShareApp;
@@ -4066,7 +4067,7 @@ function cmRetoCard(r,mio,sq){
     const pct=Math.round(Math.min(pr.hechos/r.dias*100,100)),a1=r.imagen||'',a2=`img/retos/${r.categoria||'otros'}.webp`;
     const mem=(COM.miembros[r.id]||[]).map(x=>x.user_id).filter(u=>u!==SBUID),av=mem.slice(0,4).map(u=>cirAv(u,'','sm')).join(''),mas=Math.max(r.n_miembros-1-Math.min(mem.length,4),0);
     return `<div class="card cmc mio">${nuevo?'<i class="cmcdot" title="Mensajes nuevos"></i>':''}<div class="cmh"><span class="cmthumb"><img src="${esc(a1||a2)}" data-alt="${a1?esc(a2):''}" alt="" loading="lazy" onerror="cmImgErr(this)"><span class="cmhi">${ico(r.icono,'mi')}</span></span><div style="flex:1;min-width:0">${priv}<div class="cmt">${esc(r.titulo)}</div><p class="cj">${pr.fin?'Reto terminado':`Día ${pr.dia} de ${r.dias}`}</p></div>
-        <div class="cmring" style="--p:${pct}"><b>${pct}%</b></div></div>
+        <div class="cmring" style="--p:${pct}"><b>${pct}%</b></div><button class="cmdots" data-cmmenu="${r.id}" aria-label="Opciones del reto">⋯</button></div>
       <div class="cmst"><span><b>${pr.hechos}</b>/${r.dias} días</span>${pr.racha>0?`<span class="cmfire">🔥 <b>${pr.racha}</b> de racha</span>`:''}${hoyEst}</div>
       <div class="cmteam"><span class="cmavs">${av}${mas?`<span class="cav sm more">+${mas}</span>`:''}</span><small class="muted">${r.n_miembros===1?'Solo tú por ahora':`${r.n_miembros} en el equipo`}</small></div>
       <div class="cmact">${hoyTxt}<button class="btn ghost" data-cmchat="${r.id}">Chat</button></div></div>`;
@@ -4150,6 +4151,13 @@ function cmSeccion(el,modo){
   el.querySelectorAll('.cmc.mio').forEach(c=>{const ch=c.querySelector('[data-cmchat]');if(!ch)return;c.style.cursor='pointer';c.onclick=e=>{if(e.target.closest('button,a,input,label'))return;cmChat(ch.dataset.cmchat,re)}});
   el.querySelectorAll('[data-cmhoy]').forEach(b=>b.onclick=()=>cmHoy(b.dataset.cmhoy,re));
   el.querySelectorAll('[data-cmrei]').forEach(b=>b.onclick=e=>{e.stopPropagation();cmReiniciar(b.dataset.cmrei,re)});
+  el.querySelectorAll('[data-cmmenu]').forEach(b=>b.onclick=e=>{e.stopPropagation();const id=b.dataset.cmmenu,r=COM.retos.find(x=>x.id===id);if(!r)return;
+    const mia=r.creada_por===SBUID||LIB.admin;
+    cmMenu([['Compartir con alguien',()=>cmInvitarModal(id)],['Volver a empezar',async()=>{if(!confirmar(`¿Volver a empezar «${r.titulo}»? Tus días cumplidos se borrarán y empezarás en el día 1.`))return;await cmReiniciar(id,re)}],
+      [mia?'Eliminar reto':'Salir del reto',async()=>{
+        if(!confirmar(mia?`¿Eliminar «${r.titulo}» para todas? No se puede deshacer.`:`¿Salir de «${r.titulo}»? Se borrará tu progreso en este reto.`))return;
+        const {error}=mia?await SB.from('comunidad_retos').delete().eq('id',id):await SB.from('comunidad_miembros').delete().eq('reto_id',id).eq('user_id',SBUID);
+        if(error)return toast(sbErr(error));await cmLoad(true);toast(mia?'Reto eliminado':'Has salido del reto');re()},'danger']])});
   el.querySelectorAll('[data-cmhide]').forEach(b=>b.onclick=async()=>{const r=COM.retos.find(x=>x.id===b.dataset.cmhide);if(!confirmar(`¿${LIB.admin?'Ocultar':'Borrar'} «${r.titulo}»?`))return;
     const q=LIB.admin&&r.creada_por!==SBUID?SB.from('comunidad_retos').update({oculto:true}).eq('id',r.id):SB.from('comunidad_retos').delete().eq('id',r.id);
     const {error}=await q;if(error)return toast(sbErr(error));COM.retos=COM.retos.filter(x=>x.id!==r.id);re()});
@@ -5309,7 +5317,7 @@ const imgBase=()=>/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)?''
 function heroHTML(eyebrow,a,b,right=''){
   return `<div class="hero"><div><p class="eyebrow">${eyebrow}</p><h1 class="h1">${a} <span>${b}</span></h1></div>${right}</div>`;
 }
-function dateTitle(s){const d=parse(s);return cap(DOWL[d.getDay()])+', '+d.getDate()+' de '+cap(MONL[d.getMonth()])}
+function dateTitle(s){const d=parse(s);return cap(DOWL[d.getDay()])+', '+d.getDate()+' de '+MONL[d.getMonth()]}
 function dateShort(s){const d=parse(s);return cap(DOWL[d.getDay()].slice(0,3))+', '+d.getDate()+' '+MON[d.getMonth()]}
 function bindArrows(prev,next,fn){$('#dp').onclick=()=>{prev();fn()};$('#dn').onclick=()=>{next();fn()}}
 
