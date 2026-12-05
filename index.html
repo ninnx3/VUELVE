@@ -1367,20 +1367,32 @@ html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;just
 html nav.tabs button.on,html[data-tema] nav.tabs button.on{background:#f3e6ee!important;color:var(--plum)!important;box-shadow:none}
 html nav.tabs button.on svg,html nav.tabs button.on svg path{color:var(--plum);fill:var(--plum)!important}
 #view.v-diario{display:grid;grid-template-columns:auto auto 1fr;column-gap:16px;align-items:center}
+#view.v-movimiento{display:grid;grid-template-columns:auto auto 1fr;column-gap:16px;align-items:center}
 #view.v-diario>*{grid-column:1/-1}
+#view.v-movimiento>*{grid-column:1/-1}
 html #view.v-diario>.hero{display:block;grid-column:1;grid-row:2;margin:0;padding:0}
+html #view.v-movimiento>.hero{display:block;grid-column:1;grid-row:2;margin:0;padding:0}
 #view.v-diario>.hero .eyebrow,#view.v-diario>.hero .h1 span,#view.v-diario>.hero>:not(:first-child){display:none}
+#view.v-movimiento>.hero .eyebrow,#view.v-movimiento>.hero .h1 span,#view.v-movimiento>.hero>:not(:first-child){display:none}
 #view.v-diario>.hero .h1{font-size:40px;margin:0}
+#view.v-movimiento>.hero .h1{font-size:40px;margin:0}
 #view.v-diario>.datenav{grid-column:2;grid-row:2;margin:0;gap:8px;justify-content:flex-start}
+#view.v-movimiento>.datenav{grid-column:2;grid-row:2;margin:0;gap:8px;justify-content:flex-start}
 #view.v-diario>.datenav .t{background:#fefdfc;border:1px solid var(--line);border-radius:99px;padding:8px 22px;box-shadow:0 2px 8px -4px rgba(60,30,55,.2)}
+#view.v-movimiento>.datenav .t{background:#fefdfc;border:1px solid var(--line);border-radius:99px;padding:8px 22px;box-shadow:0 2px 8px -4px rgba(60,30,55,.2)}
 #view.v-diario>.datenav .t b{font-size:16px;font-weight:700}#view.v-diario>.datenav .t small{display:none}#view.v-diario>.datenav .ar{border-radius:50%;width:34px;height:34px}
+#view.v-movimiento>.datenav .t b{font-size:16px;font-weight:700}#view.v-movimiento>.datenav .t small{display:none}#view.v-movimiento>.datenav .ar{border-radius:50%;width:34px;height:34px}
 #view.v-diario>.strip{grid-column:3;grid-row:2;justify-self:end;background:none;border:0;box-shadow:none;padding:0;margin:0;width:auto;font-weight:700}
+#view.v-movimiento>.strip{grid-column:3;grid-row:2;justify-self:end;background:none;border:0;box-shadow:none;padding:0;margin:0;width:auto;font-weight:700}
 #view.v-diario>.strip small{display:none}#view.v-diario>.strip span{font-size:14px}
+#view.v-movimiento>.strip small{display:none}#view.v-movimiento>.strip span{font-size:14px}
 #view.v-diario>.seg.ctabs{grid-row:1;margin:0!important;top:calc(var(--hh,84px) + var(--snh,0px))!important}
 #view.v-diario>.seg.ctabs button{padding:16px 8px!important}
 #view.v-diario>.seg.ctabs::before{top:0!important;bottom:0!important}
 #view.v-diario>.hero,#view.v-diario>.datenav,#view.v-diario>.strip{margin-top:22px!important}
+#view.v-movimiento>.hero,#view.v-movimiento>.datenav,#view.v-movimiento>.strip{margin-top:22px!important}
 #view.v-diario>.datenav .t{display:flex;align-items:center;gap:12px;white-space:nowrap}#view.v-diario>.datenav .t b{display:inline}#view.v-diario>.datenav .t .hoy2{margin:0}
+#view.v-movimiento>.datenav .t{display:flex;align-items:center;gap:12px;white-space:nowrap}#view.v-movimiento>.datenav .t b{display:inline}#view.v-movimiento>.datenav .t .hoy2{margin:0}
 #view.v-diario>.wkc{grid-row:3}
 .dsumt{display:block;font-size:20px;font-weight:700;margin:0 0 14px}
 }
@@ -1402,6 +1414,7 @@ html body{background-color:#fefdfc;background-image:radial-gradient(70% 55% at 4
 header.app{background:rgba(254,253,252,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 html body .subnav{background:rgba(254,253,252,.5)!important;box-shadow:0 0 0 100vmax rgba(254,253,252,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 #view.v-diario>.hero,#view.v-diario>.datenav,#view.v-diario>.strip{background:transparent!important;box-shadow:none}
+#view.v-movimiento>.hero,#view.v-movimiento>.datenav,#view.v-movimiento>.strip{background:transparent!important;box-shadow:none}
 #view>.seg::before{background:rgba(254,253,252,.5)!important}
 @media(min-width:1100px){nav.tabs{background:rgba(254,253,252,.5)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
 .zz{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
@@ -1425,6 +1438,7 @@ html.hoyrow .subnav button{flex:none!important;background:none!important;box-sha
 html.hoyrow .subnav button.on{color:#711943!important;border-bottom-color:#711943!important}
 html.hoyrow .subnav button .mi{display:none}
 html.hoyrow #view.v-diario>.hero,html.hoyrow #view.v-diario>.datenav,html.hoyrow #view.v-diario>.strip{grid-row:1}
+html.hoyrow #view.v-movimiento>.hero,html.hoyrow #view.v-movimiento>.datenav,html.hoyrow #view.v-movimiento>.strip{grid-row:1}
 html.hoyrow #view.v-diario>.seg.ctabs{grid-row:2;position:static!important;margin:62px 0 0!important;display:flex!important;gap:8px;justify-content:flex-start;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto}
 html.hoyrow #view.v-diario>.seg.ctabs::before{display:none!important}
 html.hoyrow #view.v-diario>.seg.ctabs button{flex:none!important;padding:7px 18px!important;border-radius:999px!important;border:0!important;background:none!important;box-shadow:none!important;font:600 13px Montserrat,sans-serif!important;color:var(--muted)!important}
@@ -1452,22 +1466,39 @@ html.hoyrowm .subnav button{flex:1!important;background:none!important;box-shado
 html.hoyrowm .subnav button.on{color:#711943!important;border-bottom-color:#711943!important}
 html.hoyrowm .subnav button .mi{display:none}
 html.hoyrowm #view.v-diario{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding-top:16px}
+html.hoyrowm #view.v-movimiento{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding-top:16px}
 html.hoyrowm #view.v-diario>*{grid-column:1/-1}
+html.hoyrowm #view.v-movimiento>*{grid-column:1/-1}
 html.hoyrowm #view.v-diario>.hero{display:block!important;grid-column:1;grid-row:1;margin:0;padding:0}
+html.hoyrowm #view.v-movimiento>.hero{display:block!important;grid-column:1;grid-row:1;margin:0;padding:0}
 html.hoyrowm #view.v-diario>.hero .eyebrow,html.hoyrowm #view.v-diario>.hero .h1 span,html.hoyrowm #view.v-diario>.hero>:not(:first-child){display:none!important}
+html.hoyrowm #view.v-movimiento>.hero .eyebrow,html.hoyrowm #view.v-movimiento>.hero .h1 span,html.hoyrowm #view.v-movimiento>.hero>:not(:first-child){display:none!important}
 html.hoyrowm #view.v-diario>.hero .h1{font-size:34px;margin:0;line-height:1.1}
+html.hoyrowm #view.v-movimiento>.hero .h1{font-size:34px;margin:0;line-height:1.1}
 html.hoyrowm #view.v-diario>.datenav{grid-column:2;grid-row:1;margin:0;gap:6px;justify-content:flex-end}
+html.hoyrowm #view.v-movimiento>.datenav{grid-column:2;grid-row:1;margin:0;gap:6px;justify-content:flex-end}
 html.hoyrowm #view.v-diario>.datenav .t{background:#fefdfc;border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
+html.hoyrowm #view.v-movimiento>.datenav .t{background:#fefdfc;border:1px solid var(--line);border-radius:99px;padding:7px 12px;white-space:nowrap}
 html.hoyrowm #view.v-diario>.datenav .t b{font-size:13px;font-weight:700}html.hoyrowm #view.v-diario>.datenav .t small{display:none}
+html.hoyrowm #view.v-movimiento>.datenav .t b{font-size:13px;font-weight:700}html.hoyrowm #view.v-movimiento>.datenav .t small{display:none}
 html.hoyrowm #view.v-diario>.datenav .ar{width:32px;height:32px;border-radius:50%}
+html.hoyrowm #view.v-movimiento>.datenav .ar{width:32px;height:32px;border-radius:50%}
 html.hoyrowm #view.v-diario>.strip{grid-row:2;margin:10px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px}html.hoyrowm #view.v-diario>.strip>span{white-space:nowrap}html.hoyrowm #view.v-diario>.strip small{display:block!important;text-align:right;font-size:11.5px;line-height:1.3}
+html.hoyrowm #view.v-movimiento>.strip{grid-row:2;margin:10px 0 0!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px}html.hoyrowm #view.v-movimiento>.strip>span{white-space:nowrap}html.hoyrowm #view.v-movimiento>.strip small{display:block!important;text-align:right;font-size:11.5px;line-height:1.3}
 html.hoyrowm #view.v-diario>.datenav{display:flex;width:100%;min-width:0}
+html.hoyrowm #view.v-movimiento>.datenav{display:flex;width:100%;min-width:0}
 html.hoyrowm #view.v-diario>.datenav .t{flex:1;min-width:0;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}
+html.hoyrowm #view.v-movimiento>.datenav .t{flex:1;min-width:0;height:40px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px}
 html.hoyrowm #view.v-diario>.datenav .t b .dlg{display:none}html.hoyrowm #view.v-diario>.datenav .t b .dsh{display:inline}
+html.hoyrowm #view.v-movimiento>.datenav .t b .dlg{display:none}html.hoyrowm #view.v-movimiento>.datenav .t b .dsh{display:inline}
 html.hoyrowm #view.v-diario>.datenav .t .hoy2{margin:0;padding:3px 10px;font-size:11.5px;white-space:nowrap}
+html.hoyrowm #view.v-movimiento>.datenav .t .hoy2{margin:0;padding:3px 10px;font-size:11.5px;white-space:nowrap}
 html.hoyrowm #view.v-diario>.datenav .ar{flex:none}
+html.hoyrowm #view.v-movimiento>.datenav .ar{flex:none}
 html.hoyrowm #view.v-diario>.strip>span>small{display:none!important}
+html.hoyrowm #view.v-movimiento>.strip>span>small{display:none!important}
 html.hoyrowm #view.v-diario>.strip>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%;flex:none}
+html.hoyrowm #view.v-movimiento>.strip>small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46%;flex:none}
 html.hoyrowm #view.v-diario>.seg.ctabs{grid-row:3;position:static!important;margin:58px 0 0!important;display:flex!important;gap:8px;justify-content:flex-start;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto}
 html.hoyrowm #view.v-diario>.seg.ctabs::before{display:none!important}
 html.hoyrowm #view.v-diario>.seg.ctabs button{flex:none!important;padding:7px 18px!important;border-radius:999px!important;border:0!important;background:none!important;box-shadow:none!important;font:600 13px Montserrat,sans-serif!important;color:var(--muted)!important}
@@ -1488,6 +1519,13 @@ html.hoyrowm .dbtns .btn.cerrar{background:#fefdfc!important;color:#285958!impor
 html.hoyrowm .dmeals .meal{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;border-bottom:1px solid var(--line)!important}
 html.hoyrowm .dmeals .meal:last-child{border-bottom:0!important}
 }
+/* Ejercicio: misma cabecera que Comidas (título, selector de día y objetivo) */
+button.mvtile{border:1px solid var(--line);font:inherit;text-align:left;cursor:pointer;color:inherit;width:100%;position:relative;-webkit-appearance:none;appearance:none}
+button.mvtile:active{transform:scale(.98)}
+.mvtile>div>b{padding-right:12px}
+.mvtile .mvp{position:absolute;right:8px;top:6px;font:700 15px/1 Montserrat,sans-serif;color:#711943;font-style:normal;opacity:.7}
+html.hoyrowm #view.v-movimiento>.card.mvsum{margin-top:58px}
+html.hoyrow #view.v-movimiento>.card.mvsum{margin-top:62px}
 /* Pestañas de texto con subrayado en todas las pantallas (nivel 1) y chips (nivel 2) */
 html body #view .seg.ptabs,html body #view .seg.mnutabs,html body #view .seg#rtabs{position:static!important;display:flex!important;gap:0!important;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:6px 0 16px!important;width:auto!important;max-width:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 html body #view .seg.ptabs::after,html body #view .seg.mnutabs::after,html body #view .seg#rtabs::after,html body #view .seg.mvtabs::after,html body #view .seg.ctabs::after,html body #view .seg.mvtabs::before,html body #view .seg.ptabs::before,html body #view .seg.mnutabs::before,html body #view .seg#rtabs::before,html body #view .seg.ptabs button::after,html body #view .seg.mnutabs button::after,html body #view .seg#rtabs button::after{display:none!important}
@@ -5377,7 +5415,7 @@ function tick(){
 /* ---------- Modal ---------- */
 function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
-  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario'),dv=(dvd||!!document.querySelector('#view.v-movimiento,#view.v-ciclo'))&&!!sn,on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);if(on||onm){let t=hh+(onm?84:64);if(dvd)t=Math.max(...['.hero','.datenav'].concat(onm?['.strip']:[]).map(q=>{const e=document.querySelector('#view>'+q);return e?e.getBoundingClientRect().bottom+scrollY:0}));document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
+  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario,#view.v-movimiento'),dv=(dvd||!!document.querySelector('#view.v-movimiento,#view.v-ciclo'))&&!!sn,on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);if(on||onm){let t=hh+(onm?84:64);if(dvd)t=Math.max(...['.hero','.datenav'].concat(onm?['.strip']:[]).map(q=>{const e=document.querySelector('#view>'+q);return e?e.getBoundingClientRect().bottom+scrollY:0}));document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
   document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+snh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
@@ -6908,11 +6946,15 @@ function vMov(){
   const tot=log.mov.reduce((a,m)=>a+exKcalM(u,m),0)+pasosKcal(u,log),mins=log.mov.reduce((a,m)=>a+(+m.min||0),0),pasos=+log.pasos||0,objP=+u.profile.objPasos||8000,objM=+u.profile.objMin||30;
   const grp=m=>{const A=ACTS[m.tipo];return !A?'otro':A.k==='fuerza'?'fuerza':CARDIO.includes(m.tipo)?'cardio':'otro'};
   const gm={fuerza:0,cardio:0,otro:0};log.mov.forEach(m=>gm[grp(m)]+=(+m.min||0));
-  const dd=parse(UI.date),tit=UI.date===today()?'Tu actividad hoy':'Tu actividad · '+cap(DOWL[dd.getDay()]).slice(0,3)+' '+dd.getDate()+' '+MON[dd.getMonth()];
-  const tile=(k,ic,l)=>`<div class="mvtile ${gm[k]?'on':''}">${ico(ic,'mi')}<div><b>${l}</b><small>${fmt(gm[k])} min</small></div></div>`;
+  const tit=UI.date===today()?'Tu actividad hoy':'Tu actividad del día';
+  const wsd=weekStart(UI.date),wdone=[...Array(7)].filter((_,i)=>(u.logs[addDays(wsd,i)]?.mov||[]).length).length,ngoal=(u.profile.dias||[]).length;
+  const rto=retosOf(u).filter(r=>(r.tipo==='mov'||r.tipo==='ambos')&&today()>=r.inicio&&today()<=retoFin(r))[0];
+  const strip=ngoal||rto?`<div class="strip" id="mstrip" style="cursor:pointer" title="Ajustar objetivo"><span>${ngoal?`Objetivo · ${ngoal} ${ngoal===1?'día':'días'} por semana <b style="color:var(--plum)">· Ajustar</b>`:`Reto · ${esc(rto.nombre)}`}</span><small>${rto&&ngoal?'Reto · '+esc(rto.nombre):ngoal?'Esta semana · '+wdone+'/'+ngoal:''}</small></div>`:'';
+  const topH=heroHTML('Tu actividad','Hoy','mueve.')+`<div class="datenav"><button class="ar" id="dp" aria-label="Día anterior">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'<small>Tu actividad de hoy</small>':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>`+strip;
+  const tile=(k,ic,l)=>`<button class="mvtile ${gm[k]?'on':''}" data-qa="${k==='otro'?'deportes':k}" aria-label="Añadir ${l.toLowerCase()}">${ico(ic,'mi')}<div><b>${l}</b><small>${fmt(gm[k])} min</small></div><i class="mvp" aria-hidden="true">+</i></button>`;
   const nom=x=>x.tipo==='fuerza'?'Fuerza':x.t,det=x=>{const p=movDetail(x).split(' · ').slice(1);if(x.tipo==='fuerza'){p.unshift('Gimnasio');if((x.ej||[]).length)p.push(x.ej.length+(x.ej.length===1?' ejercicio':' ejercicios'))}return p.join(' · ')||esc(x.t)};
-  $('#view').innerHTML=`<div class="mvh"><h1>Ejercicio</h1><p>Registra tu actividad y mantén el movimiento.</p></div>`+`
-  <div class="card mvsum"><div class="mvsh"><button class="ar" id="dp" aria-label="Día anterior">←</button><b>${tit}</b><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>
+  $('#view').innerHTML=topH+`<div class="mvh"><h1>Ejercicio</h1><p>Registra tu actividad y mantén el movimiento.</p></div>`+`
+  <div class="card mvsum"><div class="mvsh"><b>${tit}</b></div>
     <div class="mvsb"><div class="mvtot"><b>${fmt(mins)}<small> min</small></b><span>en total · ${fmt(tot)} kcal</span></div><i></i>
     <div class="mvtiles">${tile('fuerza','act-fuerza','Fuerza')}${tile('cardio','corazon','Cardio')}${gm.otro?tile('otro','act-tiempo','Otro'):''}</div></div></div>
   <div class="vpaths"><button class="vpc" id="pA"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>Tengo mi rutina</b><small>Anota tu entreno serie a serie, con tus últimos pesos ya puestos.</small></div><i>›</i></button>
@@ -6938,6 +6980,15 @@ ${esSilla(u.profile)?`  <div class="card" style="padding:18px">
 `}
   <p class="foot">Calorías estimadas con fórmulas del ACSM y valores MET, según tu peso (${fmt1(+u.profile.peso)} kg). Si tu máquina marca calorías, puedes usar las suyas.</p>`;
   bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vMov);
+  if($('#hoy2'))$('#hoy2').onclick=()=>{UI.date=today();vMov()};
+  if($('#mstrip'))$('#mstrip').onclick=()=>{if(!ngoal&&rto){UI.view='retos';renderApp();return}
+    const sel=new Set(u.profile.dias||[]),mm=modal(`<div class="top"><b>Tu objetivo de ejercicio</b><button class="close">✕</button></div>
+      <p class="small muted" style="margin:10px 0 12px">¿Qué días de la semana quieres moverte?</p>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${[[1,'L'],[2,'M'],[3,'X'],[4,'J'],[5,'V'],[6,'S'],[0,'D']].map(([n,l])=>`<button class="tag ${sel.has(n)?'on':''}" data-od="${n}" style="padding:12px 0">${l}</button>`).join('')}</div>
+      <button class="btn block" style="margin-top:16px" id="ods">Guardar</button>`);
+    mm.querySelector('.close').onclick=()=>mm.remove();
+    mm.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{const n=+b.dataset.od;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('on',sel.has(n))});
+    mm.querySelector('#ods').onclick=()=>{if(!sel.size){toast('Elige al menos un día');return}u.profile.dias=[...sel].sort((a,b)=>a-b);save();mm.remove();vMov()}};
   $('#pA').onclick=caminoA;$('#pB').onclick=()=>caminoB();
   $$('[data-qa]').forEach(b=>b.onclick=()=>openActividad(null,{tab:b.dataset.qa}));
   const hist=()=>{const L=[];for(let k=0;k<45;k++){const d=addDays(today(),-k),mv=(u.logs[d]?.mov||[]);mv.forEach(x=>L.push([d,x]))}
