@@ -2245,7 +2245,7 @@ async function sbLoadUser(user){
 }
 async function sbPushResumen(){
   const u=me();if(!u||!u.profile)return;CLOUD.res=CLOUD.res||{};const rows=[];
-  for(const d of Object.keys(u.logs)){const L=u.logs[d],row={user_id:SBUID,fecha:d,cumplido:dayStatus(u,d)==='ok',movimiento:!!(L.mov||[]).length,registrado:!!(L.foods||[]).length,cerrado:!!L.cerrado,animo:L.animo||null,mov_min:Math.min(1440,Math.round((L.mov||[]).reduce((a,m)=>a+(+m.min||0),0)))},k=[row.cumplido,row.movimiento,row.registrado,row.cerrado,row.animo,row.mov_min].join('|');
+  for(const d of Object.keys(u.logs)){const L=u.logs[d],row={user_id:SBUID,fecha:d,cumplido:dayStatus(u,d)==='ok',movimiento:!!(L.mov||[]).length,registrado:!!(L.foods||[]).length,cerrado:!!L.cerrado,animo:L.animo||null,mov_min:Math.min(1440,Math.round((L.mov||[]).reduce((a,m)=>a+(+m.min||0),0))),comidas:[...new Set((L.foods||[]).map(f=>({Desayuno:'desayuno',Comida:'comida',Cena:'cena',Snack:'snack'})[f.meal]).filter(Boolean))],pasos:Math.max(0,Math.min(200000,Math.round(+L.pasos||0)))},k=[row.cumplido,row.movimiento,row.registrado,row.cerrado,row.animo,row.mov_min,row.comidas.join(','),row.pasos].join('|');
     if(CLOUD.res[d]!==k){row.actualizado=new Date().toISOString();row._k=k;rows.push(row)}}
   if(!rows.length)return;
   const keys=rows.map(r=>{const k=r._k;delete r._k;return k});
@@ -3547,6 +3547,11 @@ function cirAuto(){clearTimeout(cirAutoT);cirAutoT=setTimeout(async()=>{try{
     if(!ok||CIR.act.some(a=>a.user_id===SBUID&&a.tipo===tipo&&a.fecha===t))continue;
     const {data,error}=await SB.rpc('circulo_publicar',{p_tipo:tipo,p_fecha:t});
     if(!error&&data)nuevo=true}
+  const MK={Desayuno:'desayuno',Comida:'comida',Cena:'cena',Snack:'snack'},cm=new Set((L.foods||[]).map(f=>MK[f.meal]).filter(Boolean));
+  const EV=[];cm.forEach(k=>EV.push(['comida',k,CIR.aj.dia]));EV.push(['pasos','',CIR.aj.mov&&(+L.pasos||0)>=5000],['meta','',CIR.aj.dia&&dayStatus(u,t)==='ok']);
+  for(const [tipo,ref,ok] of EV){if(!ok)continue;const key='e'+tipo+ref+t;
+    if(cirTry.has(key)||CIR.act.some(a=>a.user_id===SBUID&&a.tipo===tipo&&a.fecha===t&&(a.ref||'')===ref))continue;cirTry.add(key);
+    const {data,error}=await SB.rpc('circulo_publicar',{p_tipo:tipo,p_fecha:t,p_ref:ref});if(!error&&data)nuevo=true}
   if(CIR.aj.logros||CIR.aj.retos){await cmLoad();
     const mine=CIR.act.filter(a=>a.user_id===SBUID);
     if(CIR.aj.logros)for(const k of cirTodosLogros()){const key='l'+k;if(cirTry.has(key)||mine.some(a=>a.tipo==='logro'&&a.ref===k))continue;cirTry.add(key);
@@ -3704,7 +3709,7 @@ const CIRP={
   chev:'<path d="M9 6l6 6-6 6"/>',
   check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
 const cirIc=(k,s)=>CIRI(CIRP[k],s);
-const CIR_EVI={mov:'run',dia:'leaf',logro:'trophy',reto:'flag',meta:'flag',nivel:'trophy'};
+const CIR_EVI={comida:'leaf',pasos:'run',meta:'flag',mov:'run',dia:'leaf',logro:'trophy',reto:'flag',meta:'flag',nivel:'trophy'};
 
 /* ---- Avatares: el propio usa tu avatar; las demás, inicial y color ---- */
 function cirAv(id,est,sz){
@@ -3723,6 +3728,9 @@ function cirTexto(a){const yo=a.user_id===SBUID,n=`<b>${esc(cirNom(a.user_id))}<
   if(a.tipo==='mov')return yo?'Has registrado tu movimiento':`${n} ha registrado su movimiento`;
   if(a.tipo==='dia')return yo?'Has registrado tu día':`${n} ha registrado su día`;
   if(a.tipo==='logro'){const t=(CIR_MED[a.ref]||{}).t;return yo?`Has conseguido un nuevo logro${t?': '+esc(t):''}`:`${n} ha conseguido un nuevo logro${t?': '+esc(t):''}`}
+  if(a.tipo==='comida'){const c={desayuno:'su desayuno',comida:'su comida',cena:'su cena',snack:'un snack'}[a.ref]||'una comida',cy={desayuno:'tu desayuno',comida:'tu comida',cena:'tu cena',snack:'un snack'}[a.ref]||'una comida';return yo?`Has registrado ${cy}`:`${n} ha registrado ${c}`}
+  if(a.tipo==='pasos')return yo?'Has llegado a tus pasos de hoy':`${n} ha llegado a sus pasos de hoy`;
+  if(a.tipo==='meta')return yo?'Has cerrado el día dentro de tu meta':`${n} ha cerrado el día dentro de su meta`;
   if(a.tipo==='nivel'){const nv=+a.ref||0,nn=LV_N[nv-1]||'';return yo?`Has subido al nivel ${nv}${nn?' · '+nn:''}`:`${n} ha subido al nivel ${nv}${nn?' · '+nn:''}`}
   if(a.tipo==='reto'){const t=cirRetoNom(a.ref);return yo?`Has completado un reto${t?': «'+esc(t)+'»':''}`:`${n} ha completado un reto${t?': «'+esc(t)+'»':''}`}
   return `${n} ha compartido algo`}
@@ -3916,7 +3924,7 @@ function cirMetaHTML(){
 /* ---- Feed ---- */
 function cirFeedHTML(am){
   const f=UI.cirf||'todo',n=UI.cirn||8,sil=cirSil(),vis=a=>a.user_id===SBUID||(am.includes(a.user_id)&&!sil.has(a.user_id));
-  const FT={todo:()=>true,logro:a=>a.tipo==='logro'||a.tipo==='reto'||a.tipo==='nivel',mov:a=>a.tipo==='mov'};
+  const FT={todo:()=>true,logro:a=>a.tipo==='logro'||a.tipo==='reto'||a.tipo==='nivel',mov:a=>a.tipo==='mov'||a.tipo==='pasos'};
   const all=CIR.act.filter(a=>vis(a)&&(FT[f]||FT.todo)(a)),L=all.slice(0,n);
   const {h,t,n:nm}=cirSemanaCalc(),meta=(f==='todo'||f==='logro')&&t>0&&h>=t&&nm>=2&&(CIR.sem||[]).some(x=>x.user_id===SBUID);
   const metaIt=meta?`<article class="cit cit-meta"><span class="citav">${cirAvs(CIR.sem.map(x=>x.user_id),3)}</span><div class="citb"><p><b>Habéis</b> alcanzado vuestra meta semanal</p><small>Esta semana</small></div><span class="cite meta" aria-hidden="true">${cirIc('flag',18)}</span></article>`:'';
@@ -5511,7 +5519,8 @@ function exKcal(u,mov){return (mov||[]).reduce((a,m)=>a+exKcalM(u,m),0)}
 const HOY_V=['diario','movimiento','ciclo'];
 /* ---------- Notificaciones (campana) y ajustes (engranaje) ---------- */
 const NOT={items:[],loaded:false,loading:null,iv:null};
-const NOT_TXT={amistad:'quiere formar parte de tu círculo',acepto:'ha aceptado tu petición',reto:'te ha invitado a un reto',reaccion:'ha reaccionado a tu actividad',animo:'te ha mandado ánimo',comentario:'te ha dejado un comentario'};
+const NOT_TXT={amistad:'quiere formar parte de tu círculo',acepto:'ha aceptado tu petición',reto:'te ha invitado a un reto',reaccion:'ha reaccionado a tu actividad',animo:'te ha mandado ánimo',comentario:'te ha dejado un comentario',actividad:'ha compartido un logro'};
+const NOT_ACT={};
 const NOT_IC={amistad:'🤝',acepto:'💜',reto:'🏁',reaccion:'❤️',animo:'💪',comentario:'💬'};
 const notSinLeer=()=>NOT.items.filter(n=>!n.leida).length;
 function notBell(){const b=document.getElementById('bell');if(!b)return;const n=notSinLeer(),u=me(),av=u?avisosN(u):0;let d=b.querySelector('.hdot');
@@ -5522,6 +5531,7 @@ async function notLoad(force){
   if(!cirOk())return;if(NOT.loading)return NOT.loading;if(NOT.loaded&&!force)return;
   NOT.loading=(async()=>{try{const {data,error}=await SB.from('notificaciones').select('*').order('creado',{ascending:false}).limit(60);if(error)throw error;
     NOT.items=data||[];await cmNombres(NOT.items.map(n=>n.de).filter(Boolean));
+    const ac=NOT.items.filter(n=>n.tipo==='actividad'&&n.ref&&!NOT_ACT[n.ref]).map(n=>n.ref);if(ac.length){const {data:ca}=await SB.from('circulo_actividad').select('id,tipo,ref').in('id',ac);(ca||[]).forEach(x=>NOT_ACT[x.id]=x)}
     const an=NOT.items.filter(n=>n.tipo==='animo'&&n.ref&&!NOT_MSG[n.ref]).map(n=>n.ref);if(an.length){const {data:tq}=await SB.from('toques').select('id,tipo').in('id',an);(tq||[]).forEach(x=>NOT_MSG[x.id]=x.tipo)}
     NOT.loaded=true}catch(e){console.warn('notif',e)}finally{NOT.loading=null;notBell()}})();
   return NOT.loading}
@@ -5533,6 +5543,7 @@ function notAgrupar(L){const out=[],idx={};for(const n of L){if(n.tipo==='reacci
 function notTexto(g){const nom=cirNom(g.de);
   if(g.tipo==='reaccion'&&g.mas.length)return `<b>${esc(nom)}</b> y ${g.mas.length} más han reaccionado a tu actividad`;
   if(g.tipo==='animo'&&NOT_MSG[g.ref])return `<b>${esc(nom)}</b> te ha mandado ánimo: «${esc(cirAnimoTxt(NOT_MSG[g.ref]))}»`;
+  if(g.tipo==='actividad'&&NOT_ACT[g.ref]){const t=cirTexto({...NOT_ACT[g.ref],user_id:g.de}).replace(/<b>[^<]*<\/b>/,'<b>'+esc(nom)+'</b>');return t}
   return `<b>${esc(nom)}</b> ${NOT_TXT[g.tipo]||'te ha escrito'}`}
 async function notMarcar(ids){if(!ids.length)return;NOT.items.forEach(n=>{if(ids.includes(n.id))n.leida=true});notBell();try{await SB.from('notificaciones').update({leida:true}).in('id',ids)}catch(e){}}
 function notIr(g){notMarcar(g.ids);cerrarPanel();
