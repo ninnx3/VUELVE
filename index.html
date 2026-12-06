@@ -1950,6 +1950,20 @@ html:has(.ob) body{min-height:100vh;background-attachment:fixed}
 .pfm.lock{opacity:1;filter:none}.pfm.lock:hover{background:none}.mlk{position:relative;display:grid;place-items:center;width:72px;height:72px}.mlk .cmed2{position:absolute;inset:0}.mlk em{position:relative;font-style:normal;font-size:8.5px;line-height:1.15;font-weight:800;color:#4d4247;max-width:54px;text-align:center;letter-spacing:.1px}.mlp{font-size:11px;color:#6b6568;font-weight:600}
 .cpfl{margin:10px 0 0;font-size:13px;color:#5d4a59}.cpfl b{color:#711943}
 .cmeq{margin-top:12px;padding:12px 14px;border-radius:14px;background:#faf6ef}.cmeq-h{display:flex;justify-content:space-between;gap:8px;font-size:13px}.cmeq-h span{color:#711943;font-weight:700}.cmeq small{display:block;font-size:12px;color:#6b6568;margin-top:2px;line-height:1.4}
+
+.progh{font:800 40px/42px Montserrat,sans-serif;margin:22px 0 10px;color:var(--ink,#3a3538);letter-spacing:-.3px}
+html body #view .seg.ptabs{margin:0 0 0!important}
+html body #view .seg.ptabs button{padding:10px 2px 11px!important;font-size:14px!important}
+.ptsubs{display:flex;gap:8px;margin:16px 0 18px;flex-wrap:wrap}
+.ptsubs button{border:0;background:transparent;border-radius:999px;padding:7px 18px;font:600 13px Montserrat,sans-serif;color:#635b5e;cursor:pointer;white-space:nowrap}
+.ptsubs button.on{background:rgba(113,25,67,.1);color:#711943}
+.ptbody{margin-top:16px}.ptsubs+.ptbody{margin-top:0}
+.pgrid{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:start}.pgrid>.card{margin:0}
+.prng{display:flex;align-items:center;gap:6px;font-size:13px;color:#635b5e}.prng i{font-style:normal;opacity:.5}.prng button{border:0;background:none;font:600 13px Montserrat,sans-serif;color:#635b5e;cursor:pointer;padding:2px}.prng button.on{color:#711943;font-weight:800}
+.ptsub2{display:block;margin-top:4px;font-size:11px;line-height:1.3;color:#7d6c7a}.ptcomp .stat b{font-size:22px}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+@media(max-width:640px){.progh{font-size:32px;line-height:34px;margin-top:14px}html body #view .seg.ptabs button{font-size:13.5px!important}.ptsubs{gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-4px}.ptsubs::-webkit-scrollbar{display:none}.ptsubs button{padding:7px 14px}.ptcomp{grid-template-columns:1fr!important}}
+.ptcardh{align-items:center;gap:6px 12px;flex-wrap:wrap}.prng{white-space:nowrap;flex:none}.prng button{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -4088,7 +4102,7 @@ function fpPesoEn(u,d){const W=(u.weights||[]).slice().sort((a,b)=>Math.abs(pars
 function fpCard(el){
   if(!el)return;const u=me();
   if(!SERVER){el.innerHTML=`<div class="card"><p class="eyebrow">Fotos de progreso</p><p class="small muted" style="margin-top:6px">Las fotos de progreso se guardan en tu cuenta online de Vuelve.</p></div>`;return}
-  if(!FP.loaded){el.innerHTML=`<div class="card"><p class="eyebrow">Fotos de progreso</p><p class="small muted" style="margin-top:6px">Cargando tus fotos…</p></div>`;fpLoad().then(()=>{if(document.body.contains(el))fpCard(el)});return}
+  if(!FP.loaded){el.innerHTML=`<div class="card"><p class="eyebrow">Fotos de progreso</p><p class="small muted" style="margin-top:6px">Cargando tus fotos…</p></div>`;fpLoad().then(()=>{if(!document.body.contains(el))return;if(FP.loaded)fpCard(el);else el.innerHTML=`<div class="card"><p class="eyebrow">Fotos de progreso</p><p class="small muted" style="margin-top:6px">No hemos podido cargar tus fotos ahora mismo. Comprueba tu conexión e inténtalo de nuevo.</p><button class="btn soft sm" id="fpretry" style="margin-top:10px">Reintentar</button></div>`,el.querySelector('#fpretry').onclick=()=>fpCard(el)});return}
   const S=fpSesiones(),prox=fpProx(u),due=today()>=prox,falta=Math.round((parse(prox)-parse(today()))/864e5);
   el.innerHTML=`<div class="card fpc"><p class="eyebrow">Fotos de progreso</p>
     <p class="fplock">${ico('privado','mi')} Solo las ves tú.</p>
@@ -6307,7 +6321,7 @@ function vSemana(head){
 }
 function mesBody(u){
   const d0=parse(UI.date),y=d0.getFullYear(),m=d0.getMonth();
-  const first=new Date(y,m,1),startOff=(first.getDay()+6)%7,nd=new Date(y,m+1,0).getDate();
+  const first=new Date(y,m,1),startOff=(first.getDay()-semIni()+7)%7,nd=new Date(y,m+1,0).getDate();
   const cells=[];for(let i=0;i<startOff;i++)cells.push(null);for(let i=1;i<=nd;i++)cells.push(iso(new Date(y,m,i)));
   const st=cells.filter(Boolean).map(d=>dayStatus(u,d));
   return `<div class="datenav"><button class="ar" id="dp">←</button><div class="t"><b>${cap(MONL[m])} ${y}</b><small>Tu mes</small></div><button class="ar" id="dn">→</button></div>
@@ -6316,7 +6330,7 @@ function mesBody(u){
     <div class="stat"><b>${st.filter(s=>s!=='none').length}</b><small>Días registrados</small></div>
     <div class="stat"><b>${cells.filter(d=>d&&(u.logs[d]?.mov||[]).length).length}</b><small>Días de movimiento</small></div>
   </div>
-  <div class="card"><div class="cal">${['L','M','X','J','V','S','D'].map(x=>`<div class="hd">${x}</div>`).join('')}
+  <div class="card"><div class="cal">${[...Array(7)].map((_,i)=>['D','L','M','X','J','V','S'][(semIni()+i)%7]).map(x=>`<div class="hd">${x}</div>`).join('')}
     ${cells.map(d=>d?`<div class="c ${dayStatus(u,d)} ${d===today()?'today':''}" data-go="${d}">${parse(d).getDate()}${(u.logs[d]?.mov||[]).length?'<span class="g"></span>':''}</div>`:'<div class="c out"></div>').join('')}
   </div>
   <div class="legend"><span><i style="background:var(--mint);box-shadow:inset 0 0 0 1px var(--green)"></i>Cumplido</span><span><i style="background:var(--pink);box-shadow:inset 0 0 0 1px #8d4769"></i>Registrado</span><span><i style="background:var(--ex)"></i>Movimiento</span></div></div>`}
@@ -6365,7 +6379,7 @@ function stickySync(){const h=document.querySelector('header.app');const hh=h?h.
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
 /* pestañas superiores: siempre encima del título, bajo la barra del logo */
 function tabsUp(){const V=document.getElementById('view');if(!V)return;const k=[...V.children];const i=k.findIndex(e=>e.classList.contains('seg'));
-  if(i>0&&i<=2){V.insertBefore(k[i],k[0]);0}stickySync()}
+  if(i>0&&i<=2&&!V.classList.contains('v-progreso')){V.insertBefore(k[i],k[0]);0}stickySync()}
 (function(){let q=0;new MutationObserver(()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;tabsUp()})}).observe(document.body,{childList:true,subtree:true})})();
 function modal(html,cls=''){
   const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="sheet ${cls}">${html}</div>`;
@@ -8110,61 +8124,104 @@ function openActividad(editIdx,pre){
 }
 
 /* ---------- Progreso ---------- */
-function vProgreso(){
-  const u=me(),W=u.weights,pf=u.profile,MOB=innerWidth<=640,F1=MOB?20:11,F2=MOB?17:10;
-  const first=W[0]?.kg,last=W[W.length-1]?.kg;
-  let chart='<p class="muted small" style="margin-top:10px">Registra tu peso para ver la evolución.</p>';
-  if(W.length){
-    const w=600,h=200,px=40,py=20,vals=W.map(x=>x.kg),mn=Math.min(...vals)-1,mx=Math.max(...vals)+1;
-    const X=i=>W.length===1?w/2:px+i*(w-px*2)/(W.length-1),Y=v=>py+(mx-v)/(mx-mn)*(h-py*2);
-    const pts=W.map((x,i)=>`${X(i)},${Y(x.kg)}`).join(' ');
-    chart=`<svg class="chart" viewBox="0 0 ${w} ${h+20}">
+function ptNorm(){
+  const m={masa:['cuerpo','peso'],medidas:['cuerpo','medidas'],fotos:['cuerpo','fotos'],semana:['habitos',null,'semana'],mes:['habitos',null,'mes']};
+  if(UI.ptab&&m[UI.ptab]){const x=m[UI.ptab];UI.pn1=x[0];if(x[1])UI.pn2=x[1];if(x[2])UI.pn3=x[2]}UI.ptab=null;
+  if(!['evo','cuerpo','habitos'].includes(UI.pn1))UI.pn1='evo';
+  if(!['peso','medidas','comp','fotos'].includes(UI.pn2))UI.pn2='peso';
+  if(!['semana','mes','3m'].includes(UI.pn3))UI.pn3='semana';
+}
+function ptChartHTML(W,MOB){
+  if(!W.length)return '<p class="muted small" style="margin-top:10px">Registra tu peso para ver la evolución.</p>';
+  const F1=MOB?20:11,w=600,h=200,px=40,py=20,vals=W.map(x=>x.kg),mn=Math.min(...vals)-1,mx=Math.max(...vals)+1;
+  const X=i=>W.length===1?w/2:px+i*(w-px*2)/(W.length-1),Y=v=>py+(mx-v)/(mx-mn)*(h-py*2);
+  const pts=W.map((x,i)=>`${X(i)},${Y(x.kg)}`).join(' ');
+  return `<svg class="chart" viewBox="0 0 ${w} ${h+20}">
       ${[0,.5,1].map(t=>{const v=mx-(mx-mn)*t;return `<line x1="${px}" x2="${w-px}" y1="${Y(v)}" y2="${Y(v)}" stroke="#efe9ee"/><text x="0" y="${Y(v)+4}" font-size="${F1}" fill="#7d6c7a" font-family="Montserrat">${fmt1(v)}</text>`}).join('')}
       <polyline points="${pts}" fill="none" stroke="#8d4769" stroke-width="2.5" stroke-linejoin="round"/>
       ${W.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.kg)}" r="4.5" fill="#fefdfc" stroke="#8d4769" stroke-width="2"><title>${x.date}: ${x.kg} kg</title></circle>`).join('')}
       ${W.length>1?[0,W.length-1].map(i=>`<text x="${X(i)}" y="${h+14}" font-size="${F1}" fill="#7d6c7a" font-family="Montserrat" text-anchor="${i?'end':'start'}">${parse(W[i].date).getDate()} ${MON[parse(W[i].date).getMonth()]}</text>`).join(''):''}
     </svg>`;
-  }
-  const ws0=weekStart(today()),weeks=[...Array(8)].map((_,i)=>addDays(ws0,-7*(7-i)));
-  const data=weeks.map(ws=>{let ok=0,gym=0;for(let i=0;i<7;i++){const d=addDays(ws,i);if(dayStatus(u,d)==='ok')ok++;if((u.logs[d]?.mov||[]).length)gym++}return{ws,ok,gym}});
-  const bw=600,bh=170,slot=(bw-30)/8,goal=pf.dias.length;
-  const bars=`<svg class="chart" viewBox="0 0 ${bw} ${bh+22}">
+}
+function ptBarsHTML(u,n,MOB){
+  const F1=MOB?20:11,F2=MOB?(n>8?14:17):(n>8?9:10),pf=u.profile,ws0=weekStart(today()),weeks=[...Array(n)].map((_,i)=>addDays(ws0,-7*(n-1-i)));
+  const data=weeks.map(ws=>{let ok=0,gym=0;for(let i=0;i<7;i++){const d=addDays(ws,i);if(d>today())break;if(dayStatus(u,d)==='ok')ok++;if((u.logs[d]?.mov||[]).length)gym++}return{ws,ok,gym}});
+  const bw=600,bh=170,slot=(bw-30)/n,goal=pf.dias.length,bwid=slot*0.3;
+  return {data,goal,svg:`<svg class="chart" viewBox="0 0 ${bw} ${bh+22}">
     ${[0,7].map(v=>`<line x1="24" x2="${bw}" y1="${bh-v/7*(bh-10)}" y2="${bh-v/7*(bh-10)}" stroke="#efe9ee"/><text x="0" y="${bh-v/7*(bh-10)+4}" font-size="${F1}" fill="#7d6c7a" font-family="Montserrat">${v}</text>`).join('')}
     <line x1="24" x2="${bw}" y1="${bh-goal/7*(bh-10)}" y2="${bh-goal/7*(bh-10)}" stroke="${themeDark()?'rgb(150,147,143)':'#a99bd0'}" stroke-dasharray="4 4"/>
-    ${data.map((d,i)=>{const x=30+i*slot,bwid=slot*0.3;return `
+    ${data.map((d,i)=>{const x=30+i*slot;return `
       <rect x="${x+slot*0.14}" y="${bh-d.ok/7*(bh-10)}" width="${bwid}" height="${d.ok/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(124,198,214)':'#285958'}"><title>${d.ok} días cumplidos</title></rect>
       <rect x="${x+slot*0.14+bwid+3}" y="${bh-d.gym/7*(bh-10)}" width="${bwid}" height="${d.gym/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(243,226,169)':'#a99bd0'}"><title>${d.gym} días de movimiento</title></rect>
-      <text x="${x+slot*0.45}" y="${bh+16}" font-size="${F2}" fill="#7d6c7a" font-family="Montserrat" text-anchor="middle">${i===7?(MOB?'hoy':'en curso'):parse(d.ws).getDate()+(MOB?'':' '+MON[parse(d.ws).getMonth()])}</text>`}).join('')}
-  </svg>`;
-  const lw=W[W.length-1];
+      <text x="${x+slot*0.45}" y="${bh+16}" font-size="${F2}" fill="#7d6c7a" font-family="Montserrat" text-anchor="middle">${i===n-1?(MOB||n>8?'hoy':'en curso'):parse(d.ws).getDate()+((MOB||n>8)?'':' '+MON[parse(d.ws).getMonth()])}</text>`}).join('')}
+  </svg>`};
+}
+function ptCompHTML(u,lw){
+  const pf=u.profile||{},kg=lw?lw.kg:+pf.peso;if(!(kg>0)||!(+pf.altura>0))return '<div class="card"><p class="muted small">Necesitamos tu peso y tu altura para calcular tu composición. Regístralos en Configuración o con un check-in.</p></div>';
+  let r=null;try{r=calcular({...pf,peso:kg})}catch(e){}
+  const imc=r?r.imc:kg/Math.pow(pf.altura/100,2),g=r&&r.grasa!=null?r.grasa:null;
+  const cat=imc<18.5?'Por debajo del rango habitual':imc<25?'Dentro del rango habitual':imc<30?'Por encima del rango habitual':'Muy por encima del rango habitual';
+  const st=(v,l,sub)=>`<div class="stat"><b>${v}</b><small>${l}</small>${sub?`<small class="ptsub2">${sub}</small>`:''}</div>`;
+  const fat=g!=null?kg*g/100:null;
+  const meta=(+pf.pesoMeta>0||+pf.grasaMeta>0)?`<p class="small muted" style="margin-top:14px">Tu meta: ${+pf.pesoMeta>0?`<b>${fmt1(pf.pesoMeta)} kg</b>`:''}${+pf.pesoMeta>0&&+pf.grasaMeta>0?' · ':''}${+pf.grasaMeta>0?`<b>${fmt1(pf.grasaMeta)} % de grasa</b>`:''}</p>`:'';
+  return `<div class="card"><p class="eyebrow">Tu composición</p>
+    <div class="grid3 ptcomp" style="margin-top:12px">${st(fmt1(imc),'IMC',cat)}${g!=null?st(fmt1(g)+' %','% de grasa',r.grasaFuente==='indicada'?'Indicado por ti':'Estimado'):st('—','% de grasa','Añádelo en Mis datos')}${fat!=null?st(fmt1(fat)+' kg','Masa grasa','Con tu peso actual'):st('—','Masa grasa','')}</div>
+    ${fat!=null?`<div class="grid3 ptcomp" style="margin-top:10px">${st(fmt1(kg-fat)+' kg','Masa magra','Peso menos masa grasa')}${st(fmt1(kg)+' kg','Peso actual',lw?parse(lw.date).getDate()+' '+MON[parse(lw.date).getMonth()]:'')}${st(fmt1(+pf.altura)+' cm','Altura','')}</div>`:''}
+    ${meta}<p class="tiny muted" style="margin-top:12px">Son cifras orientativas, no un diagnóstico. Si no has indicado tu % de grasa, lo estimamos con tu peso, altura, edad y sexo.</p></div>`;
+}
+function vProgreso(){
+  const u=me(),W=u.weights,pf=u.profile,MOB=innerWidth<=640;ptNorm();
+  const first=W[0]?.kg,last=W[W.length-1]?.kg,lw=W[W.length-1];
+  const P1=UI.pn1,P2=UI.pn2,P3=UI.pn3;
   const pfEspera=SERVER&&!!SBUID&&!PFOTO.loaded&&!PFOTO.url&&(()=>{try{return localStorage.getItem('vuelve_pfoto')!=='0'}catch(e){return true}})();
-  const PT=(UI.ptab==='fotos'?'medidas':UI.ptab)||'masa';
-  $('#view').innerHTML=heroHTML('Mi progreso','La constancia','también se ve.')+`<div class="seg ptabs" id="ptabs">${[['masa','Masa corporal'],['medidas','Medidas y fotos'],['semana','Semana'],['mes','Mes']].map(([k,l])=>`<button data-pt="${k}" class="${PT===k?'on':''}">${l}</button>`).join('')}</div>
-  ${PT==='masa'?`${cmHeroHTML(u)}  <div class="wcard wf"><div class="wfoto${PFOTO.url?' mia':''}${pfEspera?' cargando':''}" id="wfoto" role="img" aria-label="${PFOTO.url?'Tu foto':pfEspera?'Cargando tu foto':'Pies sobre una báscula'}" style="${pfEspera?'':`background-image:url('${PFOTO.url||imgBase()+'img/motivacion/pesaje-matutino.webp'}')`}">${SERVER?`<label class="wfbtn">${ico('fotos','mi')} ${PFOTO.url?'Cambiar foto':'Pon tu foto'}<input type="file" id="wfup" accept="image/*" hidden></label>${PFOTO.url?'<button class="wfbtn" id="wfdel">Quitar</button>':''}`:''}</div><div class="wtx"><p class="eyebrow">${parse(today()).getDay()===5?'Viernes · ':''}Tu peso</p><h2 class="h2">El peso de ${esc(u.nombre)}</h2>
+  const rng=UI.pwr||'todo',cut=rng==='1m'?addDays(today(),-30):rng==='3m'?addDays(today(),-90):'0000-00-00',Wr=W.filter(w=>w.date>=cut);
+  const diasReg=Object.values(u.logs).filter(l=>(l.foods||[]).length).length,diasOk=Object.keys(u.logs).filter(d=>dayStatus(u,d)==='ok').length,diasMov=Object.values(u.logs).filter(l=>(l.mov||[]).length).length;
+  const sinNada=!Object.values(u.logs).some(l=>(l.foods||[]).length||(l.mov||[]).length);
+  const metaTxt=(()=>{const p=u.profile||{};if(!(p.pesoMeta>0))return '';const a=u.weights.at(-1)?.kg,d=a!=null?Math.abs(a-p.pesoMeta):null;return `<p class="small muted" style="margin:6px 0 2px">Tu meta: <b>${fmt1(p.pesoMeta)} kg</b>${p.grasaMeta>0?` · ${fmt1(p.grasaMeta)} % de grasa`:''}${d!=null&&d>=0.1?` · a ${fmt1(d)} kg de distancia`:d!=null?' · ¡la has alcanzado! 💜':''}</p>`})();
+  const stats=sinNada?`<div class="card pempty"><span class="pei">${ico('nav-progreso','mi')}</span><div style="flex:1;min-width:0"><b>Tu progreso empieza hoy</b><p class="small muted" style="margin-top:4px">Registra tus comidas unos días y aquí verás tu constancia: días registrados, días en objetivo y días de movimiento.</p><button class="btn sm" style="margin-top:10px" id="pe1">+ <span>Añadir mi primera comida</span></button></div></div>`
+    :`<div class="grid3"><div class="stat"><b>${diasReg}</b><small>días registrados</small></div><div class="stat"><b>${diasOk}</b><small>días en objetivo</small></div><div class="stat"><b>${diasMov}</b><small>días de movimiento</small></div></div>`;
+  const histCard=`<div class="card"><p class="eyebrow">Historial de peso</p>
+    ${W.slice().reverse().map(w=>`<div class="wk"><span>${cap(DOWL[parse(w.date).getDay()])} ${parse(w.date).getDate()} ${MON[parse(w.date).getMonth()]} ${parse(w.date).getFullYear()}</span><span class="row" style="gap:4px"><b>${fmt1(w.kg)} kg</b><button class="x" data-dw="${w.date}" aria-label="Borrar registro">✕</button></span></div>`).join('')||'<p class="muted small">Sin registros.</p>'}
+  </div>`;
+  const pills=`<div class="prng" role="group" aria-label="Periodo">${[['1m','1 mes'],['3m','3 meses'],['todo','Todo']].map(([k,t],i)=>`${i?'<i>·</i>':''}<button data-pr="${k}" class="${rng===k?'on':''}">${t}</button>`).join('')}</div>`;
+  const pesoHero=`<div class="wcard wf"><div class="wfoto${PFOTO.url?' mia':''}${pfEspera?' cargando':''}" id="wfoto" role="img" aria-label="${PFOTO.url?'Tu foto':pfEspera?'Cargando tu foto':'Pies sobre una báscula'}" style="${pfEspera?'':`background-image:url('${PFOTO.url||imgBase()+'img/motivacion/pesaje-matutino.webp'}')`}">${SERVER?`<label class="wfbtn">${ico('fotos','mi')} ${PFOTO.url?'Cambiar foto':'Pon tu foto'}<input type="file" id="wfup" accept="image/*" hidden></label>${PFOTO.url?'<button class="wfbtn" id="wfdel">Quitar</button>':''}`:''}</div><div class="wtx"><p class="eyebrow">${parse(today()).getDay()===5?'Viernes · ':''}Tu peso</p><h2 class="h2">El peso de ${esc(u.nombre)}</h2>
     <div class="wbig">${lw?fmt1(lw.kg):'—'}<small>kg</small></div>
     <p class="muted">${lw?'Último registro · '+parse(lw.date).getDate()+' '+MON[parse(lw.date).getMonth()]:'Aún sin registros'}${W.length>1?` · ${(last-first)>0?'+':''}${fmt1(last-first)} ${L2('kg desde el inicio','kg since you started')}`:''}</p>${pesoCicloNota(u)}
-    <button class="btn block" style="margin-top:18px" id="ci3">${ico('checkin','mi')} Check-in de peso y medidas</button></div></div>
-  ${!Object.values(u.logs).some(l=>(l.foods||[]).length||(l.mov||[]).length)?`<div class="card pempty"><span class="pei">${ico('nav-progreso','mi')}</span><div style="flex:1;min-width:0"><b>Tu progreso empieza hoy</b><p class="small muted" style="margin-top:4px">Registra tus comidas unos días y aquí verás tu constancia: días registrados, días en objetivo y días de movimiento.</p><button class="btn sm" style="margin-top:10px" id="pe1">+ <span>Añadir mi primera comida</span></button></div></div>`:`<div class="grid3" style="margin-top:16px">
-    <div class="stat"><b>${Object.values(u.logs).filter(l=>(l.foods||[]).length).length}</b><small>días registrados</small></div>
-    <div class="stat"><b>${Object.keys(u.logs).filter(d=>dayStatus(u,d)==='ok').length}</b><small>días en objetivo</small></div>
-    <div class="stat"><b>${Object.values(u.logs).filter(l=>(l.mov||[]).length).length}</b><small>días de movimiento</small></div>
-  </div>`}
-  <div class="card"><div class="row between"><p class="eyebrow">Evolución del peso</p><button class="btn sm" id="ci">+ Check-in</button></div>${(()=>{const p=u.profile||{};if(!(p.pesoMeta>0))return '';const a=u.weights.at(-1)?.kg,d=a!=null?Math.abs(a-p.pesoMeta):null;return `<p class="small muted" style="margin:6px 0 2px">Tu meta: <b>${fmt1(p.pesoMeta)} kg</b>${p.grasaMeta>0?` · ${fmt1(p.grasaMeta)} % de grasa`:''}${d!=null&&d>=0.1?` · a ${fmt1(d)} kg de distancia`:d!=null?' · ¡la has alcanzado! 💜':''}</p>`})()}${chart}</div>
-  <div class="card"><p class="eyebrow">Registros de peso</p>
-    ${W.slice().reverse().map(w=>`<div class="wk"><span>${cap(DOWL[parse(w.date).getDay()])} ${parse(w.date).getDate()} ${MON[parse(w.date).getMonth()]} ${parse(w.date).getFullYear()}</span><span class="row" style="gap:4px"><b>${fmt1(w.kg)} kg</b><button class="x" data-dw="${w.date}">✕</button></span></div>`).join('')||'<p class="muted small">Sin registros.</p>'}
-  </div>`:''}
-  ${PT==='medidas'?`${medidasCard(u)}<div id="fpcard"></div>`:''}
-  ${PT==='semana'?`  <div class="card"><p class="eyebrow">Últimas 8 semanas · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${bars}
-    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${goal} días</span></div>
+    <button class="btn block" style="margin-top:18px" id="ci3">${ico('checkin','mi')} Check-in de peso y medidas</button></div></div>`;
+  const evoCard=(w,pl)=>`<div class="card"><div class="row between ptcardh"><p class="eyebrow">Evolución del peso</p>${pl||'<button class="btn sm" id="ci">+ Check-in</button>'}</div>${metaTxt}${w.length?ptChartHTML(w,MOB):`<p class="muted small" style="margin-top:10px">${W.length?'No hay registros en este periodo.':'Registra tu peso para ver la evolución.'}</p>`}</div>`;
+  let body='';
+  if(P1==='evo')body=`${stats}${PRG.d?prgPerfilHTML():''}<div style="margin-top:16px">${evoCard(W)}</div>`;
+  if(P1==='cuerpo'){
+    if(P2==='peso')body=`${pesoHero}<div class="pgrid">${evoCard(Wr,pills)}${histCard}</div>`;
+    if(P2==='medidas')body=`${cmHeroHTML(u)}${medidasCard(u)}`;
+    if(P2==='comp')body=ptCompHTML(u,lw);
+    if(P2==='fotos')body=`<div id="fpcard"></div>`;
+  }
+  if(P1==='habitos'){
+    if(P3==='semana'){const B=ptBarsHTML(u,8,MOB);body=`<div class="card"><p class="eyebrow">Últimas 8 semanas · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${B.svg}
+    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
     <button class="btn soft block" style="margin-top:14px" id="wkshare">${SHARE_ICO} ${L2('Compartir mi semana','Share my week')}</button></div>
-  <div class="card" id="balcard"><p class="eyebrow">${ico('notas','mi')} Tu semana en notas</p><div id="balb"></div></div>`:''}
-  ${PT==='mes'?mesBody(u):''}`;
-  if(PT==='mes')mesBind();
-  $$('[data-pt]').forEach(b=>b.onclick=()=>{UI.ptab=b.dataset.pt;vProgreso();scrollTo(0,0)});
+  <div class="card" id="balcard"><p class="eyebrow">${ico('notas','mi')} Tu semana en notas</p><div id="balb"></div></div>`}
+    if(P3==='mes')body=mesBody(u);
+    if(P3==='3m'){const B=ptBarsHTML(u,13,MOB),d3=addDays(today(),-90);let reg=0,ok=0,mov=0;for(let i=0;i<=90;i++){const d=addDays(d3,i);if(d>today())break;const st=dayStatus(u,d);if(st!=='none')reg++;if(st==='ok')ok++;if((u.logs[d]?.mov||[]).length)mov++}
+      body=`<div class="grid3"><div class="stat"><b>${reg}</b><small>días registrados</small></div><div class="stat"><b>${ok}</b><small>días cumplidos</small></div><div class="stat"><b>${mov}</b><small>días de movimiento</small></div></div>
+  <div class="card" style="margin-top:16px"><p class="eyebrow">Últimos 3 meses · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${B.svg}
+    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
+    <p class="tiny muted" style="margin-top:10px">Los días sin registro no cuentan como descanso: simplemente no hay datos.</p></div>`}
+  }
+  const sub=P1==='cuerpo'?[['peso','Peso'],['medidas','Medidas'],['comp','Composición'],['fotos','Fotos']].map(([k,t])=>`<button data-p2="${k}" class="${P2===k?'on':''}">${t}</button>`).join('')
+    :P1==='habitos'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
+  $('#view').innerHTML=`<h1 class="progh">Progreso</h1><div class="seg ptabs" id="ptabs" role="tablist">${[['evo','Mi evolución'],['cuerpo','Mi cuerpo'],['habitos','Mis hábitos']].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}</button>`).join('')}</div>
+  ${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
+  if(P1==='habitos'&&P3==='mes')mesBind();
+  $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;vProgreso();scrollTo(0,0)});
+  $$('[data-p2]').forEach(b=>b.onclick=()=>{UI.pn2=b.dataset.p2;vProgreso();scrollTo(0,0)});
+  $$('[data-p3]').forEach(b=>b.onclick=()=>{UI.pn3=b.dataset.p3;vProgreso();scrollTo(0,0)});
+  $$('[data-pr]').forEach(b=>b.onclick=()=>{UI.pwr=b.dataset.pr;vProgreso()});
   if(!BAL_WS)BAL_WS=weekStart(today());
   const drawBal=()=>{$('#balb').innerHTML=balanceHTML(u,BAL_WS,false);bindBalance($('#balcard'),u,drawBal)};if($('#balb'))drawBal();fpCard($('#fpcard'));
   ['ci','ci2','ci3','cmh1'].forEach(i=>{if($('#'+i))$('#'+i).onclick=()=>checkin(false)});
-  if($('#cmh2'))$('#cmh2').onclick=()=>{UI.ptab='medidas';vProgreso();scrollTo(0,0)};
+  if($('#cmh2'))$('#cmh2').onclick=()=>{UI.pn1='cuerpo';UI.pn2='medidas';vProgreso();scrollTo(0,0)};
   if($('#wkshare'))$('#wkshare').onclick=()=>semanaShare(weekStart(today()));
   if($('#pe1'))$('#pe1').onclick=()=>{UI.view='diario';UI.date=today();renderApp();scrollTo(0,0);setTimeout(()=>openAdd(null),60)};
   if(SERVER&&!PFOTO.loaded)pesoFotoLoad().then(url=>{const w=$('#wfoto');if(PFOTO.loaded&&UI.view==='progreso'&&w&&(url||w.classList.contains('cargando')))vProgreso()});
@@ -8631,7 +8688,7 @@ function toggleDD(){
       else if(g==='salir')logout()})})}
 
 /* ---------- Mi perfil (personal y social) ---------- */
-function prgPerfilHTML(){const d=PRG.d;if(!d)return '';
+function prgPerfilHTML(){const d=PRG.d;if(!d||!(d.nivel>0))return '';
   const n=d.nivel,pts=d.puntos,sig=prgNext(),nxt=LV_T[n],ini=LV_T[n-1];
   const lvPct=nxt?Math.round((pts-ini)/(nxt-ini)*100):100;
   const mp=sig?Math.round(sig.p/sig.m*100):lvPct;
