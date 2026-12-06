@@ -1193,7 +1193,7 @@ body{background-image:none!important}
 html .card,html[data-tema] .card,html .tile,html .stat,html[data-tema] .tile,html[data-tema] .stat,.mac3>div,.remtile,html .strip,html[data-tema] .strip,.btn,html .btn.soft,html .btn.ghost,html[data-tema] .btn.soft,html[data-tema] .btn.ghost,.btn.pbtn{background-image:none!important}
 .logo .mk{background:#6a2e67!important}
 .enf1{background:#f6dddf!important}.enf2,.enf4{background:#eadee9!important}.enf3{background:#f4e5cb!important}.enf5{background:#bfcfcb!important}.enf6{background:#f4e8dc!important}
-.auth .art,.welcome .l{background:#f2cdce!important}
+.welcome .l{background:#f2cdce!important}.auth .art{background:#fefdfc!important}
 .ph0{background:#f6dddf!important}.ph1{background:#f8eedd!important}.ph2{background:#bfcfcb!important}.ph3{background:#eadee9!important}.ph4{background:#f4e5cb!important}
 .malo,.phero.fhero,html[data-tema=ciruela] .phero.fhero,.jon,.planbtn,.fcard{background:#faf6ef!important}
 .wcard,.cmqimg,.cmdh,.fpnext.due,.gi,.ettop{background:#eadee9!important}
@@ -1935,6 +1935,13 @@ html:has(.ob) body{min-height:100vh;background-attachment:fixed}
 .ob-nav{background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 82%,transparent) 45%)}
 .ob-nav .in2{max-width:560px}
 
+
+/* Acceso y cuestionario comparten el mismo layout: ilustración a la izquierda, contenido a la derecha */
+.obsplit .box{max-width:none;padding:0;margin:0;justify-content:flex-start}
+.obsplit .ob{width:100%}
+@media(min-width:801px){.obsplit .ob-top::before{left:calc(50% - 25vw);width:50vw;transform:none}}
+.obsplit .ob-nav{left:50%}
+@media(max-width:800px){.obsplit .ob-nav{left:0}}
 </style>
 </head>
 <body>
@@ -2940,18 +2947,21 @@ let UI={view:'diario',date:today(),range:'dia',showMeals:false};
    AUTH
    ========================================================= */
 function lastEmail(){try{return localStorage.getItem('vuelve_email')||''}catch(e){return ''}}
+function authArt(){return `
+    <div class="art">
+      <div class="bubble" style="width:340px;height:340px;background:#f7e3e6;top:-80px;right:-60px"></div>
+      <div class="bubble" style="width:200px;height:200px;background:#f6dddf;top:180px;left:-50px"></div>
+      <div class="bubble" style="width:120px;height:120px;background:#d9cbee;top:90px;left:160px"></div>
+      <img class="aimg" src="img/intro/welcome-2.webp" alt=""><blockquote>Vuelve por encima de <span>perfección.</span><br><span style="font-size:16px;letter-spacing:0;font-weight:500;color:var(--muted)">Cada registro cuenta.</span></blockquote>
+    </div>
+`}
 function renderAuth(mode,prefill=''){
   if(!mode)mode=SERVER&&lastEmail()?'login':'registro';
   if(!prefill&&mode==='login')prefill=lastEmail();
   SCREEN.busy=false;
   $('#root').innerHTML=`
   <div class="auth">
-    <div class="art">
-      <div class="bubble" style="width:340px;height:340px;background:#fefdfc;top:-80px;right:-60px"></div>
-      <div class="bubble" style="width:200px;height:200px;background:#f6dddf;top:180px;left:-50px"></div>
-      <div class="bubble" style="width:120px;height:120px;background:#d9cbee;top:90px;left:160px"></div>
-      <img class="aimg" src="img/intro/welcome-2.webp" alt=""><blockquote>Vuelve por encima de <span>perfección.</span><br><span style="font-size:16px;letter-spacing:0;font-weight:500;color:var(--muted)">Cada registro cuenta.</span></blockquote>
-    </div>
+    ${authArt()}
     <div class="box">
       <div class="row between"><div class="logo">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></div>${LANGSW()}</div>
       <p class="eyebrow" style="margin-top:36px">${mode==='registro'?'Empieza hoy':'De vuelta'}</p>
@@ -3107,7 +3117,7 @@ function renderOB(){
     <label class="f"><span>Grasa corporal deseada (%)</span><input class="in dec" type="text" inputmode="decimal" data-k="grasaMeta" value="${esc(dec(d.grasaMeta??''))}" placeholder="Ej. 25"></label></div>
     <p class="small muted" style="margin-top:12px">Las gestionas desde <b>Retos</b> o desde <b>Configuración → Mis objetivos</b>. Pulsa «Siguiente» para seguir.</p>`;
   }
-  $('#root').innerHTML=`<div class="ob">
+  $('#root').innerHTML=`<div class="auth obsplit">${authArt()}<div class="box"><div class="ob">
     <div class="ob-top"><div class="row between"><div class="logo">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></div>
       ${OB.editing?'<button class="btn ghost" id="obx">Cancelar</button>':''}</div>
       <div class="pbar"><i style="width:${(OB.step+1)/tot*100}%"></i></div></div>
@@ -3116,7 +3126,7 @@ function renderOB(){
   <div class="ob-nav"><div class="in2">
     ${OB.step>(OB.editing?1:0)?'<button class="btn soft" id="obb" style="white-space:nowrap">← Atrás</button>':''}
     <button class="btn block" id="obn" ${ok?'':'disabled'}>${OB.step===tot-1?'Calcular mi plan ✓':OB.step===0?'Empezar →':'Siguiente →'}</button>
-  </div></div>`;
+  </div></div></div></div>`;
   $$('[data-k][data-v]').forEach(b=>b.onclick=()=>{const k=b.dataset.k;d[k]=['movilidad','energia'].includes(k)?(d[k]===b.dataset.v?null:b.dataset.v):k==='sexo'?b.dataset.v:Number(b.dataset.v);renderOB()});
   if(s==='ritmo')ajusteEditor($('#ajw'),d,v=>{$('#obn').disabled=!v});
   if($('#obpais'))$('#obpais').onchange=e=>{d.pais=e.target.value};
