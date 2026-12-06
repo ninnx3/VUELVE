@@ -1949,6 +1949,7 @@ html:has(.ob) body{min-height:100vh;background-attachment:fixed}
 .prgt{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6b6568;margin-top:14px}.prgn{display:flex;gap:12px;align-items:center;margin-top:8px}.prgn b{font-size:14px;display:block}.prgn small{font-size:12px;color:#6b6568}.prgm{flex:none;display:grid;place-items:center}
 .pfm.lock{opacity:1;filter:none}.pfm.lock:hover{background:none}.mlk{position:relative;display:grid;place-items:center;width:72px;height:72px}.mlk .cmed2{position:absolute;inset:0}.mlk em{position:relative;font-style:normal;font-size:8.5px;line-height:1.15;font-weight:800;color:#4d4247;max-width:54px;text-align:center;letter-spacing:.1px}.mlp{font-size:11px;color:#6b6568;font-weight:600}
 .cpfl{margin:10px 0 0;font-size:13px;color:#5d4a59}.cpfl b{color:#711943}
+.cmeq{margin-top:12px;padding:12px 14px;border-radius:14px;background:#faf6ef}.cmeq-h{display:flex;justify-content:space-between;gap:8px;font-size:13px}.cmeq-h span{color:#711943;font-weight:700}.cmeq small{display:block;font-size:12px;color:#6b6568;margin-top:2px;line-height:1.4}
 </style>
 </head>
 <body>
@@ -3747,7 +3748,7 @@ function cirTexto(a){const yo=a.user_id===SBUID,n=`<b>${esc(cirNom(a.user_id))}<
   if(a.tipo==='pasos')return yo?'Has llegado a tus pasos de hoy':`${n} ha llegado a sus pasos de hoy`;
   if(a.tipo==='meta')return yo?'Has cerrado el día dentro de tu meta':`${n} ha cerrado el día dentro de su meta`;
   if(a.tipo==='nivel'){const nv=+a.ref||0,nn=LV_N[nv-1]||'';return yo?`Has subido al nivel ${nv}${nn?' · '+nn:''}`:`${n} ha subido al nivel ${nv}${nn?' · '+nn:''}`}
-  if(a.tipo==='reto'){const t=cirRetoNom(a.ref);return yo?`Has completado un reto${t?': «'+esc(t)+'»':''}`:`${n} ha completado un reto${t?': «'+esc(t)+'»':''}`}
+  if(a.tipo==='reto'){const t=cirRetoNom(a.ref);const eq=((COM.retos||[]).find(x=>x.id===a.ref)||{}).coop?' en equipo':'';return yo?`Has completado un reto${eq}${t?': «'+esc(t)+'»':''}`:`${n} ha completado un reto${eq}${t?': «'+esc(t)+'»':''}`}
   return `${n} ha compartido algo`}
 
 /* ---- Un elemento del feed ---- */
@@ -4673,6 +4674,11 @@ async function cmSyncPasos(){
     if(row.hecho&&!(cur&&cur.hecho))toast(`¡Pasos del reto «${r.titulo}» cumplidos hoy! 💜`)}
   return n;
 }
+function cmEquipo(r){if(!r.coop)return null;const ms=(COM.miembros[r.id]||[]),n=Math.max(ms.length,r.n_miembros||0,1);
+  let h=0;ms.forEach(m=>{const p=cmProg(r,m.user_id);if(p)h+=p.hechos});const meta=Math.ceil(r.dias*n*0.8);
+  return {h,meta,pct:Math.min(100,Math.round(h/meta*100)),ok:h>=meta,n}}
+function cmEquipoHTML(r){const e=cmEquipo(r);if(!e)return '';
+  return `<div class="cmeq"><div class="cmeq-h"><b>Meta del equipo</b><span>${Math.min(e.h,e.meta)} de ${e.meta} días</span></div><div class="pgbar"><i style="width:${e.pct}%"></i></div><small>${e.ok?'¡Meta alcanzada! Cuando termines tu reto, +50 puntos extra 💜':'Cada día que cumplís suma para todas. +50 puntos extra para cada una si llegáis.'}</small></div>`}
 function cmRetoCard(r,mio,sq){
   const pr=mio?cmProg(r,SBUID):null,nuevo=mio&&COM.ult[r.id]&&COM.ult[r.id]>(cmLeido()[r.id]||'');
   const meta=CM_TIPOS[r.tipo]?.(r)||'Hábito diario',priv=r.privado?`<span class="cmpriv">${ico('privado','mi')} Privado</span> `:'';
@@ -4686,7 +4692,7 @@ function cmRetoCard(r,mio,sq){
     const pct=Math.round(Math.min(pr.hechos/r.dias*100,100)),a1=r.imagen||'',a2=`img/retos/${r.categoria||'otros'}.webp`;
     const mem=(COM.miembros[r.id]||[]).map(x=>x.user_id).filter(u=>u!==SBUID),av=mem.slice(0,4).map(u=>cirAv(u,'','sm')).join(''),mas=Math.max(r.n_miembros-1-Math.min(mem.length,4),0);
     return `<div class="card cmc mio">${nuevo?'<i class="cmcdot" title="Mensajes nuevos"></i>':''}<div class="cmh"><span class="cmthumb"><img src="${esc(a1||a2)}" data-alt="${a1?esc(a2):''}" alt="" loading="lazy" onerror="cmImgErr(this)"><span class="cmhi">${ico(r.icono,'mi')}</span></span><div style="flex:1;min-width:0">${priv}<div class="cmt">${esc(r.titulo)}</div><p class="cj">${pr.fin?'Reto terminado':`Día ${pr.dia} de ${r.dias}`}</p></div>
-        <div class="cmring" style="--p:${pct}"><b>${pct}%</b></div><button class="cmdots" data-cmmenu="${r.id}" aria-label="Opciones del reto">⋯</button></div>
+        <div class="cmring" style="--p:${pct}"><b>${pct}%</b></div><button class="cmdots" data-cmmenu="${r.id}" aria-label="Opciones del reto">⋯</button></div>${cmEquipoHTML(r)}
       <div class="cmst"><span><b>${pr.hechos}</b>/${r.dias} días</span>${pr.racha>0?`<span class="cmfire">🔥 <b>${pr.racha}</b> de racha</span>`:''}${hoyEst}</div>
       <div class="cmteam"><span class="cmavs">${av}${mas?`<span class="cav sm more">+${mas}</span>`:''}</span><small class="muted">${r.n_miembros===1?'Solo tú por ahora':`${r.n_miembros} en el equipo`}</small></div>
       <div class="cmact">${hoyTxt}<button class="btn ghost" data-cmchat="${r.id}">Chat</button></div></div>`;
@@ -4714,7 +4720,7 @@ function cmRetoInfo(id,done){
   const chip=(ic,v,l)=>`<div class="cmdc">${CMI[ic]}<b>${v}</b><small>${l}</small></div>`;
   const m=modal(`<div class="cmdh"><span class="cmdph"></span><img class="cmdimg" src="${esc(a1||a2)}" data-alt="${a1?esc(a2):''}" alt="" onerror="cmImgErr(this)"><button class="close cmdbk" aria-label="Volver">${CMI.b}</button>${COM.perfil?`<button class="cmdsh" id="cmsh" aria-label="Compartir">${CMI.s}</button>`:''}</div>
     <div class="cmdp"><div class="cmdt"><span class="cmi big">${ico(r.icono,'mi')}</span><div style="flex:1;min-width:0"><h3 class="cmdh3">${esc(r.titulo)}</h3>${r.privado?`<span class="cmpriv">${ico('privado','mi')} Privado</span>`:''}</div></div>
-    ${r.descripcion?`<p class="cmdd">${esc(r.descripcion)}</p>`:''}
+    ${r.descripcion?`<p class="cmdd">${esc(r.descripcion)}</p>`:''}${r.coop?`<span class="cmpriv" style="margin:6px 0 0">Reto en equipo</span>${mio?cmEquipoHTML(r):''}`:''}
     <div class="cmdcs">${chip('t',cat||'General','Objetivo')}${chip('c',r.dias+' días','Duración')}${chip('p',n,'Participantes')}</div>
     <p class="eyebrow" style="margin:18px 0 8px">Detalles del reto</p>
     <div class="cmil2">${fila('u','Creado por',r.oficial?'Reto Vuelve':esc(cmNom(r.creada_por)))}${f?fila('c','Fecha de creación',f):''}${cat?fila('t','Objetivo',`<span class="cmpill">${cat}</span>`):''}${fila('r','Duración',r.dias+' días')}${fila('g','Qué cuenta',meta)}</div>
@@ -4889,11 +4895,13 @@ function cmCrear(done,cat0){
     else if(st.paso===3){m.querySelector('#wzt').textContent='¿Con quién?';
       const amis=(CIR.loaded?cirAm():[]).filter(id=>COM.nombres[id]);
       B.innerHTML=`<div class="wzcon">${[['solo','En solitario','Tú sola, a tu ritmo'],['amigos','Con amigas','Solo entra quien invites'],['publico','Público','Cualquiera de Vuelve puede unirse']].map(([k,t,d])=>`<button class="opt ${st.con===k?'on':''}" data-c="${k}"><div><b>${t}</b><small>${d}</small></div></button>`).join('')}</div>
+        <label class="cswi" id="wzco" style="display:${st.con==='solo'?'none':''};margin-top:10px"><span><b>Reto en equipo</b><small>Sumáis días entre todas hacia una meta común. Si la alcanzáis, +50 puntos extra para cada una.</small></span><input type="checkbox" id="wzcoop" ${st.coop?'checked':''}><i></i></label>
         <div id="wzinv" style="display:${st.con==='amigos'?'':'none'}"><label class="f"><span>Invita a tu círculo</span></label>
           ${amis.length?`<div class="cmdias">${amis.map(id=>`<button class="cmchip ${st.inv.some(x=>x.user_id===id)?'on':''}" data-am="${id}">@${esc(COM.nombres[id])}</button>`).join('')}</div>`:''}
           <label class="f"><span>O por su @usuario</span></label>${cmInvHTML}</div>${nav('Siguiente')}`;
       cmInvitarUI(B,st);B.querySelector('#cmshare').onclick=e=>{e.preventDefault();cmShareApp()};
-      B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.con=b.dataset.c;B.querySelectorAll('[data-c]').forEach(y=>y.classList.toggle('on',y===b));B.querySelector('#wzinv').style.display=st.con==='amigos'?'':'none'});
+      B.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.con=b.dataset.c;B.querySelectorAll('[data-c]').forEach(y=>y.classList.toggle('on',y===b));B.querySelector('#wzinv').style.display=st.con==='amigos'?'':'none';B.querySelector('#wzco').style.display=st.con==='solo'?'none':'';if(st.con==='solo')st.coop=false});
+      {const cp=B.querySelector('#wzcoop');if(cp)cp.onchange=()=>{st.coop=cp.checked}}
       B.querySelectorAll('[data-am]').forEach(b=>b.onclick=()=>{const id=b.dataset.am,i=st.inv.findIndex(x=>x.user_id===id);if(i>=0)st.inv.splice(i,1);else st.inv.push({user_id:id,usuario:COM.nombres[id]});b.classList.toggle('on',i<0);cmInvitarUI(B,st)});
       B.querySelector('#wzb').onclick=()=>{st.paso=2;paso()};
       B.querySelector('#wzs').onclick=()=>{st.paso=4;paso()}}
@@ -4912,7 +4920,7 @@ function cmCrear(done,cat0){
         if(t.length<3)return err('Ponle un nombre de al menos 3 letras.');
         if(/(https?:\/\/|www\.|@\S+\.)/i.test(t+' '+d))return err('Sin enlaces ni emails, por seguridad.');
         const b=B.querySelector('#wzs');b.disabled=true;
-        const {data,error}=await SB.from('comunidad_retos').insert({titulo:t,descripcion:d||null,tipo:st.tipo,meta:st.tipo==='pasos'||st.tipo==='movimiento'?st.meta:null,dias:st.dias,icono:st.icono||x.ic,privado:st.con!=='publico',categoria:st.catDB||null,creada_por:SBUID}).select().single();
+        const {data,error}=await SB.from('comunidad_retos').insert({titulo:t,descripcion:d||null,tipo:st.tipo,meta:st.tipo==='pasos'||st.tipo==='movimiento'?st.meta:null,dias:st.dias,icono:st.icono||x.ic,privado:st.con!=='publico',categoria:st.catDB||null,coop:st.con!=='solo'&&!!st.coop,creada_por:SBUID}).select().single();
         if(error){b.disabled=false;return err(sbErr(error))}
         const {error:e2}=await SB.from('comunidad_miembros').insert({reto_id:data.id,user_id:SBUID,unido:today()});if(e2){b.disabled=false;return err(sbErr(e2))}
         const n=st.con==='amigos'&&st.inv.length?await cmEnviarInv(data.id,st.inv):0;
