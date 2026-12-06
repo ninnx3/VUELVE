@@ -2536,7 +2536,20 @@ function ajusteKcal(pf,get){
   if(a.modo==='fecha'){const dias=(parse(a.fechaObj||today())-parse(today()))/864e5,kg=(+pf.peso)-(+a.pesoObj);
     if(!(dias>=7)||!(kg>0)||!a.pesoObj)return null;return get-kg*KCAL_KG/dias}
   if(a.modo==='fijo'&&+a.kcal>=500)return +a.kcal;
+  const r=ritmoMeta(pf);if(r&&(!a.modo||a.modo==='recomendado'))return get-r.kgSem*KCAL_KG/7;
   return null;
+}
+/* Peso deseado → calorías: ritmo suave y seguro hacia tu meta (pérdida ≤ 0,75 % del peso/sem; subida ≤ 0,25 kg/sem; nunca por debajo de IMC 18,5; solo adultas) */
+function ritmoMeta(pf){
+  const p=+pf.peso,m=+pf.pesoMeta,h=(+pf.altura)/100;
+  if(!(p>0)||!(m>0)||!(h>0)||!(+pf.edad>=18))return null;
+  const minKg=18.5*h*h,obj=Math.max(m,Math.round(minKg*10)/10),dif=p-obj;
+  if(Math.abs(dif)<0.5)return null;
+  const dias=pf.meta?(parse(pf.meta)-parse(today()))/864e5:0,perder=dif>0;
+  const tope=perder?Math.min(0.75,p*0.0075):0.25;
+  let kgSem=dias>=14?Math.abs(dif)/dias*7:(perder?0.4:0.2);
+  kgSem=Math.max(0.1,Math.min(tope,kgSem));
+  return {kgSem:perder?kgSem:-kgSem,obj,perder,porFecha:dias>=14,limitado:m<obj,dias:dias>=14?Math.round(Math.abs(dif)/kgSem*7):null}
 }
 function macrosAj(cal,m,pc){
   // Se mantiene la proteína del enfoque; si no caben, se baja la grasa (mínimo 0,6 g/kg) y los carbohidratos absorben el resto.
@@ -2549,6 +2562,7 @@ function aplicarAjuste(pf,r){
   const avg=p=>p.normal?p.normal.kcal:(p.entreno.kcal*nE+p.descanso.kcal*(7-nE))/7;
   const rec=avg(r.plan);
   const info={modo:a.modo||'recomendado',recomendado:R(rec),avisos:[]};
+  const rm=(!a.modo||a.modo==='recomendado')?ritmoMeta(pf):null;if(rm)info.meta=rm;
   let want=ajusteKcal(pf,r.get);
   if(info.modo!=='recomendado'&&want==null)info.invalido=true;
   if(want!=null){
@@ -2557,6 +2571,7 @@ function aplicarAjuste(pf,r){
     const d=want-rec;r.base=r.plan;
     r.plan=r.plan.normal?{normal:macrosAj(want,r.plan.normal,r.pc)}:{entreno:macrosAj(r.plan.entreno.kcal+d,r.plan.entreno,r.pc),descanso:macrosAj(r.plan.descanso.kcal+d,r.plan.descanso,r.pc)};
   }
+  if(rm&&rm.limitado)info.avisos.push('Tu peso deseado quedaría por debajo de un IMC saludable (18,5): hemos calculado hacia '+fmt1(rm.obj)+' kg.');
   const media=avg(r.plan);info.kcal=R(media);info.kgSem=(r.get-media)*7/KCAL_KG;
   if(media<r.tmb)info.avisos.push('Estás por debajo de tu metabolismo basal: mejor usarlo solo por temporadas cortas.');
   if(info.kgSem>(+pf.peso)*0.01)info.avisos.push('Ritmo muy agresivo (más del 1% de tu peso por semana): puedes perder músculo y energía.');
@@ -2565,7 +2580,7 @@ function aplicarAjuste(pf,r){
 }
 function ajusteLabel(pf){
   const a=pf.ajuste||{};
-  return a.modo==='ritmo'?`Ritmo de ${String(a.ritmo).replace('.',',')} kg por semana`:a.modo==='fecha'?`Llegar a ${fmt1(a.pesoObj)} kg el ${fmtD(a.fechaObj)}`:a.modo==='fijo'?`${fmt(a.kcal)} kcal fijas al día`:'Recomendado por tu enfoque';
+  return a.modo==='ritmo'?`Ritmo de ${String(a.ritmo).replace('.',',')} kg por semana`:a.modo==='fecha'?`Llegar a ${fmt1(a.pesoObj)} kg el ${fmtD(a.fechaObj)}`:a.modo==='fijo'?`${fmt(a.kcal)} kcal fijas al día`:(()=>{const m=ritmoMeta(pf);return m?`Hacia tus ${fmt1(m.obj)} kg`+(m.porFecha?' · ajustado a tu fecha':' · a ritmo suave'):'Recomendado por tu enfoque'})();
 }
 function ajusteEditor(el,pf,onValid){
   pf.ajuste=pf.ajuste||{modo:'recomendado'};const a=pf.ajuste;
