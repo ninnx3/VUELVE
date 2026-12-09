@@ -7031,8 +7031,15 @@ function openAdd(meal0){
     const recentIds=[...new Set(Object.keys(u.logs).sort().reverse().flatMap(d=>(u.logs[d].foods||[]).slice().reverse().map(f=>f.fid)).filter(Boolean))];
     const byId=id=>all.find(f=>f.id===id),qt=toks(q),q0=norm(qRaw).trim();
     const match=f=>{const nt=toks(norm(f.n)+' '+norm(f.un||'')+' '+norm(f.unp||'')+' '+norm(f.kw||''));return qt.every(t=>synOf(t).some(v=>nt.some(w=>w.startsWith(v))))};
-    const sc=f=>(norm(f.n).startsWith(q0)?0:20)+(toks(norm(f.n))[0]===toks(q0)[0]?0:10)+Math.min(9,Math.floor(norm(f.n).length/12));
+    const lev=(a,b,mx)=>{if(Math.abs(a.length-b.length)>mx)return mx+1;let pr=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const cu=[i];let mn=i;for(let j=1;j<=b.length;j++){cu[j]=Math.min(pr[j]+1,cu[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));if(cu[j]<mn)mn=cu[j]}if(mn>mx)return mx+1;pr=cu}return pr[b.length]};
+    const fuzzy=f=>{if(q0.length<3)return false;const nt=toks(norm(f.n)+' '+norm(f.kw||''));return qt.every(t=>synOf(t).some(v=>nt.some(w=>w.startsWith(v)))||(t.length>=4&&nt.some(w=>lev(w.slice(0,Math.max(t.length,Math.min(w.length,t.length+1))),t,t.length>=7?2:1)<=(t.length>=7?2:1))))};
+    const freq={};Object.keys(u.logs).forEach(d=>(u.logs[d].foods||[]).forEach(e=>{if(e.fid)freq[e.fid]=(freq[e.fid]||0)+1}));
+    const qp=u.qpick||{},pk=id=>qp[q0]===id?-100:Object.keys(qp).some(k=>k!==q0&&k.startsWith(q0)&&qp[k]===id)?-40:0;
+    const qn=qt.join(' ');
+    const sc=f=>{const nn=norm(nm(f)),nw=toks(nn),ns=nw.join(' ');
+      return (ns===qn?0:ns.startsWith(qn)?5:(nw.includes(qt[0])?8:12))+Math.max(0,nw.length-qt.length)*1.5+(/\b(con|al|a|guisado|agridulce|frito|rebozado|empanado|rellena|relleno|kung)\b/.test(nn)&&!/\b(con|al|a|guisado|agridulce|frito|rebozado|empanado)\b/.test(q0)?9:0)+(qt.every(t=>nw.includes(t))?0:8)+(nw[0]===qt[0]?0:3)+Math.min(9,Math.floor(nn.length/12))+pk(f.id)+(u.favs.includes(f.id)?-6:0)-Math.min(12,(freq[f.id]||0)*2)};
     const rank=a=>a.map((f,i)=>[f,sc(f),i]).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0]);
+    const dedupe=a=>{const sn=new Set();return a.filter(f=>{const k=norm(f.n)+'|'+Math.round(f.k||0);if(sn.has(k)&&!u.favs.includes(f.id))return false;sn.add(k);return true})};
     if(sub==='mis')return {flat:RF.filter(f=>!q||match(f)),RF};
     if(sub==='fav')return {flat:all.filter(f=>u.favs.includes(f.id)&&(!q||match(f))),RF};
     if(sub==='rec')return {flat:recentIds.map(byId).filter(f=>f&&(!q||match(f))).slice(0,60),RF};
@@ -7042,7 +7049,9 @@ function openAdd(meal0){
       if(!g.length)g=[['bas','Alimentos básicos',all.filter(f=>kind(f)==='bas').slice(0,30)]];
       return {groups:g,RF};
     }
-    const B={bas:[],com:[],lib:[],mis:[]};rank(all.filter(match)).forEach(f=>B[kind(f)].push(f));
+    const B={bas:[],com:[],lib:[],mis:[]};let hit=all.filter(match);
+    if(hit.filter(f=>kind(f)==='bas').length<3&&q0.length>=3){const ids=new Set(hit.map(f=>f.id));const fz=all.filter(f=>!ids.has(f.id)&&!f.nodata&&fuzzy(f)).slice(0,12);hit=[...hit,...fz]}
+    rank(hit).forEach(f=>B[kind(f)].push(f));B.bas=dedupe(B.bas);B.com=dedupe(B.com);
     const seen=new Set(all.map(f=>f.id));(offRes||[]).forEach(f=>{if(!seen.has(f.id)){seen.add(f.id);B.com.push(f)}});
     B.com=[...B.com.filter(f=>!f.nodata),...B.com.filter(f=>f.nodata)];
     return {groups:[['bas','Alimentos básicos',B.bas],['com','Productos comerciales',B.com],['lib','Recetas de Vuelve',B.lib],['mis','Mis recetas',B.mis]].filter(x=>x[2].length),RF};
@@ -7127,7 +7136,7 @@ function openAdd(meal0){
   };
   const pick=f=>{if(f.src==='off')rememberOff(u,f);sel=f;selModo=f.ug?'u':'g';selQty=selModo==='u'?'1':'100';busy=false;if(mode!=='buscar'){stopScan();mode='buscar';draw()}else renderPanel()};
   const qty=pick;
-  const confirmAdd=()=>{if(busy||!sel)return;const c=calc();if(!(c.q>0)){toast('Indica una cantidad');return}
+  const confirmAdd=()=>{if(busy||!sel)return;{const k=norm(qRaw).trim();if(k.length>=2){u.qpick=u.qpick||{};delete u.qpick[k];u.qpick[k]=sel.id;const ks=Object.keys(u.qpick);if(ks.length>200)ks.slice(0,ks.length-200).forEach(x=>delete u.qpick[x])}}const c=calc();if(!(c.q>0)){toast('Indica una cantidad');return}
     busy=true;const b=m.querySelector('#aadd');if(b){b.disabled=true;b.textContent='Guardando…'}
     add(c);setTimeout(()=>{busy=false},450)};
   const add=item=>{dayLog(u,UI.date).foods.push({...item,meal});save();buzz();embAlertaAlAnadir(item.n);added.push({n:item.n,k:item.k||0,meal});toast('Alimento añadido ✓');UI.showMeals=true;UI.om=UI.om||{};UI.om[meal]=true;if(UI.view==='diario'){UI.range='dia';vDiario()}
