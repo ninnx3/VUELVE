@@ -11,9 +11,11 @@ self.addEventListener('push', e => {
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  // Siempre en la dirección oficial, aunque el aviso se registrara desde la antigua dirección de github.io
+  const base = /github\.io$/.test(self.location.hostname) ? 'https://vuelvehaciati.com/' : self.registration.scope;
+  const url = new URL((e.notification.data && e.notification.data.url) || './', base).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(cs => {
-    for (const c of cs) { if (c.url.startsWith(self.registration.scope)) { c.focus(); return c.navigate ? c.navigate(url) : null; } }
+    for (const c of cs) { if (c.url.startsWith(base)) { c.focus(); return c.navigate ? c.navigate(url) : null; } }
     return self.clients.openWindow(url);
   }));
 });

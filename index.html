@@ -5858,6 +5858,8 @@ function openUsuarias(host){
    ========================================================= */
 // Enlace de la web que se incluye en las invitaciones. Cambiadlo por vuestro dominio.
 const APP_URL='https://vuelvehaciati.com/';
+/* La dirección buena es vuelvehaciati.com: si alguien entra por la antigua de github.io, la llevamos allí (y se vuelve a registrar allí para los avisos) */
+try{if(/\.github\.io$/.test(location.hostname))location.replace(APP_URL+location.search+location.hash)}catch(e){}
 const RETO_TIPOS={
   kcal:{t:'Días cumpliendo calorías',s:'Suma un punto cada día dentro de ±10% de tu objetivo',ic:ico('comida-almuerzo','mi')},
   mov:{t:'Días de movimiento',s:'Suma un punto cada día que registres actividad',ic:ico('act-ligera','mi')},
