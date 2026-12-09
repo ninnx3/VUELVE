@@ -1973,6 +1973,7 @@ html body #view .seg.ptabs button{padding:10px 2px 11px!important;font-size:14px
 #mb.addx-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:22px;margin-top:6px;padding-bottom:20px}
 #mb.addx-alt{flex:1;min-height:0;overflow-y:auto;margin-top:6px;padding:0 4px calc(20px + env(safe-area-inset-bottom))}
 #mb.addx-alt>*{max-width:640px;margin-left:auto;margin-right:auto}
+#mb.addx-alt.txw>*{max-width:1000px}
 .addx .axl{display:flex;flex-direction:column;min-height:0;min-width:0}
 .addx .axlt{flex:none}
 .addx .axres{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:6px -8px 0 0;padding-right:8px;outline:0}
@@ -2060,6 +2061,54 @@ body.addx-open nav.tabs{visibility:hidden}
   .addx .axalt button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;border-radius:14px;font-size:11px;min-height:60px;white-space:normal;text-align:center;line-height:1.15}
   .addx .axtabs{justify-content:space-between}.addx .axtabs button{margin-right:0;flex:1 1 auto;font-size:13px;padding:12px 4px}
   .addx .axres{margin-right:-4px;padding-right:4px}
+}
+/* Escribir o dictar: revisión de ingredientes */
+.addx .txg{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:24px;align-items:start}
+.addx .txl,.addx .txr{min-width:0}
+.addx .txr{background:#fbf8f6;border:1px solid #eadfe6;border-radius:18px;padding:16px;min-height:200px}
+.addx .txl .btn{border-radius:999px}
+.addx .txempty{color:#635b5e;font-size:14px;line-height:1.5;padding:24px 8px;text-align:center}
+.addx .txt{font-size:18px;margin:0}
+.addx .txlist{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.addx .txi{background:#fff;border:1px solid #e6dce3;border-left:4px solid #285958;border-radius:14px;padding:12px 12px 10px}
+.addx .txi.st-review,.addx .txi.st-pending{border-left-color:#c98a3b;background:#faf6ef}
+.addx .txi.st-optional{border-left-color:#cfc3cb}
+.addx .txi.st-none{border-left-color:#b9a9b3;background:#f6f2f4}
+.addx .txh{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.addx .txn{min-width:0;display:flex;flex-direction:column;gap:2px}
+.addx .txn b{font-size:15px;color:#3a2432;overflow-wrap:anywhere}
+.addx .txn small{font-size:12px;color:#635b5e;overflow-wrap:anywhere;line-height:1.35}
+.addx .txa{display:flex;gap:4px;flex:none}
+.addx .txa button{width:44px;height:44px;border-radius:12px;border:1px solid #e6dce3;background:#fff;color:#711943;font-size:16px;cursor:pointer;margin:-6px -2px -6px 0}
+.addx .txq{display:grid;grid-template-columns:90px 1fr 1fr;gap:8px;margin-top:10px}
+.addx .txq label,.addx .txv{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#635b5e;min-width:0}
+.addx .txq input,.addx .txq select,.addx .txv select,.addx .txsrch input{width:100%;min-height:44px;border:1px solid #d9ccd5;border-radius:12px;background:#fff;color:#3a2432;font:inherit;font-size:14px;padding:0 10px;box-sizing:border-box}
+.addx .txv{margin-top:8px}
+.addx .txs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.addx .txc{font-size:12px;font-weight:600;border-radius:999px;padding:4px 10px;line-height:1.2}
+.addx .txc.ok{background:#e3efee;color:#285958}
+.addx .txc.warn{background:#f6e7cf;color:#8a5a1f}
+.addx .txc.soft{background:#efe9ed;color:#635b5e}
+.addx .txg2{color:#635b5e;font-size:12px;margin-left:2px}
+.addx .txsrch{margin-top:10px}
+.addx .txres{display:flex;flex-direction:column;margin-top:6px;max-height:220px;overflow:auto}
+.addx .txres button{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border:0;border-bottom:1px solid #eee5ea;background:transparent;text-align:left;font:inherit;color:#3a2432;cursor:pointer}
+.addx .txres small{color:#635b5e;font-size:12px;flex:none}
+.addx .txadd{margin-top:12px}.addx .txadd .btn{border-radius:999px;min-height:44px}
+.addx .txfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #eadfe6;flex-wrap:wrap}
+.addx .txfoot small{font-size:12px;color:#635b5e;flex:1 1 140px}
+.addx .txfoot .btn{min-height:48px;border-radius:999px;flex:none}
+.addx .txfoot .btn:disabled{opacity:.45}
+.addx .txedit{display:none;background:none;border:0;color:#711943;font:inherit;font-size:13px;font-weight:600;min-height:44px;padding:0;margin-bottom:2px;cursor:pointer}
+@media(max-width:899px){
+  .addx .txg{display:block}
+  .addx .txedit{display:block}
+  #mb.addx-alt.txw{padding-bottom:0}
+  .addx .txg.step-input .txr{display:none}
+  .addx .txg.step-review .txl{display:none}
+  .addx .txr{background:transparent;border:0;padding:0;min-height:0}
+  .addx .txfoot{position:sticky;bottom:0;background:#fefdfc;padding:12px 0 calc(12px + env(safe-area-inset-bottom));z-index:2}
+  .addx .txq{grid-template-columns:80px 1fr 1fr}
 }
 @media(max-width:359px){.addx .axalt{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.addx .axbd,.addx .axsheet{animation:none}.addx .axspin{animation-duration:1.8s}}
@@ -6507,6 +6556,253 @@ function libFoods(){
 const TX_NUM={un:1,una:1,uno:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,medio:.5,media:.5,mitad:.5,'1/2':.5};
 const TX_GEN={cucharada:15,cucharadita:5,vaso:200,taza:200,copa:150,cana:200,puñado:30,punado:30,trozo:80,rodaja:30,loncha:15,plato:300,racion:150,bol:250,lata:80,filete:150};
 const TX_STOP=new Set(['de','supermercado','super','del','la','el','los','las','unos','unas','mi','para','con','poco','algo','que','he','comido','comi','tome','cene','almorce','desayune','merende','tambien','despues','luego','ayer','hoy','esta','mañana','manana','tarde','noche','comida','cena','desayuno','almuerzo','merienda','snack','a','en']);
+/*TXE-START*/
+/* Motor de interpretación de «Escribir o dictar» (sin IA, solo reglas y diccionarios).
+   Fase 1 · interpret(texto): ingredientes, cantidades, unidades y estado de preparación. No toca ninguna base de datos.
+   Fase 2 · resolve(item, pool): busca CADA ingrediente por separado en los alimentos y decide si es fiable.
+   No usa DOM ni estado de la app: se puede sustituir o completar con IA más adelante sin tocar la interfaz. */
+function makeTXE(cfg){
+  cfg=cfg||{};
+  const COMB=/[̀-ͯ]/g;
+  const nzc=c=>{const n=c.toLowerCase().normalize('NFD').replace(COMB,'');return n.length?n[0]:c};
+  const nz=s=>String(s==null?'':s).split('').map(nzc).join('');
+  const sg=w=>{if(w.length<4)return w;
+    if(/ces$/.test(w))return w.slice(0,-3)+'z';
+    if(/[lnrdjs]es$/.test(w)&&w.length>4)return w.slice(0,-2);
+    if(w.endsWith('s')&&!/[iu]s$/.test(w))return w.slice(0,-1);
+    return w};
+  /* ---------- diccionario: sinónimos y variantes regionales (grupos que significan lo mismo) ---------- */
+  const EXTRA=[['papa','patata'],['palta','aguacate'],['cambur','banano','banana','guineo','platano'],['habichuela','judia','frijol','poroto'],['arveja','guisante','chicharo'],['choclo','elote','maiz'],['durazno','melocoton'],['frutilla','fresa'],['mani','cacahuete','cacahuate'],['jugo','zumo'],['camaron','gamba'],['jitomate','tomate'],['chancho','puerco','cerdo'],['ponque','bizcocho','queque'],['gaseosa','refresco','soda'],['zapallo','calabaza','ahuyama'],['zucchini','calabacin','zapallito'],['pochoclo','palomita','cabrita'],['betabel','remolacha'],['aji','pimiento','morron'],['camote','boniato','batata'],['mandioca','yuca'],['pina','anana'],['sandia','patilla'],['damasco','albaricoque','chabacano'],['huevo','blanquillo'],['pollo','gallina'].slice(0,1)];
+  const REP={};
+  (()=>{const par={};const f=x=>par[x]===undefined||par[x]===x?(par[x]=x):(par[x]=f(par[x]));
+    [...(cfg.synGroups||[]),...EXTRA].forEach(g=>{const m=g.filter(x=>!/\s/.test(x)).map(x=>sg(nz(x)));if(!m.length)return;m.forEach(x=>{f(x)});m.slice(1).forEach(x=>{par[f(x)]=f(m[0])})});
+    Object.keys(par).forEach(k=>{REP[k]=f(k)})})();
+  const rep=t=>REP[t]||t;
+  const AMBIG=new Set(['judia','habichuela','frijol','poroto','aji','chile','tortilla']);   // pueden ser alimentos distintos según el país
+  const AMBIG_NOES=new Set(['platano','cambur','guineo','banano']);                         // «plátano»: en España es banana; en otros países, el de cocinar
+  const ALIAS={'agua':'agua / infusion sin azucar','huevo':'huevo entero','clara':'clara de huevo','avena':'copos de avena'};
+  /* ---------- palabras que NO son ingredientes ---------- */
+  const STOP=new Set('de del la el los las un unos unas mi mis tu para que he ha hemos me se lo le a al en por del hoy ayer esta manana tarde noche mediodia antes poco algo bastante varios varias supermercado super comida cena desayuno almuerzo merienda snack ademas ya pues pero sobre'.split(' '));
+  const VERB=new Set('comi comido comer cene cenado cenar almorce almorzado almorzar desayune desayunado desayunar merende merendado merendar tome tomado tomar bebi bebido beber picote hice hizo hecho hacer prepare preparado preparar cocine cocinado cocinar anadi anadido puse puesto use usado freí frei frito fri hervi ase saltee mezcle pedi compre comimos cenamos almorzamos desayunamos tuve tenia'.split(' ').filter(x=>!/^(frito)$/.test(x)));
+  const MAKE=new Set('hice hizo hecho prepare preparado preparamos cocine cocinado cocinamos hicimos hervi'.split(' '));
+  const UTENS=new Set('sarten olla cazuela microondas freidora horno_ cuchillo tenedor'.split(' '));
+  const MOD=new Set('blanco blanca negro negra verde rojo roja integral natural fresco fresca'.split(' '));   // no definen la «familia» del alimento
+  /* ---------- estados de preparación ---------- */
+  const PREP={crudo:'crudo',cruda:'crudo',cocido:'cocido',cocida:'cocido',hervido:'cocido',hervida:'cocido',asado:'asado',asada:'asado',frito:'frito',frita:'frito',plancha:'plancha',parrilla:'plancha',horno:'horno',vapor:'vapor',rebozado:'rebozado',rebozada:'rebozado',empanado:'rebozado',empanada:'rebozado',guisado:'guisado',guisada:'guisado'};
+  const prepOf=t=>PREP[t]||PREP[sg(t)];
+  /* ---------- números en cifras y palabras ---------- */
+  const NW={cero:0,un:1,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12,trece:13,catorce:14,quince:15,dieciseis:16,diecisiete:17,dieciocho:18,diecinueve:19,veinte:20,veintiuno:21,veintiun:21,veintiuna:21,veintidos:22,veintitres:23,veinticuatro:24,veinticinco:25,veintiseis:26,veintisiete:27,veintiocho:28,veintinueve:29,treinta:30,cuarenta:40,cincuenta:50,sesenta:60,setenta:70,ochenta:80,noventa:90,cien:100,ciento:100,doscientos:200,doscientas:200,trescientos:300,trescientas:300,cuatrocientos:400,cuatrocientas:400,quinientos:500,quinientas:500,seiscientos:600,seiscientas:600,setecientos:700,ochocientos:800,novecientos:900,medio:.5,media:.5,mitad:.5};
+  const TENS=new Set([30,40,50,60,70,80,90]);
+  /* ---------- unidades de medida ---------- */
+  const WEIGHT={g:['g',1],gr:['g',1],grs:['g',1],gramo:['g',1],kg:['g',1000],kilo:['g',1000],kilogramo:['g',1000],ml:['ml',1],mililitro:['ml',1],cc:['ml',1],cl:['ml',10],dl:['ml',100],l:['ml',1000],lt:['ml',1000],litro:['ml',1000]};
+  const MEASURE=new Set('filete loncha lonja rebanada rodaja trozo cucharada cuchara cucharadita cucharon vaso taza copa lata bol plato racion porcion punado pizca chorrito chorro diente rama hoja pieza unidad paquete bote tarro bolsa sobre barrita cacito'.split(' '));
+  const MALIAS={lonja:'loncha',cuchara:'cucharada',chorro:'chorrito',pieza:'unidad'};
+  const GEN={cucharada:15,cucharadita:5,cucharon:60,vaso:200,taza:200,copa:150,punado:30,pizca:.5,chorrito:5};     // medidas domésticas aproximadas
+  const VAR=new Set(['filete','trozo','plato','bol','racion','porcion']);                                        // el peso depende de cada persona: se confirma
+  const OPTIONAL=new Set(['agua','sal','pimienta','hielo','especia','vinagre','oregano','perejil','laurel','canela','comino','pimenton','curry','ajo','azucar']);
+  const mUnit=t=>{const s=MALIAS[t]||t;return MEASURE.has(s)?s:null};
+  const wUnit=t=>WEIGHT[t]||WEIGHT[sg(t)]||null;
+  const LIQ=/\b(leche|nata|agua|zumo|jugo|bebida|refresco|cola|cerveza|vino|sidra|cafe|te|infusion|batido|kefir|caldo|sopa|crema)\b/;
+  /* ---------- tokens con su posición en el texto original ---------- */
+  function tokenize(text){
+    const n=nz(text),out=[];const re=/\d+\/\d+|\d+(?:[.,]\d+)?|[a-zñ]+|[,;.+\n]/g;let m;
+    while((m=re.exec(n))){out.push({t:m[0],s:m.index,e:m.index+m[0].length})}
+    // «45gr», «2filetes»: el número ya queda aparte; «1,5» y «1.5» son un decimal
+    out.forEach(k=>{if(/^\d/.test(k.t)&&!/\//.test(k.t))k.v=parseFloat(k.t.replace(',','.'));else if(/^\d+\/\d+$/.test(k.t)){const [a,b]=k.t.split('/');k.v=+a/+b}});
+    return out}
+  function mergeNumbers(T){
+    const out=[];let i=0;
+    while(i<T.length){const k=T[i];let w=k.t;
+      if(k.v!==undefined){out.push({...k,num:1});i++;continue}
+      if(NW[w]!==undefined){let v=NW[w],j=i+1,e=k.e;
+        if(TENS.has(v)&&T[j]&&T[j].t==='y'&&T[j+1]&&NW[T[j+1].t]!==undefined&&NW[T[j+1].t]<10&&NW[T[j+1].t]>=1){v+=NW[T[j+1].t];e=T[j+1].e;j+=2}
+        else if(v>=100&&v%100===0&&T[j]&&NW[T[j].t]!==undefined&&NW[T[j].t]<100&&!(T[j].t==='medio'||T[j].t==='media')&&NW[T[j].t]>=1){v+=NW[T[j].t];e=T[j].e;j++}
+        out.push({t:'#',v,s:k.s,e,num:1,word:1});i=j;continue}
+      out.push({...k});i++}
+    // «medio/media», «un cuarto», «tres cuartos», «media docena», «un par», «dos y medio»
+    const o2=[];
+    for(let i=0;i<out.length;i++){const k=out[i],nx=out[i+1],pv=o2[o2.length-1];
+      if(k.t==='cuarto'||k.t==='cuartos'){if(pv&&pv.num&&nx&&nx.t==='de'){pv.v=pv.v*.25;pv.e=k.e;continue}}
+      if(k.t==='docena'||k.t==='docenas'){if(pv&&pv.num){pv.v*=12;pv.e=k.e;continue}o2.push({t:'#',v:12,s:k.s,e:k.e,num:1});continue}
+      if(k.t==='par'&&nx&&nx.t==='de'&&!(pv&&pv.num)){o2.push({t:'#',v:2,s:k.s,e:k.e,num:1});continue}
+      if(k.t==='y'&&nx&&nx.num&&nx.word&&nx.v===.5&&pv&&pv.num&&pv.v>=1&&Number.isInteger(pv.v)){pv.v+=.5;pv.e=nx.e;i++;continue}
+      if(k.num&&k.word&&(k.t==='#')&&out[i+1]&&(out[i+1].t==='docena')&&k.v===.5){o2.push({...k});continue}
+      o2.push({...k})}
+    return o2}
+  /* frases con significado propio */
+  const PHR=[[['crema','de','leche'],'nata'],[['a','la','plancha'],'plancha'],[['a','la','parrilla'],'parrilla'],[['al','horno'],'horno'],[['al','vapor'],'vapor'],[['en','crudo'],'crudo'],[['otro'],'otro'],[['otra'],'otro']];
+  function phrases(T){const out=[];for(let i=0;i<T.length;i++){let hit=null;for(const [seq,to] of PHR){if(seq.length>1&&seq.every((w,j)=>T[i+j]&&T[i+j].t===w)){hit=[seq,to];break}}
+      if(hit){out.push({t:hit[1],s:T[i].s,e:T[i+hit[0].length-1].e});i+=hit[0].length-1}else out.push(T[i])}return out}
+  /* ---------- Fase 1: interpretar ---------- */
+  function interpret(text,opts){
+    opts=opts||{};text=String(text||'');
+    let T=phrases(mergeNumbers(tokenize(text)));
+    // platos compuestos que existen tal cual («arroz con leche», «café con leche»): su «con» o «y» no separa ingredientes
+    const prot=new Array(T.length).fill(false);
+    (opts.compound||[]).forEach(seq=>{for(let i=0;i+seq.length<=T.length;i++){if(seq.every((w,j)=>sg(T[i+j].t)===w)){for(let j=0;j<seq.length;j++)prot[i+j]=true}}});
+    const DELIM=new Set([',',';','.','+','\n','y','e','mas','tambien','ademas','luego','despues']);
+    const segs=[];let cur=[];
+    T.forEach((k,i)=>{if(!prot[i]&&DELIM.has(k.t)&&!k.num){if(cur.length)segs.push(cur);cur=[]}else cur.push({...k,prot:prot[i]})});
+    if(cur.length)segs.push(cur);
+    const items=[],notes=[];let seq=0;
+    const evid=ts=>[Math.min(...ts.map(x=>x.s)),Math.max(...ts.map(x=>x.e))];
+    const part=ts=>{
+      const used=[];let n=null,unit=null,again=false,prep=null;const name=[];
+      for(let i=0;i<ts.length;i++){const k=ts[i],nx=ts[i+1];
+        if(k.t==='otro'){again=true;n=n==null?1:n;used.push(k);continue}
+        if(k.num&&n==null){
+          n=k.v;used.push(k);
+          const wu=nx&&wUnit(nx.t),mu=nx&&mUnit(sg(nx.t));
+          if(wu){unit=wu[0];n=n*wu[1];used.push(nx);i++}
+          else if(mu){unit=mu;used.push(nx);i++}
+          continue}
+        if(k.num&&n!=null){continue}
+        const wu=wUnit(k.t);if(wu&&n!=null&&unit==null&&!k.num&&/^(g|gr|grs|kg|ml|cl|dl|l|lt|cc|gramo|gramos|kilo|kilos|litro|litros|mililitro|mililitros)$/.test(k.t)){unit=wu[0];n=n*wu[1];used.push(k);continue}
+        const mu=mUnit(sg(k.t));if(mu&&n==null&&unit==null&&!name.length){unit=mu;used.push(k);continue}  // «cucharada de aceite»: unidad sin número
+        const pr=prepOf(k.t);if(pr&&name.length){prep=prep||pr;used.push(k);continue}
+        if(pr&&!name.length&&ts.some((z,j)=>j>i&&!STOP.has(z.t)&&!prepOf(z.t)&&!z.num)){prep=prep||pr;used.push(k);continue}
+        if(STOP.has(k.t)||VERB.has(k.t)||UTENS.has(k.t)||k.t==='con'||k.t==='que'||k.t==='tambien'){used.push(k);continue}
+        name.push(k);used.push(k)}
+      if(!name.length)return null;
+      const toks=name.map(k=>sg(k.t));
+      const surface=name.map(k=>text.slice(k.s,k.e));
+      const [s,e]=evid(used);
+      return {id:'i'+(++seq),raw:text.slice(s,e).trim(),span:[s,e],name:surface.join(' ').toLowerCase(),toks,surfaceToks:name.map(k=>k.t),qty:n==null&&unit==null?null:{n:n,unit:unit},prep,again,optional:false,flags:[]}};
+    const famKey=it=>it.toks.map(rep).filter(t=>!MOD.has(t)&&t.length>2);
+    segs.forEach(sg0=>{
+      // «arroz blanco que hice con 45 g de arroz crudo» → una sola entrada: lo que se cocina cuenta, no el plato final
+      let ci=-1;for(let i=0;i<sg0.length;i++){if(sg0[i].t==='con'&&!sg0[i].prot){ci=i;break}}
+      if(ci>0&&sg0.slice(Math.max(0,ci-4),ci).some(k=>MAKE.has(k.t))){
+        let cut=ci;for(let i=0;i<ci;i++){if(sg0[i].t==='que'||MAKE.has(sg0[i].t)){cut=i;break}}
+        const X=part(sg0.slice(0,cut)),rest=sg0.slice(ci+1);
+        // varios «con» siguientes son ingredientes distintos
+        const groups=[[]];rest.forEach(k=>{if(k.t==='con'&&!k.prot)groups.push([]);else groups[groups.length-1].push(k)});
+        const ys=groups.map(g=>part(g)).filter(Boolean);
+        if(ys.length){const Y=ys[0];
+          if(X&&famKey(X).some(t=>famKey(Y).includes(t))){
+            const extra=X.toks.filter(t=>!Y.toks.includes(t));
+            Y.toks=[...X.toks,...Y.toks.filter(t=>!X.toks.includes(t))];
+            Y.name=[X.name,...Y.name.split(' ').filter(w=>!X.name.split(' ').includes(w))].join(' ').trim();
+            Y.span=[Math.min(X.span[0],Y.span[0]),Math.max(X.span[1],Y.span[1])];Y.raw=text.slice(Y.span[0],Y.span[1]).trim();
+            Y.merged=X.name;
+          }else if(X){notes.push({type:'plato',text:X.name,raw:X.raw})}
+        }
+        ys.forEach(y=>items.push(y));return}
+      // si no es un plato conocido, «con» separa ingredientes: «filetes de pollo con cebolla»
+      const groups=[[]];sg0.forEach(k=>{if(k.t==='con'&&!k.prot)groups.push([]);else groups[groups.length-1].push(k)});
+      groups.forEach(g=>{const it=part(g);if(it)items.push(it)})});
+    // ingredientes repetidos: se unen; una mención sin cantidad no crea otra entrada
+    const out=[];
+    items.forEach(it=>{
+      const key=famKey(it).join(' ');
+      const same=out.find(o=>famKey(o).join(' ')===key&&key&&(o.prep===it.prep||!o.prep||!it.prep));
+      if(!same){out.push(it);return}
+      if(!it.qty||(it.qty.n==null&&!it.qty.unit)){same.flags.includes('repetido')||same.flags.push('repetido');return}
+      if(!same.qty||(same.qty.n==null&&!same.qty.unit)){same.qty=it.qty;same.prep=same.prep||it.prep;same.flags.push('repetido');return}
+      if(same.qty.unit===it.qty.unit&&same.qty.n!=null&&it.qty.n!=null){same.qty={n:same.qty.n+it.qty.n,unit:same.qty.unit};same.prep=same.prep||it.prep;same.flags.push('repetido');same.span=[Math.min(same.span[0],it.span[0]),Math.max(same.span[1],it.span[1])];return}
+      out.push(it)});
+    out.forEach(it=>{it.optional=it.toks.length===1&&OPTIONAL.has(it.toks[0])&&!(it.qty&&it.qty.n!=null)});
+    return {items:out,notes,text}}
+  /* ---------- Fase 2: buscar cada ingrediente por separado ---------- */
+  const STOPN=new Set(['de','del','la','el','los','las','a','al','en','con','y','sin','para','al']);
+  function indexPool(pool){
+    return pool.map(f=>{
+      const full=nz(f.n),brandless=full.split(' · ')[0],par=(brandless.match(/\(([^)]*)\)/)||[])[1]||'';
+      const noPar=brandless.replace(/\([^)]*\)/g,' ');
+      const words=noPar.split(/[^a-z0-9ñ%]+/).filter(Boolean),preps=[];
+      const base=[];words.forEach(w=>{const s=sg(w),p=prepOf(w);if(p){preps.push(p);return}if(STOPN.has(w))return;base.push(s)});
+      par.split(/[^a-z0-9ñ%]+/).filter(Boolean).forEach(w=>{const p=prepOf(w);if(p)preps.push(p)});
+      return {f,full:brandless.trim(),base,reps:base.map(rep),preps,auto:!(f.lib||f.rec||f.src==='off')}})}
+  const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i]}for(let j=1;j<=b.length;j++)d[0][j]=j;
+    for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]};
+  const memKeyOf=it=>{const q=(it.toks||[]).filter(t=>!STOPN.has(t)&&!prepOf(t)).map(rep).sort().join(' ');return q+'|'+(it.prep||'')};
+  function resolve(it,pool,ctx){
+    ctx=ctx||{};const idx=ctx.idx||indexPool(pool);
+    const q=it.toks.filter(t=>!STOPN.has(t)&&!prepOf(t)),qr=q.map(rep),prep=it.prep||it.toks.map(prepOf).find(Boolean)||null;
+    const res={food:null,flags:[...(it.flags||[])],variants:[],suggest:[],said:it.name};
+    const setE=(a,b)=>a.length===b.length&&a.every(x=>b.includes(x));
+    const subE=(a,b)=>a.every(x=>b.includes(x));
+    const surf=it.surfaceToks||[];
+    if(!qr.length)return res;
+    // 0) lo que este usuario ya confirmó antes (fase 2)
+    const memKey=memKeyOf(it);
+    if(ctx.mem&&ctx.mem[memKey]){const c=idx.find(x=>x.f.id===ctx.mem[memKey]);if(c){res.food=c.f;res.recordado=true;return fin(res,it,surf,ctx)}}
+    // 1) alias de uso común («agua», «huevo»)
+    const al=ALIAS[q.join(' ')];if(al){const c=idx.find(x=>x.auto&&x.full===al);if(c){res.food=c.f;return fin(res,it,surf,ctx)}}
+    const find=(qq)=>{
+      const qrr=qq.map(rep);
+      const ex=idx.filter(c=>c.auto&&setE(qrr,c.reps)),sup=idx.filter(c=>c.auto&&subE(qrr,c.reps)&&!setE(qrr,c.reps));
+      return {ex,sup,qrr}};
+    let g=find(q),fuzzy=null;
+    if(!g.ex.length&&!g.sup.length){
+      // errores de ortografía: solo se corrige si hay una palabra casi idéntica; nunca queda como «seguro»
+      const vocab=ctx.vocab||(ctx.vocab=new Set(idx.flatMap(c=>c.base)));
+      const fixed=q.map(t=>{if(vocab.has(t)||t.length<4)return t;let best=null,bd=9;vocab.forEach(v=>{if(v.length<4)return;const d=lev(t,v);if(d<bd){bd=d;best=v}});return bd<=(t.length>=7?2:1)&&best?best:t});
+      if(fixed.some((t,i)=>t!==q[i])){const g2=find(fixed);if(g2.ex.length||g2.sup.length){g=g2;fuzzy=fixed.join(' ')}}}
+    let group=g.ex.length?g.ex:g.sup,exact=!!g.ex.length;
+    if(!group.length){
+      // sin coincidencia fiable: se queda pendiente y se ofrecen sugerencias (también recetas), sin elegir nada solo
+      const sug=idx.filter(c=>c.reps.some(r=>qr.includes(r)&&r.length>=3)).slice(0,6).map(c=>c.f);
+      res.suggest=sug;res.flags.push('sin-identificar');return res}
+    // estado de preparación: preferimos la ficha que lo indica
+    if(prep){const m=group.filter(c=>c.preps.includes(prep));if(m.length)group=m;else res.flags.push('estado')}
+    else if(exact&&group.length>1){const plain=group.filter(c=>!c.preps.length);if(plain.length===1)group=plain;else{res.flags.push('prep');group=[...group].sort((a,b)=>(b.preps.includes('cocido')?1:0)-(a.preps.includes('cocido')?1:0))}}
+    // varios candidatos que no son exactos → hay que elegir tipo; el más corto es el propuesto
+    if(!exact){group=[...group].sort((a,b)=>a.reps.length-b.reps.length||idx.indexOf(a)-idx.indexOf(b));if(group.length>1||true)res.flags.push('tipo')}
+    res.food=group[0].f;res.variants=[...group,...(exact?g.sup:[])].slice(0,10).map(c=>c.f);
+    if(fuzzy){res.flags.push('fuzzy');res.didYouMean=fuzzy}
+    return fin(res,it,surf,ctx)}
+  function fin(res,it,surf,ctx){
+    if(surf.some(t=>AMBIG.has(sg(t))||AMBIG.has(t)))res.flags.push('regional');
+    if(surf.some(t=>AMBIG_NOES.has(t))&&(ctx.pais||'es')!=='es')res.flags.push('regional');
+    if(res.variants.length===1&&res.flags.includes('tipo')&&false)res.flags=res.flags.filter(x=>x!=='tipo');
+    res.flags=[...new Set(res.flags)];return res}
+  /* ---------- cantidad real en gramos (sin inventar nada) ---------- */
+  const unitIn=(f,u)=>!!(f&&f.ug&&u&&[f.un,f.unp].some(x=>x&&sg(nz(x).replace(/\s*\(.*$/,''))===u));
+  function grams(item){
+    const f=item.food,q=item.qty;if(!f)return {g:null,needs:'alimento'};
+    if(!q||q.n==null||!(q.n>0))return {g:null,needs:'cantidad'};
+    const u=q.unit;
+    if(!u||u==='unidad'){if(f.ug)return {g:q.n*f.ug,est:true};return {g:null,needs:'peso'}}
+    if(u==='g')return {g:q.n};
+    if(u==='ml')return {g:q.n,approx:!LIQ.test(nz(f.n))};
+    if(unitIn(f,u))return {g:q.n*f.ug,est:VAR.has(u)};
+    if(GEN[u])return {g:q.n*GEN[u],approx:true};
+    return {g:null,needs:'peso'}}
+  /* unidad natural de un alimento («dos huevos»): se usa su propia unidad si el nombre dicho la contiene */
+  function naturalUnit(item){const f=item.food;if(!f||!f.ug)return null;const nn=sg(nz(f.un||''));return nn&&item.toks.includes(nn)?nn:null}
+  function status(item){
+    const f=item.food,gr=grams(item),ok=item.ok||{},labels=[];
+    if(!f)return {state:'unmatched',labels:['sin-identificar'],g:null,gr};
+    if(gr.needs==='cantidad'){if(item.optional)return {state:'optional',labels:['opcional'],g:null,gr};return {state:'pending',labels:['cantidad'],g:null,gr}}
+    if(gr.needs==='peso'||gr.g==null)return {state:'pending',labels:['peso'],g:null,gr};
+    if(gr.est&&!ok.peso)labels.push('peso');
+    if(gr.approx&&!ok.aprox)labels.push('aprox');
+    (item.flags||[]).forEach(x=>{if(['tipo','prep','regional','fuzzy','estado'].includes(x)&&!ok[x]&&!ok.tipo)labels.push(x)});
+    return {state:labels.length?'review':'ok',labels:[...new Set(labels)],g:gr.g,gr}}
+  /* ---------- todo junto ---------- */
+  function analyze(text,pool,ctx){
+    ctx=ctx||{};const idx=ctx.idx=ctx.idx||indexPool(pool);
+    // platos que existen con «con»/«y» en el nombre
+    const compound=idx.filter(c=>c.auto&&/\b(con|y)\b/.test(c.full.replace(/\([^)]*\)/g,''))).map(c=>nz(c.full.replace(/\([^)]*\)/g,' ')).split(/[^a-z0-9ñ%]+/).filter(Boolean).map(sg));
+    const r=interpret(text,{compound});
+    r.items.forEach(it=>{
+      const rs=resolve(it,pool,ctx);it.food=rs.food;it.flags=rs.flags;it.variants=rs.variants;it.suggest=rs.suggest;it.didYouMean=rs.didYouMean;it.recordado=rs.recordado;it.ok={};
+      if(it.food&&it.qty&&!it.qty.unit&&it.qty.n!=null){const nu=naturalUnit(it);if(nu)it.qty.unit=nu}
+      // el «filete» dicho se mantiene como unidad aunque la ficha no lo defina: queda el peso pendiente
+    });
+    return r}
+  /* ---------- buscador para «Sustituir» y «Añadir ingrediente» ---------- */
+  function search(q,pool,limit,ctx){
+    const qt=nz(q).split(/[^a-z0-9ñ%]+/).filter(Boolean).map(sg).filter(t=>!STOPN.has(t));if(!qt.length)return [];
+    const idx=(ctx&&ctx.idx)||indexPool(pool),qr=qt.map(rep);
+    return idx.map((c,i)=>{if(!qr.every(t=>c.reps.includes(t)||c.full.includes(t)))return null;
+      const exact=qr.length===c.reps.length&&qr.every(t=>c.reps.includes(t));
+      const whole=qr.every(t=>c.reps.includes(t));return [c.f,(exact?0:10)+(whole?0:8)+(c.auto?0:5)+c.reps.length+i*1e-6]}).filter(Boolean).sort((a,b)=>a[1]-b[1]).slice(0,limit||12).map(x=>x[0])}
+  return {interpret,resolve,analyze,grams,status,search,naturalUnit,indexPool,nz,sg,memKey:memKeyOf,_:{tokenize,mergeNumbers}};
+}
+/*TXE-END*/
+const TXE=makeTXE({synGroups:typeof SYN_GROUPS!=='undefined'?SYN_GROUPS:[]});
 function txParse(text,pool){
   const nz=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
   const sg=w=>w.length>4&&/[^aeiou]es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
@@ -6574,7 +6870,7 @@ function txParse(text,pool){
   return {items:out,miss}}
 function openAdd(meal0){
   if(!LIB.recetas)libLoad().catch(()=>{});
-  let offT,qPrev=null,txT='',txRes=null,recog=null;const u=me();let propioN='',meal=meal0||defaultMeal(),mode='buscar',q='',qRaw='',sub='todos',offRes=null,offErr='',offLoading=false,scanCtl=null,sel=null,busy=false,selModo='g',selQty='';const added=[];let rec=null,rq='',roff=null,roffLoading=false;
+  let offT,qPrev=null,txT='',txRes=null,recog=null,txStep='input',txCtx=null,txBusy=false;const u=me();let propioN='',meal=meal0||defaultMeal(),mode='buscar',q='',qRaw='',sub='todos',offRes=null,offErr='',offLoading=false,scanCtl=null,sel=null,busy=false,selModo='g',selQty='';const added=[];let rec=null,rq='',roff=null,roffLoading=false;
   const opener=document.activeElement,mq=matchMedia('(min-width:900px)'),isDesk=()=>mq.matches,P={};
   const stopScan=()=>{try{scanCtl&&scanCtl.stop()}catch(e){}scanCtl=null;try{recog&&recog.stop()}catch(e){}recog=null};
   const m=modal(`<div class="axhd"><div style="min-width:0"><h2 id="mtitle">Añadir alimento</h2><p class="axsub" id="axsub"></p></div><button class="close" aria-label="Cerrar">✕</button></div><div id="mb"></div>`,'addx');
@@ -6779,27 +7075,98 @@ function openAdd(meal0){
     if(mode==='texto'){
       const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
       const RF=misRecetas(u).map(recToFood),pool=[...RF,...libFoods(),...u.custom,...(u.off||[]),...FOODS];
-      const tot=()=>txRes?txRes.items.reduce((a,x)=>{const k=x.g/100;return {k:a.k+x.f.k*k,p:a.p+x.f.p*k,c:a.c+x.f.c*k,g:a.g+x.f.g*k}},{k:0,p:0,c:0,g:0}):null;
-      const res=()=>{if(!txRes)return '';const t=tot();
-        return `<div class="results" style="margin-top:14px"><p class="h3" style="font-size:13px">Esto es lo que he entendido</p><p class="tiny muted" style="margin-bottom:8px">Es una estimación. Corrige los gramos o quita lo que no sea.</p>
-        ${txRes.items.map((x,i)=>`<div class="rcard" style="cursor:default"><div style="min-width:0;flex:1"><b>${esc(x.f.n)}${x.approx?' <span class="muted" style="font-weight:500">≈</span>':''}</b><small>${fmt(x.f.k*x.g/100)} kcal · P ${fmt1(x.f.p*x.g/100)} · C ${fmt1(x.f.c*x.g/100)} · G ${fmt1(x.f.g*x.g/100)}${x.f.ug?` · 1 ${esc(x.f.un)} ≈ ${fmt1(x.f.ug)} g`:''}</small></div><div class="row" style="gap:6px;align-items:center"><input class="in dec" data-tg="${i}" inputmode="decimal" value="${dec(x.g)}" style="width:68px;text-align:right"><span class="muted small">g</span><button class="x" data-tx="${i}" aria-label="Quitar">✕</button></div></div>`).join('')}
-        ${txRes.miss.length?`<p class="small" style="color:#8a6a3a;background:#faf6ef;border-radius:12px;padding:10px 12px;margin-top:8px">No he encontrado: ${txRes.miss.map(x=>`<a href="#" data-ms="${esc(x)}">${esc(x)}</a>`).join(', ')}. Toca para buscarlo a mano.</p>`:''}
-        ${txRes.items.length?`<div class="pv" id="txtot" style="margin-top:10px"><b>${fmt(t.k)} kcal</b><p class="small muted">P ${fmt1(t.p)} g · C ${fmt1(t.c)} g · G ${fmt1(t.g)} g</p></div><button class="btn block" id="txadd" style="margin-top:10px">Añadir a ${esc(meal)}</button>`:''}</div>`};
-      mb.innerHTML=`${back}${pickHTML()}<p class="h3" style="margin-top:14px">Cuenta lo que has comido</p>
-        <textarea class="in" id="txt" rows="4" placeholder="Ej. Desayuné dos tostadas con aguacate, un huevo cocido y un café con leche" style="margin-top:8px;width:100%;resize:vertical">${esc(txT)}</textarea>
-        <div class="row" style="gap:8px;margin-top:8px"><button class="btn" id="txgo" style="flex:1">Calcular</button>${SR?`<button class="btn soft" id="txmic" aria-label="Dictar">🎙️ Dictar</button>`:''}</div>
+      mb.className='addx-alt txw';
+      const ST={ok:'✓ Confirmado',cantidad:'Cantidad pendiente',opcional:'Cantidad opcional',peso:'Confirmar peso',aprox:'Medida aproximada',tipo:'Elegir tipo',prep:'¿Crudo o cocido?',regional:'Confirmar alimento',fuzzy:'Revisar nombre',estado:'La ficha no distingue el estado','sin-identificar':'Sin identificar'};
+      const PREPS=[['','—'],['crudo','crudo'],['cocido','cocido'],['asado','asado'],['plancha','a la plancha'],['horno','al horno'],['frito','frito'],['vapor','al vapor']];
+      const sgn=x=>TXE.sg(TXE.nz(x||'').replace(/\s*\(.*$/,''));
+      const unitOpts=it=>{const f=it.food,cur=it.qty&&it.qty.unit||'',o=[['g','gramos (g)']];
+        if(cur==='ml'||(f&&/\b(leche|nata|agua|zumo|jugo|bebida|refresco|cerveza|vino|caldo|sopa|aceite)\b/.test(TXE.nz(f.n))))o.push(['ml','mililitros (ml)']);
+        if(f&&f.ug){const k=sgn(f.un);if(!o.some(x=>x[0]===k))o.push([k,f.un])}
+        if(cur&&!o.some(x=>x[0]===cur))o.push([cur,cur]);
+        if(!cur&&f&&f.ug&&!o.some(x=>x[0]===''))o.unshift(['','unidades']);
+        return o};
+      const it0=i=>txRes.items[i];
+      const stat=it=>TXE.status(it);
+      const chip=(c,t)=>`<span class="txc ${c}">${t}</span>`;
+      const chipsOf=(it,s)=>{if(s.state==='ok')return chip('ok',ST.ok);
+        return s.labels.map(l=>chip(l==='opcional'?'soft':'warn',l==='fuzzy'&&it.didYouMean?'¿Quisiste decir «'+esc(it.didYouMean)+'»?':ST[l]||l)).join('')};
+      const rowHTML=(it,i)=>{const s=stat(it),f=it.food,q=it.qty||{};const uo=unitOpts(it),cur=q.unit||'';
+        const vars=(it.variants||[]).length>1?`<label class="txv"><span>Producto</span><select data-v="${i}" aria-label="Elegir producto">${it.variants.map(v=>`<option value="${esc(v.id)}" ${f&&f.id===v.id?'selected':''}>${esc(v.n)}</option>`).join('')}</select></label>`:'';
+        const gtxt=s.g!=null&&cur!=='g'&&cur!=='ml'?`≈ ${fmt(s.g)} g`:'';
+        return `<div class="txi st-${s.state}" data-i="${i}"><div class="txh"><div class="txn"><b>${f?esc(f.n.split(' · ')[0]):esc(it.name)}</b><small>${f?(f.src==='off'?'Open Food Facts':refLine(f)):'No he encontrado una coincidencia fiable'}${it.raw?` · dicho: «${esc(it.raw)}»`:''}</small></div>
+          <div class="txa"><button data-sub="${i}" aria-label="Sustituir ${esc(it.name)}" title="Sustituir">✎</button><button data-del="${i}" aria-label="Eliminar ${esc(it.name)}" title="Eliminar">✕</button></div></div>
+          ${f?`<div class="txq"><label><span>Cantidad</span><input data-q="${i}" inputmode="decimal" autocomplete="off" value="${q.n!=null?esc(dec(Math.round(q.n*100)/100)):''}" placeholder="—"></label>
+            <label><span>Unidad</span><select data-u="${i}">${uo.map(([v,t])=>`<option value="${esc(v)}" ${v===cur?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+            <label><span>Estado</span><select data-p="${i}">${PREPS.map(([v,t])=>`<option value="${v}" ${(it.prep||'')===v?'selected':''}>${t}</option>`).join('')}</select></label></div>${vars}`:''}
+          <div class="txs" data-st="${i}">${chipsOf(it,s)}${gtxt?`<small class="txg2">${gtxt}</small>`:''}</div>
+          <div class="txsr" data-sr="${i}"></div></div>`};
+      const refLine=f=>f.lib||f.rec?'Receta':fmt(f.k)+' kcal por 100 g';
+      const readyN=()=>txRes?txRes.items.filter(it=>{const s=stat(it);return it.food&&s.g>0}).length:0;
+      const revHTML=()=>{
+        if(!txRes)return `<div class="txempty"><p>Escribe lo que has comido y pulsa <b>Analizar texto</b>. Aquí podrás revisar cada ingrediente antes de añadirlo.</p></div>`;
+        const n=txRes.items.length,rev=txRes.items.filter(it=>{const s=stat(it);return s.state!=='ok'&&s.state!=='optional'}).length;
+        return `<button class="txedit" id="txedit" type="button">← Editar texto</button><h3 class="txt">Revisa los ingredientes</h3><p class="tiny muted" id="txcount">${n} ${n===1?'ingrediente detectado':'ingredientes detectados'}${rev?' · '+rev+' por revisar':''}</p>
+        ${n?'':`<p class="small muted" style="margin-top:12px">No he encontrado alimentos en el texto. Prueba con algo como «150 g de arroz y 2 huevos», o añade los ingredientes a mano.</p>`}
+        <div class="txlist">${txRes.items.map(rowHTML).join('')}</div>
+        ${(txRes.notes||[]).map(x=>`<p class="tiny muted" style="margin-top:8px">«${esc(x.text)}» es un plato: se registra con sus ingredientes, que son los de arriba.</p>`).join('')}
+        <div class="txadd"><button class="btn ghost" id="txaddb">+ Añadir ingrediente</button><div id="txaddp"></div></div>
+        <div class="txfoot"><small id="txpend"></small><button class="btn" id="txok">Confirmar ingredientes</button></div>`};
+      mb.innerHTML=`<div class="txg ${txStep==='review'&&txRes?'step-review':'step-input'}"><div class="txl">${back}${pickHTML()}<p class="h3" style="margin-top:14px">Cuenta lo que has comido</p>
+        <textarea class="in" id="txt" rows="6" aria-label="Lo que has comido" placeholder="Ej. Desayuné dos tostadas con aguacate, un huevo cocido y un café con leche" style="margin-top:8px;width:100%;resize:vertical">${esc(txT)}</textarea>
+        <div class="row" style="gap:8px;margin-top:10px"><button class="btn" id="txgo" style="flex:1;min-height:48px">Analizar texto</button>${SR?`<button class="btn soft" id="txmic" aria-label="Dictar" style="min-height:48px">🎙️ Dictar</button>`:''}</div>
         ${SR?'':'<p class="tiny muted" style="margin-top:6px">Para dictar, usa el micrófono de tu teclado.</p>'}
-        <div id="txres">${res()}</div>`;
+        <p class="tiny muted" style="margin-top:10px">Tú cuentas, Vuelve organiza: no se añade nada hasta que confirmes cada ingrediente.</p></div>
+        <div class="txr" id="txr">${revHTML()}</div></div>`;
       bindPick();
       const ta=mb.querySelector('#txt');ta.oninput=()=>{txT=ta.value};
-      const bindRes=()=>{
-        mb.querySelectorAll('[data-tg]').forEach(i=>i.oninput=()=>{const x=txRes.items[+i.dataset.tg];const v=num(i.value);x.g=v>0?v:0;const t=tot(),box=mb.querySelector('#txtot');if(box)box.innerHTML=`<b>${fmt(t.k)} kcal</b><p class="small muted">P ${fmt1(t.p)} g · C ${fmt1(t.c)} g · G ${fmt1(t.g)} g</p>`;const sm=i.closest('.rcard').querySelector('small');if(sm)sm.innerHTML=`${fmt(x.f.k*x.g/100)} kcal · P ${fmt1(x.f.p*x.g/100)} · C ${fmt1(x.f.c*x.g/100)} · G ${fmt1(x.f.g*x.g/100)}${x.f.ug?` · 1 ${esc(x.f.un)} ≈ ${fmt1(x.f.ug)} g`:''}`});
-        mb.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>{txRes.items.splice(+b.dataset.tx,1);mb.querySelector('#txres').innerHTML=res();bindRes()});
-        mb.querySelectorAll('[data-ms]').forEach(a=>a.onclick=e=>{e.preventDefault();qRaw=a.dataset.ms;q=norm(qRaw);offRes=null;offErr='';mode='buscar';draw()});
-        const ad=mb.querySelector('#txadd');if(ad)ad.onclick=()=>{const L=dayLog(u,UI.date);let n=0;txRes.items.filter(x=>x.g>0).forEach(x=>{const k=x.g/100;L.foods.push({fid:x.f.id,n:x.f.n,q:Math.round(x.g*10)/10,...(x.f.ug?{uq:Math.round(x.g/x.f.ug*10)/10,un:x.f.un,unp:x.f.unp}:{}),k:x.f.k*k,p:x.f.p*k,c:x.f.c*k,g:x.f.g*k,meal});embAlertaAlAnadir(x.f.n);n++});
-          if(!n)return;save();toast(n+(n===1?' alimento añadido':' alimentos añadidos')+' a '+meal+' ✓');UI.showMeals=true;UI.om=UI.om||{};UI.om[meal]=true;m.remove();if(UI.view==='diario'){UI.range='dia';vDiario()}}};
-      bindRes();
-      mb.querySelector('#txgo').onclick=()=>{txT=ta.value;if(txT.trim().length<2){toast('Escribe qué has comido');return}txRes=txParse(txT,pool);mb.querySelector('#txres').innerHTML=txRes.items.length||txRes.miss.length?res():'<p class="small muted" style="margin-top:12px">No he entendido ningún alimento. Prueba con algo como «150 g de arroz y 2 huevos».</p>';bindRes()};
+      const $r=()=>mb.querySelector('#txr');
+      const updFoot=()=>{const n=readyN(),tot=txRes?txRes.items.length:0,b=mb.querySelector('#txok'),p=mb.querySelector('#txpend');if(!b)return;
+        b.disabled=!n;b.textContent=n?'Confirmar '+n+(n===1?' ingrediente':' ingredientes'):'Confirmar ingredientes';
+        const skip=tot-n;if(p)p.textContent=skip>0&&n?skip+(skip===1?' queda pendiente y no se añadirá':' quedan pendientes y no se añadirán'):!n&&tot?'Indica la cantidad de al menos un ingrediente':''};
+      const updRow=i=>{const it=it0(i),s=stat(it),row=mb.querySelector(`.txi[data-i="${i}"]`);if(!row)return;
+        row.className='txi st-'+s.state;const ch=row.querySelector('[data-st]');const gtxt=s.g!=null&&(it.qty&&it.qty.unit)&&it.qty.unit!=='g'&&it.qty.unit!=='ml'?`<small class="txg2">≈ ${fmt(s.g)} g</small>`:'';ch.innerHTML=chipsOf(it,s)+gtxt;updFoot();
+        const c=mb.querySelector('#txcount');if(c){const n=txRes.items.length,rev=txRes.items.filter(x=>{const y=stat(x);return y.state!=='ok'&&y.state!=='optional'}).length;c.textContent=n+(n===1?' ingrediente detectado':' ingredientes detectados')+(rev?' · '+rev+' por revisar':'')}};
+      const remember=it=>{if(!it.food||it.manual===undefined&&!it._pick)return;const k=TXE.memKey(it);if(!k||k.startsWith('|'))return;u.txmem=u.txmem||{};u.txmem[k]=it.food.id;save()};
+      const redraw=()=>{$r().innerHTML=revHTML();bindRev()};
+      const setFood=(i,f)=>{const it=it0(i);it.food=f;it.manual=true;it.ok={tipo:1,prep:1,regional:1,fuzzy:1,estado:1};it.flags=[];it.suggest=[];
+        if(it.qty&&it.qty.unit&&it.qty.unit!=='g'&&it.qty.unit!=='ml'&&!(f.ug&&sgn(f.un)===it.qty.unit)){it.qty={n:it.qty.n,unit:f.ug?sgn(f.un):'g'}}
+        if(!it.qty&&f.ug)it.qty=null;remember(it)};
+      const bindRev=()=>{
+        const r=$r();if(!r)return;
+        r.querySelectorAll('[data-q]').forEach(e=>e.oninput=()=>{const it=it0(+e.dataset.q),v=num(e.value);it.qty={n:v===''?null:v,unit:it.qty?it.qty.unit:null};it.ok=it.ok||{};it.ok.peso=it.ok.aprox=1;updRow(+e.dataset.q)});
+        r.querySelectorAll('[data-u]').forEach(e=>e.onchange=()=>{const i=+e.dataset.u,it=it0(i),old=it.qty||{n:null,unit:null};it.qty={n:old.n,unit:e.value||null};it.ok=it.ok||{};it.ok.peso=it.ok.aprox=1;updRow(i)});
+        r.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const i=+e.dataset.p,it=it0(i);it.prep=e.value||null;if(!it.manual){const rs=TXE.resolve(it,pool,txCtx);if(rs.food){it.food=rs.food;it.flags=rs.flags;it.variants=rs.variants;it.ok={}}}redraw()});
+        r.querySelectorAll('[data-v]').forEach(e=>e.onchange=()=>{const i=+e.dataset.v,f=(it0(i).variants||[]).find(v=>v.id===e.value);if(f){it0(i)._pick=1;setFood(i,f);redraw()}});
+        r.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{txRes.items.splice(+b.dataset.del,1);redraw()});
+        // sustituir: buscador propio sobre todos los alimentos, solo el que elige la persona
+        const picker=(host,onPick)=>{host.innerHTML=`<div class="txsrch"><input class="in" placeholder="Buscar alimento…" aria-label="Buscar alimento" autocomplete="off"><div class="txres"></div></div>`;
+          const inp=host.querySelector('input'),res=host.querySelector('.txres');
+          const go=()=>{const q0=inp.value.trim();res.innerHTML=q0.length<2?'':(TXE.search(q0,pool,8,txCtx).map(f=>`<button data-pf="${esc(f.id)}"><b>${esc(f.n.split(' · ')[0])}</b><small>${f.lib||f.rec?'Receta':fmt(f.k)+' kcal por 100 g'}</small></button>`).join('')||'<p class="tiny muted" style="padding:8px">Sin resultados.</p>');
+            res.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{const f=pool.find(x=>x.id===b.dataset.pf);if(f){if(f.src==='off')rememberOff(u,f);onPick(f)}})};
+          inp.oninput=go;inp.focus();if(host._init)inp.value=host._init;go()};
+        r.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sub,host=r.querySelector(`[data-sr="${i}"]`);if(host.innerHTML){host.innerHTML='';return}host._init=it0(i).name;it0(i)._pick=1;picker(host,f=>{setFood(i,f);redraw()})});
+        const ab=r.querySelector('#txaddb');if(ab)ab.onclick=()=>{const host=r.querySelector('#txaddp');if(host.innerHTML){host.innerHTML='';return}picker(host,f=>{txRes.items.push({id:'m'+Date.now(),raw:'',name:f.n.split(' · ')[0].toLowerCase(),toks:[],qty:null,prep:null,optional:false,flags:[],food:f,manual:true,ok:{tipo:1,prep:1,regional:1,fuzzy:1,estado:1},variants:[]});redraw();const last=r.querySelectorAll('[data-q]');if(last.length)last[last.length-1].focus()})};
+        const ed=r.querySelector('#txedit');if(ed)ed.onclick=()=>{txStep='input';const g=mb.querySelector('.txg');g.classList.remove('step-review');g.classList.add('step-input');ta.focus()};
+        const ok=r.querySelector('#txok');if(ok)ok.onclick=confirmTx;updFoot()};
+      const confirmTx=()=>{
+        if(txBusy||!txRes)return;
+        const ready=txRes.items.map(it=>({it,s:stat(it)})).filter(x=>x.it.food&&x.s.g>0);
+        if(!ready.length){toast('Indica la cantidad de algún ingrediente');return}
+        txBusy=true;const L=dayLog(u,UI.date);
+        ready.forEach(({it,s})=>{const f=it.food,g=s.g,x=g/100,un=it.qty&&it.qty.unit;
+          if(f.src==='off')rememberOff(u,f);
+          L.foods.push({fid:f.id,n:f.n,q:Math.round(g*10)/10,...(un&&un!=='g'&&un!=='ml'&&f.ug&&sgn(f.un)===un?{uq:it.qty.n,un:f.un,unp:f.unp}:{}),k:f.k*x,p:f.p*x,c:f.c*x,g:f.g*x,meal});embAlertaAlAnadir(f.n)});
+        buzz();save();toast(ready.length+(ready.length===1?' alimento añadido':' alimentos añadidos')+' a '+meal+' ✓');
+        UI.showMeals=true;UI.om=UI.om||{};UI.om[meal]=true;m.remove();if(UI.view==='diario'){UI.range='dia';vDiario()}};
+      mb.querySelector('#txgo').onclick=()=>{txT=ta.value;if(txT.trim().length<2){toast('Escribe qué has comido');return}
+        txCtx={pais:paisUser(),mem:u.txmem||{}};txRes=TXE.analyze(txT,pool,txCtx);txStep='review';
+        const g=mb.querySelector('.txg');g.classList.remove('step-input');g.classList.add('step-review');redraw();
+        const rr=$r();if(rr&&!isDesk())rr.scrollIntoView({block:'start'})};
+      if(txRes)bindRev();
+      // volver al texto (móvil): se conserva lo escrito
+      const eb=mb.querySelector('#bk');
+      eb.onclick=()=>{if(txStep==='review'&&!isDesk()){txStep='input';const g=mb.querySelector('.txg');g.classList.remove('step-review');g.classList.add('step-input')}else{mode='buscar';draw()}};
+      mb.querySelector('#txgo').addEventListener('click',()=>{});
       const mic=mb.querySelector('#txmic');
       if(mic)mic.onclick=()=>{
         if(recog){recog._stop=true;try{recog.stop()}catch(e){}return}
@@ -6816,7 +7183,6 @@ function openAdd(meal0){
             recog=null;if(mic.isConnected)mic.textContent='🎙️ Dictar'};
           try{r.start()}catch(e){recog=null;mic.textContent='🎙️ Dictar'}};
         go()};
-      mb.querySelector('#bk').onclick=()=>{mode='buscar';draw()};
       return;
     }
     if(mode==='codigo'){
