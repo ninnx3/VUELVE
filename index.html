@@ -6572,7 +6572,8 @@ function openAdd(meal0){
       const RF=misRecetas(u).map(recToFood),all=[...RF,...libFoods(),...u.custom,...(u.off||[]),...FOODS];
       const recentIds=[...new Set(Object.keys(u.logs).sort().reverse().flatMap(d=>(u.logs[d].foods||[]).slice().reverse().map(f=>f.fid)).filter(Boolean))];
       let list=sub==='mis'?RF:sub==='fav'?all.filter(f=>u.favs.includes(f.id)):sub==='rec'?recentIds.map(id=>all.find(f=>f.id===id)).filter(Boolean):all;
-      if(q){const qt=toks(q);list=list.filter(f=>{const nt=toks(norm(f.n)+' '+norm(f.un||'')+' '+norm(f.unp||'')+' '+norm(f.kw||''));return qt.every(t=>synOf(t).some(v=>nt.some(w=>w.startsWith(v))))})}
+      if(q){const qt=toks(q);list=list.filter(f=>{const nt=toks(norm(f.n)+' '+norm(f.un||'')+' '+norm(f.unp||'')+' '+norm(f.kw||''));return qt.every(t=>synOf(t).some(v=>nt.some(w=>w.startsWith(v))))});
+        if(sub==='todos'){const q0=norm(qRaw).trim(),sc=f=>(f.rec||f.lib?100:0)+(norm(f.n).startsWith(q0)?0:20)+(toks(norm(f.n))[0]===toks(q0)[0]?0:10)+Math.min(9,Math.floor(norm(f.n).length/12));list=list.map((f,i)=>[f,sc(f),i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])}}
       mb.innerHTML=`${back}${pickHTML()}
         <div class="subseg">${[['todos','Todos'],['rec','Recientes'],['fav','★ Favoritos'],['mis','Mis recetas']].map(([k,t])=>`<button data-sub="${k}" class="${sub===k?'on':''}">${t}</button>`).join('')}</div>
         <div class="searchrow"><input class="in" id="q" placeholder="${paisUser()==='es'?'Ej. picos Hacendado, yogur…':'Ej. tortillas, yogur…'}" value="${esc(qRaw)}"><button class="btn" id="offgo2" style="padding:10px 14px;font-size:12px">Buscar</button></div>
@@ -6581,8 +6582,9 @@ function openAdd(meal0){
           ${sub==='mis'?'<button class="btn soft block" id="newrec" style="margin-bottom:10px">+ Crear receta</button>':''}${list.length?list.slice(0,80).map(row).join(''):`<p class="small muted" style="padding:6px 0 10px">${sub==='mis'?'Aún no tienes recetas. Crea una con sus ingredientes y porciones y apúntala cuando la comas.':sub==='fav'?'Aún no tienes favoritos. Toca ★ en un alimento.':sub==='rec'?'Aún no hay recientes.':'Nada en tu lista. Pulsa Buscar para mirar en supermercados de España.'}</p>`}
           ${sub==='todos'&&qRaw.trim().length>=2?`<p class="eyebrow" style="margin:12px 0 8px">Supermercados de España · Open Food Facts</p>
             ${offLoading?'<p class="small muted">Buscando…</p>':offErr?`<p class="small" style="color:#8a6a3a;background:#faf6ef;border-radius:12px;padding:10px 12px">${esc(offErr)}</p>`:offRes?(offRes.length?offRes.map(row).join(''):'<p class="small muted">Sin resultados en Open Food Facts. Prueba con menos palabras o con la marca (los de Mercadona aparecen como <b>Hacendado</b>), o escanea el código de barras.</p>'):'<p class="small muted">Pulsa <b>Buscar</b> para consultar Open Food Facts.</p>'}`:''}
+          <div class="notfound"><b>¿No encuentras lo que buscas?</b><span>Añade tú los datos de la etiqueta del envase.</span><a href="#" id="toown" class="btn">Introducir etiqueta propia</a></div>
         </div>
-        <div class="notfound"><b>¿No encuentras lo que buscas?</b><span>Añade tú los datos de la etiqueta del envase.</span><a href="#" id="toown" class="btn">Introducir etiqueta propia</a></div>${OFF_NOTE}`;
+        ${OFF_NOTE}`;
       bindPick();
       const pool=()=>[...all,...(offRes||[])];
       const drawK=()=>{const had=document.activeElement&&document.activeElement.id==='q';draw();const n=m.querySelector('#q');if(had&&n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}};
