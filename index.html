@@ -7298,7 +7298,7 @@ function openAdd(meal0){
       function bindRev(){
         const r=$r();if(!r)return;
         const list=r.querySelector('.txlist');if(list)list.onclick=e=>{const b=e.target.closest('[data-ed]');if(b)toggleEd(+b.dataset.ed)};
-        r.querySelectorAll('[data-q]').forEach(e=>e.oninput=()=>{const it=it0(+e.dataset.q),v=num(e.value);it.qty={n:v===''?null:v,unit:it.qty?it.qty.unit:null};it.ok=it.ok||{};it.ok.peso=it.ok.aprox=1;updRow(+e.dataset.q)});
+        r.querySelectorAll('[data-q]').forEach(e=>e.oninput=()=>{const i=+e.dataset.q,it=it0(i),v=num(e.value),us=r.querySelector(`[data-u="${i}"]`);it.qty={n:v===''?null:v,unit:(it.qty&&it.qty.unit)||(us&&us.value)||null};it.ok=it.ok||{};it.ok.peso=it.ok.aprox=1;updRow(+e.dataset.q)});
         r.querySelectorAll('[data-u]').forEach(e=>e.onchange=()=>{const i=+e.dataset.u,it=it0(i),old=it.qty||{n:null,unit:null};it.qty={n:old.n,unit:e.value||null};it.ok=it.ok||{};it.ok.peso=it.ok.aprox=1;updRow(i)});
         r.querySelectorAll('[data-p]').forEach(e=>e.onchange=()=>{const i=+e.dataset.p,it=it0(i);it.prep=e.value||null;if(!it.manual){const rs=TXE.resolve(it,pool,txCtx);if(rs.food){it.food=rs.food;it.flags=rs.flags;it.variants=rs.variants;it.ok={}}}redraw()});
         r.querySelectorAll('[data-v]').forEach(e=>e.onchange=()=>{const i=+e.dataset.v,f=(it0(i).variants||[]).find(v=>v.id===e.value);if(f){it0(i)._pick=1;setFood(i,f);redraw()}});
