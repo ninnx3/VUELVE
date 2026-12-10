@@ -44,6 +44,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font:inherit;color:inherit}
 a{color:var(--plum)}
 .wrap{max-width:860px;margin:0 auto;padding:0 20px calc(150px + env(safe-area-inset-bottom))}
+html{min-height:100%}body{min-height:100vh;min-height:100dvh}
 html,body{overscroll-behavior-y:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
 .hidden{display:none!important}
@@ -1782,13 +1783,14 @@ html.hoyrow #view.v-movimiento>.card.mvsum{margin-top:62px}
 .ntib small{display:block;color:var(--muted);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ntib i{display:block;font-style:normal;font-size:11px;color:var(--soft);margin-top:6px;font-weight:600}
 .ntvacio{text-align:center;padding:28px 20px}.ntvacio span{font-size:34px;display:block}.ntvacio b{display:block;margin:8px 0 4px;font-size:16px}
-.nted{position:relative;padding-top:14px;max-width:720px;margin:0 auto}
+.nted{position:relative;max-width:760px;margin:18px auto 0;padding:18px 32px 24px;background:#fdfaf6;border:1px solid #efe6e9;border-radius:24px;box-shadow:0 10px 34px rgba(55,35,51,.06);min-height:calc(100dvh - 150px)}
+@media(max-width:600px){.nted{margin:12px -8px 0;padding:14px 16px 20px;border-radius:20px}}
 .ntbar{display:flex;align-items:center;gap:8px}.ntbar .ntst{flex:1;text-align:right;font-size:11px;color:var(--muted)}
 .ntmas{font-size:20px;line-height:1;min-width:44px}
 .ntemo{font-size:44px;line-height:1;margin:18px 0 6px;padding:6px;border-radius:14px}.ntemo:hover{background:var(--tile)}
 .ntt{font-size:30px;font-weight:800;letter-spacing:-1.2px;line-height:1.15;outline:none;min-height:38px;color:var(--ink);word-break:break-word}
 .ntt:empty::before{content:attr(data-ph);color:#c9bcc6}
-.nttool{position:sticky;top:calc(73px + env(safe-area-inset-top));z-index:5;display:flex;gap:4px;overflow-x:auto;margin:14px -4px 6px;padding:6px 4px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.nttool{position:sticky;top:calc(73px + env(safe-area-inset-top));z-index:5;display:flex;gap:4px;overflow-x:auto;margin:14px -4px 6px;padding:6px 4px;background:#fdfaf6;border-bottom:1px solid var(--line);scrollbar-width:none}
 .nttool::-webkit-scrollbar{display:none}
 .nttool button{flex:none;min-width:40px;height:36px;padding:0 10px;border-radius:10px;font-weight:700;font-size:14px;color:var(--soft)}
 .nttool button:hover{background:var(--tile)}.nttool button.on{background:var(--lilac);color:var(--p)}
