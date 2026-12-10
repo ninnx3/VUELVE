@@ -1913,7 +1913,7 @@ html body .ntplb:hover{border-color:#b9b4b6!important}
 .mdac{display:flex;flex-direction:column;gap:8px;width:100%;max-width:360px;margin-top:20px}
 .mdac .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .mdpv{margin-top:10px;max-width:320px}
-.mdrep{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.mdrep button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);font-size:11px;font-weight:700}
+.mdrep{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}.mdrep button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid var(--line);font-size:11px;font-weight:700}
 .mdrep button:hover{border-color:var(--p)}
 /* medalla nueva */
 .mdcel .mdcs{text-align:center;display:flex;flex-direction:column;align-items:center;animation:mdIn .55s cubic-bezier(.2,.8,.2,1) both}
@@ -1929,17 +1929,49 @@ html body .ntplb:hover{border-color:#b9b4b6!important}
 @media(max-width:899px){.pfid{padding:16px 14px 14px;gap:12px}.pfav .avatar.xl{width:72px;height:72px;font-size:30px}.pfidt h2{font-size:20px}.pfedit{padding:7px 12px;min-height:36px;font-size:12px}.pflvh{display:none}.pflv{padding:16px 14px;gap:14px}.pflv .lvph,.pflv .lvimg{--s:104px;width:104px;height:104px}.pflvn{font-size:17px}.pfsep{display:none}}
 @media(max-width:380px){.pfid{grid-template-columns:auto 1fr}.pfedit{grid-column:2;justify-self:start}}
 @media(min-width:900px){
-  .card.pftop{grid-template-columns:minmax(260px,.9fr) 1px 1.3fr}
-  .pfid{grid-template-columns:1fr;justify-items:center;text-align:center;padding:26px 22px;align-content:center}
-  .pfid .pfav .avatar.xl{width:96px;height:96px;font-size:38px}
-  .pfidt .pfbio .row{justify-content:center}
-  .pfedit{order:3}
-  .pfsep{width:1px;height:auto;margin:22px 0}
-  .pflv{padding:26px 30px;gap:28px}
-  .pfstats{gap:12px}
-  .pfgrid{grid-template-columns:1.85fr 1fr;align-items:start}
+  .pfp .card{margin-top:0}
+  .pfp.pfw{display:flex;flex-direction:column;gap:24px;max-width:none}
+  .pfp.pfw>.cfgbc{margin-bottom:-14px}
+  .pfp.pfw .pfh1{margin:0;font-size:32px}
+  .card.pftop{grid-template-columns:45fr 1px 55fr;align-items:stretch;min-height:220px}
+  .pfid{grid-template-columns:auto 1fr;grid-template-rows:auto;gap:22px;padding:28px 32px;align-items:center;text-align:left}
+  .pfid .pfav .avatar.xl{width:112px;height:112px;font-size:44px}
+  .pfidt h2{font-size:26px}
+  .pfidt .pfbio{margin-top:6px}
+  .pfedit{grid-column:2;justify-self:start;margin-top:-10px}
+  .pfsep{width:1px;height:auto;margin:28px 0}
+  .pflv{padding:28px 36px;gap:28px;background:none}
+  .pflv .lvph,.pflv .lvimg{--s:150px;width:150px;height:150px}
+  .pflvn{font-size:22px}
+  .pflvb{max-width:360px}
+  .pfstats{gap:24px;margin-top:0}
+  .pfst{min-height:0;padding:10px 12px}
+  .pfst b{font-size:22px}.pfst small{font-size:13px}
+  .pfgrid{grid-template-columns:7fr 3fr;gap:24px;margin-top:0;align-items:stretch}
+  .pfgrid>.card{margin:0}
+  .pfdest{grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}
+  .pfdc .medi{width:min(112px,100%)}
+  .pfmore{display:none}
+  .pfprox{justify-content:center}
+  .pfprox h3{margin-bottom:4px}
   .mdgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
+@media(min-width:1100px){
+  main.wrap.wrap-pf{max-width:1440px;margin-left:calc(232px + max(0px,(100vw - 232px - 1440px)/2));margin-right:auto;padding:0 32px 70px}
+}
+@media(min-width:900px) and (max-width:1279px){
+  .card.pftop{grid-template-columns:1fr 1px 1.2fr}
+  .pfid{gap:18px;padding:24px 24px}
+  .pfid .pfav .avatar.xl{width:88px;height:88px;font-size:36px}
+  .pflv{padding:24px 26px;gap:22px}
+  .pflv .lvph,.pflv .lvimg{--s:124px;width:124px;height:124px}
+  .pfgrid{grid-template-columns:2fr 1fr}
+  .pfdest{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+  .pfdc:nth-child(n+5){display:none}
+}
+@media(max-width:899px){.pfdc:nth-child(n+4){display:none}}
+/* el menú lateral no proyecta sombra sobre la cabecera (esa sombra es de la barra inferior del móvil) */
+@media(min-width:1100px){nav.tabs{box-shadow:none!important}}
 /* menú del avatar */
 .dd{width:320px;padding:6px 6px 8px;border-radius:18px;box-shadow:0 14px 34px rgba(55,35,51,.12);max-height:none}
 .dd .me,.dsheet .me{display:flex;gap:12px;align-items:center;padding:12px 10px 10px;border:0;margin:0;height:auto}
@@ -9947,9 +9979,9 @@ function medLista(){const d=PRG.d,M=(d&&d.medallas)||[];const by=Object.fromEntr
     return {k,ok,n:m.n,p:ok?m.m:m.p,m:m.m,f:MED.f&&MED.f[k]||null}})}
 const medOk=()=>medLista().filter(x=>x.ok);
 function medRecientes(){return medOk().sort((a,b)=>(b.f||'').localeCompare(a.f||'')||b.n-a.n||CIR_MED_K.indexOf(b.k)-CIR_MED_K.indexOf(a.k))}
-function medDestacadas(){const u=me(),ok=new Set(medOk().map(x=>x.k)),el=((u&&u.profile&&u.profile.medDest)||[]).filter(k=>ok.has(k)).slice(0,3);
-  if(u&&u.profile&&u.profile.medDest)return el;return medRecientes().slice(0,3).map(x=>x.k)}
-function medSetDest(L){const u=me();u.profile.medDest=L.slice(0,3);save()}
+function medDestacadas(){const u=me(),ok=new Set(medOk().map(x=>x.k)),el=((u&&u.profile&&u.profile.medDest)||[]).filter(k=>ok.has(k)).slice(0,5);
+  if(u&&u.profile&&u.profile.medDest)return el;return medRecientes().slice(0,5).map(x=>x.k)}
+function medSetDest(L){const u=me();u.profile.medDest=L.slice(0,5);save()}
 function medProxima(){const L=medLista().filter(x=>!x.ok);if(!L.length)return null;const nv=(PRG.d&&PRG.d.nivel)||1;
   return L.sort((a,b)=>((a.n<=nv)?0:1)-((b.n<=nv)?0:1)||(b.p/b.m)-(a.p/a.m)||a.n-b.n)[0]}
 function medAccion(k){
@@ -9984,8 +10016,8 @@ function medFicha(k,redraw){const c=CIR_MED[k];if(!c)return;const x=medLista().f
   const q=m.querySelector('[data-md=quitar]');if(q)q.onclick=()=>{medSetDest(dest.filter(z=>z!==k));toast(L2('Quitada de destacadas','Removed from featured'));fin()};
   const ir=m.querySelector('[data-md=ir]');if(ir)ir.onclick=()=>{m.remove();medAccion(k)[1]()};
   const d=m.querySelector('[data-md=dest]');if(d)d.onclick=()=>{
-    if(dest.length<3){medSetDest([k,...dest]);toast(L2('Destacada en tu perfil ✓','Featured on your profile ✓'));fin();return}
-    const ac=m.querySelector('.mdac');ac.innerHTML=`<p class="small" style="text-align:center;font-weight:700">Ya tienes 3 destacadas. ¿Cuál cambias?</p><div class="mdrep">${dest.map(z=>`<button data-rep="${z}">${medImg(z,{sz:64})}<span>${esc(CIR_MED[z].t)}</span></button>`).join('')}</div><button class="btn ghost block" data-md="x2">Cancelar</button>`;
+    if(dest.length<5){medSetDest([k,...dest]);toast(L2('Destacada en tu perfil ✓','Featured on your profile ✓'));fin();return}
+    const ac=m.querySelector('.mdac');ac.innerHTML=`<p class="small" style="text-align:center;font-weight:700">Ya tienes 5 destacadas. ¿Cuál cambias?</p><div class="mdrep">${dest.map(z=>`<button data-rep="${z}">${medImg(z,{sz:64})}<span>${esc(CIR_MED[z].t)}</span></button>`).join('')}</div><button class="btn ghost block" data-md="x2">Cancelar</button>`;
     ac.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>{medSetDest(dest.map(z=>z===b.dataset.rep?k:z));toast(L2('Destacada en tu perfil ✓','Featured on your profile ✓'));fin()});
     ac.querySelector('[data-md=x2]').onclick=()=>m.remove()}}
 const MED_STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/></svg>';
@@ -10021,7 +10053,8 @@ function vPerfil(){
   const L=medLista(),ok=L.filter(x=>x.ok),dest=medDestacadas(),prox=medProxima(),nv=PRG.d&&PRG.d.nivel;
   const st=(n,t,go)=>`<button class="pfst" data-pgo="${go}"><b>${n==null?'–':n}</b><small>${t}</small></button>`;
   const otras=ok.filter(x=>!dest.includes(x.k)).slice(0,7);
-  $('#view').innerHTML=`<div class="pfp">${bcHTML('Mi perfil')}<h1 class="pfh1">Mi perfil</h1>
+  {const w=$('#view').closest('main');if(w)w.classList.add('wrap-pf')}
+  $('#view').innerHTML=`<div class="pfp pfw">${bcHTML('Mi perfil')}<h1 class="pfh1">Mi perfil</h1>
     <section class="card pftop"><div class="pfid">
       <div class="pfav"><div class="avatar xl" style="box-shadow:none;${avStyle(u)}">${avInner(u)}</div>${nv?`<span class="pfavlv" title="Nivel ${nv} · ${esc(LV_N[nv-1])}">${LV_IMG[nv]?`<img src="${LV_IMG[nv]}" alt="">`:nv}</span>`:''}</div>
       <div class="pfidt"><h2>${esc(u.nombre)}</h2><p class="pfus">${us?'@'+esc(us):(SERVER?'<button class="linkb" id="pfuc">Elegir mi @usuario</button>':'')}</p>
