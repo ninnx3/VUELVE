@@ -782,7 +782,8 @@ html .btn .mi,html .btn svg.mi{color:currentColor}
 .cmquick{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.cmquick button{flex-shrink:0;border:1px solid #e3d1d9;background:#fefdfc;border-radius:999px;padding:6px 11px;font:inherit;font-size:12px;font-weight:600;color:#711943;cursor:pointer}
 .cmrow{display:flex;gap:8px;align-items:flex-end}.cmrow textarea{flex:1;resize:none;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:14px;max-height:120px;background:#faf6ef}.cmrow .btn{padding:10px 16px}
 @media(max-width:640px){.cmg{grid-template-columns:1fr}.modal .sheet.cmsheet{height:calc(100dvh - 24px);max-height:none}.cmintro{flex-direction:column}}
-.nic{position:relative;display:inline-flex}.ndot{position:absolute;top:-3px;right:-5px;width:9px;height:9px;border-radius:50%;background:#711943;box-shadow:0 0 0 2px #fefdfc;pointer-events:none}
+.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0504d;margin-left:6px;vertical-align:5px;flex:none}.fpnext .tdot{margin:0 0 0 6px}
+.nic{position:relative;display:inline-flex}.ndot{position:absolute;top:-3px;right:-5px;width:9px;height:9px;border-radius:50%;background:#c0504d;box-shadow:0 0 0 2px #fefdfc;pointer-events:none}
 .fplock{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#285958;font-weight:600;margin-top:6px}.fplock .mi{width:15px;height:15px}
 .fpnext{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:16px;background:#faf6ef}.fpnext.due{background:linear-gradient(135deg,#f6e4ea,#eadee9);border:1.5px solid #e3d1d9}.fpnext b{display:block;font-size:15px;color:var(--ink)}.fpnext small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}.fpnext .btn .mi{width:16px;height:16px;vertical-align:-3px}
 .fplab{font-size:13px;font-weight:700;margin:16px 0 8px;color:var(--ink)}.cmchip em{font-style:normal;font-size:10px;font-weight:700;background:#f3e2a9;color:#711943;border-radius:20px;padding:2px 6px;margin-left:4px}.cmchip.on em{background:#f3e2a9}
@@ -2210,6 +2211,45 @@ body.addx-open nav.tabs{visibility:hidden}
 }
 @media(max-width:359px){.addx .axalt{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){.addx .axbd,.addx .axsheet{animation:none}.addx .axspin{animation-duration:1.8s}}
+
+/* =========================================================
+   Tema Sage · blanco, gris suave y verde salvia
+   (el color de los textos y acentos viene de sageStr; aquí va la estructura)
+   ========================================================= */
+html[data-sage="1"]:not([data-oscuro="1"]){--p:#6496CB;--c:#E7B45C;--g:#70AE94;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#EEF1EF;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--sg:#70AE94;--sgd:#4F8D73;--sgb:#447E63;--sgt:#E6F1EC;--rc:18px}
+html[data-sage="1"]:not([data-oscuro="1"]) body{background:#FFFFFF linear-gradient(180deg,#EDF5F1 0,#F7FAF8 150px,#FFFFFF 340px) no-repeat!important;background-attachment:scroll!important;color:#333333;font-variant-numeric:tabular-nums}
+html[data-sage="1"]:not([data-oscuro="1"]) header.app{background:rgba(255,255,255,.93)!important;border-bottom:1px solid #E5E7EB;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .card,html[data-sage="1"]:not([data-oscuro="1"]) .tile,html[data-sage="1"]:not([data-oscuro="1"]) .stat,html[data-sage="1"]:not([data-oscuro="1"]) .strip{background:#FFFFFF!important;border:1px solid #E5E7EB!important;border-radius:18px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) h1,html[data-sage="1"]:not([data-oscuro="1"]) h2,html[data-sage="1"]:not([data-oscuro="1"]) h3{font-weight:600;color:#333333}
+html[data-sage="1"]:not([data-oscuro="1"]) .ring .ctr b,html[data-sage="1"]:not([data-oscuro="1"]) .mac3 b,html[data-sage="1"]:not([data-oscuro="1"]) .kc{font-weight:600;color:#333333}
+/* botones */
+html[data-sage="1"]:not([data-oscuro="1"]) .btn{background:#447E63!important;color:#FFFFFF!important;border:1px solid #447E63!important;border-radius:16px;font-weight:600;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn:hover{background:#3B6F57!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn:active{background:#335F4B!important;transform:scale(.99)}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost{background:#FFFFFF!important;color:#333333!important;border:1px solid #E5E7EB!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft:hover,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost:hover{background:#F4F8F6!important}
+/* chips, segmentados y pills */
+html[data-sage="1"]:not([data-oscuro="1"]) .seg,html[data-sage="1"]:not([data-oscuro="1"]) .daytype,html[data-sage="1"]:not([data-oscuro="1"]) .subseg{background:#EEF1EF!important;border:0!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on,html[data-sage="1"]:not([data-oscuro="1"]) .daytype button.on,html[data-sage="1"]:not([data-oscuro="1"]) .subseg button.on,html[data-sage="1"]:not([data-oscuro="1"]) .pick button.on,html[data-sage="1"]:not([data-oscuro="1"]) .mpick button.on{background:#E6F1EC!important;color:#2F6B53!important;border-color:#70AE94!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg path,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg path{color:#2F6B53!important;fill:#2F6B53!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .pill{background:#E6F1EC;color:#2F6B53}
+/* navegación */
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs{background:#FFFFFF!important;border-top:1px solid #E5E7EB;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button{color:#333333}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button:not(.on){color:#333333}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on{background:#E6F1EC!important;color:#4F8D73!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg path{color:#4F8D73!important;fill:#4F8D73!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .avatar{background:#E6F1EC;color:#4F8D73;box-shadow:0 0 0 3px #F4F8F6}
+@media(min-width:1100px){html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs{border-top:0;border-right:1px solid #E5E7EB}}
+/* barras y progreso */
+html[data-sage="1"]:not([data-oscuro="1"]) .mbar{height:6px;background:#EEF1EF;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .mbar i{background:#70AE94;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb{height:4px;background:#EEF1EF;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb i{box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .mrow.full .mbar i,html[data-sage="1"]:not([data-oscuro="1"]) .mrow.ok .mbar i{background:#70AE94}
+/* campos */
+html[data-sage="1"]:not([data-oscuro="1"]) input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-sage="1"]:not([data-oscuro="1"]) select,html[data-sage="1"]:not([data-oscuro="1"]) textarea{background:#FFFFFF;border-color:#E5E7EB;border-radius:14px;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) input:focus,html[data-sage="1"]:not([data-oscuro="1"]) select:focus,html[data-sage="1"]:not([data-oscuro="1"]) textarea:focus{outline:0;border-color:#70AE94!important;box-shadow:0 0 0 3px rgba(112,174,148,.18)!important}
 </style>
 </head>
 <body>
@@ -2251,12 +2291,43 @@ let THEME_ORIG=null,THEME_OBS=null;
 const GRAFITO_VISIBLE=true;
 function themeKey(){let t=null;try{t=localStorage.getItem('vuelve_tema')}catch(e){}
   if(t==='grafito'||t==='sobrio')t='bruma';
+  if(t==='clasico')t='sage';
   if(t)return t;
   try{if(SCREEN.busy&&OB&&OB.d&&OB.d.sexo)return OB.d.sexo==='Hombre'?'bruma':'ciruela'}catch(e){}
   try{const u=typeof me==='function'?me():null;if(u&&u.profile&&u.profile.sexo)return u.profile.sexo==='Hombre'?'bruma':'ciruela'}catch(e){}
   return 'ciruela'}
 const themeOn=()=>themeKey()!=='clasico';
 const themeGris=()=>{try{return themeKey()==='bruma'}catch(e){return false}};
+const themeSage=()=>{try{return themeKey()==='sage'}catch(e){return false}};
+/* Estilo Sage: mismo esqueleto que Jardín, pero los rosas, lilas y vinos pasan a blancos, grises y verde salvia.
+   Se conservan los rojos de aviso, los dorados y los verdes que ya son salvia. */
+const _SC={};
+function sageHex(h){
+  h=h.toLowerCase();if(_SC[h])return _SC[h];
+  const SP={'#f2a15d':'#E7B45C','#c69dc3':'#70AE94','#a99bd0':'#6496CB','#d6bcd6':'#70AE94','#8aa8a6':'#A9CDBD'};
+  if(SP[h])return _SC[h]=SP[h];
+  const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
+  const mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=(mx+mn)/2,d=mx-mn;let H=0,S=0;
+  if(d>0){S=d/(1-Math.abs(2*L-1));H=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;H=(H*60+360)%360}
+  let out=h;
+  const rosa=S>.04&&(H>=250||H<=20);
+  const alerta=(H>=335||H<=12)&&S>.4&&L>=.35&&L<=.65;
+  if(alerta)return _SC[h]=h;
+  if(H>=18&&H<=62&&S>.3&&L<.84)return _SC[h]=h;           // dorados, naranjas y marrones
+  if(H>=160&&H<=200&&S>.08){                                // verdes azulados -> salvia
+    out=L<.4?'#4F8D73':L<.62?'#70AE94':L<.8?'#A9CDBD':L<.9?'#CFE3DA':'#E6F1EC';
+  }
+  else if(H>=250&&H<=350&&S>.3&&L<.5)out='#4F8D73';        // vinos, ciruelas y morados intensos
+  else if(L<.3&&(S<.5||H<250||H>350)&&!(H>=135&&H<=160&&S>.2))out='#333333';
+  else if(L<.62&&S<=.3&&(rosa||S<.12))out=L<.5?'#6B7280':'#9CA3AF';
+  else if(L<.62&&rosa&&S>.3)out='#4F8D73';
+  else if(L>=.62&&(rosa||(H>=18&&H<=62&&S>.08)||S<.04)){
+    if(S<.04&&L<.985)return _SC[h]=h;
+    out=L>=.985?'#FFFFFF':L>=.945?'#F4F8F6':L>=.9?(S>.35?'#E6F1EC':'#EEF1EF'):L>=.8?(S>.3?'#E6F1EC':'#E5E7EB'):'#C9CED3';
+  }
+  return _SC[h]=out;
+}
+const sageStr=t=>t.replace(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/g,(m,r,g,b,a)=>{const hx='#'+[r,g,b].map(x=>(+x).toString(16).padStart(2,'0')).join('');const o=sageHex(hx);return o===hx?m:`rgba(${parseInt(o.slice(1,3),16)},${parseInt(o.slice(3,5),16)},${parseInt(o.slice(5,7),16)},${a})`}).replace(/#[0-9a-fA-F]{6}\b/g,m=>sageHex(m));
 /* Estilo grafito: mismo tema que Jardín, pero los rosas y lilas pasan a grises azulados.
    Se conservan el vino, el verde azulado, el oliva, la mantequilla y la mostaza. */
 const _GC={};
@@ -2302,16 +2373,16 @@ function darkRgba(m,r,g,b,a){r=+r;g=+g;b=+b;a=+a;const L=(Math.max(r,g,b)+Math.m
 const darkStr=t=>t.replace(/rgba\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*,\s*([\d.]+)\s*\)/g,darkRgba)
   .replace(/#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}(?![0-9a-zA-Z_-])/g,m=>darkHex(m));
 function themeDark(){try{const m=localStorage.getItem('vuelve_modo')||'claro';return m==='oscuro'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)}catch(e){return false}}
-const themeStr=t=>{if(themeOn())t=themeMapStr(t);if(themeGris())t=grafStr(t);if(themeDark())t=darkStr(t);return t};
+const themeStr=t=>{if(themeOn())t=themeMapStr(t);if(themeGris())t=grafStr(t);if(themeSage())t=sageStr(t);if(themeDark())t=darkStr(t);return t};
 const _TF=new WeakMap();
 function themeFix(root){const els=root.nodeType===1?[root,...root.querySelectorAll('[style],[fill],[stroke],[stop-color]')]:[];
-  for(const el of els){if(!el.getAttribute)continue;for(const a of ['style','fill','stroke','stop-color']){const v=el.getAttribute(a);if(v&&/#[0-9a-fA-F]{3,6}|rgba\(/.test(v)){let o=_TF.get(el);if(!o)_TF.set(el,o={});if(o[a]===v)continue;const n=themeStr(v);o[a]=n;if(n!==v)el.setAttribute(a,n)}}}}
+  for(const el of els){if(!el.getAttribute)continue;if(el.closest&&el.closest('.tsw'))continue;for(const a of ['style','fill','stroke','stop-color']){const v=el.getAttribute(a);if(v&&/#[0-9a-fA-F]{3,6}|rgba\(/.test(v)){let o=_TF.get(el);if(!o)_TF.set(el,o={});if(o[a]===v)continue;const n=themeStr(v);o[a]=n;if(n!==v)el.setAttribute(a,n)}}}}
 let THEME_CUR=null;
 function applyTheme(){THEME_CUR=themeKey();
   const st=document.querySelector('head style')||document.querySelector('style');if(!st)return;
   if(THEME_ORIG==null)THEME_ORIG=st.textContent;
-  const on=themeOn(),dk=themeDark(),act=on||dk;document.documentElement.dataset.tema=on?'ciruela':'clasico';document.documentElement.dataset.gris=on&&themeGris()?'1':'';document.documentElement.dataset.oscuro=dk?'1':'';try{hormSet()}catch(e){}
-  try{const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#1c181b':'#711943'}catch(e){}
+  const on=themeOn(),dk=themeDark(),act=on||dk;document.documentElement.dataset.tema=on?'ciruela':'clasico';document.documentElement.dataset.gris=on&&themeGris()?'1':'';document.documentElement.dataset.sage=on&&themeSage()?'1':'';document.documentElement.dataset.oscuro=dk?'1':'';try{hormSet()}catch(e){}
+  try{const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=dk?'#1c181b':themeSage()?'#ffffff':'#711943'}catch(e){}
   st.textContent=act?themeStr(THEME_ORIG):THEME_ORIG;
   if(act&&!THEME_OBS){THEME_OBS=new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)themeFix(n)});THEME_OBS.observe(document.body,{childList:true,subtree:true});themeFix(document.body)}
   if(!act&&THEME_OBS){THEME_OBS.disconnect();THEME_OBS=null}
@@ -4355,7 +4426,7 @@ function fpCard(el){
   const S=fpSesiones(),prox=fpProx(u),due=today()>=prox,falta=Math.round((parse(prox)-parse(today()))/864e5);
   el.innerHTML=`<div class="card fpc"><p class="eyebrow">Fotos de progreso</p>
     <p class="fplock">${ico('privado','mi')} Solo las ves tú.</p>
-    <div class="fpnext ${due?'due':''}"><div style="flex:1;min-width:0"><b>${!S.length?'Haz tus primeras fotos':due?'Hoy te toca tu foto de progreso':`Próxima foto el ${DOWL[parse(prox).getDay()]} ${parse(prox).getDate()} de ${MONL[parse(prox).getMonth()]}`}</b>
+    <div class="fpnext ${due?'due':''}"><div style="flex:1;min-width:0"><b>${!S.length?'Haz tus primeras fotos':due?'Hoy te toca tu foto de progreso'+(navDot('progreso')?'<i class="tdot"></i>':''):`Próxima foto el ${DOWL[parse(prox).getDay()]} ${parse(prox).getDate()} de ${MONL[parse(prox).getMonth()]}`}</b>
       <small>${!S.length?'Serán tu punto de partida. Dentro de unas semanas te alegrarás de tenerlas.':due?'Frente, perfil y espalda. Tardas 2 minutos.':`Dentro de ${falta} día${falta>1?'s':''} · ${FP_FREC.find(f=>f[0]===fpFrec(u))?.[1].toLowerCase()||'cada '+fpFrec(u)+' días'}`}</small></div>
       <button class="btn ${due?'':'soft'}" id="fpadd">${ico('fotos','mi')} ${due?'Hacer mis fotos':'Añadir fotos'}</button></div>
     <p class="fplab">¿Cada cuánto quieres hacerte fotos?</p>
@@ -6243,10 +6314,11 @@ function bindArrows(prev,next,fn){$('#dp').onclick=()=>{prev();fn()};$('#dn').on
 /* ---------- Diario ---------- */
 // Color del anillo: verde pastel → amarillo al acercarte → naranja muy cerca → rojo si te pasas
 function ringColor(f){if(themeDark())return f>1.0001?'rgb(238,150,130)':'rgb(243,226,169)';
-  const S=themeOn()?[[0,[40,89,88]],[0.7,[40,89,88]],[0.85,[94,134,125]],[0.97,[237,196,136]],[1,[237,196,136]]]:[[0,[110,207,151]],[0.7,[110,207,151]],[0.85,[242,207,92]],[0.97,[244,154,84]],[1,[244,140,76]]];
-  if(f>1.0001)return themeOn()?'rgb(113,25,67)':'rgb(226,88,98)';
+  const SG=themeSage();
+  const S=SG?[[0,[112,174,148]],[0.85,[112,174,148]],[0.97,[231,180,92]],[1,[231,180,92]]]:themeOn()?[[0,[40,89,88]],[0.7,[40,89,88]],[0.85,[94,134,125]],[0.97,[237,196,136]],[1,[237,196,136]]]:[[0,[110,207,151]],[0.7,[110,207,151]],[0.85,[242,207,92]],[0.97,[244,154,84]],[1,[244,140,76]]];
+  if(f>1.0001)return SG?'rgb(192,80,77)':themeOn()?'rgb(113,25,67)':'rgb(226,88,98)';
   for(let i=1;i<S.length;i++)if(f<=S[i][0]){const [a,ca]=S[i-1],[b,cb]=S[i],t=(f-a)/(b-a||1);return 'rgb('+ca.map((v,j)=>Math.round(v+(cb[j]-v)*t)).join(',')+')'}
-  return themeOn()?'rgb(201,163,92)':'rgb(244,140,76)';
+  return SG?'rgb(231,180,92)':themeOn()?'rgb(201,163,92)':'rgb(244,140,76)';
 }
 function ring(val,max){
   const r=58,C=2*Math.PI*r,p=Math.min(val/max,1),col=ringColor(max>0?val/max:0);
@@ -8955,9 +9027,9 @@ function vProgreso(){
     <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
     <p class="tiny muted" style="margin-top:10px">Los días sin registro no cuentan como descanso: simplemente no hay datos.</p></div>`}
   }
-  const sub=P1==='cuerpo'?[['peso','Peso'],['medidas','Medidas'],['comp','Composición'],['fotos','Fotos']].map(([k,t])=>`<button data-p2="${k}" class="${P2===k?'on':''}">${t}</button>`).join('')
+  const sub=P1==='cuerpo'?[['peso','Peso'],['medidas','Medidas'],['comp','Composición'],['fotos','Fotos']].map(([k,t])=>`<button data-p2="${k}" class="${P2===k?'on':''}">${t}${k==='fotos'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')
     :P1==='habitos'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
-  $('#view').innerHTML=`<h1 class="progh">Progreso</h1><div class="seg ptabs" id="ptabs" role="tablist">${[['evo','Mi evolución'],['cuerpo','Mi cuerpo'],['habitos','Mis hábitos']].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}</button>`).join('')}</div>
+  $('#view').innerHTML=`<h1 class="progh">Progreso</h1><div class="seg ptabs" id="ptabs" role="tablist">${[['evo','Mi evolución'],['cuerpo','Mi cuerpo'],['habitos','Mis hábitos']].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}${k==='cuerpo'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')}</div>
   ${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
   if(P1==='habitos'&&P3==='mes')mesBind();
   $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;vProgreso();scrollTo(0,0)});
@@ -9194,7 +9266,7 @@ const CFG_IDX=[
   ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],
   ['notificaciones','avisos','Avisos en este dispositivo','avisos push notificaciones activar desactivar mensajes retos consejos recordatorio fotos prueba'],['notificaciones','circnot','Avisos de mi círculo y retos','invitaciones reacciones comentarios animo toques peticiones circulo'],
   ['privacidad','circ','Qué comparto con Mi círculo','compartir actividad registro diario clasificacion ranking privacidad circulo'],['privacidad','privado','Datos siempre privados','privado peso medidas calorias macros comidas'],['privacidad','fotosvis','Visibilidad de las fotos','fotos visibilidad compartir'],['privacidad','perfilsoc','Visibilidad de mi perfil y logros','perfil social logros visibilidad'],
-  ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','temas','Paleta de colores','paleta jardin bruma clasico colores estilo'],
+  ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','temas','Paleta de colores','paleta jardin bruma sage salvia verde colores estilo'],
   ['personalizacion','fotos','Fotos de motivación','fotos motivacion subir borrar imagenes vuelve biblioteca abrir'],
   ['idioma','idioma','Idioma','idioma espanol ingles english language'],
   ['datos','sync','Sincronización','sincronizacion nube guardado'],['datos','copia','Descargar o importar copia','copia seguridad backup descargar importar exportar'],
@@ -9339,11 +9411,11 @@ CFG_SEC.privacidad={h(){
   $$('[data-goc]').forEach(b=>b.onclick=()=>cfgGo(b.dataset.goc));$('#vperf').onclick=abrirPerfil}};
 CFG_SEC.apariencia={h(){return cfgCard('Modo',`<div class="seg" id="modoseg" role="group" aria-label="Modo">${[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']].map(([v,t])=>`<button data-modo="${v}" class="${(localStorage.getItem('vuelve_modo')||'claro')===v?'on':''}" aria-pressed="${(localStorage.getItem('vuelve_modo')||'claro')===v}">${t}</button>`).join('')}</div><p class="small muted" style="margin-top:10px">Automático sigue el modo de tu dispositivo. Se guarda en este dispositivo.</p>`,'modo')
   +cfgCard('Paleta de colores',`<div class="grid2 temas">
-      <button class="tema ${themeOn()&&!themeGris()?'on':''}" data-tema="ciruela"><span class="tsw"><i style="background:#711943"></i><i style="background:#8d3d89"></i><i style="background:#285958"></i><i style="background:#edd4a9"></i></span><b>Jardín</b><small>Vino, lila y verde azulado</small></button>
+      <button class="tema ${themeOn()&&!themeGris()&&!themeSage()?'on':''}" data-tema="ciruela"><span class="tsw"><i style="background:#711943"></i><i style="background:#8d3d89"></i><i style="background:#285958"></i><i style="background:#edd4a9"></i></span><b>Jardín</b><small>Vino, lila y verde azulado</small></button>
       ${GRAFITO_VISIBLE?`<button class="tema ${themeGris()?'on':''}" data-tema="bruma"><span class="tsw"><i style="background:#711943"></i><i style="background:#bdb8b4"></i><i style="background:#285958"></i><i style="background:#edc488"></i></span><b>Bruma</b><small>Grises suaves, ciruela y verde</small></button>`:''}
-      <button class="tema ${themeOn()?'':'on'}" data-tema="clasico"><span class="tsw"><i style="background:#8d4769"></i><i style="background:#c45c72"></i><i style="background:#faf6ef;border:1px solid #e3d1d9"></i></span><b>Clásico</b><small>Lila y rosa</small></button></div>`,'temas')},
+      <button class="tema ${themeSage()?'on':''}" data-tema="sage"><span class="tsw"><i style="background:#70AE94"></i><i style="background:#6496CB"></i><i style="background:#E7B45C"></i><i style="background:#fff;border:1px solid #E5E7EB"></i></span><b>Sage</b><small>Blanco y verde salvia</small></button></div>`,'temas')},
  b(){$$('[data-modo]').forEach(b=>b.onclick=()=>setModo(b.dataset.modo));
-  $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='bruma'?'Estilo bruma ✓':'Estilo clásico ✓')})}};
+  $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='bruma'?'Estilo bruma ✓':'Estilo sage ✓')})}};
 CFG_SEC.personalizacion={h(){return (fotosCardHTML()?`<div data-set="fotos">${fotosCardHTML()}</div>`:cfgCard('Fotos de motivación','<p class="small muted">Necesitas tu cuenta online de Vuelve para subir y gestionar tus fotos.</p>','fotos'))},
  b(){bindFotosCard();if(SERVER&&!FOTOS.loaded&&!FOTOS.loading)fotosLoad().then(()=>{if(UI.view==='config'&&UI.cfg==='personalizacion')vConfig()}).catch(()=>{})}};
 CFG_SEC.idioma={h(){return cfgCard('Idioma',`<div class="row between" style="gap:10px"><span class="small">${LANG==='en'?'English':'Español'}</span>${LANGSW()}</div><p class="small muted" style="margin-top:10px">Cambia el idioma de toda la app.</p>`,'idioma')},b(){}};
@@ -9898,7 +9970,7 @@ function mpWizard(){
     ${tags(EVITAR,'evitar','no')}<label class="f"><span>Otros</span><input class="in" data-tx="evitarTxt" value="${esc(pr.evitarTxt)}" placeholder="Ej. no me gusta el cilantro"></label>`}
   if(s==='comidas'){ok=pr.comidas.length>0;body=`<p class="eyebrow">Paso 3 de ${tot}</p><h2 class="h2" style="margin-top:8px">¿Qué comidas <span>diseñamos?</span></h2><p class="muted" style="margin-top:6px">Elige las comidas del día que quieres tener preparadas. Toca para marcar o desmarcar (✓ = incluida).</p>
     <div class="mealtog">${MEALS.map(([n,i])=>`<button class="${pr.comidas.includes(n)?'on':''}" data-ml="${n}"><span>${i}</span>${n}</button>`).join('')}</div>
-    <p class="small muted" style="margin-top:12px">${pr.comidas.length?`Has elegido ${pr.comidas.length} de 4. `:'<b style="color:var(--p)">Marca al menos una comida para continuar.</b> '}Las calorías de cada día se reparten entre las comidas que elijas.</p>`}
+    <p class="small muted" style="margin-top:12px">${pr.comidas.length?`Has elegido ${pr.comidas.length} de 4. `:'<b style="color:var(--plum)">Marca al menos una comida para continuar.</b> '}Las calorías de cada día se reparten entre las comidas que elijas.</p>`}
   if(s==='cheat'){const n=pr.cheatDias.length;body=`<p class="eyebrow">Paso 4 de ${tot}</p><h2 class="h2" style="margin-top:8px">¿Cuándo te das <span>un gusto?</span></h2>
     <p class="muted" style="margin-top:6px">Elige tus días de cheatmeal. Siempre dentro de tus calorías y macros.</p>
     <div class="chips">${[1,2,3,4,5,6,0].map(i=>`<button class="chip ${pr.cheatDias.includes(i)?'on':''}" data-cd="${i}">${DOW[i]}</button>`).join('')}</div>
@@ -10096,7 +10168,7 @@ function prodEditor(p0){
     <label class="btn soft sm" style="cursor:pointer;margin-top:8px">+ Añadir archivos<input type="file" id="pe_ff" accept=".pdf,.zip,.mp4,image/*" multiple hidden></label>
     <div class="grid2" style="margin-top:14px"><label class="f"><span>Orden en la tienda</span><input class="in" type="number" id="pe_o" value="${p.orden}"></label><label class="wk" style="justify-content:flex-start;gap:10px;cursor:pointer;align-self:end;padding-bottom:12px"><input type="checkbox" id="pe_a" ${p.activo?'checked':''}> <b>Activo</b> <span class="small muted">(visible en la tienda)</span></label></div>
     <div class="err" id="pe_err"></div>
-    <div class="grid2" style="margin-top:12px">${nuevo?'<span></span>':'<button class="btn ghost" id="pe_del" style="color:var(--p)">Borrar</button>'}<button class="btn" id="pe_save">Guardar</button></div>`,'wide');
+    <div class="grid2" style="margin-top:12px">${nuevo?'<span></span>':'<button class="btn ghost" id="pe_del" style="color:var(--plum)">Borrar</button>'}<button class="btn" id="pe_save">Guardar</button></div>`,'wide');
   const E=t=>m.querySelector('#pe_err').textContent=t;
   const drawCov=()=>{const c=m.querySelector('#pe_cov');c.style.backgroundImage=p.portada?`url('${p.portada}')`:'';c.innerHTML=p.portada?'':ico('archivo-imagen','mi')};
   const drawFiles=()=>{m.querySelector('#pe_fl').innerHTML=p.archivos.length?p.archivos.map((a,i)=>`<div class="cprow" style="margin:0"><span>${ico('archivo-pdf','mi')}</span><b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px">${esc(fname(a))}</b><button class="btn ghost sm" data-rf="${i}">✕</button></div>`).join(''):'<p class="small muted">Sin archivos todavía.</p>';
@@ -10263,7 +10335,7 @@ function libEditor(r){
     <p class="eyebrow" style="margin-top:16px">Solo para estos enfoques <span class="muted" style="text-transform:none;letter-spacing:0">(ninguno = todos)</span></p>${chips([1,2,3,4,5,6],'enfoques')}
     <label class="wk" style="justify-content:flex-start;gap:10px;margin-top:16px;cursor:pointer"><input type="checkbox" id="le_pub" ${r.publicada?'checked':''}> <b>Publicada</b> <span class="small muted">(visible para todas)</span></label>
     <div class="err" id="le_err"></div>
-    <div class="grid2" style="margin-top:12px">${nuevo?'<span></span>':'<button class="btn ghost" id="le_del" style="color:var(--p)">Borrar</button>'}<button class="btn" id="le_save">Guardar</button></div>`,'wide');
+    <div class="grid2" style="margin-top:12px">${nuevo?'<span></span>':'<button class="btn ghost" id="le_del" style="color:var(--plum)">Borrar</button>'}<button class="btn" id="le_save">Guardar</button></div>`,'wide');
   const chk=()=>{const k=num(m.querySelector('#le_kcal').value)||0,p=num(m.querySelector('#le_p').value)||0,c=num(m.querySelector('#le_c').value)||0,g=num(m.querySelector('#le_g').value)||0,calc=Math.round(p*4+c*4+g*9);
     m.querySelector('#le_chk').innerHTML=calc?`Con esos macros salen ${calc} kcal${Math.abs(calc-k)>k*.08?` · <b style="color:#a86a2d">revisa: no cuadra con ${k} kcal</b> <button class="btn ghost sm" id="le_fix">Usar ${calc}</button>`:' ✓'}`:'';
     const fx=m.querySelector('#le_fix');if(fx)fx.onclick=()=>{m.querySelector('#le_kcal').value=calc;chk()}};
