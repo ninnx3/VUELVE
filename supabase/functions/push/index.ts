@@ -109,6 +109,28 @@ Deno.serve(async (req) => {
       }
       return json({ ok: true, n });
     }
+    if (b.tabla === "comidas") {
+      // Recordatorios de comidas: la base de datos decide a quién le toca (hora local, sin apuntar aún y sin avisar hoy)
+      const COMIDAS: Record<string, { title: string; body: string; meal: string }> = {
+        desayuno: { title: "🍳 Hora del desayuno", body: "Empieza el día con algo de proteína. Apúntalo en un momento.", meal: "Desayuno" },
+        media: { title: "🍎 ¿Algo a media mañana?", body: "Un snack con proteína te ayuda a llegar a la comida sin hambre.", meal: "Snack" },
+        comida: { title: "🥗 Hora de comer", body: "Cuando termines, apunta tu comida en 10 segundos.", meal: "Comida" },
+        merienda: { title: "☕ Hora de merendar", body: "Algo ligero y con proteína. ¡Y lo apuntas!", meal: "Snack" },
+        cena: { title: "🌙 Hora de cenar", body: "Cierra el día con una cena que te siente bien.", meal: "Cena" },
+      };
+      const { data: cola, error } = await sb.rpc("push_comidas_cola");
+      if (error) throw error;
+      let n = 0;
+      for (const r of (cola || []) as any[]) {
+        const t = COMIDAS[r.slot];
+        if (!t) continue;
+        // Se marca antes de enviar para no repetir el aviso si dos llamadas coinciden
+        const { error: ie } = await sb.from("push_comidas_env").insert({ user_id: r.user_id, slot: r.slot, fecha: r.fecha });
+        if (ie) continue;
+        n += await enviar(c, [r.user_id], { title: t.title, body: t.body, tag: "comida-" + r.slot, url: "./?v=diario&comida=" + t.meal });
+      }
+      return json({ ok: true, n });
+    }
     if (b.tabla === "nuevas") {
       // Nueva usuaria: aviso solo a las administradoras
       const [{ data: ad }, { data: u }] = await Promise.all([
