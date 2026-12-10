@@ -2213,43 +2213,76 @@ body.addx-open nav.tabs{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.addx .axbd,.addx .axsheet{animation:none}.addx .axspin{animation-duration:1.8s}}
 
 /* =========================================================
-   Tema Sage · blanco, gris suave y verde salvia
-   (el color de los textos y acentos viene de sageStr; aquí va la estructura)
+   Tema Sage 2.0 · salvia, petróleo y vino de marca
+   (el color base viene de sageStr; aquí va la estructura y el contraste)
    ========================================================= */
-html[data-sage="1"]:not([data-oscuro="1"]){--p:#6496CB;--c:#E7B45C;--g:#70AE94;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#EEF1EF;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--sg:#70AE94;--sgd:#4F8D73;--sgb:#447E63;--sgt:#E6F1EC;--rc:18px}
-html[data-sage="1"]:not([data-oscuro="1"]) body{background:#FFFFFF linear-gradient(180deg,#EDF5F1 0,#F7FAF8 150px,#FFFFFF 340px) no-repeat!important;background-attachment:scroll!important;color:#333333;font-variant-numeric:tabular-nums}
-html[data-sage="1"]:not([data-oscuro="1"]) header.app{background:rgba(255,255,255,.93)!important;border-bottom:1px solid #E5E7EB;box-shadow:none}
-html[data-sage="1"]:not([data-oscuro="1"]) .card,html[data-sage="1"]:not([data-oscuro="1"]) .tile,html[data-sage="1"]:not([data-oscuro="1"]) .stat,html[data-sage="1"]:not([data-oscuro="1"]) .strip{background:#FFFFFF!important;border:1px solid #E5E7EB!important;border-radius:18px!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]){--p:#6496CB;--c:#E7B45C;--g:#70AE94;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#E6F1EC;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--card-shadow:0 4px 16px rgba(40,89,88,.08);--sg-primary:#285958;--sg-primary-d:#204746;--sg-accent:#70AE94;--sg-accent-d:#4F8D73;--sg-mint:#E6F1EC;--sg-pale:#F4F8F6}
+html[data-sage="1"]:not([data-oscuro="1"]) body{background:linear-gradient(180deg,#F4F8F6 0%,#FFFFFF 45%,#E6F1EC 100%) fixed no-repeat #FFFFFF!important;background-attachment:fixed!important;color:#333333;font-variant-numeric:tabular-nums}
+/* cabecera: logo vino, iconos petróleo */
+html[data-sage="1"]:not([data-oscuro="1"]) header.app{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #E5E7EB;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .logo,html[data-sage="1"]:not([data-oscuro="1"]) .logo .wm,html[data-sage="1"]:not([data-oscuro="1"]) .logo svg.wm,html[data-sage="1"]:not([data-oscuro="1"]) .bootlogo,html[data-sage="1"]:not([data-oscuro="1"]) .bootlogo .wm,html[data-sage="1"]:not([data-oscuro="1"]) .welcome .logo,html[data-sage="1"]:not([data-oscuro="1"]) .auth .logo{color:#711944!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .logo svg.wm path,html[data-sage="1"]:not([data-oscuro="1"]) .logo .wm path{fill:#711944!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .hbtn,html[data-sage="1"]:not([data-oscuro="1"]) .hbtn svg{color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .hbtn.on,html[data-sage="1"]:not([data-oscuro="1"]) .hbtn[aria-expanded="true"]{background:#E6F1EC!important;border-radius:50%}
+html[data-sage="1"]:not([data-oscuro="1"]) .avatar{background:#285958!important;color:#FFFFFF!important;box-shadow:0 0 0 3px #E6F1EC}
+html[data-sage="1"]:not([data-oscuro="1"]) .avatar i{color:#285958}
+/* tarjetas */
+html[data-sage="1"]:not([data-oscuro="1"]) .card,html[data-sage="1"]:not([data-oscuro="1"]) .tile,html[data-sage="1"]:not([data-oscuro="1"]) .stat,html[data-sage="1"]:not([data-oscuro="1"]) .strip,html[data-sage="1"]:not([data-oscuro="1"]) .remtile{background:#FFFFFF!important;border:1px solid #E5E7EB!important;border-radius:18px!important;box-shadow:var(--card-shadow)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .remtile{box-shadow:none!important;border:0!important}
 html[data-sage="1"]:not([data-oscuro="1"]) h1,html[data-sage="1"]:not([data-oscuro="1"]) h2,html[data-sage="1"]:not([data-oscuro="1"]) h3{font-weight:600;color:#333333}
-html[data-sage="1"]:not([data-oscuro="1"]) .ring .ctr b,html[data-sage="1"]:not([data-oscuro="1"]) .mac3 b,html[data-sage="1"]:not([data-oscuro="1"]) .kc{font-weight:600;color:#333333}
+html[data-sage="1"]:not([data-oscuro="1"]) .ring .ctr b,html[data-sage="1"]:not([data-oscuro="1"]) .mac3 b,html[data-sage="1"]:not([data-oscuro="1"]) .kc{font-weight:600}
+html[data-sage="1"]:not([data-oscuro="1"]) .ring .ctr b{color:#333333}html[data-sage="1"]:not([data-oscuro="1"]) .ring .ctr small{color:#6B7280}
+html[data-sage="1"]:not([data-oscuro="1"]) .remtile b{color:#285958!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .remtile .mb,html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb{background:#EEF1EF!important;box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .remtile .mb i{background:#70AE94!important}
 /* botones */
-html[data-sage="1"]:not([data-oscuro="1"]) .btn{background:#447E63!important;color:#FFFFFF!important;border:1px solid #447E63!important;border-radius:16px;font-weight:600;box-shadow:none!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .btn:hover{background:#3B6F57!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .btn:active{background:#335F4B!important;transform:scale(.99)}
-html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost{background:#FFFFFF!important;color:#333333!important;border:1px solid #E5E7EB!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft:hover,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost:hover{background:#F4F8F6!important}
-/* chips, segmentados y pills */
-html[data-sage="1"]:not([data-oscuro="1"]) .seg,html[data-sage="1"]:not([data-oscuro="1"]) .daytype,html[data-sage="1"]:not([data-oscuro="1"]) .subseg{background:#EEF1EF!important;border:0!important;box-shadow:none!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on,html[data-sage="1"]:not([data-oscuro="1"]) .daytype button.on,html[data-sage="1"]:not([data-oscuro="1"]) .subseg button.on,html[data-sage="1"]:not([data-oscuro="1"]) .pick button.on,html[data-sage="1"]:not([data-oscuro="1"]) .mpick button.on{background:#E6F1EC!important;color:#2F6B53!important;border-color:#70AE94!important;box-shadow:none!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg path,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg path{color:#2F6B53!important;fill:#2F6B53!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .pill{background:#E6F1EC;color:#2F6B53}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn{background:#285958!important;color:#FFFFFF!important;border:1px solid #285958!important;border-radius:16px;font-weight:600;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn svg,html[data-sage="1"]:not([data-oscuro="1"]) .btn .mi{color:#FFFFFF;fill:currentColor}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn:hover{background:#204746!important;border-color:#204746!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn:active{background:#193a39!important;transform:scale(.99)}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost{background:#FFFFFF!important;color:#285958!important;border:1px solid #285958!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft svg,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost svg{color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .btn.soft:hover,html[data-sage="1"]:not([data-oscuro="1"]) .btn.ghost:hover{background:#E6F1EC!important}
+html[data-sage="1"]:not([data-oscuro="1"]) a,html[data-sage="1"]:not([data-oscuro="1"]) .linkb,html[data-sage="1"]:not([data-oscuro="1"]) .wkb{color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .linkb{color:#4F8D73}
+/* selectores segmentados y pestañas */
+html[data-sage="1"]:not([data-oscuro="1"]) .seg,html[data-sage="1"]:not([data-oscuro="1"]) .daytype,html[data-sage="1"]:not([data-oscuro="1"]) .subseg{background:#E6F1EC!important;border:0!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .seg button{color:#6B7280}
+html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on,html[data-sage="1"]:not([data-oscuro="1"]) .daytype button.on,html[data-sage="1"]:not([data-oscuro="1"]) .subseg button.on{background:#285958!important;color:#FFFFFF!important;border-color:#285958!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .seg button.on svg path,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) .mtabs button.on svg path{color:#FFFFFF!important;fill:#FFFFFF!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .pick button.on,html[data-sage="1"]:not([data-oscuro="1"]) .mpick button.on,html[data-sage="1"]:not([data-oscuro="1"]) .cmchip.on{background:#E6F1EC!important;color:#285958!important;border-color:#285958!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .pill{background:#E6F1EC;color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .subnav button{color:#6B7280}
+html[data-sage="1"]:not([data-oscuro="1"]) .subnav button.on{color:#285958!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .ptabs button.on,html[data-sage="1"]:not([data-oscuro="1"]) #rtabs button.on,html[data-sage="1"]:not([data-oscuro="1"]) .mnutabs button.on{color:#285958!important;border-bottom-color:#285958!important}
+/* semana y día */
+html[data-sage="1"]:not([data-oscuro="1"]) .wkday{background:#F4F8F6!important;color:#333333!important;border:1px solid #E5E7EB!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .wkday.sel{background:#285958!important;color:#FFFFFF!important;border-color:#285958!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .wkday.fut{background:#FFFFFF!important;color:#9CA3AF!important}
+html[data-sage="1"]:not([data-oscuro="1"]) .wks b,html[data-sage="1"]:not([data-oscuro="1"]) .wks{color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .wkb,html[data-sage="1"]:not([data-oscuro="1"]) .wkb svg{color:#285958}
 /* navegación */
 html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs{background:#FFFFFF!important;border-top:1px solid #E5E7EB;box-shadow:none!important}
-html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button{color:#333333}
-html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button:not(.on){color:#333333}
-html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on{background:#E6F1EC!important;color:#4F8D73!important;box-shadow:none!important}
-html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg path{color:#4F8D73!important;fill:#4F8D73!important}
-html[data-sage="1"]:not([data-oscuro="1"]) .avatar{background:#E6F1EC;color:#4F8D73;box-shadow:0 0 0 3px #F4F8F6}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button,html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button:not(.on){color:#333333}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on{background:#E6F1EC!important;color:#285958!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg,html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs button.on svg path{color:#285958!important;fill:#285958!important}
 @media(min-width:1100px){html[data-sage="1"]:not([data-oscuro="1"]) nav.tabs{border-top:0;border-right:1px solid #E5E7EB}}
-/* barras y progreso */
+.tsw:has(i:nth-child(5)) i{width:20px;height:20px}
+html[data-sage="1"]:not([data-oscuro="1"]) #view>.seg.ctabs{background:transparent!important}
+html[data-sage="1"]:not([data-oscuro="1"]) #view>.seg.ctabs button{border-radius:999px!important;color:#333333!important;margin:0 2px;flex:0 1 auto;padding:9px 18px!important}
+html[data-sage="1"]:not([data-oscuro="1"]) #view>.seg.ctabs button.on{background:#285958!important;color:#FFFFFF!important;box-shadow:none!important}
+html[data-sage="1"]:not([data-oscuro="1"]) #view>.seg.ctabs button.on::after{display:none!important}
+/* barras */
 html[data-sage="1"]:not([data-oscuro="1"]) .mbar{height:6px;background:#EEF1EF;box-shadow:none}
 html[data-sage="1"]:not([data-oscuro="1"]) .mbar i{background:#70AE94;box-shadow:none}
-html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb{height:4px;background:#EEF1EF;box-shadow:none}
-html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb i{box-shadow:none}
+html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb{height:4px;box-shadow:none}html[data-sage="1"]:not([data-oscuro="1"]) .mac3 .mb i{box-shadow:none}
 html[data-sage="1"]:not([data-oscuro="1"]) .mrow.full .mbar i,html[data-sage="1"]:not([data-oscuro="1"]) .mrow.ok .mbar i{background:#70AE94}
 /* campos */
 html[data-sage="1"]:not([data-oscuro="1"]) input:not([type=checkbox]):not([type=radio]):not([type=range]),html[data-sage="1"]:not([data-oscuro="1"]) select,html[data-sage="1"]:not([data-oscuro="1"]) textarea{background:#FFFFFF;border-color:#E5E7EB;border-radius:14px;box-shadow:none}
-html[data-sage="1"]:not([data-oscuro="1"]) input:focus,html[data-sage="1"]:not([data-oscuro="1"]) select:focus,html[data-sage="1"]:not([data-oscuro="1"]) textarea:focus{outline:0;border-color:#70AE94!important;box-shadow:0 0 0 3px rgba(112,174,148,.18)!important}
+html[data-sage="1"]:not([data-oscuro="1"]) input:focus,html[data-sage="1"]:not([data-oscuro="1"]) select:focus,html[data-sage="1"]:not([data-oscuro="1"]) textarea:focus{outline:0;border-color:#285958!important;box-shadow:0 0 0 3px rgba(40,89,88,.14)!important}
+/* apariencia */
+html[data-sage="1"]:not([data-oscuro="1"]) .temas .tema{background:#FFFFFF;border:1px solid #E5E7EB;box-shadow:var(--card-shadow)}
+html[data-sage="1"]:not([data-oscuro="1"]) .temas .tema.on{border:2px solid #285958;box-shadow:var(--card-shadow)}
 </style>
 </head>
 <body>
@@ -2304,7 +2337,7 @@ const themeSage=()=>{try{return themeKey()==='sage'}catch(e){return false}};
 const _SC={};
 function sageHex(h){
   h=h.toLowerCase();if(_SC[h])return _SC[h];
-  const SP={'#f2a15d':'#E7B45C','#c69dc3':'#70AE94','#a99bd0':'#6496CB','#d6bcd6':'#70AE94','#8aa8a6':'#A9CDBD'};
+  const SP={'#711944':'#711943','#f2a15d':'#E7B45C','#c69dc3':'#70AE94','#a99bd0':'#6496CB','#d6bcd6':'#70AE94','#8aa8a6':'#A9CDBD'};
   if(SP[h])return _SC[h]=SP[h];
   const r=parseInt(h.slice(1,3),16)/255,g=parseInt(h.slice(3,5),16)/255,b=parseInt(h.slice(5,7),16)/255;
   const mx=Math.max(r,g,b),mn=Math.min(r,g,b),L=(mx+mn)/2,d=mx-mn;let H=0,S=0;
@@ -2315,12 +2348,12 @@ function sageHex(h){
   if(alerta)return _SC[h]=h;
   if(H>=18&&H<=62&&S>.3&&L<.84)return _SC[h]=h;           // dorados, naranjas y marrones
   if(H>=160&&H<=200&&S>.08){                                // verdes azulados -> salvia
-    out=L<.4?'#4F8D73':L<.62?'#70AE94':L<.8?'#A9CDBD':L<.9?'#CFE3DA':'#E6F1EC';
+    out=L<.4?'#285958':L<.62?'#70AE94':L<.8?'#A9CDBD':L<.9?'#CFE3DA':'#E6F1EC';
   }
-  else if(H>=250&&H<=350&&S>.3&&L<.5)out='#4F8D73';        // vinos, ciruelas y morados intensos
+  else if(H>=250&&H<=350&&S>.3&&L<.5)out='#285958';        // vinos, ciruelas y morados intensos
   else if(L<.3&&(S<.5||H<250||H>350)&&!(H>=135&&H<=160&&S>.2))out='#333333';
   else if(L<.62&&S<=.3&&(rosa||S<.12))out=L<.5?'#6B7280':'#9CA3AF';
-  else if(L<.62&&rosa&&S>.3)out='#4F8D73';
+  else if(L<.62&&rosa&&S>.3)out='#285958';
   else if(L>=.62&&(rosa||(H>=18&&H<=62&&S>.08)||S<.04)){
     if(S<.04&&L<.985)return _SC[h]=h;
     out=L>=.985?'#FFFFFF':L>=.945?'#F4F8F6':L>=.9?(S>.35?'#E6F1EC':'#EEF1EF'):L>=.8?(S>.3?'#E6F1EC':'#E5E7EB'):'#C9CED3';
@@ -9414,7 +9447,7 @@ CFG_SEC.apariencia={h(){return cfgCard('Modo',`<div class="seg" id="modoseg" rol
   +cfgCard('Paleta de colores',`<div class="grid2 temas">
       <button class="tema ${themeOn()&&!themeGris()&&!themeSage()?'on':''}" data-tema="ciruela"><span class="tsw"><i style="background:#711943"></i><i style="background:#8d3d89"></i><i style="background:#285958"></i><i style="background:#edd4a9"></i></span><b>Jardín</b><small>Vino, lila y verde azulado</small></button>
       ${GRAFITO_VISIBLE?`<button class="tema ${themeGris()?'on':''}" data-tema="bruma"><span class="tsw"><i style="background:#711943"></i><i style="background:#bdb8b4"></i><i style="background:#285958"></i><i style="background:#edc488"></i></span><b>Bruma</b><small>Grises suaves, ciruela y verde</small></button>`:''}
-      <button class="tema ${themeSage()?'on':''}" data-tema="sage"><span class="tsw"><i style="background:#70AE94"></i><i style="background:#6496CB"></i><i style="background:#E7B45C"></i><i style="background:#fff;border:1px solid #E5E7EB"></i></span><b>Sage</b><small>Blanco y verde salvia</small></button></div>`,'temas')},
+      <button class="tema ${themeSage()?'on':''}" data-tema="sage"><span class="tsw"><i style="background:#711943"></i><i style="background:#285958"></i><i style="background:#70AE94"></i><i style="background:#6496CB"></i><i style="background:#E7B45C"></i></span><b>Sage</b><small>Verde salvia, petróleo y tonos suaves.</small></button></div>`,'temas')},
  b(){$$('[data-modo]').forEach(b=>b.onclick=()=>setModo(b.dataset.modo));
   $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='bruma'?'Estilo bruma ✓':'Estilo sage ✓')})}};
 CFG_SEC.personalizacion={h(){return (fotosCardHTML()?`<div data-set="fotos">${fotosCardHTML()}</div>`:cfgCard('Fotos de motivación','<p class="small muted">Necesitas tu cuenta online de Vuelve para subir y gestionar tus fotos.</p>','fotos'))},
