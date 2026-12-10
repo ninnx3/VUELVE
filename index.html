@@ -2029,6 +2029,7 @@ html body #view .seg.ptabs button{padding:10px 2px 11px!important;font-size:14px
 .addx .axph{display:flex;align-items:center;justify-content:space-between;gap:10px}.addx .axph h3{font:800 20px/1.2 Montserrat,sans-serif;color:#3a2a38;margin:0}
 .addx .axpf{display:flex;align-items:center;gap:12px;margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .addx .axpq{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.axck{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.axck>span{font-size:13px;font-weight:600}.axck .subseg{margin:0;min-width:190px}.axckn{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.4}
 .addx .axfield label{display:block;font:700 12px Montserrat,sans-serif;color:#5d4a59;margin-bottom:6px}
 .addx .axstep{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fefdfc;height:48px;overflow:hidden}
 .addx .axstep button{width:44px;height:46px;flex:none;border:0;background:none;color:#711943;font-size:20px;cursor:pointer}
@@ -2447,6 +2448,7 @@ function load(){
   if(MEM) return MEM;
   try{MEM=JSON.parse(localStorage.getItem(KEY))||null}catch(e){}
   if(!MEM) MEM={users:{},session:null};
+  if(!MEM._bf1){try{Object.values(MEM.users||{}).forEach(fixBrandNames)}catch(e){}MEM._bf1=1}
   return MEM;
 }
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(MEM))}catch(e){}}
@@ -2602,8 +2604,8 @@ async function sbLoadUser(user){
     let old=null;try{old=JSON.parse(localStorage.getItem('vuelve_proto_v1'))?.users?.[email]||null}catch(e){}
     u=old?JSON.parse(JSON.stringify(old)):{email,nombre:user.user_metadata?.nombre||email.split('@')[0],creada:today(),profile:null,logs:{},weights:[],favs:[],custom:[],off:[]};
     if(old)setTimeout(()=>toast('Hemos traído tus datos de prueba a tu cuenta ✓'),800)}
-  delete u.pass;u.email=email;u.logs=u.logs||{};u.weights=u.weights||[];u.favs=u.favs||[];u.custom=u.custom||[];
-  MEM={users:{[email]:u},session:email,retos:{}};saveLocal();
+  delete u.pass;u.email=email;u.logs=u.logs||{};u.weights=u.weights||[];u.favs=u.favs||[];u.custom=u.custom||[];fixBrandNames(u);
+  MEM={users:{[email]:u},session:email,retos:{},_bf1:1};saveLocal();
   CLOUD.db='sb';CLOUD.res={};setSync('cloud');
   setTimeout(()=>pasosAutoSync().catch(()=>{}),400);
   await sbLoadRetos();flush();
@@ -3235,7 +3237,7 @@ function offMap(p){
   if(k==null&&n.energy_100g!=null)k=n.energy_100g/4.184;
   const name=(p.product_name_es||p.product_name||'').trim();
   if(!name)return null;
-  const brand=Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0];
+  const brand=brandFix(Array.isArray(p.brands)?p.brands[0]:(p.brands||'').split(',')[0]);
   // Ficha sin datos nutricionales: se muestra igualmente para poder copiarlos de la etiqueta
   if(k==null)return {id:'o'+p.code,code:p.code,n:name+(brand?' · '+brand.trim():''),nodata:true,src:'off'};
   const r1=x=>Math.round((Number(x)||0)*10)/10;
@@ -3311,6 +3313,22 @@ async function offBarcode(code){
   if(j.status!==1||!j.product)return null;
   return offMap({...j.product,code});
 }
+/* Marcas de Open Food Facts: quita prefijos de idioma («xx:», «es:») y pone la inicial en mayúscula */
+function brandFix(b){b=String(b||'').trim().replace(/^[a-z]{2,3}:/i,'').trim();return b?b.charAt(0).toUpperCase()+b.slice(1):b}
+function nameFix(n){return typeof n==='string'?n.replace(/(\s·\s)[a-z]{2,3}:(\S)/i,(m,a,c)=>a+c.toUpperCase()):n}
+function fixBrandNames(u){try{if(!u)return;(u.off||[]).forEach(f=>{if(f&&f.n)f.n=nameFix(f.n)});Object.values(u.logs||{}).forEach(l=>(l&&l.foods||[]).forEach(e=>{if(e&&e.n)e.n=nameFix(e.n)}))}catch(e){}}
+/* Crudo o cocinado: los alimentos que cambian de peso al cocinarse (arroz, pasta, legumbres, carnes, pescados).
+   f = peso cocinado / peso crudo. La ficha del alimento sale por 100 g de su estado base (bs). */
+const COOK_NO=/cocid|cocin|crud|asad|frit|plancha|horno|guisad|hervid|vapor|precocin|ahumad|curad|jam[oó]n|loncha|fiambre|embutid|lata|conserva|en aceite|salchich|nugget|empanad|rebozad|croquet|sopa|crema|salsa|ensalada|pizza|lasa[nñ]a|sandwich|bocadillo|snack|tortilla|bebida|leche|yogur|queso|galleta|pan |harina|tarta|sushi|caldo|relleno|burger|kebab|pur[eé]|bolo[nñ]esa|con tomate|con verdura|con carne|ensaladilla|paella|risotto|chino|tres delicias|de tomate|sabor|salteado|empanadilla|vegetal|proteico|bebible/;
+const COOK_RULES=[[/arroz/,2.8],[/pasta|macarron|espagueti|tallarin|fideo|penne|fusilli|rigatoni|lazo|canelon|spaghetti/,2.2],[/lenteja|garbanzo|alubia|jud[ií]a|frijol|habas secas/,2.4],[/cuscus/,2.2],[/quinoa/,2.8],[/gamba|langostino|camaron|calamar|sepia|pulpo|marisco/,.85],[/pescado|merluza|panga|salmon|bacalao|lubina|dorada|trucha|tilapia|atun fresco|abadejo|rape|pescadilla|lenguado|emperador|caballa|bonito|sardina|filete de pescado/,.8],[/pechuga|muslo|contramuslo|pollo|pavo|ternera|vacuno|cerdo|lomo|solomillo|cordero|conejo|entrecot|chuleta|hamburguesa|carne|filete de/,.72]];
+const COOK_BASE_COCIDO=/^(pechuga de pollo|muslo de pollo sin piel)$/i;
+function cookMeta(n){
+  const raw=String(n||'').split(' · ')[0],t=raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(COOK_NO.test(raw.toLowerCase())||COOK_NO.test(t))return null;
+  for(const [re,f] of COOK_RULES)if(re.test(t))return {f,bs:COOK_BASE_COCIDO.test(raw.trim())?'cocido':'crudo'};
+  return null}
+/* peso equivalente en el estado base para el que está la ficha */
+const cookEff=(g,ck,m)=>ck===m.bs?g:m.bs==='crudo'?g/m.f:g*m.f;
 function rememberOff(u,f){
   u.off=u.off||[];
   if(!u.off.find(x=>x.id===f.id)){u.off.unshift(f);u.off=u.off.slice(0,300);save()}
@@ -7075,7 +7093,7 @@ function txParse(text,pool){
   return {items:out,miss}}
 function openAdd(meal0){
   if(!LIB.recetas)libLoad().catch(()=>{});
-  let offT,qPrev=null,txT='',txRes=null,recog=null,txStep='input',txCtx=null,txBusy=false,rcons=1,rrep=null,supD=null,manD=null;const u=me();let propioN='',meal=meal0||defaultMeal(),mode='buscar',q='',qRaw='',sub='todos',offRes=null,offErr='',offLoading=false,scanCtl=null,sel=null,busy=false,selModo='g',selQty='';const added=[];let rec=null,rq='',roff=null,roffLoading=false;
+  let offT,qPrev=null,txT='',txRes=null,recog=null,txStep='input',txCtx=null,txBusy=false,rcons=1,rrep=null,supD=null,manD=null;const u=me();let propioN='',meal=meal0||defaultMeal(),mode='buscar',q='',qRaw='',sub='todos',offRes=null,offErr='',offLoading=false,scanCtl=null,sel=null,busy=false,selModo='g',selQty='',selCk=null;const added=[];let rec=null,rq='',roff=null,roffLoading=false;
   const opener=document.activeElement,mq=matchMedia('(min-width:900px)'),isDesk=()=>mq.matches,P={};
   const stopScan=()=>{try{scanCtl&&scanCtl.stop()}catch(e){}scanCtl=null;try{recog&&recog.stop()}catch(e){}recog=null};
   const m=modal(`<div class="axhd"><button class="axback" type="button" aria-label="Volver a buscar">‹</button><span class="axlogo">${LOGO}</span><div class="axtt" style="min-width:0"><h2 id="mtitle">Añadir alimento</h2><p class="axsub" id="axsub"></p></div><button class="close" aria-label="Cerrar">✕</button></div><div id="mb"></div>`,'addx');
@@ -7205,18 +7223,23 @@ function openAdd(meal0){
     try{const res=await offSearch(qq);if(qq!==qRaw.trim())return;offRes=res}catch(e){if(qq!==qRaw.trim())return;offErr=e.message}
     offLoading=false;if(m.isConnected&&mode==='buscar')updRes(false)};
   /* ---- selección y cantidad (panel a la derecha en escritorio, hoja inferior en móvil) ---- */
-  const calc=()=>{const v=num(selQty)||0,g=selModo==='u'?v*sel.ug:v,x=g/100;return {fid:sel.id,n:sel.n,q:Math.round(g*10)/10,...(selModo==='u'?{uq:v,un:sel.un,unp:sel.unp}:{}),k:sel.k*x,p:sel.p*x,c:sel.c*x,g:sel.g*x}};
+  const ckMeta=()=>sel&&selModo==='g'&&!isLiq(sel)?cookMeta(sel.n):null;
+  const calc=()=>{const v=num(selQty)||0,g=selModo==='u'?v*sel.ug:v,cm=ckMeta(),ck=cm?(selCk||cm.bs):null,x=(cm?cookEff(g,ck,cm):g)/100;return {fid:sel.id,n:sel.n,q:Math.round(g*10)/10,...(cm?{ck,cf:cm.f}:{}),...(selModo==='u'?{uq:v,un:sel.un,unp:sel.unp}:{}),k:sel.k*x,p:sel.p*x,c:sel.c*x,g:sel.g*x}};
   const pl=n=>Math.abs(n-1)<1e-9?sel.un:sel.unp;
   const panelHTML=mob=>{const uo=sel.ug?`<option value="u" ${selModo==='u'?'selected':''}>${esc(sel.un)}</option><option value="g" ${selModo==='g'?'selected':''}>${isLiq(sel)?'mililitros (ml)':'gramos (g)'}</option>`:`<option value="g" selected>${isLiq(sel)?'mililitros (ml)':'gramos (g)'}</option>`;
     return `<div class="axph"><h3>Añadir a ${esc(meal)}</h3>${mob?'<button class="axb" id="axpx" aria-label="Cerrar">✕</button>':''}</div>
     <div class="axpf">${thumb(sel,1)}<div class="axm"><b>${esc(nm(sel))}</b><small>${esc(infoTxt(sel))}</small></div></div>
     <div class="axpq"><div class="axfield"><label for="aq">Cantidad</label><div class="axstep"><button type="button" data-st="-1" aria-label="Disminuir cantidad">−</button><input id="aq" inputmode="decimal" autocomplete="off" value="${esc(dec(selQty))}"><button type="button" data-st="1" aria-label="Aumentar cantidad">+</button></div></div>
     <div class="axfield"><label for="au">Unidad</label><select id="au" ${sel.ug?'':'disabled'}>${uo}</select></div></div>
+    <div id="axck"></div>
     <div class="axeq" id="axeq"></div><div class="axnut" id="axnut"></div><p class="axwarn" id="axwarn" role="status"></p>
     <button class="btn block" id="aadd">Añadir alimento</button>${mob?'':'<button class="axlink" id="acan">Cancelar</button>'}`};
   const bindPanel=root=>{
     const $=s=>root.querySelector(s),qi=$('#aq');
-    const upd=()=>{const c=calc(),x=c.q/100,na=sel.na||[],val=(k,v)=>na.includes(k)?'<span class="na" title="No disponible en la ficha">—</span>':fmt1(v)+' g';
+    const drawCk=()=>{const box=$('#axck'),cm=ckMeta();if(!box)return;if(!cm){box.innerHTML='';return}const ck=selCk||cm.bs;
+      box.innerHTML=`<div class="axck"><span>Lo peso…</span><div class="subseg" role="group" aria-label="Crudo o cocinado"><button type="button" data-ck="crudo" class="${ck==='crudo'?'on':''}">Crudo</button><button type="button" data-ck="cocido" class="${ck==='cocido'?'on':''}">Cocinado</button></div></div><p class="axckn">Los valores de la ficha son por 100 g ${cm.bs==='crudo'?'en crudo':'ya cocinado'}. Si lo pesas ${cm.bs==='crudo'?'cocinado':'crudo'}, lo convertimos${cm.bs==='crudo'?' (pierde o gana agua al cocinarse)':''}.</p>`;
+      box.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{selCk=b.dataset.ck;drawCk();upd()})};
+    const upd=()=>{const c=calc(),x=(c.ck?cookEff(c.q,c.ck,cookMeta(sel.n)):c.q)/100,na=sel.na||[],val=(k,v)=>na.includes(k)?'<span class="na" title="No disponible en la ficha">—</span>':fmt1(v)+' g';
       const ex=[['fib','Fibra'],['azu','Azúcares'],['sat','Saturadas'],['sal','Sal']].filter(([k])=>sel.mi&&sel.mi[k]!=null).map(([k,t])=>t+' '+fmt1(sel.mi[k]*x)+' g');
       $('#axnut').innerHTML=`<div class="axk"><b>${fmt(c.k)}</b><span>kcal</span></div><div class="axmac"><div><small>Proteínas</small><b>${val('p',c.p)}</b></div><div><small>Carbos</small><b>${val('c',c.c)}</b></div><div><small>Grasas</small><b>${val('g',c.g)}</b></div></div>${ex.length?`<p class="axex">${ex.join(' · ')}</p>`:''}`;
       $('#axeq').textContent=!sel.ug||!(c.q>0)?'':selModo==='u'?'Equivale a '+fmt1(c.q)+' '+U(sel):'Equivale a '+dec(Math.round(c.q/sel.ug*10)/10)+' '+pl(c.q/sel.ug);
@@ -7225,9 +7248,9 @@ function openAdd(meal0){
     qi.oninput=()=>{selQty=qi.value.replace(',','.');upd()};
     qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();confirmAdd()}};
     root.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const v=num(selQty)||0,stp=selModo==='u'?1:10,nv=Math.max(selModo==='u'?0.5:5,Math.round((v+(+b.dataset.st)*stp)*100)/100);selQty=String(nv);qi.value=dec(selQty);upd()});
-    const au=$('#au');au.onchange=()=>{const c=calc();selModo=au.value;selQty=selModo==='u'?String(Math.round(c.q/sel.ug*10)/10||1):String(Math.round(c.q)||100);qi.value=dec(selQty);upd()};
+    const au=$('#au');au.onchange=()=>{const c=calc();selModo=au.value;selQty=selModo==='u'?String(Math.round(c.q/sel.ug*10)/10||1):String(Math.round(c.q)||100);qi.value=dec(selQty);drawCk();upd()};
     $('#aadd').onclick=confirmAdd;const cn=$('#acan');if(cn)cn.onclick=()=>{sel=null;renderPanel()};const px=$('#axpx');if(px)px.onclick=()=>{sel=null;renderPanel()};
-    upd();return qi};
+    drawCk();upd();return qi};
   const renderPanel=()=>{
     m.querySelectorAll('.axsheet,.axbd').forEach(e=>e.remove());
     const side=m.querySelector('#axside');if(!side)return;
@@ -7242,9 +7265,10 @@ function openAdd(meal0){
     }
     markSel();
   };
-  const pick=f=>{if(f.src==='off')rememberOff(u,f);sel=f;selModo=f.ug?'u':'g';selQty=selModo==='u'?'1':'100';busy=false;if(mode!=='buscar'){stopScan();mode='buscar';draw()}else renderPanel()};
+  const pick=f=>{if(f.src==='off')rememberOff(u,f);sel=f;selCk=(u.ckp&&u.ckp[f.id])||null;selModo=f.ug?'u':'g';selQty=selModo==='u'?'1':'100';busy=false;if(mode!=='buscar'){stopScan();mode='buscar';draw()}else renderPanel()};
   const qty=pick;
   const confirmAdd=()=>{if(busy||!sel)return;{const k=norm(qRaw).trim();if(k.length>=2){u.qpick=u.qpick||{};delete u.qpick[k];u.qpick[k]=sel.id;const ks=Object.keys(u.qpick);if(ks.length>200)ks.slice(0,ks.length-200).forEach(x=>delete u.qpick[x])}}const c=calc();if(!(c.q>0)){toast('Indica una cantidad');return}
+    if(c.ck){u.ckp=u.ckp||{};u.ckp[sel.id]=c.ck}
     busy=true;const b=m.querySelector('#aadd');if(b){b.disabled=true;b.textContent='Guardando…'}
     add(c);setTimeout(()=>{busy=false},450)};
   const add=item=>{dayLog(u,UI.date).foods.push({...item,meal});save();buzz();embAlertaAlAnadir(item.n);added.push({n:item.n,k:item.k||0,meal});toast('Alimento añadido ✓');UI.showMeals=true;UI.om=UI.om||{};UI.om[meal]=true;if(UI.view==='diario'){UI.range='dia';vDiario()}
@@ -7620,6 +7644,7 @@ function editFood(date,idx){
   const per=hasQ?{k:e.k/e.q*100,p:e.p/e.q*100,c:e.c/e.q*100,g:e.g/e.q*100}:null;
   const ug=hasQ&&e.uq>0?e.q/e.uq:null,un=e.un,unp=e.unp||e.un;
   let modo=ug?'u':'g',mb='t',nm0=e.n;
+  const cm=hasQ&&!ug?cookMeta(e.n):null;let eck=cm?(e.ck||cm.bs):null;
   const rac0=e.rac||1,uBase=e.base||{k:e.k/rac0,p:e.p/rac0,c:e.c/rac0,g:e.g/rac0};
   const favOk=!!e.fid&&!String(e.fid).startsWith('mp_')&&(!String(e.fid).startsWith('o')||(u.off||[]).some(x=>x.id===e.fid));
   const m=modal(`<div class="top"><b>Editar alimento</b><span style="display:flex;align-items:center;gap:6px">${favOk?`<button class="star ${u.favs.includes(e.fid)?'on':''}" id="efav" aria-label="Favorito" title="${u.favs.includes(e.fid)?'Quitar de favoritos':'Añadir a favoritos'}">★</button>`:''}<button class="close">✕</button></span></div><div id="eb"></div>`);
@@ -7632,6 +7657,7 @@ function editFood(date,idx){
         ${pick()}
         ${ug?`<div class="subseg" style="margin-top:14px"><button data-mo="u" class="${modo==='u'?'on':''}">Unidades (${esc(unp)})</button><button data-mo="g" class="${modo==='g'?'on':''}">Gramos</button></div>`:''}
         <label class="f"><span>${modo==='u'?'¿Cuántos? ('+esc(unp)+')':'Cantidad (g)'}</span><input class="in dec" id="eq" type="text" inputmode="decimal" value="${dec(modo==='u'?(e.uq||1):Math.round(e.q*10)/10)}"></label>
+        ${cm?`<div class="axck"><span>Lo peso…</span><div class="subseg" role="group" aria-label="Crudo o cocinado"><button type="button" data-eck="crudo" class="${eck==='crudo'?'on':''}">Crudo</button><button type="button" data-eck="cocido" class="${eck==='cocido'?'on':''}">Cocinado</button></div></div><p class="axckn">Al cambiar entre crudo y cocinado se recalculan las calorías con el mismo alimento.</p>`:''}
         <div class="pv" id="ep"></div>`;
     }else{
       eb().innerHTML=`${pick()}
@@ -7649,14 +7675,16 @@ function editFood(date,idx){
     eb().querySelectorAll('[data-eb]').forEach(b=>b.onclick=()=>{const nn=eb().querySelector('#en');if(nn)nm0=nn.value;mb=b.dataset.eb;draw()});
     eb().querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{meal=b.dataset.em;eb().querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b))});
     if(hasQ){
-      const calc=()=>{const v=num(eb().querySelector('#eq').value)||0,g=modo==='u'?v*ug:v,x=g/100;return {q:Math.round(g*10)/10,uq:modo==='u'?v:undefined,k:per.k*x,p:per.p*x,c:per.c*x,g:per.g*x}};
+      const ckR=cm&&eck!==(e.ck||cm.bs)?(eck==='cocido'?1/cm.f:cm.f):1; /* de crudo a cocinado: cada gramo trae menos nutrientes */
+      const calc=()=>{const v=num(eb().querySelector('#eq').value)||0,g=modo==='u'?v*ug:v,x=g/100*ckR;return {q:Math.round(g*10)/10,uq:modo==='u'?v:undefined,k:per.k*x,p:per.p*x,c:per.c*x,g:per.g*x}};
+      eb().querySelectorAll('[data-eck]').forEach(b=>b.onclick=()=>{const v=eb().querySelector('#eq').value;eck=b.dataset.eck;draw();eb().querySelector('#eq').value=v;eb().querySelector('#eq').oninput()});
       const upd=()=>{const c=calc();eb().querySelector('#ep').innerHTML=`<div class="row between"><b style="font-size:24px;font-weight:800;letter-spacing:-1px">${fmt(c.k)} kcal</b><span class="small">P ${fmt1(c.p)} · C ${fmt1(c.c)} · G ${fmt1(c.g)}</span></div>${modo==='u'&&ug?`<p class="small muted" style="margin-top:4px">${dec(c.uq)} ${esc(pl2(c.uq))} ≈ ${fmt1(c.q)} g</p>`:''}${modo==='u'&&ug&&c.uq>=15&&c.q>=1000?`<p class="small" style="margin-top:8px;color:#a86a2d;font-weight:600">¿Seguro que son ${dec(c.uq)} ${esc(pl2(c.uq))}? <button class="btn ghost sm" id="tog">Usar ${dec(c.uq)} g</button></p>`:''}`;
         const tg=eb().querySelector('#tog');if(tg)tg.onclick=()=>{const v=eb().querySelector('#eq').value;modo='g';draw();eb().querySelector('#eq').value=v;eb().querySelector('#eq').oninput()}};
       const pl2=n=>Math.abs(n-1)<1e-9?un:unp;
       eb().querySelector('#eq').oninput=upd;upd();
       eb().querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{const c=calc();modo=b.dataset.mo;e.q=c.q||e.q;if(modo==='u'&&ug)e.uq=Math.round(e.q/ug*10)/10;draw()});
       eb().querySelector('#esv').onclick=()=>{const c=calc();if(!(c.q>0)){toast('Indica una cantidad');return}
-        Object.assign(e,{q:c.q,k:c.k,p:c.p,c:c.c,g:c.g,meal});if(modo==='u'&&ug){e.uq=c.uq;e.un=un;e.unp=unp}else{delete e.uq}done()};
+        Object.assign(e,{q:c.q,k:c.k,p:c.p,c:c.c,g:c.g,meal});if(cm){e.ck=eck;e.cf=cm.f}if(modo==='u'&&ug){e.uq=c.uq;e.un=un;e.unp=unp}else{delete e.uq}done()};
     }else if(mb==='c'){
       const q=id=>eb().querySelector(id),tot=()=>{const g=num(q('#egm').value)||0,x=g/100;return {g,k:(num(q('#ek1').value)||0)*x,p:(num(q('#ep1').value)||0)*x,c:(num(q('#ec1').value)||0)*x,f:(num(q('#eg1').value)||0)*x}};
       const upd=()=>{const t=tot();q('#ep').innerHTML=t.g>0&&q('#ek1').value!==''?`<div class="row between"><b style="font-size:24px;font-weight:800;letter-spacing:-1px">${fmt(t.k)} kcal</b><span class="small">P ${fmt1(t.p)} · C ${fmt1(t.c)} · G ${fmt1(t.f)}</span></div>`:'<p class="small muted">Escribe los gramos y las calorías por 100 g para ver el total.</p>'};
