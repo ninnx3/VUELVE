@@ -8,7 +8,7 @@ const synGroups=grp?eval(grp[1]):[];
 const TXE=new Function(eng+';return makeTXE')()({synGroups});
 // alimentos reales
 const fa=html.indexOf('const FOODS=[\n'),fb=html.indexOf('].map(([n,k,p,c,g],i)',fa);
-const rows=[...html.slice(fa,fb).matchAll(/\['((?:[^'\\]|\\.)+)',([\d.]+),([\d.]+),([\d.]+),([\d.]+)\]/g)];
+const rows=[...html.slice(fa,fb).matchAll(/\[(['"])((?:(?!\1)[^\\]|\\.)+)\1,([\d.]+),([\d.]+),([\d.]+),([\d.]+)\]/g)].map(m=>[m[0],m[2],m[3],m[4],m[5],m[6]]);
 const ua=html.indexOf('const UNIDADES={'),ub=html.indexOf('};',ua);
 const UNID=new Function('return '+html.slice(ua+'const UNIDADES='.length,ub+1))();
 const pool=rows.map((m,i)=>{const n=m[1].replace(/\\'/g,"'"),u=UNID[n];return {id:'b'+i,n,k:+m[2],p:+m[3],c:+m[4],g:+m[5],src:'básico',...(u?{ug:u[0],un:u[1],unp:u[2]}:{})}});
@@ -76,6 +76,27 @@ T('platos con «con» que existen se mantienen enteros',()=>{
   const r=A('un café con leche');assert.strictEqual(r.items.length,1);assert.strictEqual(r.items[0].food.n,'Café con leche')});
 T('acciones y utensilios no son ingredientes',()=>{
   const r=A('Cené 200 g de pollo en la sartén y comí una manzana');assert.strictEqual(r.items.length,2,JSON.stringify(r.items.map(i=>i.name)))});
+T('bebidas con variantes: sin lactosa, desnatada, vegetales',()=>{
+  const n=t=>{const i=A(t).items;assert.strictEqual(i.length,1,t+' → '+JSON.stringify(names(A(t))));return i[0].food&&i[0].food.n};
+  assert.strictEqual(n('café con leche sin lactosa'),'Café con leche sin lactosa');
+  assert.strictEqual(n('un café con leche desnatada'),'Café con leche desnatada');
+  assert.strictEqual(n('café con leche de avena'),'Café con leche de avena');
+  assert.strictEqual(n('café con leche deslactosada'),'Café con leche sin lactosa');
+  assert.strictEqual(n('un café solo'),'Café solo');
+  assert.strictEqual(n('un espresso'),'Café solo');
+  assert.strictEqual(n('un latte con leche de avena'),'Café latte con leche de avena');
+  assert.strictEqual(n('un capuchino sin lactosa'),'Capuchino sin lactosa');
+  assert.strictEqual(n('un colacao con leche'),'Cacao soluble con leche');
+  assert.strictEqual(n('un descafeinado con leche'),'Descafeinado con leche');
+  assert.strictEqual(n('yogur natural sin lactosa'),'Yogur natural sin lactosa');
+  assert.strictEqual(n('un cortado sin lactosa'),'Cortado sin lactosa');
+});
+T('«sin azúcar» o «con hielo» no impiden reconocer la bebida',()=>{
+  const r=A('un café con leche sin lactosa y sin azúcar');assert.strictEqual(r.items[0].food.n,'Café con leche sin lactosa');
+  assert.strictEqual(A('un capuchino grande').items[0].food.n,'Capuchino')});
+T('variante que no existe: se propone el alimento base, nunca como seguro',()=>{
+  const i=A('200 g de tortilla de patatas sin cebolla').items[0];assert.ok(i.food&&/tortilla de patata/i.test(i.food.n),String(i.food&&i.food.n));
+  assert.ok(i.flags.includes('variante'));assert.notStrictEqual(TXE.status(i).state,'ok')});
 T('cada ingrediente cita lo escrito',()=>{
   const t='Desayuné 2 huevos y 40 g de avena';const r=A(t);r.items.forEach(i=>assert.ok(t.includes(i.raw)&&i.raw.length>2,i.raw))});
 T('dictado sin comas',()=>{
