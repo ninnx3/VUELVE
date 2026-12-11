@@ -1679,7 +1679,9 @@ html.hoyrow #view.v-movimiento>.card.mvsum{margin-top:62px}
 .npall{margin-left:auto;border:0;background:none;color:#6C2146;font:700 12px Montserrat,sans-serif;cursor:pointer;min-height:32px}.npall:disabled{opacity:.4;cursor:default}
 .npl{overflow-y:auto;border-top:1px solid #efecec}.npi{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border:0;border-bottom:1px solid #f1eeee;background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative}
 .npi.un{background:rgba(194,156,194,.12)}.npi:hover{background:rgba(194,156,194,.18)}.npt2{flex:1;min-width:0}.npt2 p{margin:0;font-size:13px;line-height:1.35;color:#333}.npt2 small{font-size:11px;color:#8a8588}.npe{position:absolute;left:38px;top:34px;font-size:12px}
-.npd{width:9px;height:9px;border-radius:50%;background:#6C2146;flex:none;margin-top:6px}.npa{display:flex;gap:6px;margin-top:8px}.npe2{font-size:20px;width:34px;text-align:center}.aps{align-items:center}.apc{font-style:normal;color:#8a8588;font-size:20px}
+.npd{width:9px;height:9px;border-radius:50%;background:#6C2146;flex:none;margin-top:6px}
+.npdel{flex:none;width:36px;height:36px;margin:-6px -8px -6px 0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#a49ba1;background:none;border:0;cursor:pointer}.npdel:hover{background:rgba(113,25,67,.08);color:#6C2146}
+.npvv{flex:none;width:32px;height:32px;border-radius:50%;background:#f3e8ee;color:#6C2146;display:flex;align-items:center;justify-content:center}.npvv svg{width:17px;height:17px}.npa{display:flex;gap:6px;margin-top:8px}.npe2{font-size:20px;width:34px;text-align:center}.aps{align-items:center}.apc{font-style:normal;color:#8a8588;font-size:20px}
 .npv{text-align:center;padding:30px 20px}.npv span{font-size:30px}.npv b{display:block;margin-top:6px}.npf{border:0;border-top:1px solid #efecec;background:none;padding:12px;font:700 12px Montserrat,sans-serif;color:#6C2146;cursor:pointer}
 .ccm{display:inline-flex;align-items:center;gap:4px}.ccm.on{border-color:#6C2146}
 .ccbox{margin-top:10px;padding:10px 0 0 4px;border-top:1px dashed #e6e3e3}.ccr{display:flex;gap:8px;align-items:flex-start;padding:6px 0}.ccr p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#333;word-break:break-word}.ccr b{font-size:12px}.ccr small{font-size:11px;color:#8a8588}.ccr>div{flex:1;min-width:0}.ccx{border:0;background:none;color:#8a8588;cursor:pointer;min-width:32px;min-height:32px}
@@ -6156,7 +6158,8 @@ function notTexto(g){const nom=cirNom(g.de);
   if(g.tipo==='actividad'&&NOT_ACT[g.ref]){const t=cirTexto({...NOT_ACT[g.ref],user_id:g.de}).replace(/<b>[^<]*<\/b>/,'<b>'+esc(nom)+'</b>');return t}
   return `<b>${esc(nom)}</b> ${NOT_TXT[g.tipo]||'te ha escrito'}`}
 async function notMarcar(ids){if(!ids.length)return;NOT.items.forEach(n=>{if(ids.includes(n.id))n.leida=true});notBell();try{await SB.from('notificaciones').update({leida:true}).in('id',ids)}catch(e){}}
-function notIr(g){notMarcar(g.ids);cerrarPanel();
+function notIr(g){if(g.av){const u=me(),x=(u.inbox||[]).find(z=>z.id===g.aid);if(x&&!x.l){x.l=1;save()}cerrarPanel();UI.avOpen=g.aid;UI.view='avisos';renderApp();scrollTo(0,0);return}
+  notMarcar(g.ids);cerrarPanel();
   if(g.tipo==='reto'){UI.view='retos';UI.rtab='mis';renderApp();scrollTo(0,0);cmLoad().then(()=>{if(g.ref)cmRetoInfo(g.ref,()=>vRetosPage())})}
   else{UI.view='retos';UI.rtab='circ';UI.cirFocus=g.tipo==='reaccion'?g.ref:g.tipo==='comentario'?'c:'+g.ref:(g.tipo==='acepto'||g.tipo==='animo')&&g.de?'u:'+g.de:'';renderApp();scrollTo(0,0)}}
 function cerrarPanel(){document.querySelectorAll('#npanel,#npback').forEach(x=>x.remove());document.removeEventListener('keydown',notEsc);const b=document.getElementById('bell')||document.getElementById('cog');b&&b.setAttribute('aria-expanded','false')}
@@ -6166,20 +6169,38 @@ function panelBase(id,label,anchor){
   const p=document.createElement('div');p.id='npanel';p.className='npanel';p.setAttribute('role','dialog');p.setAttribute('aria-label',label);p.tabIndex=-1;
   const r=anchor.getBoundingClientRect();if(innerWidth>=700){p.style.top=(r.bottom+10)+'px';p.style.right=Math.max(12,innerWidth-r.right-60)+'px'}
   document.body.appendChild(p);anchor.setAttribute('aria-expanded','true');document.addEventListener('keydown',notEsc);setTimeout(()=>p.focus(),30);return p}
+/* Lista del panel: notificaciones del círculo + avisos de Vuelve. Nada se borra al leerlo; solo cuando la usuaria lo elimina. */
+const LOGO_V='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const NOT_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function notFecha(t,conHora){const d=new Date(t),h=new Date();const y=d.getFullYear()!==h.getFullYear()?' '+d.getFullYear():'';
+  const dia=LANG==='en'?`${MONX()[d.getMonth()]} ${d.getDate()}${y}`:`${d.getDate()} ${NOT_MES[d.getMonth()]}${y}`;
+  return conHora?`${dia} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`:dia}
+function notAvisosItems(){const u=me();if(!u)return [];avisosSync(u);
+  return (u.inbox||[]).filter(x=>!x.b).map(x=>({x,a:AVISOS.find(a=>a.id===x.id)})).filter(o=>o.a).map(({x,a})=>{const f=parse(x.f||today());f.setHours(9,0,0,0);
+    return {av:1,id:'av:'+x.id,aid:x.id,tipo:'vuelve',leida:!!x.l,creado:f.toISOString(),titulo:(LANG==='en'?a.en:a.es).t,ids:[]}})}
+function notTodas(){return [...notAgrupar(NOT.items),...notAvisosItems()].sort((a,b)=>new Date(b.creado)-new Date(a.creado))}
+const notSinLeerTodo=()=>notSinLeer()+notAvisosItems().filter(g=>!g.leida).length;
 function notPintar(p){
-  const tab=UI.nottab||'todas',u=me(),L=notAgrupar(NOT.items).filter(g=>tab==='todas'||!g.leida),av=u?avisosN(u):0;
-  const pendientes=new Set(cirPendRec().map(a=>a.de));
+  const tab=UI.nottab||'todas',G=notTodas().filter(g=>tab==='todas'||!g.leida),sl=notSinLeerTodo();
+  const pendientes=new Set(cirPendRec().map(a=>a.de)),cargando=cirOk()&&!NOT.loaded;
+  const del=`<button class="npdel" data-nd aria-label="Eliminar notificación" title="Eliminar"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg></button>`;
   p.innerHTML=`<div class="nph"><h3>Notificaciones</h3><button class="npcog" id="npcog" aria-label="Configuración de notificaciones" title="Configuración de notificaciones">${cfgIc('engr',18)}</button><button class="close" aria-label="Cerrar">✕</button></div>
-    <div class="npt" role="tablist">${[['todas','Todas'],['sin','Sin leer'+(notSinLeer()?` (${notSinLeer()})`:'')]].map(([k,t])=>`<button role="tab" class="${tab===k?'on':''}" aria-selected="${tab===k}" data-nt="${k}">${t}</button>`).join('')}<button class="npall" id="npall" ${notSinLeer()?'':'disabled'}>Marcar todas como leídas</button></div>
-    <div class="npl">${!NOT.loaded?'<p class="small muted" style="padding:18px">Cargando…</p>':L.length?L.map((g,i)=>notDia(g,i,L)+`<div class="npi ${g.leida?'':'un'}" data-ni="${i}" tabindex="0" role="button">${g.tipo==='logro'?'':cirAv(g.de,'','sm')}<span class="npe">${NOT_IC[g.tipo]||''}</span><div class="npt2"><p>${notTexto(g)}</p><small>${notHace(g.creado)}</small>${g.tipo==='amistad'&&pendientes.has(g.de)?`<div class="npa"><button class="btn sm" data-a1="${g.de}">Aceptar</button><button class="btn soft sm" data-a0="${g.de}">Ahora no</button></div>`:''}</div>${g.leida?'':'<i class="npd" aria-label="Sin leer"></i>'}</div>`).join(''):`<div class="npv"><span>🔔</span><b>${tab==='sin'?'Estás al día':'Aún no tienes notificaciones'}</b><p class="small muted">${tab==='sin'?'No tienes nada sin leer.':'Aquí verás invitaciones, reacciones y comentarios de tu círculo.'}</p></div>`}</div>
-    ${av?`<button class="npf" id="npav">Ver avisos de Vuelve (${av})</button>`:''}`;
-  const G=notAgrupar(NOT.items).filter(g=>tab==='todas'||!g.leida);
+    <div class="npt" role="tablist">${[['todas','Todas'],['sin','Sin leer'+(sl?` (${sl})`:'')]].map(([k,t])=>`<button role="tab" class="${tab===k?'on':''}" aria-selected="${tab===k}" data-nt="${k}">${t}</button>`).join('')}<button class="npall" id="npall" ${sl?'':'disabled'}>Marcar todas como leídas</button></div>
+    <div class="npl">${G.length?G.map((g,i)=>notDia(g,i,G)+`<div class="npi ${g.leida?'':'un'}" data-ni="${i}" tabindex="0" role="button">${g.av?`<span class="npvv" aria-hidden="true">${LOGO_V}</span>`:g.tipo==='logro'?'':cirAv(g.de,'','sm')}${g.av?'':`<span class="npe">${NOT_IC[g.tipo]||''}</span>`}<div class="npt2"><p>${g.av?`<b>Vuelve</b> · ${esc(g.titulo)}`:notTexto(g)}</p><small>${notFecha(g.creado,!g.av)}</small>${!g.av&&g.tipo==='amistad'&&pendientes.has(g.de)?`<div class="npa"><button class="btn sm" data-a1="${g.de}">Aceptar</button><button class="btn soft sm" data-a0="${g.de}">Ahora no</button></div>`:''}</div>${g.leida?'':'<i class="npd" aria-label="Sin leer"></i>'}${del}</div>`).join('')
+      :cargando?'<p class="small muted" style="padding:18px">Cargando…</p>':`<div class="npv"><span>🔔</span><b>${tab==='sin'?'Estás al día':'Aún no tienes notificaciones'}</b><p class="small muted">${tab==='sin'?'No tienes nada sin leer.':'Aquí verás los avisos de Vuelve y las invitaciones, reacciones y comentarios de tu círculo.'}</p></div>`}</div>
+    <button class="npf" id="npav">Ver avisos y consejos de Vuelve</button>`;
   p.querySelector('.close').onclick=cerrarPanel;p.querySelector('#npcog').onclick=()=>{cerrarPanel();abrirConfig('notificaciones')};
   p.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{UI.nottab=b.dataset.nt;notPintar(p)});
-  p.querySelector('#npall').onclick=async()=>{const ids=NOT.items.filter(n=>!n.leida).map(n=>n.id);await notMarcar(ids);notPintar(p)};
-  p.querySelectorAll('[data-ni]').forEach(el=>{const g=G[+el.dataset.ni];el.onclick=e=>{if(e.target.closest('button'))return;notIr(g)};el.onkeydown=e=>{if(e.key==='Enter')notIr(g)}});
+  p.querySelector('#npall').onclick=async()=>{const u=me();(u.inbox||[]).forEach(x=>{if(!x.b)x.l=1});save();const ids=NOT.items.filter(n=>!n.leida).map(n=>n.id);await notMarcar(ids);notBell();renderNavDot&&renderNavDot();notPintar(p)};
+  p.querySelectorAll('[data-ni]').forEach(el=>{const g=G[+el.dataset.ni];
+    el.onclick=e=>{if(e.target.closest('[data-nd]')){e.stopPropagation();notBorrar(g,p);return}if(e.target.closest('button'))return;notIr(g)};
+    el.onkeydown=e=>{if(e.key==='Enter'&&e.target===el)notIr(g);if((e.key==='Delete'||e.key==='Backspace')&&e.target===el)notBorrar(g,p)}});
   p.querySelectorAll('[data-a1],[data-a0]').forEach(b=>b.onclick=async e=>{e.stopPropagation();b.disabled=true;const ok=!!b.dataset.a1;await SB.rpc('circulo_responder',{p_de:b.dataset.a1||b.dataset.a0,p_aceptar:ok});await cirLoad(true);toast(ok?'¡Ya está en tu círculo! 💜':'Petición rechazada');notPintar(p)});
-  const af=p.querySelector('#npav');if(af)af.onclick=()=>{cerrarPanel();UI.view='avisos';renderApp();scrollTo(0,0)}}
+  p.querySelector('#npav').onclick=()=>{cerrarPanel();UI.view='avisos';renderApp();scrollTo(0,0)}}
+async function notBorrar(g,p){
+  if(g.av){const u=me(),x=(u.inbox||[]).find(z=>z.id===g.aid);if(x){x.b=1;x.l=1;save()}}
+  else{NOT.items=NOT.items.filter(n=>!g.ids.includes(n.id));try{await SB.from('notificaciones').delete().in('id',g.ids)}catch(e){}}
+  notBell();try{renderNavDot()}catch(e){}toast('Notificación eliminada');if(p&&document.body.contains(p))notPintar(p)}
 async function abrirNotificaciones(anchor){
   if(document.getElementById('npanel')&&anchor.getAttribute('aria-expanded')==='true'){cerrarPanel();return}
   const p=panelBase('np','Notificaciones',anchor);notPintar(p);
@@ -6261,7 +6282,7 @@ function vAvisos(){
   const TIPH=TK.length?`<h3 class="avsec">${LANG==='en'?'Tips of the month':'Consejos del mes'}</h3>`+TK.map(k=>{const T=TIPS[k],l=LANG==='en'?'en':'es',nuevo=cT&&T.id===cT.id&&u.tipVisto!==T.id;
     return `<div class="card avi${nuevo?' nuevo':''}"><button class="avih" data-tipk="${k}"><span class="cmhi">💡</span><div style="flex:1;min-width:0"><b>${T.mes[l]}</b><small>${T.tabs.map(x=>x.tab[l]).join(' · ')}${nuevo?` <em class="avnew">${LANG==='en'?'NEW':'NUEVO'}</em>`:''}</small></div><i class="avpm">›</i></button></div>`}).join('')+(L.length||IV.length?`<h3 class="avsec">${LANG==='en'?'Notifications':'Avisos'}</h3>`:''):'';
   $('#view').innerHTML=H+TIPH+IVH+(L.length||IV.length?L.map(({x,a})=>{const c=LANG==='en'?a.en:a.es,open=UI.avOpen===x.id;
-    return `<div class="avwrap" data-avw="${x.id}">${open?'':`<button class="avdel" data-avdel="${x.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>${LANG==='en'?'Delete':'Eliminar'}</span></button>`}<div class="card avi${open?' open':''}${x.l?'':' nuevo'}">${open&&!AV_HERO[x.id]?`<img class="avimg" src="img/avisos/${x.id}.jpg" alt="">`:''}${open&&AV_HERO[x.id]?avHeroHTML(x.id):`<button class="avih" data-av="${x.id}">${open?'':`<span class="avth"><img src="img/avisos/${x.id}.jpg" alt="" loading="lazy"><i class="avpt"></i></span>`}<div style="flex:1;min-width:0"><b>${c.t}</b>${x.l?'':`<small><em class="avnew">${LANG==='en'?'NEW':'NUEVO'}</em></small>`}</div><i class="avpm">${open?'−':'+'}</i></button>`}
+    return `<div class="avwrap" data-avw="${x.id}">${open?'':`<button class="avdel" data-avdel="${x.id}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span>${LANG==='en'?'Delete':'Eliminar'}</span></button>`}<div class="card avi${open?' open':''}${x.l?'':' nuevo'}">${open&&!AV_HERO[x.id]?`<img class="avimg" src="img/avisos/${x.id}.jpg" alt="">`:''}${open&&AV_HERO[x.id]?avHeroHTML(x.id):`<button class="avih" data-av="${x.id}">${open?'':`<span class="avth"><img src="img/avisos/${x.id}.jpg" alt="" loading="lazy"><i class="avpt"></i></span>`}<div style="flex:1;min-width:0"><b>${c.t}</b><small>${x.l?'':`<em class="avnew">${LANG==='en'?'NEW':'NUEVO'}</em> `}${x.f?notFecha(parse(x.f)):''}</small></div><i class="avpm">${open?'−':'+'}</i></button>`}
       ${open&&!AV_HERO[x.id]?`<div class="avib"><p>${c.i}</p>${c.w?`<p class="avw"><b>${LANG==='en'?'Why?':'¿Por qué?'}</b> ${c.w}</p>`:''}${c.s.length?`<ol>${c.s.map(z=>`<li>${z}</li>`).join('')}</ol>`:''}<div class="avact"><button class="btn sm" data-avgo="${a.v}">${c.b}</button><button class="btn ghost sm" data-avdel="${x.id}">${LANG==='en'?'Delete':'Eliminar'}</button></div></div>`:''}</div></div>`}).join('')
     :`<div class="card" style="text-align:center;padding:30px 20px"><p class="muted">Aún no tienes avisos.</p></div>`);
   $$('.avwrap').forEach(w=>{const c=w.querySelector('.card'),del=w.querySelector('.avdel');if(!del)return;
