@@ -8842,6 +8842,9 @@ function sesEj(u,n,t,def){const p=ultimoEj(u,n);let sets;
   if(p){const L=p.sets||Array.from({length:p.s||3},()=>({kg:p.kg||'',r:p.r||''}));sets=L.map(s=>({kg:s.kg||'',r:s.r||'',lv:s.lv||((t||exTipo(n))==='gomas'?bandLv(s.kg):0),done:false}))}
   else{const d=def||{s:3,r:10};sets=Array.from({length:d.s},()=>({kg:'',r:d.r,done:false}))}
   return {n,t:t||exTipo(n),sets,prev:p?{kg:p.kg||0,s:p.s||sets.length,r:p.r||0}:null}}
+let _AC=null;
+function audioUnlock(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!_AC)_AC=new C();if(_AC.state==='suspended')_AC.resume()}catch(e){}}
+function beep(f,ms,v){f=f||880;ms=ms||120;v=v||.3;try{audioUnlock();if(!_AC)return;const o=_AC.createOscillator(),g=_AC.createGain(),t=_AC.currentTime,d=ms/1000;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+Math.max(.02,d-.04));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(_AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
 const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function musRecencia(u,ref){const R={};MUS_ORD.forEach(k=>R[k]=99);for(let k=0;k<14;k++){(u.logs[addDays(ref,-k)]?.mov||[]).forEach(m=>movMus(m).p.forEach(z=>{R[z]=Math.min(R[z],k)}))}return R}
 function musUnion(L){const P=new Set(),S=new Set();L.forEach(n=>{const x=ejMus(n);x.p.forEach(k=>P.add(k));x.s.forEach(k=>S.add(k))});S.forEach(k=>{if(P.has(k))S.delete(k)});return {p:[...P],s:[...S]}}
@@ -8855,7 +8858,7 @@ function sesion(o){
   const doneN=()=>S.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0);
   const salir=()=>{if(!doneN()){close();return}const q=modal(`<div class="top"><b>¿Salir del entreno?</b><button class="close">✕</button></div><p class="muted" style="margin:10px 0 16px">Llevas ${doneN()} series hechas. Si sales ahora no se guardarán.</p><button class="btn block" id="sq1">Seguir entrenando</button><button class="btn ghost block" style="margin-top:8px" id="sq2">Salir sin guardar</button>`);q.querySelector('#sq1').onclick=()=>q.remove();q.querySelector('#sq2').onclick=()=>{q.remove();close()}};
   const rest=()=>{const el=w.querySelector('#srest');if(!el)return;if(S.rt<=0){el.classList.remove('on');return}el.classList.add('on');el.querySelector('b').textContent=fmtT(S.rt);el.querySelector('i').style.width=Math.max(0,S.rt/S.rtt*100)+'%'};
-  const startRest=()=>{clearInterval(S.riv);S.rt=S.rtt=S.rest;rest();S.riv=setInterval(()=>{S.rt--;if(S.rt<=0){clearInterval(S.riv);S.rt=0;try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}toast('¡A por la siguiente serie!')}rest()},1000)};
+  const startRest=()=>{clearInterval(S.riv);S.rt=S.rtt=S.rest;rest();S.riv=setInterval(()=>{S.rt--;if(S.rt>0&&S.rt<=3)beep(880,110);if(S.rt<=0){clearInterval(S.riv);S.rt=0;beep(1175,800,.35);try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}toast('¡A por la siguiente serie!')}rest()},1000)};
   const fila=(x,i)=>{const mu=ejTipoMus(x.t,x.n),pv=x.prev;
     return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div><button class="sxdel" data-sxd="${i}" aria-label="Quitar ejercicio">✕</button></div>
       <div class="sxg"><span>Serie</span><span>${x.t==='gomas'?'Banda':'kg'}</span><span>Reps</span><span></span><span></span></div>
@@ -8873,7 +8876,7 @@ function sesion(o){
     w.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const d=+b.dataset.rs;if(!d){S.rt=0;clearInterval(S.riv);rest();return}S.rt=Math.max(1,S.rt+d);S.rtt=Math.max(S.rtt,S.rt);rest()});
     w.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{const [i,j,f]=inp.dataset.k.split('.');S.ej[+i].sets[+j][f]=inp.value});
     w.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.ok.split('.').map(Number),s=S.ej[i].sets[j];
-      if(!s.done&&!(num(s.r)>0)){toast('Indica las repeticiones');return}s.done=!s.done;draw();if(s.done)startRest()});
+      if(!s.done&&!(num(s.r)>0)){toast('Indica las repeticiones');return}s.done=!s.done;draw();if(s.done){audioUnlock();startRest()}});
     w.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.bd.split('.').map(Number),s=S.ej[i].sets[j],lv=((s.lv||0)+1)%6;s.lv=lv;s.kg=lv?BANDS[lv-1][1]:'';draw()});
     w.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sdel.split('.').map(Number),x=S.ej[i];if(x.sets.length>1){x.sets.splice(j,1);draw()}});
     w.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const x=S.ej[+b.dataset.sa],l=x.sets[x.sets.length-1]||{kg:'',r:10};x.sets.push({kg:l.kg,r:l.r,lv:l.lv||0,done:false});draw()});
