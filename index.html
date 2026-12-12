@@ -2489,6 +2489,14 @@ html[data-sage="1"]:not([data-oscuro="1"]) input:focus,html[data-sage="1"]:not([
 /* apariencia */
 html[data-sage="1"]:not([data-oscuro="1"]) .temas .tema{background:#FFFFFF;border:1px solid #E5E7EB;box-shadow:var(--card-shadow)}
 html[data-sage="1"]:not([data-oscuro="1"]) .temas .tema.on{border:2px solid #285958;box-shadow:var(--card-shadow)}
+
+.plnd{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(0,0,0,.06)}.plnd.hoy .plnl b{color:var(--plum)}
+.plnl{width:54px;flex:none;display:flex;flex-direction:column}.plnl small{font-size:11px;color:var(--muted)}
+.plnc{flex:1;min-width:0}.plnr{color:var(--muted);font-size:13px;line-height:34px}
+.plns{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;font:inherit;color:var(--ink);background:#f6f1ee;border:1.5px solid transparent;border-radius:14px;padding:10px 12px;cursor:pointer}
+.plns span{display:flex;flex-direction:column;min-width:0}.plns small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plns i{font-style:normal;font-size:12px;font-weight:700;color:var(--plum);flex:none}.plns.ok{opacity:.7}.plns.ok i{color:#285958}.plns.sk{opacity:.5}
+.plnf{background:#f6f1ee;border-radius:14px;padding:12px;margin-bottom:6px}.plnf p{margin-top:4px}
 </style>
 </head>
 <body>
@@ -8885,7 +8893,7 @@ function sesion(o){
     const sg=q.querySelector('#sg');if(sg)sg.onchange=()=>{q.querySelector('#sgn').style.display=sg.checked?'':'none'};
     q.querySelector('#ssave').onclick=()=>{const min=Math.round(num(q.querySelector('#smin').value)||0);if(!(min>0)){toast('Indica los minutos');return}
       if(sg&&sg.checked){const nm=q.querySelector('#sgn').value.trim()||'Mi rutina';RUT(u).push({id:Date.now(),n:nm,ej:S.ej.map(x=>({n:x.n,t:x.t}))})}
-      const e=mk(min),lg=dayLog(u,today()),primera=!lg.mov.length;lg.mov.push(e);save();q.remove();close();vMov();
+      const e=mk(min),lg=dayLog(u,today()),primera=!lg.mov.length;lg.mov.push(e);if(o.onSave)o.onSave();save();q.remove();close();vMov();
       celebrate(primera?'act-fuerza':'enfoque-perder-grasa',primera?'¡Movimiento hecho!':'¡Una más!',`${e.t} · ${fmt(e.kcal)} kcal quemadas`,{n:primera?130:70,ms:3000})}};
   tiv=setInterval(tick,1000);draw();if(!S.ej.length)pick()}
 /* Camino A: tengo mi rutina */
@@ -8898,6 +8906,146 @@ function caminoA(){
   m.querySelector('#avac').onclick=()=>{m.remove();sesion({n:'Entreno',ej:[]})};
   m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rd]'))return;const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
   m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rd,1);save();m.remove();caminoA()})}
+/* ---------- Planes de entrenamiento: 4 semanas con calendario y sesión guiada ---------- */
+const PLN_SEM=[
+ {t:'Toma de contacto',rir:'3',tx:'Deja unas 3 repeticiones en reserva. Aprende la técnica y encuentra tus pesos.'},
+ {t:'Progresa',rir:'2',tx:'Deja unas 2 repeticiones en reserva. Intenta una repetición más o un poco más de peso que la semana pasada.'},
+ {t:'Más exigente',rir:'1–2',tx:'Una serie extra en los dos primeros ejercicios de cada sesión. Deja 1 o 2 repeticiones en reserva.'},
+ {t:'Descarga',rir:'4',tx:'Una serie menos por ejercicio y con calma. Así el cuerpo asimila las semanas anteriores y empiezas la siguiente fuerte.'}];
+const PLANES=[
+{id:'casa',t:'En casa · cuerpo completo',sub:'Calistenia y gomas · 3 días',niv:'Principiante',dd:[1,3,5],
+ d:'Tres sesiones de cuerpo completo para entrenar cada músculo dos o tres veces por semana sin salir de casa.',ses:[
+ {n:'Cuerpo completo A',ej:[['Sentadillas',3,'12-15'],['Flexiones',3,'8-12'],['Remo con goma',3,'12-15'],['Puente de glúteo',3,'12-15'],['Press de hombro con goma',2,'12-15'],['Plancha',3,'30-45']]},
+ {n:'Cuerpo completo B',ej:[['Zancadas',3,'10-12'],['Fondos',3,'8-12'],['Jalón con goma',3,'12-15'],['Peso muerto con goma',3,'12-15'],['Elevaciones laterales con goma',3,'15-20'],['Crunch abdominal',3,'15-20']]},
+ {n:'Cuerpo completo C',ej:[['Sentadilla con goma',3,'12-15'],['Flexiones',3,'8-12'],['Remo con goma',3,'12-15'],['Puente de glúteo con goma',3,'15-20'],['Face pull con goma',3,'15-20'],['Elevación de piernas',3,'10-15']]}]},
+{id:'gomas',t:'Gomas · glúteo y pierna',sub:'Con gomas · 3 días',niv:'Principiante',dd:[1,3,5],
+ d:'Énfasis en glúteo: extensión de cadera, abducción y un ejercicio a una pierna, repartidos en dos sesiones, más un día de torso.',ses:[
+ {n:'Glúteo y pierna A',ej:[['Puente de glúteo con goma',4,'12-20'],['Sentadilla con goma',3,'12-15'],['Peso muerto con goma',3,'12-15'],['Abducción de cadera con goma',3,'15-20'],['Plancha',3,'30-45']]},
+ {n:'Torso y core',ej:[['Remo con goma',3,'12-15'],['Press de pecho con goma',3,'12-15'],['Jalón con goma',3,'12-15'],['Press de hombro con goma',2,'12-15'],['Pallof press con goma',3,'10-12']]},
+ {n:'Glúteo y pierna B',ej:[['Patada de glúteo con goma',3,'12-20'],['Zancadas',3,'10-12'],['Caminata lateral con goma',3,'12-15'],['Clamshell con goma',2,'15-20'],['Puente de glúteo',3,'12-15']]}]},
+{id:'mancu3',t:'Mancuernas · cuerpo completo',sub:'Con mancuernas · 3 días',niv:'Principiante',dd:[1,3,5],
+ d:'Un patrón de cada tipo en cada sesión (sentadilla, bisagra, empuje y tirón) con mancuernas.',ses:[
+ {n:'Cuerpo completo A',ej:[['Sentadilla goblet',3,'8-12'],['Press de pecho con mancuernas',3,'8-12'],['Remo con mancuerna',3,'8-12'],['Peso muerto rumano con mancuernas',3,'8-12'],['Elevaciones laterales',2,'12-20'],['Plancha',3,'30-45']]},
+ {n:'Cuerpo completo B',ej:[['Zancadas con mancuernas',3,'10-12'],['Press de hombro con mancuernas',3,'8-12'],['Remo inclinado con dos mancuernas',3,'10-12'],['Hip thrust con mancuerna',3,'10-15'],['Curl de bíceps',2,'10-12'],['Extensión de tríceps sobre la cabeza',2,'10-12']]},
+ {n:'Cuerpo completo C',ej:[['Sentadilla búlgara',3,'8-12'],['Press inclinado con mancuernas',3,'8-12'],['Pullover con mancuerna',3,'10-12'],['Peso muerto rumano con mancuernas',3,'10-12'],['Pájaros (deltoide posterior)',2,'12-20'],['Giro ruso con mancuerna',3,'12-16']]}]},
+{id:'mancu4',t:'Mancuernas · torso y pierna',sub:'Con mancuernas · 4 días',niv:'Intermedio',dd:[1,2,4,5],
+ d:'Dos días de torso y dos de pierna: cada músculo se entrena dos veces por semana con más volumen.',ses:[
+ {n:'Torso A',ej:[['Press de pecho con mancuernas',3,'8-12'],['Remo con mancuerna',3,'8-12'],['Press de hombro con mancuernas',3,'10-12'],['Elevaciones laterales',3,'12-20'],['Curl de bíceps',2,'10-12'],['Extensión de tríceps sobre la cabeza',2,'10-12']]},
+ {n:'Pierna A',ej:[['Sentadilla goblet',3,'8-12'],['Peso muerto rumano con mancuernas',3,'8-12'],['Zancadas con mancuernas',3,'10-12'],['Hip thrust con mancuerna',3,'10-15'],['Plancha',3,'30-45']]},
+ {n:'Torso B',ej:[['Press inclinado con mancuernas',3,'8-12'],['Remo inclinado con dos mancuernas',3,'10-12'],['Pullover con mancuerna',3,'10-12'],['Pájaros (deltoide posterior)',3,'12-20'],['Curl martillo',2,'10-12'],['Patada de tríceps',2,'12-15']]},
+ {n:'Pierna B',ej:[['Sentadilla búlgara',3,'8-12'],['Hip thrust con mancuerna',3,'8-12'],['Peso muerto rumano con mancuernas',3,'10-12'],['Step-up con mancuernas',3,'10-12'],['Giro ruso con mancuerna',3,'12-16']]}]},
+{id:'gym4',t:'Gimnasio · torso y pierna',sub:'Máquinas y pesas · 4 días',niv:'Intermedio',dd:[1,2,4,5],
+ d:'Básicos pesados y accesorios en máquina. Cada músculo dos veces por semana con 10 a 16 series.',ses:[
+ {n:'Torso A',ej:[['Press banca',3,'6-10'],['Jalón al pecho',3,'8-12'],['Press de hombro',3,'8-12'],['Remo sentado en polea',3,'8-12'],['Elevaciones laterales',3,'12-20'],['Tríceps en polea',2,'10-15']]},
+ {n:'Pierna A',ej:[['Sentadilla',3,'6-10'],['Peso muerto rumano',3,'8-10'],['Prensa de piernas',3,'10-12'],['Curl femoral',3,'10-15'],['Crunch abdominal',3,'12-20']]},
+ {n:'Torso B',ej:[['Press inclinado',3,'8-12'],['Dominadas asistidas',3,'6-10'],['Remo con mancuerna',3,'8-12'],['Aperturas / pec deck',2,'12-15'],['Face pull',3,'12-20'],['Curl de bíceps',2,'10-12']]},
+ {n:'Pierna B',ej:[['Hip thrust',3,'8-12'],['Zancadas',3,'10-12'],['Extensión de cuádriceps',3,'10-15'],['Curl femoral',3,'10-15'],['Abductores (máquina)',2,'12-20'],['Elevación de piernas',3,'10-15']]}]},
+{id:'gymglu',t:'Gimnasio · glúteo',sub:'Máquinas y pesas · 4 días',niv:'Intermedio',dd:[1,2,4,5],
+ d:'Dos sesiones de glúteo (una pesada y otra de volumen) y dos de torso. Incluye extensión de cadera, abducción y trabajo a una pierna.',ses:[
+ {n:'Glúteo pesado',ej:[['Hip thrust',4,'6-10'],['Peso muerto rumano',3,'8-10'],['Prensa de piernas',3,'10-12'],['Curl femoral',3,'10-15'],['Abductores (máquina)',3,'12-20']]},
+ {n:'Torso A',ej:[['Jalón al pecho',3,'8-12'],['Press de hombro',3,'8-12'],['Remo sentado en polea',3,'8-12'],['Press inclinado',3,'8-12'],['Elevaciones laterales',2,'12-20'],['Plancha',3,'30-45']]},
+ {n:'Glúteo y volumen',ej:[['Sentadilla',3,'8-12'],['Zancadas',3,'10-12'],['Patada de glúteo en polea',3,'12-15'],['Hip thrust',3,'12-15'],['Abductores (máquina)',3,'15-20']]},
+ {n:'Torso B',ej:[['Dominadas asistidas',3,'6-10'],['Press banca',3,'8-12'],['Remo con mancuerna',3,'8-12'],['Face pull',3,'12-20'],['Tríceps en polea',2,'10-15'],['Elevación de piernas',3,'10-15']]}]},
+{id:'sent',t:'Sentada · cuerpo completo',sub:'Mancuernas y gomas · 3 días',niv:'Todos los niveles',dd:[1,3,5],
+ d:'Entrenamiento completo sin ponerte de pie, con mancuernas y gomas.',ses:[
+ {n:'Cuerpo completo A',ej:[['Press de pecho sentado con mancuernas',3,'10-15'],['Remo sentado con goma',3,'10-15'],['Press de hombro sentado con mancuernas',3,'10-15'],['Extensión de rodilla sentada',3,'12-20'],['Giro de tronco sentado con peso',3,'12-16']]},
+ {n:'Cuerpo completo B',ej:[['Jalón sentado con goma',3,'10-15'],['Aperturas sentado con mancuernas',2,'12-15'],['Elevaciones laterales sentado',3,'12-20'],['Curl de bíceps sentado',3,'10-15'],['Extensión de tríceps sentado',3,'10-15'],['Elevación de piernas sentado',3,'10-15']]},
+ {n:'Cuerpo completo C',ej:[['Remo sentado con goma',3,'10-15'],['Press de pecho sentado con mancuernas',3,'10-15'],['Elevaciones frontales sentado',2,'12-15'],['Extensión de rodilla sentada',3,'12-20'],['Elevación de piernas sentado',3,'10-15'],['Giro de tronco sentado con peso',3,'12-16']]}]}];
+const PLN_DL=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],PLN_DC=['D','L','M','X','J','V','S'];
+const planDef=id=>PLANES.find(p=>p.id===id);
+const planHi=r=>+String(r).split('-').pop()||10;
+const planOff=d=>(d+6)%7;
+function planFecha(P,w,s){const k=w+'-'+s;return (P.mv&&P.mv[k])||addDays(P.ini,w*7+planOff(P.dias[s]))}
+function planSeries(w,i,s){return w===2&&i<2?Math.min(4,s+1):w===3?Math.max(2,s-1):s}
+function planSemAct(P){const d=Math.round((parse(today())-parse(P.ini))/864e5);return Math.max(0,Math.min(3,Math.floor(d/7)))}
+function planProg(P,D){const n=D.ses.length*4;let h=0;for(let w=0;w<4;w++)for(let s=0;s<D.ses.length;s++){const k=w+'-'+s;if(P.hecho[k]||P.salt[k])h++}return {n,h}}
+function planSig(P,D){for(let w=0;w<4;w++)for(let s=0;s<D.ses.length;s++){const k=w+'-'+s;if(!P.hecho[k]&&!P.salt[k])return {w,s,f:planFecha(P,w,s)}}return null}
+function planCardH(u){const P=u.profile.plan,D=P&&planDef(P.id);
+  if(!D)return `<button class="vpc" id="pP"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>Planes de entrenamiento</b><small>4 semanas con calendario, basados en la evidencia científica.</small></div><i>›</i></button>`;
+  const g=planSig(P,D),pr=planProg(P,D);
+  return `<button class="vpc" id="pP"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>${esc(D.t)}</b><small>${g?`Semana ${g.w+1} · ${esc(D.ses[g.s].n)} · ${g.f===today()?'hoy':g.f<today()?'pendiente':PLN_DL[parse(g.f).getDay()].toLowerCase()+' '+parse(g.f).getDate()}`:'¡Plan completado!'} · ${pr.h}/${pr.n}</small></div><i>›</i></button>`}
+function planHome(){const u=me(),P=u.profile.plan;if(P&&planDef(P.id))planVer(planSemAct(P));else planElegir()}
+function planElegir(){
+  const m=modal(`<div class="top"><b>Planes de entrenamiento</b><button class="close">✕</button></div>
+    <p class="small muted" style="margin:8px 0 12px">Cada plan dura 4 semanas: tres de progresión y una de descarga. Elige el que encaje con tu material y tus días.</p>
+    ${PLANES.map(p=>`<div class="vpc" data-pl="${p.id}" role="button" tabindex="0"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>${esc(p.t)}</b><small>${esc(p.sub)} · ${esc(p.niv)}</small></div><i>›</i></div>`).join('')}
+    <button class="btn ghost block" id="plwhy" style="margin-top:12px">Cómo están diseñados</button>`,'wide');
+  m.classList.add('plnm');
+  m.querySelectorAll('[data-pl]').forEach(b=>b.onclick=()=>{m.remove();planConf(b.dataset.pl)});
+  m.querySelector('#plwhy').onclick=planPorque}
+function planPorque(){
+  const m=modal(`<div class="top"><b>Cómo están diseñados</b><button class="close">✕</button></div>
+    <div class="small" style="margin-top:10px;line-height:1.5">
+    <p><b>Volumen.</b> Para la mayoría de personas, entre 10 y 20 series por músculo y semana dan la mejor relación esfuerzo-resultado. Los planes empiezan en el tramo bajo-medio y suben en la semana 3 (Pelland et al., Sports Medicine, 2025).</p>
+    <p style="margin-top:8px"><b>Frecuencia.</b> Cada músculo se trabaja dos veces por semana o más. Con el mismo volumen total la frecuencia importa poco, pero repartirlo permite hacer cada serie con calidad.</p>
+    <p style="margin-top:8px"><b>Esfuerzo.</b> Se trabaja cerca del fallo, dejando 1 a 3 repeticiones en reserva. Llegar al fallo total no ha demostrado ser mejor y cansa más (Refalo et al., Sports Medicine, 2023).</p>
+    <p style="margin-top:8px"><b>Repeticiones y descanso.</b> Rangos de 6 a 20 repeticiones según el ejercicio y 1,5 a 3 minutos de descanso en los ejercicios grandes.</p>
+    <p style="margin-top:8px"><b>Progresión.</b> Doble progresión: cuando llegas al máximo de repeticiones de todas las series con buena técnica, subes un poco el peso. La app te muestra lo que hiciste la última vez.</p>
+    <p style="margin-top:8px"><b>Glúteo.</b> Combina extensión de cadera (hip thrust, puentes, peso muerto rumano), abducción y al menos un ejercicio a una pierna (Krause Neto et al., Frontiers in Physiology, 2025; NSCA).</p>
+    <p style="margin-top:8px"><b>Descarga.</b> La semana 4 baja el volumen para recuperarte antes de repetir con más peso.</p>
+    <p style="margin-top:8px"><b>Mujeres.</b> Los principios son los mismos que en los hombres; la capacidad de ganar músculo es similar (metaanálisis de PeerJ, 2025).</p>
+    <p class="tiny muted" style="margin-top:12px">Son planes generales construidos con estos principios, no un programa individualizado. Si tienes una lesión, estás embarazada o tienes una condición médica, consúltalo antes con tu profesional de salud.</p></div>`);
+  m.querySelector('.close').onclick=()=>m.remove()}
+function planConf(id){
+  const D=planDef(id),u=me(),n=D.ses.length,sel=new Set(D.dd);
+  const m=modal(`<div class="top"><b>${esc(D.t)}</b><button class="close">✕</button></div>
+    <p class="small muted" style="margin:8px 0">${esc(D.sub)} · ${esc(D.niv)}</p><p style="margin:6px 0 12px">${esc(D.d)}</p>
+    ${D.ses.map(s=>`<div class="mitem" style="cursor:default"><span class="mic">${ico('act-fuerza','mi')}</span><div><b>${esc(s.n)}</b><small>${s.ej.length} ejercicios · ${esc(musNames(musUnion(s.ej.map(x=>x[0])).p)||'—')}</small></div></div>`).join('')}
+    <p class="eyebrow" style="margin:16px 0 6px">¿Qué ${n} días vas a entrenar?</p>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px" id="pld">${[1,2,3,4,5,6,0].map(d=>`<button class="tag ${sel.has(d)?'on':''}" data-pd="${d}" style="padding:12px 0">${PLN_DC[d]}</button>`).join('')}</div>
+    <p class="tiny muted" id="plc" style="margin-top:6px"></p>
+    <button class="btn block" id="plgo" style="margin-top:14px">Empezar el plan</button>`,'wide');
+  m.classList.add('plnm');
+  const upd=()=>{m.querySelector('#plc').textContent=sel.size===n?'':`Elige exactamente ${n} días (llevas ${sel.size}).`};upd();
+  m.querySelector('.close').onclick=()=>m.remove();
+  m.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{const d=+b.dataset.pd;sel.has(d)?sel.delete(d):sel.add(d);b.classList.toggle('on',sel.has(d));upd()});
+  m.querySelector('#plgo').onclick=()=>{if(sel.size!==n){toast(`Elige ${n} días`);return}planIniciar(id,[...sel]);m.remove();planVer(0)}}
+function planIniciar(id,dias){const u=me(),t=today(),mon=weekStartLunes(t),d=dias.slice().sort((a,b)=>planOff(a)-planOff(b));
+  const ini=d.some(x=>addDays(mon,planOff(x))>=t)?mon:addDays(mon,7);
+  u.profile.plan={id,ini,dias:d,hecho:{},salt:{},mv:{}};save()}
+function planVer(w){
+  const u=me(),P=u.profile.plan,D=P&&planDef(P.id);if(!D){planElegir();return}
+  document.querySelectorAll('.plnm').forEach(x=>x.remove());
+  const pr=planProg(P,D),sg=planSig(P,D),W=PLN_SEM[w],t=today();
+  const dias=[...Array(7)].map((_,o)=>{const f=addDays(P.ini,w*7+o);
+    const ss=D.ses.map((s,i)=>({s,i,f:planFecha(P,w,i)})).filter(x=>x.f===f);
+    return `<div class="plnd ${f===t?'hoy':''}"><div class="plnl"><b>${PLN_DL[parse(f).getDay()].slice(0,3)}</b><small>${parse(f).getDate()} ${MON[parse(f).getMonth()]}</small></div><div class="plnc">${ss.length?ss.map(x=>{const k=w+'-'+x.i,h=P.hecho[k],sk=P.salt[k];
+      return `<button class="plns ${h?'ok':''} ${sk?'sk':''}" data-ps="${x.i}"><span><b>${esc(x.s.n)}</b><small>${x.s.ej.length} ejercicios · ${esc(musNames(musUnion(x.s.ej.map(e=>e[0])).p)||'')}</small></span><i>${h?'✓ Hecha':sk?'Saltada':f<t?'Pendiente':f===t?'Hoy':'›'}</i></button>`}).join(''):'<span class="plnr">Descanso</span>'}</div></div>`}).join('');
+  const m=modal(`<div class="top"><b>${esc(D.t)}</b><button class="close">✕</button></div>
+    <div class="minibar" style="margin:10px 0 4px"><i style="width:${pr.h/pr.n*100}%;background:var(--plum)"></i></div>
+    <p class="tiny muted">${pr.h} de ${pr.n} sesiones${sg?'':' · ¡Plan completado!'}</p>
+    <div class="seg" id="plw" style="margin:12px 0 8px">${PLN_SEM.map((_,i)=>`<button class="${i===w?'on':''}" data-pw="${i}">Sem ${i+1}</button>`).join('')}</div>
+    <div class="plnf"><b>Semana ${w+1} · ${W.t}</b><p class="small">${W.tx}</p><p class="tiny muted">Repeticiones en reserva: ${W.rir}</p></div>
+    ${dias}
+    ${sg?'':`<button class="btn block" id="plre" style="margin-top:14px">Repetir el plan con más peso</button>`}
+    <div class="row" style="gap:8px;margin-top:12px"><button class="btn ghost sm" id="plwhy2" style="flex:1">Cómo están diseñados</button><button class="btn ghost sm" id="plch" style="flex:1">Cambiar de plan</button></div>`,'wide');
+  m.classList.add('plnm');
+  m.querySelector('.close').onclick=()=>m.remove();
+  m.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>planVer(+b.dataset.pw));
+  m.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>planSes(w,+b.dataset.ps));
+  m.querySelector('#plwhy2').onclick=planPorque;
+  m.querySelector('#plch').onclick=()=>{const q=modal(`<div class="top"><b>¿Cambiar de plan?</b><button class="close">✕</button></div><p class="muted" style="margin:10px 0 16px">Empezarás uno nuevo y se borrará el calendario de este. Tus entrenos ya guardados se conservan.</p><button class="btn block" id="plok">Elegir otro plan</button><button class="btn ghost block" id="plno" style="margin-top:8px">Seguir con este</button>`);
+    q.querySelector('#plno').onclick=()=>q.remove();q.querySelector('#plok').onclick=()=>{q.remove();m.remove();delete u.profile.plan;save();vMov();planElegir()}};
+  if(m.querySelector('#plre'))m.querySelector('#plre').onclick=()=>{planIniciar(P.id,P.dias);m.remove();vMov();planVer(0)}}
+function planSes(w,s){
+  const u=me(),P=u.profile.plan,D=planDef(P.id),S=D.ses[s],k=w+'-'+s,f=planFecha(P,w,s),W=PLN_SEM[w];
+  const ej=S.ej.map(([n,se,r],i)=>({n,t:exTipo(n),s:planSeries(w,i,se),r}));
+  const m=modal(`<div class="top"><b>${esc(S.n)}</b><button class="close">✕</button></div>
+    <p class="small muted" style="margin:8px 0">Semana ${w+1} · ${PLN_DL[parse(f).getDay()]} ${parse(f).getDate()} ${MON[parse(f).getMonth()]} · ${W.t}</p>
+    <p class="small" style="margin-bottom:10px">Deja ${W.rir} repeticiones en reserva. Descansa 1,5 a 3 min en los ejercicios grandes y 1 min en los pequeños.</p>
+    ${ej.map(x=>{const pv=ultimoEj(u,x.n);return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b><small class="mln">${x.s} series × ${x.r}${/^\d+-\d+$/.test(x.r)&&+x.r.split('-')[0]>=30?' segundos':' repeticiones'}</small>${pv?`<small class="sxprev">La última vez: ${pv.kg?fmt(pv.kg)+' kg × ':''}${pv.r} · ${pv.s} series</small>`:''}</div></div></div>`}).join('')}
+    <button class="btn block" id="plgo" style="margin-top:14px">${P.hecho[k]?'Repetir sesión':'Empezar sesión'}</button>
+    <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="plmv" style="flex:1">Cambiar de día</button><button class="btn ghost sm" id="plsk" style="flex:1">${P.salt[k]?'Quitar «saltada»':'Saltar sesión'}</button></div>`,'wide');
+  m.classList.add('plnm');
+  m.querySelector('.close').onclick=()=>{m.remove();planVer(w)};
+  m.querySelector('#plgo').onclick=()=>{m.remove();document.querySelectorAll('.plnm').forEach(x=>x.remove());
+    sesion({n:S.n,ej:ej.map(x=>({n:x.n,t:x.t,def:{s:x.s,r:planHi(x.r)}})),onSave:()=>{P.hecho[k]=today();delete P.salt[k]}})};
+  m.querySelector('#plsk').onclick=()=>{if(P.salt[k])delete P.salt[k];else P.salt[k]=1;save();m.remove();planVer(w)};
+  m.querySelector('#plmv').onclick=()=>{
+    const q=modal(`<div class="top"><b>Cambiar de día</b><button class="close">✕</button></div><p class="small muted" style="margin:10px 0">Elige el día de esta semana para «${esc(S.n)}».</p>
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${[...Array(7)].map((_,o)=>{const d=addDays(P.ini,w*7+o);return `<button class="tag ${d===f?'on':''}" data-md="${d}" style="padding:10px 0;display:flex;flex-direction:column;align-items:center"><small>${PLN_DC[parse(d).getDay()]}</small><b>${parse(d).getDate()}</b></button>`}).join('')}</div>`);
+    q.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{P.mv=P.mv||{};P.mv[k]=b.dataset.md;save();q.remove();m.remove();planVer(w)})}}
+
 /* Camino B: dime qué hacer hoy */
 const minTxt=n=>n>=60?(Math.floor(n/60)+' h'+(n%60?' '+n%60+' min':'')):n+' min';
 const minSlider=(id,v)=>`<div class="mslide"><div class="mv" id="${id}v">${minTxt(v)}</div><input type="range" id="${id}" min="5" max="120" step="5" value="${v}" style="--p:${(v-5)/115*100}%"><div class="mtk"><span>5 min</span><span>1 h</span><span>2 h</span></div></div>`;
@@ -9101,7 +9249,7 @@ function vMov(){
   <div class="card mvsum"><div class="mvsh"><b>${tit}</b></div>
     <div class="mvsb"><div class="mvtot"><b>${fmt(mins)}<small> min</small></b><span>en total · ${fmt(tot)} kcal</span></div><i></i>
     <div class="mvtiles">${tile('fuerza','act-fuerza','Fuerza')}${tile('cardio','corazon','Cardio')}${gm.otro?tile('otro','act-tiempo','Otro'):''}</div></div></div>
-  <div class="vpaths"><button class="vpc" id="pA"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>Tengo mi rutina</b><small>Anota tu entreno serie a serie, con tus últimos pesos ya puestos.</small></div><i>›</i></button>
+  <div class="vpaths">${planCardH(u)}<button class="vpc" id="pA"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>Tengo mi rutina</b><small>Anota tu entreno serie a serie, con tus últimos pesos ya puestos.</small></div><i>›</i></button>
     <button class="vpc" id="pB"><span class="vpi">${ico('act-tiempo','mi')}</span><div><b>Dime qué hacer hoy</b><small>Te propongo un entreno según el tiempo que tengas.</small></div><i>›</i></button>
     <div class="vpc vpcc"><span class="vpi">${ico('editar','mi')}</span><div><b>Solo apunto lo que hice</b><small>Minutos, intensidad y una nota.</small></div>
       <div class="mquick mq3" id="madd">${[['fuerza','act-fuerza','Fuerza'],['cardio','act-ligera','Cardio'],['deportes','act-alta','Deporte']].map(([k,ic,l])=>`<button data-qa="${k}">${ico(ic,'mi')}<span>${l}</span></button>`).join('')}</div></div></div>
@@ -9133,7 +9281,7 @@ ${esSilla(u.profile)?`  <div class="card" style="padding:18px">
     mm.querySelector('.close').onclick=()=>mm.remove();
     mm.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{const n=+b.dataset.od;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('on',sel.has(n))});
     mm.querySelector('#ods').onclick=()=>{if(!sel.size){toast('Elige al menos un día');return}u.profile.dias=[...sel].sort((a,b)=>a-b);save();mm.remove();vMov()}};
-  $('#pA').onclick=caminoA;$('#pB').onclick=()=>caminoB();
+  if($('#pP'))$('#pP').onclick=planHome;$('#pA').onclick=caminoA;$('#pB').onclick=()=>caminoB();
   $$('[data-qa]').forEach(b=>b.onclick=()=>openActividad(null,{tab:b.dataset.qa}));
   const hist=()=>{const L=[];for(let k=0;k<45;k++){const d=addDays(today(),-k),mv=(u.logs[d]?.mov||[]);mv.forEach(x=>L.push([d,x]))}
     const mm=modal(`<div class="top"><b>Toda tu actividad</b><button class="close">✕</button></div>${L.length?L.map(([d,x])=>{const A=ACTS[x.tipo],pd=parse(d);return `<div class="mitem" style="cursor:default"><span class="mic">${A?A.ic:ico('act-ligera','mi')}</span><div><b>${esc(x.t)}</b><small>${cap(DOWL[pd.getDay()])} ${pd.getDate()} ${MON[pd.getMonth()]} · ${esc(movDetail(x))}</small></div></div>`}).join(''):'<p class="muted" style="margin-top:12px">Aún no hay actividad en los últimos 45 días.</p>'}`)};
