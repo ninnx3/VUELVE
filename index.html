@@ -8809,7 +8809,7 @@ function guiaPlayer(id){const g=GUIAS.find(x=>x.id===id);if(!g)return;const F=gu
   const kd=e=>{if(e.key==='Escape')close()};addEventListener('keydown',kd);
   const buz=()=>{try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}};
   const go=n=>{i=n;if(i>=F.length){clearInterval(iv);run=false;fin=true;i=F.length-1;draw();return}t=F[i].s;sel=F[i].ex;buz();draw()};
-  const start=()=>{i=0;t=F[0].s;sel=F[0].ex;run=true;clearInterval(iv);iv=setInterval(()=>{if(!run)return;t--;if(t<=0)go(i+1);else upd()},1000);draw()};
+  const start=()=>{audioUnlock();i=0;t=F[0].s;sel=F[0].ex;run=true;clearInterval(iv);iv=setInterval(()=>{if(!run)return;t--;if(t>0&&t<=3)beep(880,110);if(t<=0){beep(1175,i>=F.length-1?900:600,.35);go(i+1)}else upd()},1000);draw()};
   const upd=()=>{const el=w.querySelector('#gtm');if(el){el.querySelector('b').textContent=t;}const p=w.querySelector('#gpg');if(p){const done=F.slice(0,i).reduce((a,x)=>a+x.s,0)+(F[i].s-t);p.style.width=Math.round(done/tot*100)+'%'}};
   const draw=()=>{const x=g.ej[sel],f=i>=0?F[i]:null;
     const lab=!f?'':f.k==='tra'?`Ronda ${f.r} de ${g.rondas} · trabaja`:f.k==='des'?'Pausa':f.k==='ent'?'Calentamiento':'Final';
