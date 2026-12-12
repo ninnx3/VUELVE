@@ -11164,7 +11164,27 @@ function packPDF(recs,title,sub){
   .ft{position:absolute;bottom:9mm;left:17mm;right:17mm;display:flex;justify-content:space-between;font-size:8pt;color:#a28a9b}
   .bar{position:sticky;top:0;z-index:3;background:#8d4769;color:#fefdfc;display:flex;gap:10px;align-items:center;justify-content:center;padding:12px;font-size:14px;margin-bottom:10mm}.bar button{background:#fefdfc;color:#8d4769;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
   @media print{body{background:none}.bar{display:none}.pg{margin:0}}
-  </style></head><body><div class="bar">Revisa el pack y guárdalo como PDF <button onclick="print()">Guardar como PDF</button></div>
+  /* CONTENEDOR BEIGE = mismo estilo que la tarjeta «¿Qué como ahora?» (.card.planbtn): fondo beige, borde fino, esquinas 26px y sombra.
+   Regla fija: todo contenedor beige que NO esté dentro de otra tarjeta lleva este estilo. Para uno nuevo, añadir su clase aquí o usar class="bgc". */
+html body .mpfase:not(.card *),
+html body .malo:not(.card *),
+html body .jon:not(.card *),
+html body .fcard:not(.card *),
+html body .phero.fhero:not(.card *),
+html body .fpnext:not(.card *),
+html body .fptips:not(.card *),
+html body .cmnorm:not(.card *),
+html body .etaviso:not(.card *),
+html body .etperi:not(.card *),
+html body .etsug:not(.card *),
+html body .pios:not(.card *),
+html body .ay-aviso:not(.card *),
+html body .tpnote:not(.card *),
+html body .crtips:not(.card *),
+html body .plan:not(.card *),
+html body .bgc:not(.card *){background-color:#faf6ef;background-image:none;border:1px solid var(--bd);border-radius:26px;box-shadow:var(--hl),var(--s2)}
+html body .mpfase:not(.card *){padding:20px 22px;margin-bottom:14px}
+</style></head><body><div class="bar">Revisa el pack y guárdalo como PDF <button onclick="print()">Guardar como PDF</button></div>
   <div class="pg cover"><div class="in"><img src="${BASE}img/logo/vuelve-logo-blanco.svg" alt="Vuelve"><h1>${esc(title)}</h1>${sub?`<p>${esc(sub)}</p>`:''}<span class="n">${recs.length} ${recs.length===1?"receta":"recetas"} · macros por ración</span></div></div>
   <div class="pg"><div class="ey">Índice</div><h2>Lo que vas a cocinar</h2><ol class="idx" style="list-style:none;padding:0">${recs.map((r,i)=>`<li><span>${r.emoji}</span><span>${esc(r.nombre)}</span><span class="k">${r.kcal} kcal · ${esc(r.tipo)}</span></li>`).join('')}</ol>
   <div class="tip" style="margin-top:10mm"><b>Cómo usar este pack.</b> Cada receta está pensada para 1 ración, con sus calorías y macros. Si usas Vuelve, regístrala en tu diario y ajusta la cantidad a tu objetivo.</div><div class="ft"><span>Vuelve</span><span>Siempre se puede volver</span></div></div>
