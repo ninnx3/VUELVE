@@ -2499,6 +2499,7 @@ html[data-sage="1"]:not([data-oscuro="1"]) .temas .tema.on{border:2px solid #285
 .plnf{background:#f6f1ee;border-radius:14px;padding:12px;margin-bottom:6px}.plnf p{margin-top:4px}
 .ejph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:56px}.ejph>*{position:static!important;transform:none!important;margin:0!important}
 .sxband{height:40px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font:inherit;cursor:pointer;min-width:0}.sxband small{font-size:10px;color:var(--muted);line-height:1}.bdots{display:flex;gap:3px}.bdots i{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--plum);box-sizing:border-box}.bdots i.on{background:var(--plum)}
+.ejpasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.ejpasos li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.45}.ejpasos li b{flex:none;min-width:78px;font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--plum);padding-top:2px}
 </style>
 </head>
 <body>
@@ -8860,7 +8861,7 @@ function sesion(o){
   const rest=()=>{const el=w.querySelector('#srest');if(!el)return;if(S.rt<=0){el.classList.remove('on');return}el.classList.add('on');el.querySelector('b').textContent=fmtT(S.rt);el.querySelector('i').style.width=Math.max(0,S.rt/S.rtt*100)+'%'};
   const startRest=()=>{clearInterval(S.riv);S.rt=S.rtt=S.rest;rest();S.riv=setInterval(()=>{S.rt--;if(S.rt>0&&S.rt<=3)beep(880,110);if(S.rt<=0){clearInterval(S.riv);S.rt=0;beep(1175,800,.35);try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}toast('¡A por la siguiente serie!')}rest()},1000)};
   const fila=(x,i)=>{const mu=ejTipoMus(x.t,x.n),pv=x.prev;
-    return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div><button class="sxdel" data-sxd="${i}" aria-label="Quitar ejercicio">✕</button></div>
+    return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv" data-ei="${i}" role="button" tabindex="0" aria-label="Ver cómo se hace" style="cursor:pointer">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div><button class="sxdel" data-sxd="${i}" aria-label="Quitar ejercicio">✕</button></div>
       <div class="sxg"><span>Serie</span><span>${x.t==='gomas'?'Banda':'kg'}</span><span>Reps</span><span></span><span></span></div>
       ${x.sets.map((s,j)=>`<div class="sxs ${s.done?'done':''}"><b>${j+1}</b>${x.t==='gomas'?`<button class="sxband" data-bd="${i}.${j}" aria-label="Nivel de banda"><span class="bdots">${bandDots(s.lv||0)}</span><small>${s.lv?BANDS[s.lv-1][0]:'Elige'}</small></button>`:`<input class="in" inputmode="decimal" placeholder="—" data-k="${i}.${j}.kg" value="${esc(dec(s.kg))}">`}<input class="in" inputmode="numeric" placeholder="—" data-k="${i}.${j}.r" value="${esc(s.r)}"><button class="sxok" data-ok="${i}.${j}" aria-label="Serie hecha">${s.done?'✓':''}</button>${x.sets.length>1?`<button class="sxrm" data-sdel="${i}.${j}" aria-label="Quitar serie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg></button>`:'<span></span>'}</div>`).join('')}
       <button class="sxa" data-sa="${i}">+ Serie</button></div>`};
@@ -8877,6 +8878,7 @@ function sesion(o){
     w.querySelectorAll('[data-k]').forEach(inp=>inp.oninput=()=>{const [i,j,f]=inp.dataset.k.split('.');S.ej[+i].sets[+j][f]=inp.value});
     w.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.ok.split('.').map(Number),s=S.ej[i].sets[j];
       if(!s.done&&!(num(s.r)>0)){toast('Indica las repeticiones');return}s.done=!s.done;draw();if(s.done){audioUnlock();startRest()}});
+    w.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>{const x=S.ej[+b.dataset.ei];if(x)ejInfo(x.n,x.t)});
     w.querySelectorAll('[data-bd]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.bd.split('.').map(Number),s=S.ej[i].sets[j],lv=((s.lv||0)+1)%6;s.lv=lv;s.kg=lv?BANDS[lv-1][1]:'';draw()});
     w.querySelectorAll('[data-sdel]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.sdel.split('.').map(Number),x=S.ej[i];if(x.sets.length>1){x.sets.splice(j,1);draw()}});
     w.querySelectorAll('[data-sa]').forEach(b=>b.onclick=()=>{const x=S.ej[+b.dataset.sa],l=x.sets[x.sets.length-1]||{kg:'',r:10};x.sets.push({kg:l.kg,r:l.r,lv:l.lv||0,done:false});draw()});
@@ -9051,10 +9053,11 @@ function planSes(w,s){
   const m=modal(`<div class="top"><b>${esc(S.n)}</b><button class="close">✕</button></div>
     <p class="small muted" style="margin:8px 0">Semana ${w+1} · ${PLN_DL[parse(f).getDay()]} ${parse(f).getDate()} ${MON[parse(f).getMonth()]} · ${W.t}</p>
     <p class="small" style="margin-bottom:10px">Deja ${W.rir} repeticiones en reserva. Descansa 1,5 a 3 min en los ejercicios grandes y 1 min en los pequeños.</p>
-    ${ej.map(x=>{const pv=ultimoEj(u,x.n);return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b><small class="mln">${x.s} series × ${x.r}${PLN_SEG.has(x.n)?' segundos':' repeticiones'}</small>${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div></div></div>`}).join('')}
+    ${ej.map((x,ix)=>{const pv=ultimoEj(u,x.n);return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv" data-ei="${ix}" role="button" tabindex="0" aria-label="Ver cómo se hace" style="cursor:pointer">${ejVis(x.n,x.t)}</span><div class="sxn" data-ei="${ix}" style="cursor:pointer"><b>${esc(x.n)} <span class="muted" style="font-size:12px;font-weight:600">ⓘ</span></b><small class="mln">${x.s} series × ${x.r}${PLN_SEG.has(x.n)?' segundos':' repeticiones'}</small>${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div></div></div>`}).join('')}
     <button class="btn block" id="plgo" style="margin-top:14px">${P.hecho[k]?'Repetir sesión':'Empezar sesión'}</button>
     <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" id="plmv" style="flex:1">Cambiar de día</button><button class="btn ghost sm" id="plsk" style="flex:1">${P.salt[k]?'Quitar «saltada»':'Saltar sesión'}</button></div>`,'wide');
   m.classList.add('plnm');
+  m.querySelectorAll('[data-ei]').forEach(b=>b.onclick=()=>{const x=ej[+b.dataset.ei];ejInfo(x.n,x.t)});
   m.querySelector('.close').onclick=()=>{m.remove();planVer(w)};
   m.querySelector('#plgo').onclick=()=>{m.remove();document.querySelectorAll('.plnm').forEach(x=>x.remove());
     sesion({n:S.n,ej:ej.map(x=>({n:x.n,t:x.t,def:{s:x.s,r:planHi(x.r)}})),onSave:()=>{P.hecho[k]=today();delete P.salt[k]}})};
@@ -9220,11 +9223,13 @@ const EJD={
 'Elevación de piernas sentado':['Sentada en el borde de la silla, sube las rodillas hacia el pecho y baja sin apoyar los pies.','Espalda erguida y abdomen activo.'],
 'Giro de tronco sentado con peso':['Sentada con un peso en las manos delante del pecho, gira el tronco a un lado y a otro sin mover las caderas.','Mira hacia donde giras y mantén la espalda recta.']};
 const TIPO_ET={mancuernas:'Con mancuernas',gomas:'Con gomas',calistenia:'Con tu peso corporal',fuerza:'Máquina / gimnasio',sentado:'Sentada',barre:'Barre y danza'};
+function ejPasos(t){const L=String(t).split(/(?<=[.!?])\s+/).map(x=>x.trim()).filter(Boolean);if(L.length<2)return `<p style="margin:0;font-size:14.5px;line-height:1.5">${esc(t)}</p>`;
+  return `<ol class="ejpasos">${L.map((x,i)=>`<li><b>${i===0?'Inicio':i===L.length-1?'Final':L.length>3?'Paso '+(i+1):'Movimiento'}</b><span>${esc(x)}</span></li>`).join('')}</ol>`}
 function ejInfo(n,tipo){
   const d=EJD[n]||EJD_NEW[n]||['Realiza el movimiento de forma lenta y controlada, sin dolor y respirando con normalidad.','Si notas molestia, reduce el peso o el recorrido.'],tt=tipo||exTipo(n);
   const m=modal(`<div style="padding:20px 20px 24px"><div class="top"><b>${esc(n)}</b><button class="close">✕</button></div>
   <div class="ejinfo-h"><span class="sxp fzth ejinfo-ph">${ejVis(n,tt)}</span><div><span class="tag on" style="pointer-events:none">${TIPO_ET[tt]||'Ejercicio'}</span></div></div>
-  <p class="eyebrow" style="margin:16px 0 6px">Cómo se hace</p><p style="margin:0;font-size:14.5px;line-height:1.5">${esc(d[0])}</p>
+  <p class="eyebrow" style="margin:16px 0 6px">Cómo se hace, de principio a fin</p>${ejPasos(d[0])}
   <p class="eyebrow" style="margin:16px 0 6px">Consejo</p><p style="margin:0;font-size:14px;line-height:1.5;color:var(--muted)">${esc(d[1])}</p>
   <p class="eyebrow" style="margin:16px 0 0">Músculos que trabajas</p>${musMapEj(n,tt)}
   <button class="btn block" id="ejok" style="margin-top:14px">Entendido</button></div>`,'cmdet');
