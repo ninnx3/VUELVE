@@ -8805,8 +8805,8 @@ function guiaDetalle(id){const g=GUIAS.find(x=>x.id===id);if(!g)return;
   m.querySelector('#gst').onclick=()=>{m.remove();guiaPlayer(g.id)}}
 function guiaPlayer(id){const g=GUIAS.find(x=>x.id===id);if(!g)return;const F=guiaFases(g),tot=F.reduce((a,x)=>a+x.s,0);
   let sel=0,i=-1,t=0,run=false,iv=null,fin=false;
-  const w=document.createElement('div');w.className='gplay';document.body.appendChild(w);document.body.classList.add('gpo');
-  const close=()=>{clearInterval(iv);w.remove();document.body.classList.remove('gpo');removeEventListener('keydown',kd)};
+  const w=document.createElement('div');w.className='gplay';document.body.appendChild(w);document.body.classList.add('gpo');wakeOn();
+  const close=()=>{clearInterval(iv);w.remove();document.body.classList.remove('gpo');wakeOff();removeEventListener('keydown',kd)};
   const kd=e=>{if(e.key==='Escape')close()};addEventListener('keydown',kd);
   const buz=()=>{try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}};
   const go=n=>{i=n;if(i>=F.length){clearInterval(iv);run=false;fin=true;i=F.length-1;draw();return}t=F[i].s;sel=F[i].ex;buz();draw()};
@@ -8843,6 +8843,10 @@ function sesEj(u,n,t,def){const p=ultimoEj(u,n);let sets;
   if(p){const L=p.sets||Array.from({length:p.s||3},()=>({kg:p.kg||'',r:p.r||''}));sets=L.map(s=>({kg:s.kg||'',r:s.r||'',lv:s.lv||((t||exTipo(n))==='gomas'?bandLv(s.kg):0),done:false}))}
   else{const d=def||{s:3,r:10};sets=Array.from({length:d.s},()=>({kg:'',r:d.r,done:false}))}
   return {n,t:t||exTipo(n),sets,prev:p?{kg:p.kg||0,s:p.s||sets.length,r:p.r||0}:null}}
+let _WL=null;
+async function wakeOn(){try{if(navigator.wakeLock&&!_WL){_WL=await navigator.wakeLock.request('screen');_WL.addEventListener('release',()=>{_WL=null})}}catch(e){}}
+function wakeOff(){try{_WL&&_WL.release()}catch(e){}_WL=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('gpo'))wakeOn()});
 let _AC=null;
 function audioUnlock(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;if(!_AC)_AC=new C();if(_AC.state==='suspended')_AC.resume()}catch(e){}}
 function beep(f,ms,v){f=f||880;ms=ms||120;v=v||.3;try{audioUnlock();if(!_AC)return;const o=_AC.createOscillator(),g=_AC.createGain(),t=_AC.currentTime,d=ms/1000;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+Math.max(.02,d-.04));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(_AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
@@ -8853,23 +8857,23 @@ function musUnion(L){const P=new Set(),S=new Set();L.forEach(n=>{const x=ejMus(n
 function sesion(o){
   const u=me(),kg=pesoAct(u);
   const S={nom:o.n||'Entreno',t0:Date.now(),ej:(o.ej||[]).map(x=>sesEj(u,x.n,x.t,x.def)),rest:+u.profile.descanso||60,rt:0,riv:null,rut:o.rut||null};
-  const w=document.createElement('div');w.className='ses';document.body.appendChild(w);document.body.classList.add('gpo');
+  const w=document.createElement('div');w.className='ses';document.body.appendChild(w);document.body.classList.add('gpo');wakeOn();
   let tiv=null;
-  const close=()=>{clearInterval(tiv);clearInterval(S.riv);w.remove();document.body.classList.remove('gpo')};
+  const close=()=>{clearInterval(tiv);clearInterval(S.riv);w.remove();document.body.classList.remove('gpo');wakeOff()};
   const doneN=()=>S.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0);
   const salir=()=>{if(!doneN()){close();return}const q=modal(`<div class="top"><b>¿Salir del entreno?</b><button class="close">✕</button></div><p class="muted" style="margin:10px 0 16px">Llevas ${doneN()} series hechas. Si sales ahora no se guardarán.</p><button class="btn block" id="sq1">Seguir entrenando</button><button class="btn ghost block" style="margin-top:8px" id="sq2">Salir sin guardar</button>`);q.querySelector('#sq1').onclick=()=>q.remove();q.querySelector('#sq2').onclick=()=>{q.remove();close()}};
   const rest=()=>{const el=w.querySelector('#srest');if(!el)return;if(S.rt<=0){el.classList.remove('on');return}el.classList.add('on');el.querySelector('b').textContent=fmtT(S.rt);el.querySelector('i').style.width=Math.max(0,S.rt/S.rtt*100)+'%'};
   const startRest=()=>{clearInterval(S.riv);S.rt=S.rtt=S.rest;rest();S.riv=setInterval(()=>{S.rt--;if(S.rt>0&&S.rt<=3)beep(880,110);if(S.rt<=0){clearInterval(S.riv);S.rt=0;beep(1175,800,.35);try{navigator.vibrate&&navigator.vibrate([200,80,200])}catch(e){}toast('¡A por la siguiente serie!')}rest()},1000)};
   const fila=(x,i)=>{const mu=ejTipoMus(x.t,x.n),pv=x.prev;
     return `<div class="sx"><div class="sxh"><span class="sxp fzth fzsv" data-ei="${i}" role="button" tabindex="0" aria-label="Ver cómo se hace" style="cursor:pointer">${ejVis(x.n,x.t)}</span><div class="sxn"><b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}${pv?`<small class="sxprev">La última vez: ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:''}</div><button class="sxdel" data-sxd="${i}" aria-label="Quitar ejercicio">✕</button></div>
-      <div class="sxg"><span>Serie</span><span>${x.t==='gomas'?'Banda':'kg'}</span><span>Reps</span><span></span><span></span></div>
-      ${x.sets.map((s,j)=>`<div class="sxs ${s.done?'done':''}"><b>${j+1}</b>${x.t==='gomas'?`<button class="sxband" data-bd="${i}.${j}" aria-label="Nivel de banda"><span class="bdots">${bandDots(s.lv||0)}</span><small>${s.lv?BANDS[s.lv-1][0]:'Elige'}</small></button>`:`<input class="in" inputmode="decimal" placeholder="—" data-k="${i}.${j}.kg" value="${esc(dec(s.kg))}">`}<input class="in" inputmode="numeric" placeholder="—" data-k="${i}.${j}.r" value="${esc(s.r)}"><button class="sxok" data-ok="${i}.${j}" aria-label="Serie hecha">${s.done?'✓':''}</button>${x.sets.length>1?`<button class="sxrm" data-sdel="${i}.${j}" aria-label="Quitar serie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg></button>`:'<span></span>'}</div>`).join('')}
+      <div class="sxg"><span>Serie</span><span>${x.t==='gomas'?'Banda':x.t==='calistenia'||x.t==='barre'?'+ kg':'kg'}</span><span>Reps</span><span></span><span></span></div>
+      ${x.sets.map((s,j)=>`<div class="sxs ${s.done?'done':''}"><b>${j+1}</b>${x.t==='gomas'?`<button class="sxband" data-bd="${i}.${j}" aria-label="Nivel de banda"><span class="bdots">${bandDots(s.lv||0)}</span><small>${s.lv?BANDS[s.lv-1][0]:'Elige'}</small></button>`:`<input class="in" inputmode="decimal" placeholder="${x.t==='calistenia'||x.t==='barre'?'0':'—'}" data-k="${i}.${j}.kg" value="${esc(dec(s.kg))}">`}<input class="in" inputmode="numeric" placeholder="—" data-k="${i}.${j}.r" value="${esc(s.r)}"><button class="sxok" data-ok="${i}.${j}" aria-label="Serie hecha">${s.done?'✓':''}</button>${x.sets.length>1?`<button class="sxrm" data-sdel="${i}.${j}" aria-label="Quitar serie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 12h12"/></svg></button>`:'<span></span>'}</div>`).join('')}
       <button class="sxa" data-sa="${i}">+ Serie</button></div>`};
   const draw=()=>{const sc=w.querySelector('.sesb');const top=sc?sc.scrollTop:0;
     w.innerHTML=`<div class="sesh"><button class="gpback" id="sx" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div><b>${esc(S.nom)}</b><small id="sel">0:00</small></div><button class="btn" id="sfin" style="padding:9px 16px">Terminar</button></div>
       <div class="sesb"><div class="sesd"><span>Descanso entre series</span><div>${[30,45,60,90,120].map(v=>`<button class="${S.rest===v?'on':''}" data-dr="${v}">${v<60?v+'s':v===90?'1,5 min':v/60+' min'}</button>`).join('')}</div></div>
       ${S.ej.length?S.ej.map(fila).join(''):'<p class="muted" style="text-align:center;padding:30px 10px">Aún no hay ejercicios. Añade el primero.</p>'}
-      <button class="btn soft block" id="sadd" style="margin-top:6px">+ Añadir ejercicio</button><p class="tiny muted" style="text-align:center;margin:12px 0 90px">Marca ✓ cuando termines una serie y empieza tu descanso.</p></div>
+      <button class="btn soft block" id="sadd" style="margin-top:6px">+ Añadir ejercicio</button><p class="tiny muted" style="text-align:center;margin:12px 0 90px">Marca ✓ cuando termines una serie y empieza tu descanso.${S.ej.some(x=>x.t==='calistenia'||x.t==='barre')?'<br>En calistenia, «+ kg» es solo si añades peso extra; déjalo vacío si usas tu peso corporal.':''}</p></div>
       <div class="srest" id="srest"><div><small>Descanso</small><b>0:00</b></div><span><button data-rs="-15">−15</button><button data-rs="15">+15</button><button data-rs="0" class="sk">Saltar</button></span><i></i></div>`;
     w.querySelector('.sesb').scrollTop=top;rest();tick();
     w.querySelector('#sx').onclick=salir;w.querySelector('#sfin').onclick=fin;w.querySelector('#sadd').onclick=pick;
