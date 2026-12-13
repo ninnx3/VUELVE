@@ -1052,6 +1052,10 @@ body.gpo{overflow:hidden}
 .ds small{display:block;font-size:12px;color:var(--muted)}.ds b{font-size:21px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}.ds b i{font-style:normal;font-size:15px;font-weight:500}
 .dsum .mac3{margin-top:18px}
 .dmeals .dmh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.dmeals .dmh h2{font-size:20px;margin:0;font-weight:700}.dmeals .dmh b{color:#711943;font-size:14px;white-space:nowrap}
+.dmh{flex-wrap:wrap;row-gap:4px}
+.mmac{display:block;font-size:12.5px;color:#711943;font-weight:600;margin-top:1px}
+.dmeals .meal .mhl>.mtx{flex:1 1 0;min-width:0}
+.mmac i{font-style:normal;white-space:nowrap}
 .dmeals #meals{margin-top:10px}
 .dmeals .meal,.dmeals .meal:first-child{border:0;background:#faf6ef;border-radius:14px;padding:10px 12px;margin-top:8px}
 .dmeals .meal .mhl{gap:14px}.dmeals .meal .mhl .mi,.dmeals .meal .mhl svg{width:30px;height:30px;flex-shrink:0}
@@ -6863,10 +6867,10 @@ function vDiario(){
     <div class="dbtns"><button class="btn block" style="margin-top:16px" id="add">+ Añadir alimento</button>
     ${log.foods.length&&UI.date<=today()&&UI.date>=addDays(today(),-1)?`<button class="btn block cerrar ${log.cerrado?'done':''}" id="cerrar">${log.cerrado?'✓ Día cerrado · ver resultado':ico('cerrar-dia','mi')+' Cerrar mi día'}</button>`:''}</div>
     </div>
-    <div class="card dmeals"><div class="dmh"><h2>Comidas de hoy</h2><b>${fmt(tt.k)} / ${fmt(tg.kcal)} kcal</b></div>
+    <div class="card dmeals"><div class="dmh"><h2>Comidas de hoy</h2><b class="dmac">P: ${fmt(tt.p)} g · C: ${fmt(tt.c)} g · G: ${fmt(tt.g)} g</b></div>
     <div id="meals">
       ${MEAL_NAMES.map(m=>{const it=log.foods.map((f,i)=>({...f,i})).filter(f=>f.meal===m||(m==='Snack'&&!MEAL_NAMES.includes(f.meal))),mt=totals(it);
-        const vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}${vac?' vacia':''}"><div class="h" data-mt="${m}" role="button" tabindex="${vac?'-1':'0'}" aria-expanded="${op}"${vac?' aria-disabled="true"':''}><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal</small></span>${fdThumbsHTML(log,m)}</span><button class="cam" data-cam="${m}" aria-label="Foto de ${m}">${CAM_ICO}</button><button class="plus" data-meal="${m}">+</button></div>
+        const vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);return `<div class="meal ${op?'open':''}${vac?' vacia':''}"><div class="h" data-mt="${m}" role="button" tabindex="${vac?'-1':'0'}" aria-expanded="${op}"${vac?' aria-disabled="true"':''}><span class="mhl">${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${fmt(mt.k)} kcal${vac?'':`<span class="mmac"><i>P: ${fmt(mt.p)} g</i> · <i>C: ${fmt(mt.c)} g</i> · <i>G: ${fmt(mt.g)} g</i></span>`}</small></span>${fdThumbsHTML(log,m)}</span><button class="cam" data-cam="${m}" aria-label="Foto de ${m}">${CAM_ICO}</button><button class="plus" data-meal="${m}">+</button></div>
         <div class="mitems">${it.map(f=>`<div class="item editable" data-ed="${f.i}"><div class="n">${esc(f.n)}<small>${f.uq?dec(f.uq)+' '+esc(Math.abs(f.uq-1)<1e-9?f.un:f.unp)+' ('+fmt1(f.q)+' g) · ':f.q?fmt1(f.q)+' g · ':''}P ${fmt1(f.p)} · C ${fmt1(f.c)} · G ${fmt1(f.g)}</small></div><span class="k">${fmt(f.k)} kcal</span><button class="x" data-edb="${f.i}" title="Editar" aria-label="Editar">✎</button><button class="x" data-del="${f.i}" title="Eliminar" aria-label="Eliminar">✕</button></div>`).join('')}</div></div>`}).join('')}
     </div>
     </div>
