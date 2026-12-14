@@ -2203,6 +2203,9 @@ html body #view .seg.ptabs button{padding:10px 2px 11px!important;font-size:14px
 .addx .axb{width:44px;height:44px;flex:none;display:inline-grid;place-items:center;border-radius:50%;background:none;border:0;color:#5d4a59;font-size:20px;line-height:1;cursor:pointer}
 .addx .axb:hover{background:rgba(113,25,67,.06)}.addx .axb .mi,.addx .axb .axi{width:22px;height:22px}
 .addx .axb[hidden]{display:none}
+.addx .axr>.axb~.axb,.addx .axr>.axb~.axp{margin-left:-12px}
+.addx .axr>.axb[data-edrec]{color:#711943}
+.addx .axr>.axb[data-edrec] svg{width:20px;height:20px}
 .addx .axdiv{width:1px;height:24px;background:var(--line);flex:none}
 .addx .axspin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(113,25,67,.2);border-top-color:#711943;animation:axsp .7s linear infinite;flex:none;display:inline-block;vertical-align:-4px;margin-right:4px}
 .addx .axspin[hidden]{display:none}
@@ -7672,7 +7675,7 @@ function openAdd(meal0,opts){
   const row=f=>{P[f.id]=f;
     if(f.nodata)return `<div class="axr nd" data-nd="${esc(f.id)}" role="button" tabindex="0"><span class="axt k-com">${ico('menu-productos','mi')}</span><div class="axm"><b>${esc(nm(f))}</b><small style="color:#a86a2d">Sin datos nutricionales en Open Food Facts · toca para copiarlos de la etiqueta</small></div><span class="axp" aria-hidden="true">✎</span></div>`;
     const fv=fav(f);
-    return `<div class="axr" data-f="${esc(f.id)}" role="button" tabindex="0" aria-label="Elegir ${esc(nm(f))}">${thumb(f)}<div class="axm"><b>${esc(nm(f))}</b><small>${esc(infoTxt(f))}</small></div>${f.rec?`<button class="axb" data-edrec="${esc(f.rid)}" aria-label="Editar receta ${esc(f.n)}">✎</button>`:''}<button class="axb axstar ${fv?'on':''}" data-star="${esc(f.id)}" aria-pressed="${fv}" aria-label="${fv?'Quitar de favoritos':'Añadir a favoritos'}: ${esc(nm(f))}">${fv?'★':'☆'}</button><button class="axp" data-plus aria-label="Añadir ${esc(nm(f))}">+</button></div>`};
+    return `<div class="axr" data-f="${esc(f.id)}" role="button" tabindex="0" aria-label="Elegir ${esc(nm(f))}">${thumb(f)}<div class="axm"><b>${esc(nm(f))}</b><small>${esc(infoTxt(f))}</small></div>${f.rec?`<button class="axb" data-edrec="${esc(f.rid)}" aria-label="Editar receta ${esc(f.n)}">${MX_ICO.edit}</button>`:''}<button class="axb axstar ${fv?'on':''}" data-star="${esc(f.id)}" aria-pressed="${fv}" aria-label="${fv?'Quitar de favoritos':'Añadir a favoritos'}: ${esc(nm(f))}">${fv?'★':'☆'}</button><button class="axp" data-plus aria-label="Añadir ${esc(nm(f))}">+</button></div>`};
   const pickHTML=()=>`<div class="mealpick" role="group" aria-label="Comida">${MEALS.map(([n,i])=>`<button data-pm="${n}" class="${meal===n?'on':''}" aria-pressed="${meal===n}"><span>${i}</span>${n}</button>`).join('')}</div>`;
   const bindPick=()=>m.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>setMeal(b.dataset.pm));
   const TITLES={texto:'Escribir o dictar',manual:'Introducir datos',receta:'Crear receta'};
