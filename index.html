@@ -7041,6 +7041,16 @@ function mxSheet(title,rows,detail){
   q.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{q.remove();rows[+b.dataset.r].fn()});
   const ps=[...q.querySelectorAll('[data-fp]')].map(i=>i.dataset.fp);if(ps.length&&typeof fdUrls==='function')fdUrls(ps).then(()=>q.querySelectorAll('[data-fp]').forEach(i=>{const s=FP.urls[i.dataset.fp];if(s)i.src=s})).catch(()=>{});
   sheetDrag(q,!!detail);return q}
+/* Deslizar hacia abajo para cerrar cualquier panel inferior con barrita */
+function grabClose(sh,onClose,o){o=o||{};let y0=null,dy=0,t0=0,mode=null;const sc=o.scroller||sh;
+  const gb=sh.querySelector(o.grab||'.axgrab,.mxgrab,.dgrab');if(gb){gb.setAttribute('role','button');gb.setAttribute('tabindex','0');gb.setAttribute('aria-label',o.label||'Cerrar');gb.onclick=onClose;gb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onClose()}}}
+  sh.addEventListener('touchstart',e=>{if(e.touches.length>1)return;y0=e.touches[0].clientY;dy=0;t0=Date.now();mode=null;sh.style.transition='none'},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0==null)return;dy=e.touches[0].clientY-y0;
+    if(mode==null&&Math.abs(dy)>5){const onG=gb&&gb.contains(e.target);mode=dy>0&&(onG||sc.scrollTop<=0)&&!(e.target.closest&&e.target.closest('input,select,textarea'))?'down':'no'}
+    if(mode==='down'){e.preventDefault();sh.style.transform=`translateY(${Math.max(0,dy)}px)`}},{passive:false});
+  const end=()=>{if(y0==null)return;const v=dy/Math.max(1,Date.now()-t0);sh.style.transition='transform .22s ease';
+    if(mode==='down'&&(dy>90||v>.5)){sh.style.transform='translateY(110%)';setTimeout(onClose,200)}else sh.style.transform='';y0=null};
+  sh.addEventListener('touchend',end);sh.addEventListener('touchcancel',end)}
 function sheetDrag(q,canExp){
   const sh=q.querySelector('.sheet'),html=document.documentElement,prevO=html.style.overflow;html.style.overflow='hidden';
   new MutationObserver((r,o)=>{if(!document.body.contains(q)){html.style.overflow=prevO;o.disconnect()}}).observe(document.body,{childList:true});
@@ -7076,14 +7086,16 @@ function mxMealMenu(d,m){const u=me(),lg=dayLog(u,d),n=lg.foods.filter(f=>mxEn(m
   if(n)rows.push({ic:MX_ICO.del,t:'Vaciar '+A[2],warn:1,fn:()=>mxVaciar(d,m)});
   mxSheet(m,rows,n||fotos.length?mxDetailHTML(d,lg.foods.filter(f=>mxEn(m,f)),fotos,(MX_ART[m]||['el'])[0]+' '+m.toLowerCase()):'')}
 function mxMover(d,m){
-  const q=modal(`<div class="mxs"><span class="mxgrab" aria-hidden="true"></span><b class="mxst">Mover a…</b><p class="mxsp">Los alimentos ${esc((MX_ART[m]||['','del'])[1])} ${esc(m.toLowerCase())} pasarán con sus cantidades.</p>${MEALS.filter(x=>x[0]!==m).map(([k,ic])=>`<button class="mxsr" data-to="${k}">${ic}<span>${k}</span></button>`).join('')}</div>`,'mxsheet');
+  const q=modal(`<div class="mxs"><div class="mxdrag"><span class="mxgrab" role="button" tabindex="0" aria-label="Cerrar"></span></div><b class="mxst">Mover a…</b><p class="mxsp">Los alimentos ${esc((MX_ART[m]||['','del'])[1])} ${esc(m.toLowerCase())} pasarán con sus cantidades.</p>${MEALS.filter(x=>x[0]!==m).map(([k,ic])=>`<button class="mxsr" data-to="${k}">${ic}<span>${k}</span></button>`).join('')}</div>`,'mxsheet');
+  sheetDrag(q,false);
   q.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{const to=b.dataset.to,lg=dayLog(me(),d);let c=0;lg.foods.forEach(f=>{if(mxEn(m,f)){f.meal=to;c++}});q.remove();save();UI.om=UI.om||{};UI.om[to]=true;vDiario();toast(c===1?`1 alimento movido a ${to}`:`${c} alimentos movidos a ${to}`)})}
 async function mxQuitarFoto(d,m){const lg=dayLog(me(),d),ps=(lg.fotos||[]).filter(f=>f.m===m).map(f=>f.p);if(!ps.length)return;
   try{if(SB){const {error}=await SB.storage.from('fotos').remove(ps);if(error)return toast(sbErr(error))}}catch(e){return toast('No se pudo quitar la foto')}
   lg.fotos=(lg.fotos||[]).filter(f=>!ps.includes(f.p));save();vDiario();toast(ps.length>1?'Fotos quitadas':'Foto quitada')}
 function mxVaciar(d,m){const lg=dayLog(me(),d),n=lg.foods.filter(f=>mxEn(m,f)).length,A=MX_ART[m]||['el','del',m.toLowerCase()],hf=(lg.fotos||[]).some(f=>f.m===m);if(!n)return;
   const pre=n===1?`¿Eliminar el alimento ${A[1]} ${A[2]}?`:`¿Eliminar los ${n} alimentos ${A[1]} ${A[2]}?`;
-  const q=modal(`<div class="mxs mxconf"><b class="mxst">${esc(pre)}</b>${hf?`<p class="mxsp">La foto se conservará.</p>`:''}<div class="mxbtns"><button class="btn ghost" id="mxno">Cancelar</button><button class="btn mxdanger" id="mxsi">${n===1?'Eliminar 1 alimento':`Eliminar ${n} alimentos`}</button></div></div>`,'mxsheet');
+  const q=modal(`<div class="mxs mxconf"><div class="mxdrag"><span class="mxgrab" role="button" tabindex="0" aria-label="Cerrar"></span></div><b class="mxst">${esc(pre)}</b>${hf?`<p class="mxsp">La foto se conservará.</p>`:''}<div class="mxbtns"><button class="btn ghost" id="mxno">Cancelar</button><button class="btn mxdanger" id="mxsi">${n===1?'Eliminar 1 alimento':`Eliminar ${n} alimentos`}</button></div></div>`,'mxsheet');
+  sheetDrag(q,false);
   q.querySelector('#mxno').onclick=()=>q.remove();
   q.querySelector('#mxsi').onclick=()=>{const L=dayLog(me(),d);L.foods=L.foods.filter(f=>!mxEn(m,f));q.remove();save();vDiario();toast(n===1?'Alimento eliminado':`${n} alimentos eliminados`)}}
 function mxBind(){
@@ -7868,7 +7880,7 @@ function openAdd(meal0,opts){
       side.innerHTML='';
       if(sel){const bd=document.createElement('div');bd.className='axbd';bd.onclick=()=>{sel=null;renderPanel()};
         const s=document.createElement('div');s.className='axsheet';s.setAttribute('role','dialog');s.setAttribute('aria-label','Cantidad de '+nm(sel));s.innerHTML='<i class="axgrab"></i>'+panelHTML(true);
-        m.querySelector('.sheet').append(bd,s);bindPanel(s)}
+        m.querySelector('.sheet').append(bd,s);bindPanel(s);grabClose(s,()=>{if(sel){sel=null;renderPanel()}})}
     }
     markSel();
   };
@@ -7901,6 +7913,7 @@ function openAdd(meal0,opts){
     mb.querySelector('#axclr').onclick=()=>{clearTimeout(offT);qRaw='';q='';qi.value='';offRes=null;offErr='';offLoading=false;updRes(true);qi.focus()};
     mb.querySelector('#axbar').onclick=()=>{mode='codigo';draw()};
     mb.querySelector('#axdone').onclick=()=>m.remove();
+    {const rs=mb.querySelector('#axres');let y0=null;rs.addEventListener('touchstart',e=>{y0=rs.scrollTop<=0?e.touches[0].clientY:null},{passive:true});rs.addEventListener('touchmove',e=>{if(y0!=null&&e.touches[0].clientY-y0>40){const a=document.activeElement;if(a&&a.id==='q')a.blur();y0=null}},{passive:true})}
     updRes(true);updFoot();renderPanel();
     if(!matchMedia('(pointer:coarse)').matches&&!sel)qi.focus();
   };
@@ -10406,8 +10419,7 @@ function toggleDD(){
   let dd;
   if(sheet){const bk=document.createElement('div');bk.id='ddback';bk.onclick=ddCerrar;document.body.appendChild(bk);
     dd=document.createElement('div');dd.className='dsheet';dd.innerHTML=html+`<button class="btn ghost block ddx" data-x="1">Cerrar</button>`;document.body.appendChild(dd);
-    let y0=null;dd.addEventListener('touchstart',e=>{if(e.target.closest('.dgrab'))y0=e.touches[0].clientY},{passive:true});
-    dd.addEventListener('touchmove',e=>{if(y0!=null&&e.touches[0].clientY-y0>70){y0=null;ddCerrar()}},{passive:true});dd.querySelector('[data-x]').onclick=ddCerrar}
+    let y0=null;grabClose(dd,ddCerrar,{grab:'.dgrab'});dd.querySelector('[data-x]').onclick=ddCerrar}
   else{dd=document.createElement('div');dd.className='dd';dd.innerHTML=html;$('.dd-wrap').appendChild(dd);dd.onclick=e=>e.stopPropagation();
     setTimeout(()=>document.addEventListener('click',function f(){ddCerrar();document.removeEventListener('click',f)}),0)}
   dd.setAttribute('role','menu');dd.setAttribute('aria-label','Mi cuenta');document.addEventListener('keydown',ddEsc);
