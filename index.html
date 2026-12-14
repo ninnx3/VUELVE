@@ -2618,6 +2618,13 @@ html[data-tema] body .mxb.mxsp0,.mxb.mxsp0{width:36px;border:0;background:none;v
 .erecbtn:active{background:var(--tile)}
 .erecl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:700;color:var(--plum)}
 .erecl i{font-style:normal;font-size:22px;line-height:1}
+.addx .rcg{display:block;font-size:11px;font-weight:500;color:#635b5e;margin-top:2px;white-space:normal}
+.addx .rcg:empty{display:none}
+@media(max-width:640px){
+.addx .sxr.rcir{grid-template-columns:36px minmax(0,1fr) 96px 32px 32px;grid-template-areas:"ic nm nm rep x" ". q u u u";row-gap:8px}
+.addx .sxr.rcir>.sxic{grid-area:ic}.addx .sxr.rcir>.sxnm{grid-area:nm}.addx .sxr.rcir>.sxq{grid-area:q}.addx .sxr.rcir>.sxun{grid-area:u}
+.addx .sxr.rcir>[data-rrep]{grid-area:rep}.addx .sxr.rcir>[data-rx]{grid-area:x}
+.addx .sxr.rcir .sxnm{word-break:normal;overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -7286,6 +7293,19 @@ function recTot(r){const t={k:0,p:0,c:0,g:0,q:0};(r.items||[]).forEach(i=>{const
 function recToFood(r){const t=recTot(r),G=t.q||1,po=Math.max(1,Number(r.porc)||1);
   return {id:'r_'+r.id,rid:r.id,rec:true,n:r.n,k:t.k/G*100,p:t.p/G*100,c:t.c/G*100,g:t.g/G*100,ug:G/po,un:'porción',unp:'porciones',porc:po,kp:t.k/po,pp:t.p/po,cp:t.c/po,gp:t.g/po}}
 function recIdOf(u,e){const L=(u.recetas||[]).filter(r=>!r.borrada);const r=L.find(r=>'r_'+r.id===e.fid)||(!e.fid||!/^(b|o|u)/.test(e.fid)?L.find(r=>r.n.trim().toLowerCase()===String(e.n||'').trim().toLowerCase()):null);return r?r.id:null}
+/* Medidas caseras en recetas: taza 240 ml, cda 15 ml, cdita 5 ml, pizca ≈ 0,4 g; gramos = ml × densidad aproximada del alimento */
+const RC_VOL={taza:240,cda:15,cdita:5};
+function rcDens(n){n=String(n||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');const T=(re,d)=>re.test(n)?d:null;
+  return T(/aceite/,.92)??T(/miel|sirope|jarabe|melaza/,1.4)??T(/crema de (cacahuete|mani|almendra)|mantequilla de (cacahuete|mani)|tahin/,1.05)??T(/mantequilla|margarina/,.95)
+   ??T(/harina|maicena|almidon|cacao|proteina en polvo|whey|colageno|levadura|bicarbonato|canela|especia|pimenton|comino|curry/,.5)??T(/avena|copos|granola|muesli|cereal/,.4)
+   ??T(/azucar|eritritol|edulcorante/,.85)??T(/\bsal\b/,1.2)??T(/chia|lino|linaza|sesamo|semilla|cañamo|canamo/,.65)??T(/nuez|nueces|almendra|anacardo|avellana|pistacho|cacahuete|frutos secos/,.6)
+   ??T(/rallado/,.45)??T(/arroz|quinoa|lenteja|garbanzo seco|cuscus/,.85)??T(/yogur|kefir|queso (crema|fresco batido)|requeson|skyr|nata|crema/,1.03)
+   ??T(/arandano|frambuesa|fresa|frutos rojos|mora|uva|cereza/,.65)??T(/espinaca|lechuga|rucula|hoja/,.2)??T(/zumo|leche|bebida|agua|caldo|vinagre|salsa de soja|cafe|te\b|infusion/,1)
+   ??(isLiq({n})?1:.8)}
+function rcHint(i){const mu=i.mu||i.u||'g';if(mu==='g'||mu==='ml'||!(Number(i.mv)>0))return mu==='taza'||mu==='cda'||mu==='cdita'?'taza 240 ml · cda 15 ml · cdita 5 ml':'';return '≈ '+fmt1(rcG(i))+' g'}
+function rcG(i){const v=Number(i.mv!=null?i.mv:i.q)||0,mu=i.mu||i.u||'g';
+  if(mu==='g'||mu==='ml')return v;if(mu==='ud')return v*(Number(i.ug)||0);if(mu==='pizca')return v*.4;
+  if(i.un==='taza'&&mu==='taza'&&i.ug)return v*i.ug;return v*(RC_VOL[mu]||1)*rcDens(i.n)}
 function recPropagate(u,r){const f=recToFood(r);let n=0;
   Object.values(u.logs||{}).forEach(lg=>(lg&&lg.foods||[]).forEach(e=>{if(e.fid!==f.id&&!(e.fid==null&&e.n===f.n))return;if(e.fid!==f.id&&!e.q)return;const g=e.uq?e.uq*f.ug:(Number(e.q)||0),x=g/100;
     Object.assign(e,{n:f.n,q:Math.round(g*10)/10,k:f.k*x,p:f.p*x,c:f.c*x,g:f.g*x});if(e.uq){e.un=f.un;e.unp=f.unp}n++}));
@@ -8113,7 +8133,7 @@ function openAdd(meal0,opts){
       <div class="sxcols"><div class="sxmain"><h3 class="sxh">Ingredientes</h3><p class="sxd">Añade los ingredientes y sus cantidades. Pésalos en crudo, como al cocinar.</p>
         <label class="sxsearch">${SX.search}<input id="rqi" type="search" autocomplete="off" placeholder="${rrep!=null?'Buscar el ingrediente que lo sustituye':'Buscar ingrediente'}" value="${esc(rq)}"></label>
         ${rq.trim().length>=2?`<div class="sxlist sxres">${found.map(frow).join('')}${roffLoading?'<p class="sxd" style="padding:8px 2px">Buscando en supermercados…</p>':roff?(roff.filter(f=>!f.nodata).map(frow).join('')||'<p class="sxd" style="padding:8px 2px">Sin resultados en Open Food Facts.</p>'):''}${!found.length&&!roff&&!roffLoading?'<p class="sxd" style="padding:8px 2px">Nada en la lista básica.</p>':''}${roff||roffLoading?'':`<button class="sxmore" id="rqoff" type="button">Buscar también en supermercados de España</button>`}</div>`:''}
-        <div class="sxlist" id="ril">${rec.items.map((i,k)=>`<div class="sxr rcir"><span class="sxic">${ico('menu-productos','mi')}</span><b class="sxnm">${esc(nm(i))}</b><input class="sxin sxq dec" data-rq="${k}" type="text" inputmode="decimal" autocomplete="off" aria-label="Cantidad de ${esc(nm(i))}" placeholder="Cantidad" value="${Number(i.q)>0?esc(String(i.q)):''}"><select class="sxsel sxun" data-ru="${k}" aria-label="Unidad"><option value="g" ${i.u!=='ml'?'selected':''}>g</option>${liq(i)?`<option value="ml" ${i.u==='ml'?'selected':''}>ml</option>`:''}</select><button class="sxx" type="button" data-rrep="${k}" aria-label="Sustituir ${esc(nm(i))}" title="Sustituir">${SX.pen}</button><button class="sxx" type="button" data-rx="${k}" aria-label="Quitar ${esc(nm(i))}">${SX.x}</button></div>`).join('')}</div>
+        <div class="sxlist" id="ril">${rec.items.map((i,k)=>`<div class="sxr rcir"><span class="sxic">${ico('menu-productos','mi')}</span><b class="sxnm">${esc(nm(i))}<small class="rcg" data-rg="${k}">${rcHint(i)}</small></b><input class="sxin sxq dec" data-rq="${k}" type="text" inputmode="decimal" autocomplete="off" aria-label="Cantidad de ${esc(nm(i))}" placeholder="Cant." value="${(()=>{const v=i.mv!=null?i.mv:i.q;return Number(v)>0?esc(dec(v)):''})()}"><select class="sxsel sxun" data-ru="${k}" aria-label="Unidad de ${esc(nm(i))}">${(()=>{const mu=i.mu||i.u||'g',o=[['g','g'],...(liq(i)?[['ml','ml']]:[]),...(i.ug?[['ud',i.un&&i.un!=='taza'?i.un:'ud']]:[]),['taza','taza'],['cda','cda'],['cdita','cdita'],['pizca','pizca']];return o.map(([v,t])=>`<option value="${v}" ${mu===v?'selected':''}>${esc(t)}</option>`).join('')})()}</select><button class="sxx" type="button" data-rrep="${k}" aria-label="Sustituir ${esc(nm(i))}" title="Sustituir">${SX.pen}</button><button class="sxx" type="button" data-rx="${k}" aria-label="Quitar ${esc(nm(i))}">${SX.x}</button></div>`).join('')}</div>
         <button class="sxbtn" id="radd" type="button">${SX.plus}<b>Añadir ingrediente</b></button></div>
       <aside class="sxside"><div class="sxcard rcsum"><div class="rcsh"><h3 class="sxh">Resumen de la receta</h3><span class="sxchip" id="rchip"></span></div><div class="rcphoto" id="rcphoto"></div><h4 class="sxh2">Datos nutricionales</h4><div id="rtot"></div></div></aside></div>
       <div class="sxfoot rcfoot"><div class="rcreg"><span class="rcregic">${ico('comida-almuerzo','mi')}</span><div><b>Registrar consumo</b><small>(tras guardar)</small></div></div>
@@ -8135,8 +8155,9 @@ function openAdd(meal0,opts){
       const setC=v=>{rcons=Math.max(.5,Math.round(v*2)/2);mb.querySelector('#rcv').value=dec(rcons)};
       mb.querySelector('#rcv').oninput=e=>{const v=num(e.target.value);if(v>0)rcons=v};
       mb.querySelector('#rcm').onclick=()=>setC(rcons-.5);mb.querySelector('#rcp').onclick=()=>setC(rcons+.5);
-      mb.querySelectorAll('[data-rq]').forEach(i=>i.oninput=()=>{rec.items[+i.dataset.rq].q=num(i.value)||0;tot()});
-      mb.querySelectorAll('[data-ru]').forEach(s=>s.onchange=()=>{rec.items[+s.dataset.ru].u=s.value});
+      const rcUpd=k=>{const it=rec.items[k];it.q=Math.round(rcG(it)*10)/10;const h=mb.querySelector(`[data-rg="${k}"]`);if(h)h.textContent=rcHint(it);tot()};
+      mb.querySelectorAll('[data-rq]').forEach(i=>i.oninput=()=>{const k=+i.dataset.rq,it=rec.items[k];it.mv=num(i.value)||0;if(!it.mu)it.mu=it.u||'g';rcUpd(k)});
+      mb.querySelectorAll('[data-ru]').forEach(s=>s.onchange=()=>{const k=+s.dataset.ru,it=rec.items[k];if(it.mv==null)it.mv=Number(it.q)||0;it.mu=s.value;it.u=s.value==='ml'?'ml':'g';rcUpd(k)});
       mb.querySelectorAll('[data-rx]').forEach(b=>b.onclick=()=>{rec.items.splice(+b.dataset.rx,1);rrep=null;draw()});
       mb.querySelectorAll('[data-rrep]').forEach(b=>b.onclick=()=>{rrep=+b.dataset.rrep;rq=nm(rec.items[rrep]);roff=null;draw();const n=m.querySelector('#rqi');if(n){n.focus();n.select()}});
       mb.querySelector('#radd').onclick=()=>{rrep=null;const n=m.querySelector('#rqi');n.focus()};
@@ -8145,8 +8166,8 @@ function openAdd(meal0,opts){
       const goOff=async()=>{if(rq.trim().length<2)return toast('Escribe al menos 2 letras');roffLoading=true;draw();try{roff=await offSearch(rq.trim())}catch(e){roff=[];toast(e.message)}roffLoading=false;if(m.isConnected&&mode==='receta')draw()};
       ri.onkeydown=e=>{if(e.key==='Enter')goOff()};const qo=mb.querySelector('#rqoff');if(qo)qo.onclick=goOff;
       mb.querySelectorAll('[data-ri]').forEach(r=>r.onclick=()=>{const f=[...found,...(roff||[])].find(x=>x.id===r.dataset.ri);if(!f)return;if(f.src==='off')rememberOff(u,f);
-        const it={fid:f.id,n:f.n,q:0,k:f.k,p:f.p,c:f.c,g:f.g};
-        if(rrep!=null&&rec.items[rrep]){it.q=rec.items[rrep].q;rec.items[rrep]=it;rrep=null}else rec.items.push(it);
+        const it={fid:f.id,n:f.n,q:0,k:f.k,p:f.p,c:f.c,g:f.g,...(f.ug?{ug:f.ug,un:f.un}:{})};
+        if(rrep!=null&&rec.items[rrep]){const o=rec.items[rrep];it.q=o.q;if(o.mu&&!(o.mu==='ud'&&!it.ug)){it.mu=o.mu;it.mv=o.mv;it.q=Math.round(rcG(it)*10)/10}rec.items[rrep]=it;rrep=null}else rec.items.push(it);
         rq='';roff=null;draw();const ins=m.querySelectorAll('[data-rq]');const last=ins[ins.length-1];if(last)last.focus()});
       const guardar=()=>{rec.n=(mb.querySelector('#rn').value||'').trim();rec.porc=poN();
         if(!rec.n){toast('Ponle nombre a la receta');return false}if(!rec.items.length){toast('Añade al menos un ingrediente');return false}
