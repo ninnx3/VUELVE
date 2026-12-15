@@ -8229,7 +8229,7 @@ function openAdd(meal0,opts){
       <div class="axalt" role="group" aria-label="Otras formas de añadir"><button data-mode="texto" aria-label="Escribir o dictar">${SVG.mic}<span class="axlg">Escribir o dictar</span><span class="axsh">Dictar</span></button><button data-mode="manual" aria-label="Introducir datos">${ico('anadir-manual','mi')}<span class="axlg">Introducir datos</span><span class="axsh">Datos</span></button><button data-mode="receta" aria-label="Crear receta">${ico('menu-biblioteca','mi')}<span class="axlg">Crear receta</span><span class="axsh">Receta</span></button><button data-mode="supl" aria-label="Suplementos">${SVG.pill}<span class="axlg">Suplementos</span><span class="axsh">Suplementos</span></button></div>
       <div class="axtabs" role="tablist" aria-label="Filtrar">${[['todos','Todos'],['rec','Recientes'],['fav','Favoritos'],['mis','Mis recetas']].map(([k,t])=>`<button role="tab" data-sub="${k}" class="${sub===k?'on':''}" aria-selected="${sub===k}">${t}</button>`).join('')}</div></div>
       <div class="axres" id="axres" role="region" aria-label="Resultados" tabindex="-1"></div>
-      <div class="axfoot"><div id="axsum" class="axsum"></div><button class="btn ghost" id="axdone">Terminar</button></div></div>
+      <div class="axfoot"><div id="axsum" class="axsum"></div><button class="btn" id="axdone">Terminar</button></div></div>
       <aside class="axside" id="axside" aria-label="Detalle del alimento"></aside>`;
     mb.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>setMeal(b.dataset.pm));
     mb.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;if(mode==='receta'){if(rec&&rec._done)rec=null;rq='';roff=null}draw()});
