@@ -2960,6 +2960,22 @@ html.kbopen .cmxbar{display:none}
 .ses .sxok{border-radius:8px}
 html.kbopen .ses .srest{display:none}
 html.kbopen .ses .sesb{padding-bottom:20px}
+
+/* Comidas de hoy: cabecera vs. alimentos (dic 2026) */
+.mxadd{flex:none;min-height:36px;padding:0 14px;border:1px solid color-mix(in srgb,var(--plum) 35%,transparent);border-radius:999px;background:#fefdfc;color:var(--plum);font:700 13.5px Montserrat,sans-serif;white-space:nowrap;cursor:pointer}
+.mxadd:active{background:var(--tile)}
+.meal.vacia .mxt{padding-left:4px}
+.mxt .mtx small{white-space:normal;line-height:1.3}
+.mxt .mtx b{overflow-wrap:anywhere}
+.dmeals .meal.mealx .mxch{width:36px;height:36px}
+.meal.mealx.open.uno .mxmac.mxsum{display:none}
+.meal.mealx .mitems{margin:10px 0 2px 16px;padding:4px 12px;border-radius:16px;background:color-mix(in srgb,var(--plum) 6%,#fefdfc);border:1px solid color-mix(in srgb,var(--plum) 14%,transparent)}
+.meal.mealx .mxi{border-bottom:1px solid color-mix(in srgb,var(--plum) 14%,transparent);padding:10px 0}
+.meal.mealx .mxi:last-child{border-bottom:0}
+.meal.mealx .mxi1 b{font-size:14px;font-weight:700}
+.meal.mealx .mxi2 small{font-size:12.5px;color:var(--muted)}
+.meal.mealx .mxi2 span{font-size:13px;font-weight:600}
+@media(max-width:380px){.mxadd{width:36px;padding:0;font-size:20px;font-weight:500}.mxaddt{display:none}.mxa{gap:2px}.dmeals .meal.mealx .mxch{width:32px;height:32px}}
 </style>
 </head>
 <body>
@@ -7293,19 +7309,18 @@ const MX_ART={Desayuno:['el','del','desayuno'],Comida:['la','de la','comida'],Ce
 const mxEn=(m,f)=>f.meal===m||(m==='Snack'&&!MEAL_NAMES.includes(f.meal));
 const mxQty=f=>f.uq?dec(f.uq)+' '+(Math.abs(f.uq-1)<1e-9?f.un:f.unp)+' ('+fmt1(f.q)+' g)':f.q?fmt1(f.q)+' g':'';
 function mxMealHTML(log,m){
-  const it=log.foods.map((f,i)=>({...f,i})).filter(f=>mxEn(m,f)),mt=totals(it),vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]);
+  const it=log.foods.map((f,i)=>({...f,i})).filter(f=>mxEn(m,f)),mt=totals(it),vac=!it.length,op=!vac&&!!(UI.om&&UI.om[m]),n=it.length;
   const fotos=(log.fotos||[]).filter(f=>f.m===m),f0=fotos[0];
-  const foto=f0?`<button class="mxb mxph" data-fv="${esc(m)}" aria-label="Ver foto de ${esc(m)}"><img data-fp="${esc(f0.p)}" alt="" ${FP.urls[f0.p]?`src="${esc(FP.urls[f0.p])}"`:''}>${fotos.length>1?`<em>${fotos.length}</em>`:''}</button>`
-    :`<button class="mxb mxcam" data-cam="${esc(m)}" aria-label="Añadir foto a ${esc(m)}">${CAM_ICO}</button>`;
-  const more=(!vac||f0)?`<button class="mxb mxmore" data-mm="${esc(m)}" aria-label="Opciones de ${esc(m)}">${MX_ICO.more}</button>`:'<span class="mxb mxsp0" aria-hidden="true"></span>';
+  const foto=f0?`<button class="mxb mxph" data-fv="${esc(m)}" aria-label="Ver foto de ${esc(m)}"><img data-fp="${esc(f0.p)}" alt="" ${FP.urls[f0.p]?`src="${esc(FP.urls[f0.p])}"`:''}>${fotos.length>1?`<em>${fotos.length}</em>`:''}</button>`:'';
+  const more=`<button class="mxb mxmore" data-mm="${esc(m)}" aria-label="Opciones de ${esc(m)}">${MX_ICO.more}</button>`;
   const items=it.map(f=>{const nm=f.n.split(' · ')[0];
     return `<div class="mxi" data-ed="${f.i}" role="button" tabindex="0" aria-label="Editar ${esc(nm)}">
       <div class="mxi1"><b>${esc(nm)}</b><button class="mxb mxmore sm" data-fm="${f.i}" aria-label="Opciones de ${esc(nm)}">${MX_ICO.more}</button></div>
-      <div class="mxi2"><small>${esc(mxQty(f))}</small><span>${fmt(f.k)} kcal</span></div>${macDots(f,fmt1,'mxmac sm')}</div>`}).join('');
-  return `<div class="meal mealx ${op?'open':''}${vac?' vacia':''}"><div class="mxh">
-    <button class="mxt" data-mx="${esc(m)}" aria-expanded="${op}"${vac?' disabled':''}><span class="mxch" aria-hidden="true"></span>${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${vac?'Sin registrar':fmt(mt.k)+' kcal'}</small></span></button>
-    <span class="mxa">${foto}<button class="mxb plus" data-meal="${esc(m)}" aria-label="Añadir alimento a ${esc(m)}">+</button>${more}</span></div>
-    ${vac?'':macDots(mt,fmt,'mxmac')}<div class="mitems">${items}</div></div>`}
+      <div class="mxi2"><small>${esc(mxQty(f))}</small>${n>1?`<span>${fmt(f.k)} kcal</span>`:''}</div>${n===1?macDots(f,fmt1,'mxmac sm'):''}</div>`}).join('');
+  return `<div class="meal mealx ${op?'open':''}${vac?' vacia':''}${n===1?' uno':''}"><div class="mxh">
+    <button class="mxt" data-mx="${esc(m)}" aria-expanded="${op}"${vac?' disabled':''}>${vac?'':'<span class="mxch" aria-hidden="true"></span>'}${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${vac?'Sin registrar':n+(n===1?'\u00a0alimento':'\u00a0alimentos')+' · '+fmt(mt.k)+'\u00a0kcal'}</small></span></button>
+    <span class="mxa">${foto}<button class="mxadd" data-meal="${esc(m)}" aria-label="Añadir alimento a ${esc(m)}">+<span class="mxaddt"> Añadir</span></button>${more}</span></div>
+    ${vac?'':macDots(mt,fmt,'mxmac mxsum')}${vac?'':`<div class="mitems">${items}</div>`}</div>`}
 function toastUndo(t,fn){document.querySelectorAll('.toast.undo').forEach(x=>x.remove());
   const e=document.createElement('div');e.className='toast undo';e.setAttribute('role','status');e.innerHTML=`<span>${esc(t)}</span><button>Deshacer</button>`;
   let tm=setTimeout(()=>e.remove(),6000);e.querySelector('button').onclick=()=>{clearTimeout(tm);e.remove();fn()};document.body.appendChild(e)}
@@ -7372,6 +7387,7 @@ function mxFoodMenu(d,i){const u=me(),f=dayLog(u,d).foods[i];if(!f)return;
 function mxMealMenu(d,m){const u=me(),lg=dayLog(u,d),n=lg.foods.filter(f=>mxEn(m,f)).length,fotos=(lg.fotos||[]).filter(f=>f.m===m),A=MX_ART[m]||['el','del',m.toLowerCase()];
   const rows=[];
   if(n)rows.push({ic:MX_ICO.move,t:'Mover alimentos a otra comida',fn:()=>mxMover(d,m)});
+  rows.push({ic:CAM_ICO,t:fotos.length?'Añadir otra foto':'Añadir foto',fn:()=>fdSubir(m)});
   if(fotos.length)rows.push({ic:MX_ICO.foto,t:fotos.length>1?'Quitar fotos':'Quitar foto',fn:()=>mxQuitarFoto(d,m)});
   if(n)rows.push({ic:MX_ICO.del,t:'Vaciar '+A[2],warn:1,fn:()=>mxVaciar(d,m)});
   mxSheet(m,rows,n||fotos.length?mxDetailHTML(d,lg.foods.filter(f=>mxEn(m,f)),fotos,(MX_ART[m]||['el'])[0]+' '+m.toLowerCase()):'')}
