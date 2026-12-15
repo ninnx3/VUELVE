@@ -2767,6 +2767,151 @@ html[data-tema] body .mxb.mxsp0,.mxb.mxsp0{width:36px;border:0;background:none;v
 .rcxreg .rcxstep{display:inline-flex;align-items:center;background:var(--tile);border-radius:14px;padding:2px}
 .rcxreg select.rcxin{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:14px;background:#fefdfc;padding:10px 14px;font:500 16px Montserrat,sans-serif;color:var(--ink)}
 .rcxreg .rcxf:has(select){align-items:stretch}
+/* ===== Menú: pestañas de texto, Mealprep y Con lo que tengo (dic 2026) ===== */
+.seg.mnutabs{display:grid!important;grid-template-columns:1fr 1fr;gap:0;background:none!important;border:0;border-bottom:1px solid var(--line);border-radius:0!important;padding:0!important;margin:6px 0 4px;box-shadow:none}
+.seg.mnutabs button{background:none!important;box-shadow:none!important;border:0;border-radius:0!important;padding:12px 6px 11px!important;font:500 15px Montserrat,sans-serif;color:var(--ink);position:relative;min-height:46px}
+.seg.mnutabs button.on{color:var(--plum);font-weight:700}
+.seg.mnutabs button::after{content:"";position:absolute;left:8%;right:8%;bottom:-1px;height:2.5px;border-radius:2px;background:var(--plum);transform:scaleX(0);transition:transform .22s ease}
+.seg.mnutabs button.on::after{transform:scaleX(1)}
+.mpx{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.mpx h1,.mpxh h1,.mpxtop h1{font-size:24px;font-weight:800;color:var(--ink);margin:0;line-height:1.2}
+.mpxh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.mpxtop{display:flex;align-items:center;gap:10px;margin-top:10px}
+.mpxiw{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fefdfc;color:var(--plum);display:grid;place-items:center;padding:0;cursor:pointer}
+.mpxiw svg{width:18px;height:18px}.mpxiw.big{border:0;background:none;width:44px;height:44px}.mpxiw.big svg{width:24px;height:24px}
+.mpxw{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 4px}
+.mpxw span{font-size:16px;font-weight:700;color:var(--ink);min-width:110px;text-align:center}
+.mpxw.sm{justify-content:flex-start;margin:6px 0}
+.mpxa{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+@media(max-width:350px){.mpxa{grid-template-columns:1fr}}
+.mpxa button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 8px;white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fefdfc;color:var(--plum);font:700 13px Montserrat,sans-serif;cursor:pointer}
+.mpxa button svg{width:18px;height:20px;flex:none}.mpxa button:disabled{opacity:.45}
+.mpxd{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:14px}
+.mpxd button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0;border:1px solid var(--line);border-radius:12px;background:#fefdfc;color:var(--ink);cursor:pointer;min-height:50px}
+.mpxd button small{font-size:11.5px;font-weight:600}.mpxd button b{font-size:15px;font-weight:800}
+.mpxd button.hoy{border-color:var(--plum)}
+.mpxd button.on{background:var(--plum);border-color:var(--plum);color:#fefdfc}
+.mpxd.sm button{min-height:44px;padding:5px 0}
+.mpxdh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 6px}
+.mpxdh h2{font-size:20px;font-weight:800;color:var(--ink);margin:0}
+.mpxlink{display:inline-flex;align-items:center;gap:4px;background:none;border:0;padding:8px 0;color:var(--plum);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.mpxlink i{font-style:normal;font-size:20px;line-height:1}
+.mpxall{margin-top:6px}
+.mpxrows{display:flex;flex-direction:column}
+.mpxr{display:flex;align-items:center;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}
+.mpxr:last-child{border-bottom:0}
+.mpxo{flex:1;min-width:0;display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.mpxth{flex:none;width:64px;height:64px;border-radius:14px;background:var(--tile) center/cover no-repeat;display:grid;place-items:center;font-size:26px;color:var(--plum)}
+.mpxth.big{width:84px;height:84px}
+.mpxth.ic svg,.mpxth.ic .mi{width:28px;height:28px}
+.mpxtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mpxtx small{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--plum)}
+.mpxtx small .mi,.mpxtx small svg{width:15px;height:15px}
+.mpxtx b{font-size:15px;font-weight:700;color:var(--ink);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mpxr.vacio b{color:var(--muted);font-weight:500}
+.mpxm{flex:none;width:40px;height:44px;border:0;background:none;color:var(--plum);display:grid;place-items:center;cursor:pointer}
+.mpxm svg{width:22px;height:22px}
+.mpxempty{margin:16px 0;padding:20px 16px;border:1px dashed var(--line);border-radius:18px;text-align:center;background:#fefdfc}
+.mpxempty b{display:block;font-size:16px;color:var(--ink)}.mpxempty p{font-size:13.5px;color:var(--muted);margin:6px 0 12px}
+.mpxempty .btn{min-height:48px;padding:0 24px}.mpxempty .sxlink{display:block;margin:10px auto 0}
+.mpxempty.sm{padding:14px}
+.mpxfase{margin-top:18px;border:1px solid var(--line);border-radius:16px;background:#fefdfc}
+.mpxfase summary{padding:14px 16px;font:700 14px Montserrat,sans-serif;color:var(--plum);cursor:pointer}
+.mpxfase .mpfase{margin:0 10px 10px}
+.mpxnk{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:14px 0 10px}.mpxnk b{font-size:32px;font-weight:800}.mpxnk span{color:var(--muted)}.mpxnk small{flex-basis:100%;font-size:13px;font-weight:600}
+.mpxnb{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin-top:10px;font-size:13.5px}.mpxnb b small{font-weight:500;color:var(--muted)}
+.mpxnb i{grid-column:1/-1;height:6px;border-radius:6px;background:var(--line);overflow:hidden;display:block}.mpxnb em{display:block;height:100%;border-radius:6px}
+.mpxnr{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.mpxnr small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--plum)}.mpxnr b{font-size:14px}.mpxnr>span{text-align:right;font-weight:700;font-size:14px;white-space:nowrap}.mpxnr>span small{color:var(--muted);text-transform:none;font-weight:500}
+.mpxalts{max-height:58dvh;overflow-y:auto;overscroll-behavior:contain}
+.mpxalts .mxsr span{display:flex;flex-direction:column;min-width:0}.mpxalts .mxsr small{font-size:12px;color:var(--muted)}.mpxalts .rthumb{width:44px;height:44px;border-radius:10px;flex:none}
+/* compra y cocina */
+.seg.mpxseg{margin-top:12px}
+.mpxck button.on{background:var(--green,#285958)!important;color:#fefdfc!important}
+.mpxprog{font-size:13px;color:var(--muted);margin:14px 2px 6px}
+.mpxbar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.mpxbar i{display:block;height:100%;background:var(--plum);border-radius:6px;transition:width .3s}
+.cpsec{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fefdfc;overflow:hidden}
+.cpsec summary{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--tile);font:800 15px Montserrat,sans-serif;color:var(--plum);cursor:pointer;list-style:none}
+.cpsec summary::-webkit-details-marker{display:none}.cpsec summary span{font-size:12px;color:var(--muted);font-weight:600}
+.cpi{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 14px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.cpi:first-of-type{border-top:0}
+.cpbx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--plum);display:grid;place-items:center;color:#fefdfc}
+.cpi.ok .cpbx,.ckt.ok .cpbx{background:var(--plum)}
+.cpbx svg{width:15px;height:15px}
+.cpn{flex:1;min-width:0;font-size:15px;font-weight:600;overflow-wrap:anywhere}.cpn small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.cpi.ok .cpn{color:var(--muted);text-decoration:line-through}
+.cpq{flex:none;font-size:14px;color:var(--ink);white-space:nowrap}
+.mpxshare{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:18px;min-height:48px}.mpxshare svg{width:18px;height:18px}
+.mpxnota{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--tile);font-size:13.5px;line-height:1.5;color:var(--ink)}
+.ckg{margin-top:14px}.ckh{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--tile);font-weight:700;color:var(--ink);margin:0 0 8px}.ckh svg{width:20px;height:20px;color:var(--plum)}
+.ckt{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:#fefdfc;margin-bottom:8px}
+.ckb{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 14px;border:0;background:none;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.ckx{display:flex;flex-direction:column;min-width:0}.ckx b{font-size:15px;font-weight:700;overflow-wrap:anywhere}.ckx small{font-size:12px;color:var(--muted)}
+.ckt.ok .ckx b{text-decoration:line-through;color:var(--muted)}
+.ckgo{flex:none;width:44px;align-self:stretch;border:0;border-left:1px solid var(--line);background:none;color:var(--plum);font-size:22px;cursor:pointer}
+/* con lo que tengo */
+.cmx .cmxt{font-size:24px;font-weight:800;color:var(--plum);margin:14px 0 12px;line-height:1.2}
+.cmxs{scroll-margin-top:70px}
+.cmxs .rcxsearch{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:#fefdfc}
+.cmxs .rcxsearch:focus-within{border-color:var(--plum)}
+.cmxs .rcxsearch svg{width:20px;height:20px;color:var(--plum);flex:none}
+.cmxs .rcxsearch input{flex:1;min-width:0;border:0;background:none;font:500 16px Montserrat,sans-serif;color:var(--ink);outline:none;-webkit-appearance:none}
+.cmxres{display:flex;flex-direction:column;gap:6px;margin-top:6px;max-height:min(46dvh,320px);overflow-y:auto;overscroll-behavior:contain}
+.cmxres:empty{display:none}
+.cmxres .rcxr,.rcx .rcxr{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:14px;background:#fefdfc;text-align:left;font:inherit;cursor:pointer}
+.cmxres .rcxr b{font-size:15px;color:var(--ink);font-weight:600}.cmxres .rcxr span{flex:1;min-width:0}.cmxres .rcxr i{font-style:normal;font-size:22px;color:var(--plum)}
+.cmx .rcxmsg{font-size:13px;color:var(--muted);margin:8px 2px}
+.cmxchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.cmxchip{display:inline-flex;align-items:center;gap:4px;padding:0 4px 0 14px;min-height:40px;border-radius:999px;background:var(--tile);font-size:14.5px;font-weight:600;color:var(--ink)}
+.cmxchip button{width:32px;height:32px;border:0;background:none;font-size:20px;line-height:1;color:var(--ink);cursor:pointer;border-radius:50%}
+.cmxclear{font-size:13px!important}
+.cmxhint{font-size:13.5px;color:var(--muted);margin-top:14px}
+.cmxsug{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.cmxsug p{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--plum);margin:0}.cmxsug p svg{width:20px;height:20px}
+.cmxsug>small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.cmxadd{min-height:40px;padding:0 16px;border:1.5px solid var(--plum);border-radius:999px;background:#fefdfc;color:var(--plum);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.cmxcalc{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:#fefdfc;padding:0 14px}
+.cmxcalc summary{padding:14px 0;font:700 14px Montserrat,sans-serif;color:var(--plum);cursor:pointer}
+.cmxcalc[open]{padding-bottom:14px}
+.cmxfix .cming{display:grid;grid-template-columns:1fr 80px auto;gap:8px;align-items:center;margin-top:8px}.cmxfix .cming .n{font-size:13.5px}
+.cmxout{margin-top:14px;padding:14px;border-radius:14px;background:var(--tile)}
+.cmxbar{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));z-index:5;margin-top:16px;padding:8px 0;background:linear-gradient(to bottom,transparent,var(--bg,#fbf6f4) 40%)}
+.cmxbar .btn{width:100%;min-height:52px;margin:0}
+html.kbopen .cmxbar{display:none}
+.cmxedit{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:4px 0;color:var(--plum);font:600 14.5px Montserrat,sans-serif;text-decoration:underline;cursor:pointer;margin-top:-6px}.cmxedit svg{width:16px;height:16px}
+.cmxsel{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.cmxtipos{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.cmxtipos button{min-height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fefdfc;color:var(--ink);font:600 13px Montserrat,sans-serif;cursor:pointer}
+.cmxtipos button.on{background:var(--plum);border-color:var(--plum);color:#fefdfc}
+.cmxgrp{margin-top:14px;border:1px solid var(--line);border-radius:18px;background:#fefdfc;overflow:hidden}
+.cmxgrp h2{margin:0;padding:10px 14px;font-size:17px;font-weight:800}
+.cmxgrp.ok h2{background:#e3ebe9;color:#285958}.cmxgrp.falta h2{background:var(--tile);color:var(--plum)}
+.cmxgrp .rcxmsg{padding:4px 14px 10px}
+.cmxr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.cmxr:first-of-type{border-top:0}
+.cmxr>i{font-style:normal;font-size:24px;color:var(--plum);flex:none}
+.cmxr .mpxtx b{color:var(--plum);font-size:16px}
+.cmxr .mpxtx small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted);font-size:12px}
+.cmxr em{align-self:flex-start;font-style:normal;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;margin-top:4px}
+.cmxr em.falta{background:var(--tile);color:var(--plum)}
+.cmxdet .mpxtop{justify-content:space-between}.cmxdk{font-size:12.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cmxph{width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--tile) center/cover no-repeat}
+.cmxnote{margin-top:10px;font-size:12.5px;color:#285958;background:#e3ebe9;border-radius:12px;padding:8px 12px}
+.cmxbox{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fefdfc;overflow:hidden}
+.cmxbox h2{margin:0;padding:10px 14px;font-size:17px;font-weight:800;background:var(--tile);color:var(--ink)}
+.cmxbox.ok h2{background:#e3ebe9;color:#285958}.cmxbox.falta h2{background:var(--tile);color:var(--plum)}
+.cmxbox ul{list-style:none;margin:0;padding:4px 14px}
+.cmxbox li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}.cmxbox li:last-child{border-bottom:0}
+.cmxbox li span{flex:1;min-width:0}.cmxbox li b{font-weight:600;white-space:nowrap;color:var(--muted);font-size:13.5px}
+.cmxbox li.si::before{content:"✓";font-weight:800;color:#285958;width:18px}
+.cmxbox li.no::before{content:"+";font-weight:800;color:var(--plum);width:18px}
+.cmxbox .tiny{padding:0 14px 10px}
+.cmxprep{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:#fefdfc;padding:0 14px}
+.cmxprep summary{padding:14px 0;font:700 15px Montserrat,sans-serif;color:var(--plum);cursor:pointer}
+.cmxprep ol{padding-left:20px;margin:0 0 12px;line-height:1.55;font-size:14.5px}
+.cmxacts{display:flex;flex-direction:column;gap:10px;margin-top:18px}.cmxacts .btn{min-height:52px;margin:0}
+.cmxl{font-size:13px;font-weight:700;color:var(--ink);margin:12px 0 6px}
+.cmxrep{margin-top:14px;padding:10px 12px;border-radius:12px;background:#fdf1e6;color:#7a4a1d;font-size:13.5px}.cmxrep.free{background:#e3ebe9;color:#285958}
+.cmxbtns{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:16px}.cmxbtns .sxbtn{min-height:48px;padding:0 18px;border:0;background:none;color:var(--plum);font:700 15px Montserrat,sans-serif}.cmxbtns .btn{min-height:50px;margin:0}
 </style>
 </head>
 <body>
@@ -6575,6 +6720,7 @@ function renderApp(){
   if($('#stk'))$('#stk').onclick=()=>rachaInfo(u);
   $('#home').onclick=e=>{e.preventDefault();cfgGuard(()=>{$$('.modal').forEach(m=>m.remove());const go=()=>{UI.view='diario';UI.date=today();UI.range='dia';MP.screen=MP.screen==='gen'?'gen':'home';renderApp();scrollTo({top:0,behavior:'smooth'})};if(UI._fam)famExit(go);else go()})};
   if(UI.view==='espacio'){UI.view='config';UI.cfgFrom=UI.cfgFrom||'diario'}if(UI.view==='plan'||UI.view==='juntas')UI.view=UI.view==='plan'?'progreso':'retos';if(UI.view==='ciclo'&&me()?.profile?.sexo!=='Mujer')UI.view='diario';
+  if(UI.view==='menu'&&MP._pv!=='menu'){MP.week=null;MP.day=null;if(MP.screen==='compra'||MP.screen==='cocina')MP.screen='home'}MP._pv=UI.view;
   ({ciclo:vCiclo,juntas:vRetosPage,diario:vDiario,movimiento:vMov,progreso:vProgreso,plan:vPlan,config:vConfig,perfil:vPerfil,admin:vAdmin,avisos:vAvisos,menu:vMenu,retos:vRetosPage,biblio:vBiblio,lista:vLista,descargas:vDescargas,productos:vProductos,notas:vNotas,medallas:vMedallas})[UI.view]();
   if(SERVER&&!LIB.adminChecked)libCheckAdmin().then(()=>{if(ADM_V.includes(UI.view)&&!LIB.admin){UI.view='diario';renderApp()}}).catch(()=>{});
   if(!FAM.includes(UI.view)&&UI._fam&&!UI._after){const n=UI._fam;UI._fam=0;try{history.go(-n)}catch(e){}}
@@ -11165,172 +11311,361 @@ function cmSolve(items,T){
   return {items:out,t,T};
 }
 function cmFoods(u){return [...(u.custom||[]),...(u.off||[]).filter(f=>!f.nodata),...FOODS]}
-function vComida(){
-  const u=me(),tg=targetFor(u,today());
-  if(!CM.meal)CM.meal=defaultMeal();
-  if(CM.kcal==null)CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;
-  const all=cmFoods(u),fb=id=>all.find(f=>f.id===id);
-  CM.ings=CM.ings.filter(i=>fb(i.fid));
-  const nrm=s=>(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
-  const T=cmTargets(u);
-  const eaten=totals(dayLog(u,today()).foods).k,left=Math.max(0,Math.round(tg.kcal-eaten));
-  $('#view').innerHTML=menuTabsHTML()+photoHero(imgBase()+'img/menu-cover.webp','Con lo que tienes','Una comida,','a tu medida.',`Elige tus ingredientes y te decimos cuánto poner de cada uno`)+`
-  <div class="cmgrid">
-  <div class="card"><p class="cj">Paso 1</p><h2 class="ct">¿Qué tienes a mano?</h2>
-    <div class="cmsearch"><input class="in" id="cmq" placeholder="Ej. pollo, arroz, huevo, aguacate" value="${esc(CM.q)}" autocomplete="off"><div id="cmres"></div></div>
-    ${(()=>{const cd=faseActual(u);if(!cd)return '';const fs=cd.F.come.map(n=>FOODS.find(x=>x.n===n)).filter(f=>f&&!CM.ings.some(i=>i.fid===f.id));return fs.length?`<div class="cmfase"><small>${ico('corazon','mi')} Para tu fase ${cd.F.n.toLowerCase()}:</small><div>${fs.map(f=>`<button data-cmadd="${f.id}">+ ${esc(f.n.replace(/ \(.*\)$/,''))}</button>`).join('')}</div></div>`:''})()}
-    <div id="cmings" class="cmings"></div>
-    <p class="tiny muted" style="margin-top:10px">Si ya sabes cuánto vas a poner de algo (por ejemplo, 2 huevos), escribe los gramos y lo dejamos fijo. El resto lo calculamos.</p>
-  </div>
-  <div class="card"><p class="cj">Paso 2</p><h2 class="ct">¿Cuánto necesitas?</h2>
-    <div class="seg" style="margin-top:12px">${MEAL_NAMES.map(m=>`<button data-cmm="${m}" class="${CM.meal===m?'on':''}">${MEALS.find(x=>x[0]===m)[1]} ${m}</button>`).join('')}</div>
-    <label class="f" style="margin-top:14px"><span>Calorías de esta comida</span><input class="in dec" id="cmk" type="text" inputmode="decimal" value="${CM.modo==='afinar'?T.k:dec(CM.kcal)}" ${CM.modo==='afinar'?'disabled':''}></label>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn soft sm" id="cmplan">Según mi plan (${fmt(Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10)} kcal)</button><button class="btn soft sm" id="cmleft" ${left<50?'disabled':''}>Lo que me queda hoy (${fmt(left)} kcal)</button></div>
-    <div class="seg" style="margin-top:16px"><button data-cmo="enfoque" class="${CM.modo==='enfoque'?'on':''}">Macros de mi enfoque</button><button data-cmo="afinar" class="${CM.modo==='afinar'?'on':''}">Afinar yo los macros</button></div>
-    ${CM.modo==='afinar'?`<div class="grid3" style="margin-top:12px"><label class="f"><span>Proteínas g</span><input class="in dec" id="cmp" inputmode="decimal" value="${dec(T.p)}"></label><label class="f"><span>Carbos g</span><input class="in dec" id="cmc" inputmode="decimal" value="${dec(T.c)}"></label><label class="f"><span>Grasas g</span><input class="in dec" id="cmg" inputmode="decimal" value="${dec(T.g)}"></label></div><p class="tiny muted" style="margin-top:6px">= ${fmt(T.k)} kcal</p>`
-      :`<p class="small" style="margin-top:12px">Objetivo: <b>P ${T.p} g · C ${T.c} g · G ${T.g} g</b> <span class="muted">· mismo reparto que tus macros del día</span></p>`}
-    <button class="btn block" id="cmideas" style="margin-top:18px" ${CM.ings.length?'':'disabled'}>${ico('menu-biblioteca','mi')} Ver una idea con lo que tengo</button>
-    <button class="btn soft block" id="cmgo" style="margin-top:8px" ${CM.ings.length?'':'disabled'}>Solo calcular cantidades</button>
-  </div>
-  </div>
-  <div id="cmideasout"></div>
-  <div id="cmout"></div>`;
-  bindMenuTabs();
-  const drawIngs=()=>{const el=$('#cmings');
-    el.innerHTML=CM.ings.length?CM.ings.map((i,k)=>{const f=fb(i.fid);return `<div class="cming"><span class="n">${esc(f.n)}</span><input class="in dec" data-cmfx="${k}" inputmode="decimal" placeholder="auto" value="${i.fixed!=null?dec(i.fixed):''}"><span class="tiny muted">g</span><button class="x" data-cmx="${k}" aria-label="Quitar">✕</button></div>`}).join('')
-      :`<p class="small muted" style="margin-top:12px">Añade al menos un ingrediente. Funciona mejor con una proteína, un carbohidrato y una grasa (por ejemplo: pollo, arroz y aceite).</p>`;
-    el.querySelectorAll('[data-cmx]').forEach(b=>b.onclick=()=>{CM.ings.splice(+b.dataset.cmx,1);CM.res=null;CM.ideas=null;vComida()});
-    el.querySelectorAll('[data-cmfx]').forEach(inp=>inp.oninput=()=>{const v=num(inp.value);CM.ings[+inp.dataset.cmfx].fixed=inp.value.trim()===''||!(v>=0)?null:v});
-  };
-  const drawRes=()=>{const q=nrm(CM.q).trim(),el=$('#cmres');if(q.length<2){el.innerHTML='';return}
-    const qt=q.split(/\s+/);const r=all.filter(f=>{const n=nrm(f.n);return qt.every(t=>n.includes(t))&&!CM.ings.some(i=>i.fid===f.id)}).slice(0,8);
-    el.innerHTML=`<div class="cmlist">${r.length?r.map(f=>`<button data-cmadd="${f.id}"><span>${esc(f.n)}</span><small>${fmt(f.k)} kcal · P ${fmt1(f.p)} · C ${fmt1(f.c)} · G ${fmt1(f.g)} /100 g</small></button>`).join(''):'<p class="small muted" style="padding:10px">No lo encuentro en la lista. Puedes buscarlo antes en «Añadir alimento» (también productos de supermercado) y luego aparecerá aquí.</p>'}</div>`;
-    el.querySelectorAll('[data-cmadd]').forEach(b=>b.onclick=()=>{const f=fb(b.dataset.cmadd);CM.ings.push({fid:f.id,fixed:f.k===0&&f.ug?f.ug:null});CM.q='';CM.res=null;CM.ideas=null;vComida();setTimeout(()=>$('#cmq')&&$('#cmq').focus(),0)})};
-  drawIngs();drawRes();
-  $$('.cmfase [data-cmadd]').forEach(b=>b.onclick=()=>{const f=fb(b.dataset.cmadd);if(!f)return;CM.ings.push({fid:f.id,fixed:null});CM.res=null;CM.ideas=null;vComida()});
-  const bestFood=term=>{const q=nrm(term).trim();if(q.length<2)return null;const qt=q.split(/\s+/);
-    const r=all.filter(f=>{const n=nrm(f.n);return qt.every(t=>n.includes(t))&&!CM.ings.some(i=>i.fid===f.id)});
-    const key=f=>{const n=nrm(f.n);return [qt.every(t=>new RegExp('(^|[^a-z0-9])'+t+'([^a-z0-9]|$)').test(n))?0:1,/ con |^flan|^bebida|^tortitas|^salsa/.test(n)?1:0,all.indexOf(f)]};r.sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||ka[2]-kb[2]});return r[0]||null};
-  const addTerms=(terms,rest)=>{const miss=[];let n=0;terms.map(t=>t.trim()).filter(Boolean).forEach(t=>{const f=bestFood(t);if(f){CM.ings.push({fid:f.id,fixed:f.k===0&&f.ug?f.ug:null});n++}else if(!CM.ings.length||nrm(t).length>=2)miss.push(t)});
-    CM.q=[...miss,(rest||'').trim()].filter(Boolean).join(', ');CM.res=null;CM.ideas=null;vComida();if(miss.length)toast('No encuentro: '+miss.join(', '));setTimeout(()=>{const q=$('#cmq');if(q){q.focus();const l=q.value.length;try{q.setSelectionRange(l,l)}catch(e){}}},0)};
-  $('#cmq').oninput=e=>{const v=e.target.value;if(v.includes(',')){const parts=v.split(',');const last=parts.pop();addTerms(parts,last);return}CM.q=v;drawRes()};
-  $('#cmq').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const t=e.target.value.split(',');if(t.some(x=>x.trim()))addTerms(t)}};
-  $$('[data-cmm]').forEach(b=>b.onclick=()=>{CM.meal=b.dataset.cmm;CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;CM.res=null;CM.ideas=null;vComida()});
-  $$('[data-cmo]').forEach(b=>b.onclick=()=>{const t=cmTargets(u);if(b.dataset.cmo==='afinar'&&CM.modo!=='afinar'){CM.p=t.p;CM.c=t.c;CM.g=t.g}CM.modo=b.dataset.cmo;CM.res=null;CM.ideas=null;vComida()});
-  const kIn=$('#cmk');if(kIn)kIn.onchange=()=>{CM.kcal=num(kIn.value)||CM.kcal;CM.res=null;CM.ideas=null;vComida()};
-  ['p','c','g'].forEach(m=>{const el=$('#cm'+m);if(el&&m!=='k')el.onchange=()=>{CM[m]=num(el.value)||0;CM.res=null;CM.ideas=null;vComida()}});
-  $('#cmplan').onclick=()=>{CM.modo='enfoque';CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;CM.res=null;CM.ideas=null;vComida()};
-  $('#cmleft').onclick=()=>{CM.modo='enfoque';CM.kcal=left;CM.res=null;CM.ideas=null;vComida()};
-  $('#cmgo').onclick=()=>{const T2=cmTargets(u);CM.res=cmSolve(CM.ings.map(i=>({...i,f:fb(i.fid)})),T2);drawOut();$('#cmout').scrollIntoView({behavior:'smooth',block:'start'})};
-  const kwOf=n=>nrm(n).replace(/\(.*?\)/g,' ').split(/ con | sin /)[0].split(/[^a-z0-9ñ]+/).filter(w=>w.length>3&&!['natural','entero','entera','cocido','cocida','crudo','cruda','fresco','fresca','asado','asada','frito','frita','hervido','plancha','horno','tostado','tostada','integral','desnatado','semidesnatado','light','sin','con','para'].includes(w)).map(w=>w.replace(/(es|s)$/,''));
-  const drawIdeas=async()=>{const el=$('#cmideasout');
-    if(CM.ideas===undefined||CM.ideas===null){el.innerHTML='';return}
-    const L=CM.ideas;
-    if(!L.length){el.innerHTML=`<div class="card"><p class="cj">Ideas</p><h2 class="ct">No encuentro una receta con eso</h2><p class="small muted" style="margin-top:8px">Prueba a añadir más ingredientes (una proteína, un carbohidrato y una verdura) o usa «Solo calcular cantidades».</p></div>`;return}
-    el.innerHTML=`<div class="card"><p class="cj">Ideas</p><h2 class="ct">Una comida con lo que tienes</h2><p class="small muted" style="margin-top:6px">Toca una para ver la receta. No se añade a tu diario hasta que tú lo decidas.</p>
-      <div style="margin-top:12px">${L.map((x,i)=>`<div class="rcard" data-idea="${i}"><div class="row">${recThumb(x.r)}<div><b>${esc(x.r.nombre)}</b><small>${esc(x.r.tipo)} · ${x.r.kcal} kcal · P ${x.r.p} · C ${x.r.c} · G ${x.r.g}</small><small style="display:block;margin-top:4px">Usas: ${esc(x.usa.join(', '))}${x.falta.length?` · Te falta: ${esc(x.falta.slice(0,4).join(', '))}`:''}</small></div></div><span class="plus" style="display:grid;place-items:center">›</span></div>`).join('')}</div></div>`;
-    el.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>openRecipe(L[+b.dataset.idea].r))};
-  const genIdeas=async()=>{const b=$('#cmideas');if(b){b.disabled=true;b.textContent='Buscando ideas…'}
-    let lib=[];try{lib=await libLoad()}catch(e){console.warn(e)}
-    const dz=(u.profile&&u.profile.dieta)||[],T2=cmTargets(u);
-    const mine=CM.ings.map(i=>{const f=fb(i.fid);return {n:f.n,kw:kwOf(f.n)}}).filter(x=>x.kw.length);
-    const sc=lib.filter(r=>r.publicada!==false&&dietaOk(r,dz)&&(!(r.enfoques||[]).length||r.enfoques.includes(+u.profile.enfoque)||true)).map(r=>{
-      const its=(r.ingredientes||[]).map(i=>({i,t:nrm(i.item)}));
-      const usa=mine.filter(m=>its.some(x=>m.kw.some(w=>x.t.includes(w))));
-      const falta=its.filter(x=>(x.i.sec||'Despensa')!=='Despensa'&&!mine.some(m=>m.kw.some(w=>x.t.includes(w)))).map(x=>x.i.item);
-      const tipoOk=r.tipo===CM.meal||(CM.meal==='Snack'&&r.tipo==='Capricho');
-      return {r,usa:usa.map(m=>m.n.replace(/ \(.*\)$/,'')),falta,score:usa.length*3-falta.length*.6+(tipoOk?2.5:0)+(r.tipo==='Cheatmeal'?-3:0)}}).filter(x=>x.usa.length>0).sort((a,b)=>b.score-a.score);
-    CM.ideas=sc.slice(0,1).map(x=>({...x,r:libScale(x.r,T2.k,'idea_'+x.r.id)}));
-    drawIdeas();const o=$('#cmideasout');if(o)o.scrollIntoView({behavior:'smooth',block:'start'});
-    const bb=$('#cmideas');if(bb){bb.disabled=false;bb.innerHTML=ico('menu-biblioteca','mi')+' Ver una idea con lo que tengo'}};
-  $('#cmideas').onclick=genIdeas;drawIdeas();
-  const drawOut=()=>{const el=$('#cmout');const R=CM.res;if(!R){el.innerHTML='';return}
-    const {t,T}=R,dif=(a,b)=>b?Math.abs(a-b)/b:0,bad=[['p','la proteína'],['c','los carbohidratos'],['g','la grasa']].filter(([m])=>dif(t[m],T[m])>0.15&&Math.abs(t[m]-T[m])>4);
-    const used=R.items.filter(i=>i.q>0),zero=R.items.filter(i=>!(i.q>0));
-    const mi=dayMicro(u,used.map(i=>({fid:i.f.id,q:i.q,k:i.f.k*i.q/100})));
-    const bar=(m,col,lab)=>`<div class="cmmac" style="--mc:${col}"><span class="l">${lab}</span><b>${fmt1(t[m])}<small> / ${fmt(T[m])} g</small></b><div class="cmb"><i style="width:${Math.min(t[m]/(T[m]||1)*100,100)}%"></i></div></div>`;
-    el.innerHTML=`<div class="card cmres"><p class="cj">Tu comida</p><div class="row between" style="align-items:center;margin-top:6px;gap:10px;flex-wrap:wrap"><h2 class="h2" style="margin:0">${fmt(t.k)} <small style="font-size:16px;font-weight:600">kcal</small></h2><span class="small muted">objetivo ${fmt(T.k)} kcal</span></div>
-      <div class="cmamts">${used.map(i=>`<div class="cmamt"><span class="n">${esc(i.f.n)}${i.fixed!=null?' <small class="pill">fijo</small>':''}</span><b>${fmt(i.q)} g</b>${i.f.ug&&i.f.un?`<small class="muted">≈ ${dec(Math.round(i.q/i.f.ug*10)/10)} ${esc(Math.abs(i.q/i.f.ug-1)<0.05?i.f.un:i.f.unp)}</small>`:'<small></small>'}</div>`).join('')}</div>
-      ${zero.length?`<p class="tiny muted" style="margin-top:8px">No hace falta: ${zero.map(i=>esc(i.f.n)).join(', ')} (con el resto ya llegas a tus números).</p>`:''}
-      <div class="cmbars">${bar('p','var(--p)','Proteínas')}${bar('c','var(--c)','Carbohidratos')}${bar('g','var(--g)','Grasas')}</div>
-      ${bad.length?`<p class="small" style="margin-top:12px;color:#a86a2d;font-weight:600">${ico('aviso','mi')} Con estos ingredientes no se puede cuadrar del todo ${bad.map(b=>b[1]).join(bad.length>2?', ':' ni ').replace(/, ([^,]*)$/,' ni $1')}. ${bad.some(b=>b[0]==='p'&&t.p<T.p)?'Prueba a añadir una fuente de proteína (pollo, atún, claras, skyr…).':bad.some(b=>b[0]==='c'&&t.c<T.c)?'Prueba a añadir un carbohidrato (arroz, pan, patata, avena…).':bad.some(b=>b[0]==='g'&&t.g<T.g)?'Prueba a añadir una grasa (aceite, aguacate, frutos secos…).':'Prueba a quitar algún ingrediente o fijar menos cantidad.'}</p>`:''}
-      ${mi.t.fib!=null?`<p class="tiny muted" style="margin-top:12px">Fibra ${fmt1(mi.t.fib||0)} g · Sal ${dec(Math.round((mi.t.sal||0)*100)/100)} g · Calcio ${fmt(mi.t.ca||0)} mg · Hierro ${fmt1(mi.t.fe||0)} mg · Vitamina C ${fmt(mi.t.vc||0)} mg</p>`:''}
-      <label class="f" style="margin-top:16px"><span>Nombre (opcional)</span><input class="in" id="cmn" placeholder="Ej. Bowl de pollo y arroz" value="${esc(CM.nombre)}"></label>
-      <button class="btn block" id="cmadd" style="margin-top:12px">${MEALS.find(x=>x[0]===CM.meal)[1]} Añadir a ${CM.meal} de hoy</button>
-      <button class="btn soft block" id="cmsave" style="margin-top:8px">${ico('menu-biblioteca','mi')} Guardar en Mis recetas</button></div>`;
-    $('#cmn').oninput=e=>{CM.nombre=e.target.value};
-    $('#cmadd').onclick=()=>{const L=dayLog(u,today());used.forEach(i=>{const x=i.q/100;L.foods.push({fid:i.f.id,n:i.f.n,q:i.q,k:i.f.k*x,p:i.f.p*x,c:i.f.c*x,g:i.f.g*x,meal:CM.meal})});save();
-      celebrate(CM_ICON[CM.meal]||'comida-almuerzo','Añadido a tu diario',`${fmt(t.k)} kcal en ${CM.meal} de hoy · P ${fmt(t.p)} g · C ${fmt(t.c)} g · G ${fmt(t.g)} g`,{n:40,ms:2200})};
-    $('#cmsave').onclick=()=>{const r={id:'rc'+Date.now().toString(36),n:(CM.nombre||'').trim()||used.map(i=>i.f.n.split(/[ (,·]/)[0]).slice(0,3).join(', '),porc:1,items:used.map(i=>({fid:i.f.id,n:i.f.n,q:i.q,k:i.f.k,p:i.f.p,c:i.f.c,g:i.f.g})),upd:Date.now()};
-      u.recetas=u.recetas||[];u.recetas.unshift(r);save();toast('Guardada en Mis recetas ✓')};
-  };
-  drawOut();
-}
 const CM_ICON={Desayuno:'comida-desayuno',Comida:'comida-almuerzo',Cena:'comida-cena',Snack:'comida-snack'};
 function menuFaseHTML(){const u=me(),cd=faseActual(u);if(!cd)return '';const F=cd.F,mp=u.mealprep,pf=mp&&mp.prefs&&mp.prefs.fase;
   return `<div class="mpfase big" style="--fc:${F.col}"><span class="cic">${ico('corazon','mi')}</span><div style="flex:1;min-width:0"><b>Estás en tu fase ${F.n.toLowerCase()}</b><small>Te favorecen: ${F.come.slice(0,6).map(n=>n.replace(/ \(.*\)$/,'')).join(', ')}${pf&&pf===cd.f?' · tu mealprep ya está adaptado ✓':''}</small></div>${pf===cd.f?'':`<button class="btn sm" id="mpfase">${mp?'Rehacer para mi fase':'Mealprep para mi fase'}</button>`}</div>`}
-function bindMenuFase(){const b=$('#mpfase');if(b)b.onclick=()=>{const u=me();MP.tab='semana';MP.prefs=u.mealprep?{...JSON.parse(JSON.stringify(u.mealprep.prefs)),fase:faseActual(u).f}:mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)}}
+function bindMenuFase(){const b=$('#mpfase');if(b)b.onclick=()=>{const u=me();if(mpFor(u,MP.week||weekStartLunes(today()))&&!confirmar('Se creará un menú nuevo para esta semana adaptado a tu fase y sustituirá el actual. ¿Seguir?'))return;MP.genWeek=MP.week;MP.tab='semana';MP.prefs=u.mealprep?{...JSON.parse(JSON.stringify(u.mealprep.prefs)),fase:faseActual(u).f}:mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)}}
 function menuTabsHTML(){return `<div class="seg mnutabs"><button data-mt="semana" class="${MP.tab!=='comida'?'on':''}">Mealprep semanal</button><button data-mt="comida" class="${MP.tab==='comida'?'on':''}">Con lo que tengo</button></div>`}
 function bindMenuTabs(){$$('[data-mt]').forEach(b=>b.onclick=()=>{MP.tab=b.dataset.mt;vMenu();scrollTo(0,0)})}
 
+/* =========================================================
+   MENÚ · Mealprep semanal y Con lo que tengo (rediseño móvil, dic 2026)
+   ========================================================= */
+const MPX_SH={Desayuno:.25,Comida:.35,Cena:.30,Snack:.10};
+const MPX_DI=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
+const MPX_DL=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const MPX_MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const mpxIco={
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  basket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18l-1.6 9.2a2 2 0 0 1-2 1.8H6.6a2 2 0 0 1-2-1.8L3 9z"/><path d="M8 9l3-5M16 9l-3-5M9 13v4M12 13v4M15 13v4"/></svg>',
+  pot:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-6z"/><path d="M2 10h2M20 10h2M9 6c0-1 1-1 1-2M13 6c0-1 1-1 1-2"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  prev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
+const mpxN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').trim();
+function mpxRange(w){const a=parse(w),b=parse(addDays(w,6));return a.getMonth()===b.getMonth()?`${a.getDate()}–${b.getDate()} ${MPX_MES[b.getMonth()]}`:`${a.getDate()} ${MPX_MES[a.getMonth()]} – ${b.getDate()} ${MPX_MES[b.getMonth()]}`}
+function mpxDias(ds){ds=[...new Set(ds)].sort((a,b)=>a-b);if(!ds.length)return '';if(ds.length===7)return 'toda la semana';
+  const run=ds.every((d,i)=>!i||d===ds[i-1]+1);if(run&&ds.length>2)return MPX_DL[ds[0]]+' a '+MPX_DL[ds[ds.length-1]];
+  const n=ds.map(d=>MPX_DL[d]);return n.length===1?n[0]:n.slice(0,-1).join(', ')+' y '+n[n.length-1]}
+/* Un menú por semana: u.mealprep es el último creado; los anteriores quedan en u.mealprep.arch[lunes] */
+function mpxMigrate(u){const mp=u.mealprep;if(mp&&!mp.week){mp.week=weekStartLunes(today());save()}}
+function mpFor(u,w){const mp=u.mealprep;if(!mp)return null;if(mp.week===w)return mp;return (mp.arch&&mp.arch[w])||null}
+function mpSet(u,pr,plan,w){w=w||weekStartLunes(today());const old=u.mealprep;const arch={...((old&&old.arch)||{})};
+  if(old&&old.week&&old.week!==w){const {arch:_a,...o}=old;arch[old.week]=o}
+  delete arch[w];const ks=Object.keys(arch).sort();while(ks.length>8)delete arch[ks.shift()];
+  u.mealprep={prefs:JSON.parse(JSON.stringify(pr)),plan,creado:today(),week:w,arch};save();return u.mealprep}
+function mpxTargets(u,w){return DIAS7.map((n,i)=>{const t=targetFor(u,addDays(w,i));return {dia:n,kcal:t.kcal,p:t.p,c:t.c,g:t.g}})}
+function mpxStrip(sc){const {factor,...x}=sc;x.ingredientes=x.ingredientes.map(({item,cantidad})=>({item,cantidad}));return x}
+function mpxPrune(plan){const used=new Set(plan.semana.flatMap(s=>[...Object.values(s.comidas),...(s.capricho?[s.capricho]:[])]));plan.recetas=plan.recetas.filter(r=>used.has(r.id))}
+/* Rehace la lista de la compra desde la biblioteca (solo menús hechos con recetas de Vuelve) */
+function mpxRebuildList(plan,lib){const L=id=>lib.find(x=>x.id===id);if(!plan.recetas.every(r=>r.libId&&L(r.libId)))return false;
+  const agg={},extras=new Set();
+  plan.semana.forEach(s=>[...Object.values(s.comidas),...(s.capricho?[s.capricho]:[])].forEach(id=>{const r=plan.recetas.find(x=>x.id===id);if(!r)return;
+    libScale(L(r.libId),r.kcal,r.id).ingredientes.forEach(i=>{if(i._q==null){extras.add(i.item);return}const k=i.item+'|'+i._u;(agg[k]=agg[k]||{item:i.item,u:i._u,s:i._s,q:0}).q+=i._q})}));
+  const lista=SECCIONES.map(sec=>({seccion:sec,items:Object.values(agg).filter(a=>a.s===sec).sort((a,b)=>a.item.localeCompare(b.item)).map(a=>{
+    const q=a.u==='ud'?Math.ceil(a.q):a.u==='g'||a.u==='ml'?(a.q>=1000?Math.round(a.q/50)*50:Math.ceil(a.q/10)*10):Math.ceil(a.q);
+    return `${a.item} · ${q>=1000&&(a.u==='g'||a.u==='ml')?String(q/1000).replace('.',',')+(a.u==='g'?' kg':' l'):q+' '+(a.u==='ud'?(q===1?'ud':'uds'):a.u)}`})})).filter(s=>s.items.length);
+  if(extras.size)lista.push({seccion:'Especias y aliños',items:[...extras].sort()});
+  plan.lista_compra=lista;return true}
+/* ---------- Lista de la compra: artículos con estado ---------- */
+function cpParse(str){str=String(str||'');const i=str.lastIndexOf(' · ');const name=(i>0?str.slice(0,i):str).trim(),txt=i>0?str.slice(i+3).trim():'';
+  const m=txt.replace(',','.').match(/^(\d+(?:\.\d+)?)\s*(kg|g|ml|l|uds?|cdas?|cditas?)?\b/i);
+  if(!m)return {name,txt,dim:'x',v:null};let v=+m[1],un=(m[2]||'ud').toLowerCase(),dim='ud';
+  if(un==='kg'){v*=1000;dim='g'}else if(un==='g')dim='g';else if(un==='l'){v*=1000;dim='ml'}else if(un==='ml')dim='ml';else if(/^cda/.test(un))dim='cda';else if(/^cdita/.test(un))dim='cdita';
+  return {name,txt,dim,v}}
+const cpKey=p=>mpxN(p.name)+'|'+p.dim;
+function cpFmt(v,dim){const r=x=>Math.round(x*10)/10;if(dim==='g')return v>=1000?dec(r(v/1000))+' kg':fmt(v)+' g';if(dim==='ml')return v>=1000?dec(r(v/1000))+' l':fmt(v)+' ml';
+  if(dim==='ud')return dec(r(v))+' '+(v===1?'ud':'uds');if(dim==='cda')return dec(r(v))+' cda';if(dim==='cdita')return dec(r(v))+' cdita';return ''}
+function cpItems(mp){const ok=mp.compraOk||{},secs={};
+  const add=(sec,str)=>{const p=cpParse(str),k=cpKey(p);const S=(secs[sec]=secs[sec]||{});if(S[k]&&p.v!=null&&S[k].v!=null)S[k].v+=p.v;else if(!S[k])S[k]={...p,key:k}};
+  ((mp.plan&&mp.plan.lista_compra)||[]).forEach(s=>(s.items||[]).forEach(i=>add(s.seccion,i)));
+  (mp.compraExtra||[]).forEach(x=>{const k=cpKey(cpParse(x.item));if(!Object.values(secs).some(S=>S[k]))add(x.seccion||guessSec(x.item),x.item)});
+  return Object.entries(secs).map(([sec,S])=>({sec,items:Object.values(S).map(p=>{const mk=ok[p.key];const pend=p.v==null?!mk:!(Number(mk)>=p.v||mk===true);
+    return {...p,mk,pend,pv:p.v==null?null:(pend&&Number(mk)>0?p.v-Number(mk):p.v)}})}))}
+/* ---------- Plan de cocina: tareas a partir del menú ---------- */
+function mpxCocina(mp){const plan=mp.plan,uses={};
+  plan.semana.forEach((s,d)=>Object.entries(s.comidas).forEach(([slot,id])=>{const r=plan.recetas.find(x=>x.id===id);if(!r||r.cheat)return;const k=r.libId||mpxN(r.nombre);
+    (uses[k]=uses[k]||{k,r,dias:[],n:0}).dias.push(d);uses[k].n++}));
+  const U=Object.values(uses);if(!U.length)return {prep:[],mont:[]};
+  const grp={};U.forEach(x=>{const g=mpxDias(x.dias);(grp[g]=grp[g]||[]).push(x)});
+  const prep=Object.entries(grp).map(([g,xs])=>({g:'Para '+g,tasks:[...xs.map(x=>({id:'p:'+x.k,t:'Cocina '+x.r.nombre,sub:x.n+(x.n===1?' ración':' raciones'),rid:x.r.id})),{id:'p:tap:'+g,t:'Separa las raciones en táperes',sub:'Una ración por táper, con su etiqueta'}]}));
+  const byDay={};U.forEach(x=>x.dias.forEach(d=>{(byDay[d]=byDay[d]||[]).push(x)}));
+  const mont=Object.keys(byDay).sort((a,b)=>a-b).map(d=>({g:'El '+MPX_DL[d],tasks:byDay[d].map(x=>({id:'m:'+d+':'+x.k,t:'Calienta y monta '+x.r.nombre,sub:'Justo antes de servir',rid:x.r.id}))}));
+  return {prep,mont}}
+
+/* ---------- Pantalla principal ---------- */
+(()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>document.documentElement.classList.toggle('kbopen',innerHeight-vv.height>120);vv.addEventListener('resize',f)})();
 function vMenu(){
-  if(MP.screen==='wizard'||MP.screen==='gen'||MP.tab!=='comida'){vMenuSemana();
-    if(MP.screen!=='wizard'&&MP.screen!=='gen'){const ph=$('#view .phero');if(ph&&!$('#view .mnutabs')){ph.insertAdjacentHTML('beforebegin',menuTabsHTML());ph.insertAdjacentHTML('afterend',menuFaseHTML());bindMenuTabs();bindMenuFase()}}return}
-  vComida();
-}
-function vMenuSemana(){
-  const u=me();
+  const u=me();mpxMigrate(u);
   if(MP.screen==='wizard')return mpWizard();
   if(MP.screen==='gen')return mpGenView();
-  const mp=u.mealprep;
-  if(!mp){
-    $('#view').innerHTML=photoHero(imgBase()+'img/menu-cover.webp','Tu plan de comidas','Tu','Menú.',`${esc(u.nombre)} · Objetivo de ${fmt(targetFor(u,today()).kcal)} kcal/día`,
-      `<p class="pdesc">Cuéntanos qué te gusta, qué quieres incluir y cuándo te das un capricho. ${IN_CLAUDE?'La IA diseña':'Diseñamos'} tu semana de lunes a domingo ajustada a tus ${fmt(targetFor(u,today()).kcal)} kcal y tus macros, con recetas, tiempos y lista de la compra.</p><button class="btn pbtn" id="mpnew">✨ Crear Mealprep</button>`)+`
-    <div class="grid3" style="margin-top:14px"><div class="stat"><b>7</b><small>días</small></div><div class="stat"><b>±5%</b><small>de tus kcal</small></div><div class="stat"><b>${ico('lista-compra','mi')}</b><small>lista de la compra</small></div></div>`;
-    $('#mpnew').onclick=()=>{MP.prefs=mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
-    return;
-  }
-  const plan=mp.plan,pr=mp.prefs,T=mpTargets(u),R_=id=>plan.recetas.find(r=>r.id===id);
-  const rows=[...pr.comidas];const hasCap=plan.semana.some(s=>s.capricho);if(hasCap)rows.push('Capricho');
-  const mealIc=n=>n==='Capricho'?ico('comida-capricho','mi'):n==='Cheatmeal'?ico('comida-cheatmeal','mi'):MEALS.find(m=>m[0]===n)?.[1]||ico('comida-almuerzo','mi');
-  const dish=(id,slot)=>{const r=R_(id);if(!r)return `<div class="dish empty">—</div>`;const k=plan.recetas.indexOf(r)%5;
-    return `<button class="dish ${r.cheat||slot==='Capricho'?'cheat':''}" data-rec="${r.id}">${r.cheat||slot==='Capricho'?'<span class="badge">'+ico('comida-capricho','mi')+' capricho</span>':''}${recPh(r,'ph ph'+k)}<b>${esc(r.nombre)}</b><small>${r.kcal} kcal · ${r.p}g P</small>${dietaChips(r)}</button>`};
-  const ws=weekStartLunes(today());
-  const MOBV=innerWidth<=640;
-  if(MP.day==null)MP.day=(new Date().getDay()+6)%7;
-  const mobHTML=()=>{const s=plan.semana[MP.day],tg=T[MP.day],t=mpDayTotal(plan,s),ok=Math.abs(t.k-tg.kcal)<=tg.kcal*0.05;
-    const items=[...pr.comidas.map(c=>[c,s.comidas[c]]),...(s.capricho?[['Capricho',s.capricho]]:[])];
-    return `<div class="mpdays">${plan.semana.map((d,i)=>{const tt=mpDayTotal(plan,d),okk=Math.abs(tt.k-T[i].kcal)<=T[i].kcal*0.05;return `<button data-day="${i}" class="${MP.day===i?'on':''}">${d.dia.slice(0,1)}<small style="color:${okk?'var(--green)':'#a86a2d'}">${fmt(tt.k)}</small></button>`}).join('')}</div>
-    <div class="card" style="padding:16px"><div class="row between"><div><b style="font-size:17px">${s.dia}</b>${addDays(ws,MP.day)===today()?' <span class="pill">hoy</span>':''}</div><span class="small" style="font-weight:700;color:${ok?'var(--green)':'#a86a2d'}">${fmt(t.k)} / ${fmt(tg.kcal)} kcal</span></div>
-    <p class="tiny muted" style="margin-top:4px">P ${t.p}/${tg.p} g · C ${t.c}/${tg.c} g · G ${t.g}/${tg.g} g</p>
-    <div class="mplist">${items.map(([slot,id])=>{const r=R_(id);if(!r)return '';const k=plan.recetas.indexOf(r)%5,ch=r.cheat||slot==='Capricho';
-      return `<button class="dish ${ch?'cheat':''}" data-rec="${r.id}">${ch?'<span class="badge">'+ico('comida-capricho','mi')+' capricho</span>':''}${recPh(r,'ph ph'+k)}<div style="min-width:0"><div class="slot">${mealIc(slot)} ${slot}</div><b style="display:block;margin-top:2px">${esc(r.nombre)}</b><small>${r.kcal} kcal · P ${r.p} · C ${r.c} · G ${r.g}</small>${dietaChips(r)}</div></button>`}).join('')}</div></div>
-    <p class="tiny muted" style="margin-top:6px">Toca un día para ver su menú · toca un plato para ver la receta. Verde = día dentro de ±5% de tus calorías.</p>`};
-  $('#view').innerHTML=photoHero(imgBase()+'img/menu-cover.webp','Tu plan de comidas','Tu semana,','preparada.',`${esc(u.nombre)} · Objetivo de ${fmt(targetFor(u,today()).kcal)} kcal/día`,`<button class="btn pbtn" id="mpre">Ajustar preferencias</button>`)+`
-  <div class="strip"><span>Mealprep · ${pr.comidas.join(', ')}${pr.cheatDias.length?' · '+pr.cheatDias.length+' día'+(pr.cheatDias.length>1?'s':'')+' de capricho':''}</span><small>Creado el ${fmtD(mp.creado)}</small></div>
-  <div class="row" style="margin-top:14px;flex-wrap:wrap"><button class="btn soft sm" id="shop">${ico('lista-compra','mi')} Lista de la compra</button>${plan.notas?'<button class="btn soft sm" id="notas">'+ico('consejo','mi')+' Consejos de batch cooking</button>':''}<button class="btn soft sm" id="recs">${ico('menu-biblioteca','mi')} Todas las recetas (${plan.recetas.length})</button></div>
-  ${MOBV?mobHTML():`  <div class="week"><div class="wgrid">
-    <div></div>
-    ${plan.semana.map((s,i)=>{const t=mpDayTotal(plan,s),tg=T[i],ok=Math.abs(t.k-tg.kcal)<=tg.kcal*0.05,date=addDays(ws,i);
-      return `<div class="dh ${date===today()?'today':''}"><b>${s.dia}</b><small style="color:${ok?'var(--green)':'#a86a2d'}">${fmt(t.k)} / ${fmt(tg.kcal)} kcal</small>${pr.cheatDias.includes((i+1)%7)?'<div class="tiny" style="margin-top:2px">🍫</div>':''}</div>`}).join('')}
-    ${rows.map(row=>`<div class="rh"><span>${mealIc(row)}</span>${row}</div>${plan.semana.map(s=>row==='Capricho'?(s.capricho?dish(s.capricho,'Capricho'):'<div class="dish empty">·</div>'):dish(s.comidas[row],row)).join('')}`).join('')}
-  </div></div>
-  <p class="tiny muted" style="margin-top:6px">Desliza para ver toda la semana · Toca un plato para ver la receta · Verde = día dentro de ±5% de tus calorías.</p>`}
-  ${plan.fuente!=='biblioteca'&&IN_CLAUDE?'<button class="btn ghost sm" id="mpexp" style="margin-top:14px">'+ico('copiar','mi')+' Copiar recetas para la biblioteca</button>':''}
-  <p class="foot">${plan.fuente==='biblioteca'?'Menú creado con recetas de Vuelve, con cantidades ajustadas a tus calorías.':'Menú generado con IA a partir de tus preferencias.'} Revisa ingredientes si tienes alergias.</p>`;
-  if($('#mpexp'))$('#mpexp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify({recetas:plan.recetas}));toast('Copiado. Pégalo en Biblioteca → Importar ✓')}catch(e){modal(`<div class="top"><b>Recetas en JSON</b><button class="close">✕</button></div><textarea class="in" style="min-height:240px;font-family:monospace;font-size:11px;margin-top:10px" readonly>${esc(JSON.stringify({recetas:plan.recetas}))}</textarea>`)}};
-  $('#mpre').onclick=()=>{MP.prefs=JSON.parse(JSON.stringify(pr));MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
-  $$('[data-rec]').forEach(b=>b.onclick=()=>openRecipe(R_(b.dataset.rec)));
-  $$('.mpdays [data-day]').forEach(b=>b.onclick=()=>{MP.day=+b.dataset.day;vMenu()});
-  $('#shop').onclick=()=>{modal(`<div class="top"><b>${ico('lista-compra','mi')} Lista de la compra</b><button class="close">✕</button></div>
-    ${plan.lista_compra.length?plan.lista_compra.map(s=>`<p class="eyebrow" style="margin-top:16px">${esc(s.seccion)}</p>${(s.items||[]).map(i=>`<label class="wk" style="justify-content:flex-start;gap:10px;cursor:pointer"><input type="checkbox"> ${esc(i)}</label>`).join('')}`).join(''):'<p class="muted" style="margin-top:12px">No hay lista para este menú.</p>'}
-    <button class="btn soft block" style="margin-top:16px" id="cpl">Copiar lista</button>`).querySelector('#cpl').onclick=async()=>{
-      const t=plan.lista_compra.map(s=>s.seccion+'\n'+(s.items||[]).map(i=>'- '+i).join('\n')).join('\n\n');
-      try{await navigator.clipboard.writeText(t);toast('Lista copiada ✓')}catch(e){toast('No se pudo copiar')}}};
-  if($('#notas'))$('#notas').onclick=()=>modal(`<div class="top"><b>${ico('consejo','mi')} Consejos de batch cooking</b><button class="close">✕</button></div><p style="margin-top:14px;line-height:1.6">${esc(plan.notas)}</p>`);
+  if(MP.tab==='comida')return vComida();
+  if(!MP.week){MP.week=weekStartLunes(today());MP.day=null}
+  if(MP.day==null)MP.day=MP.week===weekStartLunes(today())?(new Date().getDay()+6)%7:0;
+  if(MP.screen==='compra')return vCompra();
+  if(MP.screen==='cocina')return vCocina();
+  vMenuSemana();
+}
+function mpxWeekNav(id){return `<div class="mpxw"><button type="button" class="mpxiw" data-wk="-1" aria-label="Semana anterior">${mpxIco.prev}</button><span id="${id}">${mpxRange(MP.week)}</span><button type="button" class="mpxiw" data-wk="1" aria-label="Semana siguiente">${mpxIco.next}</button></div>`}
+function mpxBindWeek(){$$('[data-wk]').forEach(b=>b.onclick=()=>{MP.week=addDays(MP.week,7*+b.dataset.wk);MP.day=MP.week===weekStartLunes(today())?(new Date().getDay()+6)%7:0;vMenu()})}
+function vMenuSemana(){
+  const u=me(),w=MP.week,mp=mpFor(u,w),plan=mp&&mp.plan,pr=mp&&mp.prefs;
+  const R_=id=>plan&&plan.recetas.find(r=>r.id===id);
+  const mealIc=n=>n==='Capricho'?ico('comida-capricho','mi'):MEALS.find(m=>m[0]===n)?.[1]||ico('comida-almuerzo','mi');
+  const d=MP.day,date=addDays(w,d),dn=parse(date).getDate();
+  let body='';
+  if(plan){const s=plan.semana[d]||{comidas:{}};const slots=[...(pr.comidas||MEAL_NAMES).filter(c=>s.comidas[c]),...(s.capricho?['Capricho']:[])];
+    const rows=(pr.comidas||MEAL_NAMES).map(c=>[c,s.comidas[c]]).concat(s.capricho?[['Capricho',s.capricho]]:[]);
+    body=`<div class="mpxdh"><h2>${MPX_DL[d].charAt(0).toUpperCase()+MPX_DL[d].slice(1)} ${dn}${date===today()?' <span class="pill">hoy</span>':''}</h2><button type="button" class="mpxlink" id="mpnut">Ver nutrición<i aria-hidden="true">›</i></button></div>
+      <div class="mpxrows">${rows.map(([slot,id])=>{const r=R_(id);if(!r)return `<div class="mpxr vacio"><span class="mpxth ic">${mealIc(slot)}</span><span class="mpxtx"><small>${esc(slot)}</small><b>Sin plato</b></span></div>`;
+        const f=recFoto(r);return `<div class="mpxr"><button type="button" class="mpxo" data-rec="${esc(r.id)}" aria-label="Ver receta: ${esc(r.nombre)}">${f?`<span class="mpxth" style="background-image:url('${esc(f)}')"></span>`:`<span class="mpxth ic">${mealIc(slot)}</span>`}<span class="mpxtx"><small>${mealIc(slot)}${esc(slot)}</small><b>${esc(r.nombre)}</b></span></button>${slot==='Capricho'?'':`<button type="button" class="mpxm" data-mm="${esc(slot)}" aria-label="Opciones de ${esc(slot)}: ${esc(r.nombre)}">${MX_ICO.more}</button>`}</div>`}).join('')}</div>
+      <button type="button" class="mpxlink mpxall" id="recs">Todas las recetas (${plan.recetas.length})<i aria-hidden="true">›</i></button>`}
+  else{const prev=[u.mealprep,...Object.values((u.mealprep&&u.mealprep.arch)||{})].filter(x=>x&&x.week&&x.week<w&&x.plan).sort((a,b)=>a.week<b.week?1:-1)[0];
+    body=`<div class="mpxempty"><b>No hay menú para esta semana</b><p>Crea tu menú de ${mpxRange(w)} con tus preferencias.</p><button class="btn" id="mpnew">Crear mi menú</button>${prev?`<button class="sxlink" id="mprep" data-from="${prev.week}">Repetir el menú de la semana del ${mpxRange(prev.week)}</button>`:''}</div>`}
+  const fase=menuFaseHTML();
+  $('#view').innerHTML=menuTabsHTML()+`<div class="mpx">
+    <div class="mpxh"><h1>Menú semanal</h1><button type="button" class="mpxiw big" id="mppref" aria-label="Preferencias del menú semanal">${mpxIco.gear}</button></div>
+    ${mpxWeekNav('mpxrg')}
+    <div class="mpxa"><button type="button" id="shop" ${plan?'':'disabled'}>${mpxIco.basket}<span>Lista de la compra</span></button><button type="button" id="cook" ${plan?'':'disabled'}>${mpxIco.pot}<span>Plan de cocina</span></button></div>
+    <div class="mpxd" role="tablist" aria-label="Días de la semana">${MPX_DI.map((n,i)=>{const dt=addDays(w,i);return `<button type="button" role="tab" data-day="${i}" aria-selected="${i===d}" class="${i===d?'on':''}${dt===today()?' hoy':''}"><small>${n}</small><b>${parse(dt).getDate()}</b></button>`}).join('')}</div>
+    ${body}
+    ${fase?`<details class="mpxfase"><summary>Tu ciclo y tu menú</summary>${fase}</details>`:''}
+    ${plan?`<p class="foot">${plan.fuente==='biblioteca'?'Menú creado con recetas de Vuelve, con cantidades ajustadas a tus calorías.':'Menú generado con IA a partir de tus preferencias.'} Revisa ingredientes si tienes alergias.</p>`:''}
+  </div>`;
+  bindMenuTabs();mpxBindWeek();
+  if(fase)bindMenuFase();
+  $$('.mpxd [data-day]').forEach(b=>b.onclick=()=>{MP.day=+b.dataset.day;vMenuSemana()});
+  $('#mppref').onclick=()=>{MP.genWeek=w;MP.prefs=pr?JSON.parse(JSON.stringify(pr)):mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
+  if($('#mpnew'))$('#mpnew').onclick=()=>{MP.genWeek=w;MP.prefs=u.mealprep?JSON.parse(JSON.stringify(u.mealprep.prefs)):mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
+  if($('#mprep'))$('#mprep').onclick=()=>{const src=mpFor(u,$('#mprep').dataset.from);if(!src)return;mpSet(u,src.prefs,JSON.parse(JSON.stringify(src.plan)),w);toast('Menú repetido para '+mpxRange(w)+' ✓');vMenu()};
+  if(!plan)return;
+  $$('.mpx [data-rec]').forEach(b=>b.onclick=()=>openRecipe(R_(b.dataset.rec)));
+  $$('.mpx [data-mm]').forEach(b=>b.onclick=()=>{const slot=b.dataset.mm,r=R_(plan.semana[d].comidas[slot]);
+    mxSheet(r?r.nombre:slot,[{ic:MX_ICO.edit,t:'Cambiar plato',fn:()=>mpxSwap(mp,d,slot)},{ic:mpxIco.cal,t:'Ver receta',fn:()=>openRecipe(r)}])});
+  $('#mpnut').onclick=()=>mpxNutri(u,mp,d);
+  $('#shop').onclick=()=>{MP.screen='compra';vMenu();scrollTo(0,0)};
+  $('#cook').onclick=()=>{MP.screen='cocina';vMenu();scrollTo(0,0)};
   $('#recs').onclick=()=>{const m=modal(`<div class="top"><b>${ico('menu-biblioteca','mi')} Recetas de la semana</b><button class="close">✕</button></div>
     <div style="margin-top:12px">${plan.recetas.map(r=>`<div class="rcard" data-r2="${r.id}"><div class="row">${recThumb(r)}<div><b>${esc(r.nombre)}</b><small>${esc(r.tipo)} · ${r.kcal} kcal · P ${r.p} · C ${r.c} · G ${r.g}</small></div></div><span class="plus" style="display:grid;place-items:center">›</span></div>`).join('')}</div>`);
     m.querySelectorAll('[data-r2]').forEach(b=>b.onclick=()=>{m.remove();openRecipe(R_(b.dataset.r2))})};
+}
+function mpxNutri(u,mp,d){const plan=mp.plan,s=plan.semana[d],t=mpDayTotal(plan,s),tg=mpxTargets(u,mp.week)[d],ok=Math.abs(t.k-tg.kcal)<=tg.kcal*.05;
+  const items=[...Object.entries(s.comidas),...(s.capricho?[['Capricho',s.capricho]]:[])].map(([sl,id])=>[sl,plan.recetas.find(r=>r.id===id)]).filter(x=>x[1]);
+  const bar=(lab,v,T,col)=>`<div class="mpxnb"><span>${lab}</span><b>${fmt(v)}<small> / ${fmt(T)} g</small></b><i><em style="width:${Math.min(100,v/(T||1)*100)}%;background:${col}"></em></i></div>`;
+  modal(`<div class="top"><b>Nutrición · ${MPX_DL[d]} ${parse(addDays(mp.week,d)).getDate()}</b><button class="close">✕</button></div>
+    <div class="mpxnk"><b>${fmt(t.k)}</b><span>/ ${fmt(tg.kcal)} kcal</span><small style="color:${ok?'var(--green)':'#a86a2d'}">${ok?'Dentro de ±5% de tu objetivo':'Fuera de ±5% de tu objetivo'}</small></div>
+    ${bar('Proteínas',t.p,tg.p,'var(--p)')}${bar('Carbohidratos',t.c,tg.c,'var(--c)')}${bar('Grasas',t.g,tg.g,'var(--g)')}
+    <p class="eyebrow" style="margin-top:18px">Por plato</p>${items.map(([sl,r])=>`<div class="mpxnr"><div><small>${esc(sl)}</small><b>${esc(r.nombre)}</b>${dietaChips(r)}</div><span>${r.kcal} kcal<small>P ${r.p} · C ${r.c} · G ${r.g}</small></span></div>`).join('')}`)}
+async function mpxSwap(mp,d,slot){const u=me(),plan=mp.plan,cur=plan.recetas.find(r=>r.id===plan.semana[d].comidas[slot]);
+  if(plan.fuente!=='biblioteca'||!cur||!cur.libId){toast('Este plato no se puede cambiar: el menú se creó con IA');return}
+  let lib=[];try{lib=await libLoad()}catch(e){toast('No he podido cargar las recetas');return}
+  const pr=mp.prefs||{},dz=(u.profile&&u.profile.dieta)||[],evit=pr.evitar||[],txtEv=(pr.evitarTxt||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>2);
+  const pc=r=>r.kcal?r.p*4/r.kcal:0,ref=pc(cur);
+  const alts=lib.filter(r=>r.publicada!==false&&r.tipo===cur.tipo&&r.id!==cur.libId&&dietaOk(r,dz)&&!(r.alergenos||[]).some(a=>evit.includes(a))&&!evitaReceta(r,evit,txtEv)).sort((a,b)=>Math.abs(pc(a)-ref)-Math.abs(pc(b)-ref)).slice(0,12);
+  if(!alts.length){toast('No hay otras recetas de '+slot.toLowerCase()+' que encajen con tus preferencias');return}
+  const q=modal(`<div class="mxs"><div class="mxdrag"><span class="mxgrab" role="button" tabindex="0" aria-label="Cerrar"></span></div><b class="mxst">Cambiar ${esc(slot.toLowerCase())} del ${MPX_DL[d]}</b><p class="mxsp">Ahora: ${esc(cur.nombre)}. Se ajustará a las mismas calorías (${cur.kcal} kcal).</p>
+    <div class="mpxalts">${alts.map((r,i)=>`<button type="button" class="mxsr" data-alt="${i}">${recThumb(r)}<span><b>${esc(r.nombre)}</b><small>${r.prep_min+r.coccion_min?(r.prep_min+r.coccion_min)+' min · ':''}${Math.round((r.p*4/(r.kcal||1))*100)}% proteína</small></span></button>`).join('')}</div></div>`,'mxsheet');
+  sheetDrag(q,false);
+  q.querySelectorAll('[data-alt]').forEach(b=>b.onclick=()=>{const r=alts[+b.dataset.alt],id='r'+Date.now().toString(36);q.remove();
+    plan.recetas.push(mpxStrip(libScale(r,cur.kcal,id)));plan.semana[d].comidas[slot]=id;mpxPrune(plan);const ok=mpxRebuildList(plan,lib);save();vMenu();toast(ok?'Plato cambiado · lista de la compra actualizada':'Plato cambiado')})}
+
+/* ---------- Lista de la compra ---------- */
+function vCompra(){
+  const u=me(),mp=mpFor(u,MP.week);MP.cpTab=MP.cpTab||'pend';
+  const back=`<div class="mpxtop"><button type="button" class="mpxiw" id="mpback" aria-label="Volver al menú semanal">${mpxIco.back}</button><h1>Lista de la compra</h1></div>`;
+  if(!mp){$('#view').innerHTML=`<div class="mpx">${back}${mpxWeekNav('cprg')}<div class="mpxempty"><b>No hay menú para esta semana</b><p>La lista se crea a partir del menú.</p></div></div>`;$('#mpback').onclick=()=>{MP.screen='home';vMenu()};mpxBindWeek();return}
+  const S=cpItems(mp),all=S.flatMap(s=>s.items),nPend=all.filter(i=>i.pend).length,nCasa=all.length-nPend;
+  const tab=MP.cpTab,vis=S.map(s=>({sec:s.sec,items:s.items.filter(i=>tab==='pend'?i.pend:!i.pend)})).filter(s=>s.items.length);
+  $('#view').innerHTML=`<div class="mpx">${back}${mpxWeekNav('cprg')}
+    <div class="seg mpxseg" role="tablist"><button role="tab" data-cpt="pend" class="${tab==='pend'?'on':''}" aria-selected="${tab==='pend'}">Pendientes (${nPend})</button><button role="tab" data-cpt="casa" class="${tab==='casa'?'on':''}" aria-selected="${tab==='casa'}">En casa (${nCasa})</button></div>
+    <p class="mpxprog">${nCasa} de ${all.length} en casa</p><div class="mpxbar"><i style="width:${all.length?nCasa/all.length*100:0}%"></i></div>
+    ${vis.length?vis.map(s=>`<details class="cpsec" open><summary>${esc(s.sec)}<span>${s.items.length}</span></summary>${s.items.map(i=>`<button type="button" class="cpi${tab==='casa'?' ok':''}" data-cp="${esc(i.key)}" aria-pressed="${tab==='casa'}"><span class="cpbx">${tab==='casa'?mpxIco.check:''}</span><span class="cpn">${esc(i.name)}${tab==='pend'&&Number(i.mk)>0&&i.v!=null?`<small>ya tienes ${esc(cpFmt(+i.mk,i.dim))}</small>`:''}</span><span class="cpq">${esc(i.v!=null?cpFmt(tab==='pend'?i.pv:i.v,i.dim):i.txt)}</span></button>`).join('')}</details>`).join('')
+      :`<div class="mpxempty"><b>${tab==='pend'?(all.length?'¡Lo tienes todo!':'La lista está vacía'):'Aún no has marcado nada'}</b><p>${tab==='pend'?(all.length?'Todo está en «En casa».':'Este menú no tiene lista de la compra.'):'Toca un artículo en «Pendientes» cuando lo tengas.'}</p></div>`}
+    ${all.length?`<button type="button" class="btn soft mpxshare" id="cpsh">${mpxIco.share} Compartir lista</button>`:''}
+  </div>`;
+  $('#mpback').onclick=()=>{MP.screen='home';vMenu();scrollTo(0,0)};mpxBindWeek();
+  $$('[data-cpt]').forEach(b=>b.onclick=()=>{MP.cpTab=b.dataset.cpt;vCompra()});
+  $$('[data-cp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cp,it=all.find(x=>x.key===k);if(!it)return;mp.compraOk=mp.compraOk||{};const prev=mp.compraOk[k];
+    if(tab==='pend'){mp.compraOk[k]=it.v==null?true:it.v;save();vCompra();toastUndo(it.name+' · en casa',()=>{if(prev===undefined)delete mp.compraOk[k];else mp.compraOk[k]=prev;save();if(MP.screen==='compra')vCompra()})}
+    else{delete mp.compraOk[k];save();vCompra();toastUndo(it.name+' · pendiente',()=>{mp.compraOk[k]=prev;save();if(MP.screen==='compra')vCompra()})}});
+  if($('#cpsh'))$('#cpsh').onclick=async()=>{const P=S.map(s=>({sec:s.sec,it:s.items.filter(i=>i.pend)})).filter(s=>s.it.length);
+    const t='Lista de la compra · '+mpxRange(MP.week)+'\n\n'+(P.length?P.map(s=>s.sec+'\n'+s.it.map(i=>'- '+i.name+(i.v!=null?' · '+cpFmt(i.pv,i.dim):i.txt?' · '+i.txt:'')).join('\n')).join('\n\n'):'¡Ya lo tenemos todo!');
+    try{if(navigator.share){await navigator.share({title:'Lista de la compra',text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);toast('Lista copiada ✓')}catch(e){toast('No se pudo copiar')}};
+}
+
+/* ---------- Plan de cocina ---------- */
+function vCocina(){
+  const u=me(),mp=mpFor(u,MP.week);MP.ckTab=MP.ckTab||'prep';
+  const back=`<div class="mpxtop"><button type="button" class="mpxiw" id="mpback" aria-label="Volver al menú semanal">${mpxIco.back}</button><h1>Plan de cocina</h1></div>`;
+  const C=mp?mpxCocina(mp):{prep:[],mont:[]},L=MP.ckTab==='prep'?C.prep:C.mont,okS=(mp&&mp.cocinaOk)||{};
+  $('#view').innerHTML=`<div class="mpx">${back}${mpxWeekNav('ckrg')}
+    <div class="seg mpxseg mpxck" role="tablist"><button role="tab" data-ckt="prep" class="${MP.ckTab==='prep'?'on':''}" aria-selected="${MP.ckTab==='prep'}">Preparar</button><button role="tab" data-ckt="mont" class="${MP.ckTab==='mont'?'on':''}" aria-selected="${MP.ckTab==='mont'}">Montar</button></div>
+    ${mp&&mp.plan.notas&&MP.ckTab==='prep'?`<p class="mpxnota">💡 ${esc(mp.plan.notas)}</p>`:''}
+    ${L.length?L.map(g=>`<div class="ckg"><p class="ckh">${mpxIco.cal}<span>${esc(g.g)}</span></p>${g.tasks.map(t=>`<div class="ckt${okS[t.id]?' ok':''}"><button type="button" class="ckb" data-ck="${esc(t.id)}" aria-pressed="${!!okS[t.id]}" aria-label="${okS[t.id]?'Desmarcar':'Marcar como hecha'}: ${esc(t.t)}"><span class="cpbx">${okS[t.id]?mpxIco.check:''}</span><span class="ckx"><b>${esc(t.t)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}</span></button>${t.rid?`<button type="button" class="ckgo" data-ckr="${esc(t.rid)}" aria-label="Ver receta">›</button>`:''}</div>`).join('')}</div>`).join('')
+      :`<div class="mpxempty"><b>No hay preparación para esta semana</b><p>${mp?'Este menú no tiene platos para cocinar con antelación.':'Crea un menú para tener tu plan de cocina.'}</p></div>`}
+  </div>`;
+  $('#mpback').onclick=()=>{MP.screen='home';vMenu();scrollTo(0,0)};mpxBindWeek();
+  $$('[data-ckt]').forEach(b=>b.onclick=()=>{MP.ckTab=b.dataset.ckt;vCocina()});
+  $$('[data-ck]').forEach(b=>b.onclick=()=>{mp.cocinaOk=mp.cocinaOk||{};const k=b.dataset.ck;if(mp.cocinaOk[k])delete mp.cocinaOk[k];else mp.cocinaOk[k]=1;save();vCocina()});
+  $$('[data-ckr]').forEach(b=>b.onclick=()=>openRecipe(mp.plan.recetas.find(r=>r.id===b.dataset.ckr)));
+}
+
+/* =========================================================
+   CON LO QUE TENGO
+   ========================================================= */
+const CMX_PANTRY=/\b(sal|pimienta|aceite|agua|oregano|comino|pimenton|canela|curry|especias?|vinagre|edulcorante|nuez moscada|laurel|tomillo|romero|perejil seco|ajo en polvo|cebolla en polvo|caldo de|levadura|bicarbonato|vainilla|stevia|eritritol|hielo)\b/;
+const CMX_PROC=/salsa|caldo|pan\b|tortilla de trigo|tortillas|embutido|chorizo|bacon|beicon|jamon|pavo loncha|chocolate|galleta|cereal|granola|proteina en polvo|whey|nata|queso rallado|mayonesa|ketchup|tomate frito|wrap/;
+const cmxKw=n=>mpxN(n).replace(/\(.*?\)/g,' ').split(/ con | sin /)[0].split(/[^a-z0-9ñ]+/).filter(w=>w.length>3&&!['natural','entero','entera','cocido','cocida','crudo','cruda','fresco','fresca','asado','asada','frito','frita','hervido','plancha','horno','tostado','tostada','integral','desnatado','semidesnatado','light','para','pieza','filete','lonchas','loncha','pechuga','muslo','contramuslo','solomillo','blanco','blanca','cocidos','cocidas','crudos','crudas','congelado','congelada','lata','conserva'].includes(w)).map(w=>w.replace(/(es|s)$/,''));
+function cmxMatch(u,lib,ings,fb){
+  const mine=ings.map(i=>{const f=fb(i.fid);return f?{n:f.n,kw:cmxKw(f.n)}:null}).filter(x=>x&&x.kw.length);if(!mine.length)return [];
+  const dz=(u.profile&&u.profile.dieta)||[],pr=(u.mealprep&&u.mealprep.prefs)||{},evit=pr.evitar||[],txtEv=(pr.evitarTxt||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>2);
+  return lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&dietaOk(r,dz)&&!(r.alergenos||[]).some(a=>evit.includes(a))&&!evitaReceta(r,evit,txtEv)).map(r=>{
+    const its=(r.ingredientes||[]).map(i=>{const t=mpxN(i.item);return {i,t,opt:/opcional|al gusto/.test(t)||i.cantidad==null||i.unidad==='al gusto'||CMX_PANTRY.test(t)}});
+    its.forEach(x=>{x.have=mine.some(m=>m.kw.every(w=>x.t.includes(w)))});
+    const req=its.filter(x=>!x.opt),falta=req.filter(x=>!x.have),usa=its.filter(x=>x.have);
+    return {r,its,req,falta,usa}}).filter(x=>x.usa.length).sort((a,b)=>a.falta.length-b.falta.length||b.usa.length-a.usa.length||a.r.nombre.localeCompare(b.r.nombre))}
+function cmxEnCasa(u){const mp=mpFor(u,weekStartLunes(today()))||u.mealprep;if(!mp||!mp.compraOk)return [];
+  return cpItems(mp).flatMap(s=>s.items).filter(i=>!i.pend).map(i=>i.name)}
+function cmxFoodFor(all,term,excl){const q=mpxN(term);if(q.length<2)return null;const qt=q.split(/\s+/);
+  const r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))&&!excl.has(f.id)});
+  const key=f=>{const n=mpxN(f.n);return [qt.every(t=>new RegExp('(^|[^a-z0-9])'+t+'([^a-z0-9]|$)').test(n))?0:1,/ con |^flan|^bebida|^tortitas|^salsa/.test(n)?1:0,n.length]};
+  r.sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||ka[2]-kb[2]});return r[0]||null}
+function vComida(){
+  const u=me(),all=cmFoods(u),fb=id=>all.find(f=>f.id===id);
+  CM.ings=CM.ings.filter(i=>fb(i.fid));CM.tipo=CM.tipo||'Todas';CM.step=CM.step||'ing';
+  if(CM.step==='det'&&CM.det)return cmxDetail(u,all,fb);
+  if(CM.step==='res'&&CM.ings.length)return cmxResults(u,all,fb);
+  CM.step='ing';
+  $('#view').innerHTML=menuTabsHTML()+`<div class="mpx cmx">
+    <h1 class="cmxt">¿Qué tienes en casa?</h1>
+    <div class="cmxs" id="cmxs"><label class="rcxsearch">${mpxIco.search}<input id="cmq" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Añadir ingrediente" aria-label="Añadir ingrediente" value="${esc(CM.q)}"></label><div id="cmres" class="cmxres" aria-live="polite"></div></div>
+    <div id="cmchips"></div><div id="cmsug"></div>
+    <details class="cmxcalc" id="cmcalc" ${CM.calcOpen?'open':''}><summary>Calcular cantidades para una comida</summary><div id="cmcalcb"></div></details>
+    <div class="cmxbar" id="cmbar"><button class="btn" id="cmver">Ver recetas</button></div>
+  </div>`;
+  bindMenuTabs();
+  const qi=$('#cmq');
+  const drawChips=()=>{$('#cmchips').innerHTML=CM.ings.length?`<div class="cmxchips">${CM.ings.map((i,k)=>`<span class="cmxchip">${esc(fb(i.fid).n.replace(/ \(.*\)$/,''))}<button type="button" data-cmx="${k}" aria-label="Quitar ${esc(fb(i.fid).n)}">×</button></span>`).join('')}<button type="button" class="sxlink cmxclear" id="cmclr">Limpiar</button></div>`:`<p class="cmxhint">Añade lo que tienes: una proteína, un hidrato y alguna verdura funcionan muy bien.</p>`;
+    $$('#cmchips [data-cmx]').forEach(b=>b.onclick=()=>{CM.ings.splice(+b.dataset.cmx,1);refresh()});
+    const c=$('#cmclr');if(c)c.onclick=()=>{const prev=CM.ings.slice();CM.ings=[];refresh();toastUndo('Selección borrada',()=>{CM.ings=prev;refresh()})}};
+  const drawSug=()=>{const have=new Set(CM.ings.map(i=>i.fid));const sug=[];
+    cmxEnCasa(u).forEach(n=>{const f=cmxFoodFor(all,n,have);if(f&&!sug.some(x=>x.f.id===f.id))sug.push({n,f})});
+    $('#cmsug').innerHTML=sug.length?`<div class="cmxsug"><p>${mpxIco.basket}<span>De tu lista de la compra</span></p><small>Marcado «En casa». Toca lo que vayas a usar hoy.</small><div class="cmxchips">${sug.slice(0,12).map(x=>`<button type="button" class="cmxadd" data-cmadd="${esc(x.f.id)}">+ ${esc(x.n)}</button>`).join('')}</div></div>`:'';
+    $$('#cmsug [data-cmadd]').forEach(b=>b.onclick=()=>{if(!CM.ings.some(i=>i.fid===b.dataset.cmadd))CM.ings.push({fid:b.dataset.cmadd,fixed:null});refresh()})};
+  const drawRes=()=>{const q=mpxN(CM.q),el=$('#cmres');if(q.length<2){el.innerHTML='';return}
+    const qt=q.split(/\s+/),have=new Set(CM.ings.map(i=>i.fid));
+    const r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))&&!have.has(f.id)}).map((f,ix)=>{const n=mpxN(f.n);return [f,[/ con | al | a la |guisad|asad|frit|empanad|rebozad|kung|agridulce|curry|delicias|ensalada|sopa|bocadillo|wrap|taco|nugget|milanesa|arepa|tortitas|bebida|^pasta|cubana|relleno|rellena| · /.test(n)?1:0,ix]]}).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).map(x=>x[0]).slice(0,8);
+    el.innerHTML=r.length?r.map(f=>`<button type="button" class="rcxr" data-cmadd="${esc(f.id)}"><span><b>${esc(f.n)}</b></span><i aria-hidden="true">+</i></button>`).join(''):`<p class="rcxmsg">No lo encuentro. Prueba con otra palabra.</p>`;
+    el.querySelectorAll('[data-cmadd]').forEach(b=>{b.onpointerdown=e=>{if(e.pointerType==='touch')e.preventDefault()};b.onclick=()=>{if(!CM.ings.some(i=>i.fid===b.dataset.cmadd))CM.ings.push({fid:b.dataset.cmadd,fixed:null});CM.q='';qi.value='';el.innerHTML='';refresh();qi.focus()}})};
+  const refresh=()=>{CM.res=null;drawChips();drawSug();drawRes();const bt=$('#cmver');bt.disabled=!CM.ings.length;if(CM.calcOpen)cmxCalc(u,all,fb)};
+  qi.oninput=()=>{CM.q=qi.value;drawRes()};
+  qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('#cmres [data-cmadd]');if(b)b.click()}};
+  qi.onfocus=()=>setTimeout(()=>{try{$('#cmxs').scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},300);
+  $('#cmver').onclick=()=>{if(!CM.ings.length)return;qi.blur();CM.step='res';CM.resScroll=0;vComida();scrollTo(0,0)};
+  $('#cmcalc').ontoggle=()=>{CM.calcOpen=$('#cmcalc').open;if(CM.calcOpen)cmxCalc(u,all,fb)};
+  drawChips();drawSug();drawRes();$('#cmver').disabled=!CM.ings.length;if(CM.calcOpen)cmxCalc(u,all,fb);
+}
+function cmxResults(u,all,fb){
+  $('#view').innerHTML=menuTabsHTML()+`<div class="mpx cmx"><h1 class="cmxt">Recetas con lo que tienes</h1><button type="button" class="cmxedit" id="cmedit">${MX_ICO.edit}<span>Editar ingredientes</span></button>
+    <p class="cmxsel">${CM.ings.map(i=>esc(fb(i.fid).n.replace(/ \(.*\)$/,''))).join(' · ')}</p><div id="cmrec"><p class="rcxmsg">Buscando recetas…</p></div></div>`;
+  bindMenuTabs();$('#cmedit').onclick=()=>{CM.step='ing';vComida();scrollTo(0,0)};
+  const draw=L=>{let M=cmxMatch(u,L,CM.ings,fb);if(CM.tipo!=='Todas')M=M.filter(x=>x.r.tipo===CM.tipo||(CM.tipo==='Snack'&&x.r.tipo==='Capricho'));
+    const ok=M.filter(x=>!x.falta.length),mas=M.filter(x=>x.falta.length).slice(0,20);CM.match=M;
+    const row=x=>{const f=recFoto(x.r),min=(x.r.prep_min||0)+(x.r.coccion_min||0),F=x.falta.map(y=>y.i.item.replace(/ \(.*\)$/,'').toLowerCase());
+      return `<button type="button" class="cmxr" data-cmr="${esc(x.r.id)}">${f?`<span class="mpxth big" style="background-image:url('${esc(f)}')"></span>`:`<span class="mpxth big ic">${esc(x.r.emoji||'🍽️')}</span>`}<span class="mpxtx"><b>${esc(x.r.nombre)}</b><small>${esc(x.r.tipo)}${min?' · '+min+' min':''}</small>${F.length?`<em class="falta">Te falta: ${esc(F.slice(0,2).join(', '))}${F.length>2?' y '+(F.length-2)+' más':''}</em>`:''}</span><i aria-hidden="true">›</i></button>`};
+    $('#cmrec').innerHTML=`<div class="cmxtipos">${['Todas',...MEAL_NAMES].map(t=>`<button type="button" data-cmt="${t}" class="${CM.tipo===t?'on':''}" aria-pressed="${CM.tipo===t}">${t}</button>`).join('')}</div>
+      <section class="cmxgrp ok"><h2>Puedes prepararlas</h2>${ok.length?ok.map(row).join(''):`<p class="rcxmsg">Ninguna completa con lo que tienes. Mira las más cercanas o <button type="button" class="sxlink" id="cmedit2">edita los ingredientes</button>.</p>`}</section>
+      ${mas.length?`<section class="cmxgrp falta"><h2>Te faltan ingredientes</h2>${mas.map(row).join('')}</section>`:''}
+      ${!M.length?'<p class="rcxmsg">No hay recetas que usen estos ingredientes. Prueba a añadir otros.</p>':''}`;
+    $$('#cmrec [data-cmt]').forEach(b=>b.onclick=()=>{CM.tipo=b.dataset.cmt;draw(L)});
+    $$('#cmrec [data-cmr]').forEach(b=>b.onclick=()=>{CM.resScroll=scrollY;CM.det=b.dataset.cmr;CM.step='det';vComida();scrollTo(0,0)});
+    const e2=$('#cmedit2');if(e2)e2.onclick=()=>{CM.step='ing';vComida();scrollTo(0,0)};
+    if(CM.resScroll)requestAnimationFrame(()=>scrollTo(0,CM.resScroll))};
+  if(CM.lib)draw(CM.lib);else libLoad().then(L=>{CM.lib=L;if(UI.view==='menu'&&MP.tab==='comida'&&CM.step==='res')draw(L)}).catch(()=>{$('#cmrec').innerHTML='<p class="rcxmsg">No he podido cargar las recetas.</p>'});
+}
+function cmxDetail(u,all,fb){
+  const x=(CM.lib?cmxMatch(u,CM.lib,CM.ings,fb):[]).find(y=>y.r.id===CM.det);
+  const back=()=>{CM.step='res';CM.det=null;vComida()};
+  if(!x){if(!CM.lib){libLoad().then(L=>{CM.lib=L;vComida()});return}return back()}
+  const r=x.r,dz=(u.profile&&u.profile.dieta)||[],min=(r.prep_min||0)+(r.coccion_min||0),f=recFoto(r);
+  const q=i=>i.cantidad==null||i.unidad==='al gusto'?'al gusto':libQty(i.cantidad,i.unidad);
+  const tiene=x.its.filter(y=>y.have),falta=x.falta,basic=x.its.filter(y=>!y.have&&y.opt);
+  const proc=dz.length?x.its.filter(y=>CMX_PROC.test(y.t)).map(y=>y.i.item):[];
+  const li=(a,cl)=>a.map(y=>`<li class="${cl}"><span>${esc(y.i.item)}</span><b>${esc(q(y.i))}</b></li>`).join('');
+  $('#view').innerHTML=`<div class="mpx cmx cmxdet"><div class="mpxtop"><button type="button" class="mpxiw" id="cmback" aria-label="Volver a las recetas">${mpxIco.back}</button><span class="cmxdk">${esc(r.tipo||'Receta')}${min?' · '+min+' min':''}</span></div>
+    <h1 class="cmxt">${esc(r.nombre)}</h1>
+    ${f?`<div class="cmxph" role="img" aria-label="${esc(r.nombre)}" style="background-image:url('${esc(f)}')"></div>`:''}
+    <p class="small muted" style="margin-top:8px">${r.kcal} kcal · P ${r.p} g · C ${r.c} g · G ${r.g} g · 1 ración</p>${dietaChips(r)}
+    ${dz.length?`<p class="cmxnote">Comprobado con tus preferencias a partir de los ingredientes.${proc.length?` Revisa la etiqueta de: ${esc(proc.join(', '))}.`:''}</p>`:''}
+    <section class="cmxbox ok"><h2>Tienes</h2><ul>${li(tiene,'si')}</ul><p class="tiny muted">Comprueba que tienes la cantidad indicada.</p></section>
+    ${falta.length?`<section class="cmxbox falta"><h2>Te falta</h2><ul>${li(falta,'no')}</ul></section>`:''}
+    ${basic.length?`<section class="cmxbox"><h2>Básicos y opcionales</h2><ul>${li(basic,'')}</ul></section>`:''}
+    ${lactosaNota(r,dz)}${celiacaNota(r,dz)}
+    <details class="cmxprep"><summary>Ver preparación</summary><ol>${(r.pasos||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${r.consejo?`<p class="tip">💡 ${esc(r.consejo)}</p>`:''}</details>
+    <div class="cmxacts">${falta.length?`<button class="btn soft block" id="cmxbuy">Añadir lo que falta</button>`:''}<button class="btn block" id="cmxplan">Poner en mi menú</button></div>
+    <p class="tiny muted" style="margin-top:8px;text-align:center">Ponerla en el menú no la registra en tu diario.</p></div>`;
+  $('#cmback').onclick=back;
+  $('#cmxplan').onclick=()=>cmxPlan(u,r);
+  const by=$('#cmxbuy');if(by)by.onclick=()=>cmxBuyPick(u,falta.map(y=>y.i));
+}
+function cmxPlan(u,r){let w=MP.week||weekStartLunes(today());let d=w===weekStartLunes(today())?(new Date().getDay()+6)%7:0,slot=MEAL_NAMES.includes(r.tipo)?r.tipo:'Snack',busy=false;
+  const q=modal('<div class="mxs cmxsheet" id="cmxps"></div>','mxsheet');const sh=q.querySelector('#cmxps');
+  const paint=()=>{const mp=mpFor(u,w),cur=mp&&mp.plan.recetas.find(x=>x.id===((mp.plan.semana[d]||{}).comidas||{})[slot]);
+    sh.innerHTML=`<div class="mxdrag"><span class="mxgrab" role="button" tabindex="0" aria-label="Cerrar"></span></div><b class="mxst">Poner en mi menú</b><p class="mxsp">${esc(r.nombre)}</p>
+      <div class="mpxw sm"><button type="button" class="mpxiw" data-pw="-1" aria-label="Semana anterior">${mpxIco.prev}</button><span>${mpxRange(w)}</span><button type="button" class="mpxiw" data-pw="1" aria-label="Semana siguiente">${mpxIco.next}</button></div>
+      <p class="cmxl">Día</p><div class="mpxd sm">${MPX_DI.map((n,i)=>`<button type="button" data-pd="${i}" class="${i===d?'on':''}" aria-pressed="${i===d}"><small>${n}</small><b>${parse(addDays(w,i)).getDate()}</b></button>`).join('')}</div>
+      <p class="cmxl">Comida</p><div class="cmxtipos">${MEAL_NAMES.map(n=>`<button type="button" data-ps="${n}" class="${n===slot?'on':''}" aria-pressed="${n===slot}">${n}</button>`).join('')}</div>
+      ${cur?`<p class="cmxrep">Este hueco ya tiene <b>${esc(cur.nombre)}</b>. Se sustituirá.</p>`:`<p class="cmxrep free">Hueco libre</p>`}
+      <div class="cmxbtns"><button type="button" class="sxbtn" id="pcan">Cancelar</button><button type="button" class="btn" id="pok">${cur?'Sustituir plato':'Añadir al menú'}</button></div>`;
+    sh.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{w=addDays(w,7*+b.dataset.pw);paint()});
+    sh.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{d=+b.dataset.pd;paint()});sh.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>{slot=b.dataset.ps;paint()});
+    sh.querySelector('#pcan').onclick=()=>q.remove();
+    sh.querySelector('#pok').onclick=async e=>{if(busy)return;busy=true;e.currentTarget.disabled=true;let lib=CM.lib||[];try{lib=await libLoad()}catch(x){}
+      const mp=cmxEnsureMp(u,w),plan=mp.plan;mp.prefs.comidas=mp.prefs.comidas||MEAL_NAMES.slice();if(!mp.prefs.comidas.includes(slot)){mp.prefs.comidas.push(slot);mp.prefs.comidas.sort((a,b)=>MEAL_NAMES.indexOf(a)-MEAL_NAMES.indexOf(b))}
+      const tg=targetFor(u,addDays(w,d)).kcal,tot=mp.prefs.comidas.reduce((a,c)=>a+(MPX_SH[c]||.1),0),kc=Math.round(tg*(MPX_SH[slot]||.1)/tot/10)*10;
+      const id='r'+Date.now().toString(36);plan.recetas.push(mpxStrip(libScale(r,kc,id)));plan.semana[d].comidas[slot]=id;mpxPrune(plan);mpxRebuildList(plan,lib);
+      CM.lastWeek=w;save();q.remove();toast(`Añadido al menú: ${MPX_DL[d]} · ${slot}. No se registra en tu diario.`)}};
+  paint();sheetDrag(q,false)}
+function cmxBuyPick(u,items){let w=CM.lastWeek||MP.week||weekStartLunes(today());
+  const q=modal(`<div class="mxs"><div class="mxdrag"><span class="mxgrab" role="button" tabindex="0" aria-label="Cerrar"></span></div><b class="mxst">Añadir lo que falta</b><p class="mxsp">${items.map(i=>esc(i.item.replace(/ \(.*\)$/,''))).join(', ')}</p><p class="cmxl">A la lista de la compra de la semana</p><div class="mpxw sm" id="bw"></div><div class="cmxbtns"><button type="button" class="sxbtn" id="bcan">Cancelar</button><button type="button" class="btn" id="bok">Añadir a la lista</button></div></div>`,'mxsheet');
+  const pw=()=>{q.querySelector('#bw').innerHTML=`<button type="button" class="mpxiw" data-bw="-1" aria-label="Semana anterior">${mpxIco.prev}</button><span>${mpxRange(w)}</span><button type="button" class="mpxiw" data-bw="1" aria-label="Semana siguiente">${mpxIco.next}</button>`;q.querySelectorAll('[data-bw]').forEach(b=>b.onclick=()=>{w=addDays(w,7*+b.dataset.bw);pw()})};pw();
+  q.querySelector('#bcan').onclick=()=>q.remove();q.querySelector('#bok').onclick=()=>{q.remove();cmxBuy(u,items,w)};sheetDrag(q,false)}
+function cmxBuy(u,items,w){w=w||MP.week||weekStartLunes(today());const mp=cmxEnsureMp(u,w);mp.compraExtra=mp.compraExtra||[];
+  const ok=mp.compraOk||{},have=new Set(cpItems(mp).flatMap(s=>s.items).filter(i=>i.pend||ok[i.key]).map(i=>mpxN(i.name)));let n=0;
+  const listed=new Set(cpItems(mp).flatMap(s=>s.items).map(i=>mpxN(i.name)));
+  items.forEach(i=>{const nm=i.item.replace(/ \(.*\)$/,'');if(listed.has(mpxN(nm))||have.has(mpxN(nm)))return;const qt=i.cantidad==null||i.unidad==='al gusto'?'':libQty(i.cantidad,i.unidad);
+    mp.compraExtra.push({seccion:i.sec||guessSec(nm),item:nm+(qt?' · '+qt:'')});listed.add(mpxN(nm));n++});
+  save();toast(n?`${n} ${n===1?'artículo añadido':'artículos añadidos'} a la compra de ${mpxRange(w)}`:'Ya estaba todo en esa lista de la compra')}
+function cmxEnsureMp(u,w){let mp=mpFor(u,w);if(mp)return mp;const pr=mpDefaults(u);
+  return mpSet(u,pr,{recetas:[],semana:DIAS7.map(d=>({dia:d,comidas:{},capricho:null})),lista_compra:[],notas:'',fuente:'biblioteca'},w)}
+function cmxCalc(u,all,fb){
+  const tg=targetFor(u,today());if(!CM.meal)CM.meal=defaultMeal();if(CM.kcal==null)CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;
+  const T=cmTargets(u),eaten=totals(dayLog(u,today()).foods).k,left=Math.max(0,Math.round(tg.kcal-eaten)),re=()=>cmxCalc(u,all,fb);
+  const el=$('#cmcalcb');if(!el)return;
+  el.innerHTML=`<p class="small muted" style="margin-top:4px">Con los ingredientes que has elegido, te digo cuánto poner de cada uno para cuadrar tus calorías y macros.</p>
+    <div class="cmxtipos" style="margin-top:12px">${MEAL_NAMES.map(m=>`<button type="button" data-cmm="${m}" class="${CM.meal===m?'on':''}">${m}</button>`).join('')}</div>
+    <label class="f" style="margin-top:12px"><span>Calorías de esta comida</span><input class="in dec" id="cmk" type="text" inputmode="decimal" value="${CM.modo==='afinar'?T.k:dec(CM.kcal)}" ${CM.modo==='afinar'?'disabled':''}></label>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn soft sm" id="cmplan">Según mi plan (${fmt(Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10)} kcal)</button><button class="btn soft sm" id="cmleft" ${left<50?'disabled':''}>Lo que me queda hoy (${fmt(left)} kcal)</button></div>
+    <div class="seg" style="margin-top:14px"><button data-cmo="enfoque" class="${CM.modo==='enfoque'?'on':''}">Macros de mi enfoque</button><button data-cmo="afinar" class="${CM.modo==='afinar'?'on':''}">Afinar yo</button></div>
+    ${CM.modo==='afinar'?`<div class="grid3" style="margin-top:12px"><label class="f"><span>Proteínas g</span><input class="in dec" id="cmp" inputmode="decimal" value="${dec(T.p)}"></label><label class="f"><span>Carbos g</span><input class="in dec" id="cmc" inputmode="decimal" value="${dec(T.c)}"></label><label class="f"><span>Grasas g</span><input class="in dec" id="cmg" inputmode="decimal" value="${dec(T.g)}"></label></div>`
+      :`<p class="small" style="margin-top:10px">Objetivo: <b>P ${T.p} g · C ${T.c} g · G ${T.g} g</b></p>`}
+    ${CM.ings.length?`<div class="cmxfix">${CM.ings.map((i,k)=>`<label class="cming"><span class="n">${esc(fb(i.fid).n)}</span><input class="in dec" data-cmfx="${k}" inputmode="decimal" placeholder="auto" aria-label="Gramos fijos de ${esc(fb(i.fid).n)}" value="${i.fixed!=null?dec(i.fixed):''}"><span class="tiny muted">g</span></label>`).join('')}</div><p class="tiny muted">Deja «auto» o escribe los gramos si ya sabes cuánto vas a poner.</p>`:''}
+    <button class="btn block" id="cmgo" style="margin-top:14px" ${CM.ings.length?'':'disabled'}>Calcular cantidades</button><div id="cmout"></div>`;
+  el.querySelectorAll('[data-cmm]').forEach(b=>b.onclick=()=>{CM.meal=b.dataset.cmm;CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;CM.res=null;re()});
+  el.querySelectorAll('[data-cmo]').forEach(b=>b.onclick=()=>{const t=cmTargets(u);if(b.dataset.cmo==='afinar'&&CM.modo!=='afinar'){CM.p=t.p;CM.c=t.c;CM.g=t.g}CM.modo=b.dataset.cmo;CM.res=null;re()});
+  const kIn=$('#cmk');if(kIn)kIn.onchange=()=>{CM.kcal=num(kIn.value)||CM.kcal;CM.res=null;re()};
+  ['p','c','g'].forEach(m=>{const x=$('#cm'+m);if(x)x.onchange=()=>{CM[m]=num(x.value)||0;CM.res=null;re()}});
+  el.querySelectorAll('[data-cmfx]').forEach(inp=>inp.oninput=()=>{const v=num(inp.value);CM.ings[+inp.dataset.cmfx].fixed=inp.value.trim()===''||!(v>=0)?null:v});
+  $('#cmplan').onclick=()=>{CM.modo='enfoque';CM.kcal=Math.round(tg.kcal*(CM_SHARE[CM.meal]||.3)/10)*10;CM.res=null;re()};
+  $('#cmleft').onclick=()=>{CM.modo='enfoque';CM.kcal=left;CM.res=null;re()};
+  $('#cmgo').onclick=()=>{CM.res=cmSolve(CM.ings.map(i=>({...i,f:fb(i.fid)})),cmTargets(u));drawOut();$('#cmout').scrollIntoView({behavior:'smooth',block:'start'})};
+  const drawOut=()=>{const o=$('#cmout');const R=CM.res;if(!R||!o){if(o)o.innerHTML='';return}
+    const {t,T}=R,used=R.items.filter(i=>i.q>0);
+    o.innerHTML=`<div class="cmxout"><div class="row between" style="align-items:baseline"><b style="font-size:24px">${fmt(t.k)} kcal</b><span class="small muted">objetivo ${fmt(T.k)} kcal</span></div>
+      <div class="cmamts">${used.map(i=>`<div class="cmamt"><span class="n">${esc(i.f.n)}</span><b>${fmt(i.q)} g</b>${i.f.ug&&i.f.un?`<small class="muted">≈ ${dec(Math.round(i.q/i.f.ug*10)/10)} ${esc(Math.abs(i.q/i.f.ug-1)<0.05?i.f.un:i.f.unp)}</small>`:'<small></small>'}</div>`).join('')}</div>
+      <p class="small" style="margin-top:8px">P ${fmt(t.p)}/${fmt(T.p)} g · C ${fmt(t.c)}/${fmt(T.c)} g · G ${fmt(t.g)}/${fmt(T.g)} g</p>
+      <label class="f" style="margin-top:12px"><span>Nombre (opcional)</span><input class="in" id="cmn" placeholder="Ej. Bowl de pollo y arroz" value="${esc(CM.nombre)}"></label>
+      <button class="btn block" id="cmadd" style="margin-top:10px">Registrar en ${CM.meal} de hoy</button><button class="btn soft block" id="cmsave" style="margin-top:8px">Guardar en Mis recetas</button></div>`;
+    $('#cmn').oninput=e=>{CM.nombre=e.target.value};
+    $('#cmadd').onclick=()=>{const L=dayLog(u,today());used.forEach(i=>{const x=i.q/100;L.foods.push({fid:i.f.id,n:i.f.n,q:i.q,k:i.f.k*x,p:i.f.p*x,c:i.f.c*x,g:i.f.g*x,meal:CM.meal})});save();toast(`Registrado en ${CM.meal} de hoy ✓`)};
+    $('#cmsave').onclick=()=>{const r={id:'rc'+Date.now().toString(36),n:(CM.nombre||'').trim()||used.map(i=>i.f.n.split(/[ (,·]/)[0]).slice(0,3).join(', '),porc:1,items:used.map(i=>({fid:i.f.id,n:i.f.n,q:i.q,k:i.f.k,p:i.f.p,c:i.f.c,g:i.f.g})),upd:Date.now()};
+      u.recetas=u.recetas||[];u.recetas.unshift(r);save();toast('Guardada en Mis recetas ✓')}};
+  drawOut();
 }
 
 function openRecipe(r){
@@ -11801,7 +12136,7 @@ async function mpGenerate(){
     try{MP.progress='Eligiendo recetas de la biblioteca de Vuelve…';const p=$('#mpprog');if(p)p.textContent=MP.progress;
       const lib=await libLoad(true);await new Promise(r=>setTimeout(r,700));
       const plan=mpValidate(mpFromLibrary(u,pr,lib),pr);
-      u.mealprep={prefs:JSON.parse(JSON.stringify(pr)),plan,creado:today()};save();
+      mpSet(u,pr,plan,MP.genWeek||MP.week||weekStartLunes(today()));
       MP.screen='home';if(UI.view==='menu')vMenu();toast('¡Tu menú está listo! 🎉');
     }catch(e){console.warn(e);MP.err=e.faltan?`Todavía no hay recetas de ${e.faltan.join(' y ').toLowerCase()} que encajen con ${(me().profile.dieta||[]).length?'tu tipo de menú y ':''}lo que quieres evitar. Prueba a quitar alguna restricción o esa comida.`:SERVER?sbErr(e):'No se pudo crear el menú. Vuelve a intentarlo.';if(UI.view==='menu')mpGenView()}
     return}
@@ -11812,7 +12147,7 @@ async function mpGenerate(){
       MP.progress=text.includes('"semana"')?(text.includes('"lista_compra"')?'Preparando la lista de la compra…':'Organizando tu semana de lunes a domingo…'):n?`Diseñando recetas… ${n} lista${n>1?'s':''}`:'Pensando en tu semana…';
       const p=$('#mpprog');if(p)p.textContent=MP.progress}});
     const plan=mpValidate(raw,pr);
-    u.mealprep={prefs:JSON.parse(JSON.stringify(pr)),plan,creado:today()};save();
+    mpSet(u,pr,plan,MP.genWeek||MP.week||weekStartLunes(today()));
     MP.screen='home';if(UI.view==='menu')vMenu();toast('¡Tu menú está listo! 🎉');
   }catch(e){
     const c=e&&e.code;
@@ -11912,7 +12247,7 @@ const EN_NEW={"Deporte":"Sport","Cargando tu foto":"Loading your photo","de dife
 Object.assign(EN,EN_NEW);
 const EN_CFG={"Configuración": "Settings", "Buscar en configuración": "Search settings", "Cuenta y bienestar": "Account & wellbeing", "Preferencias": "Preferences", "Soporte y datos": "Support & data", "Mi perfil": "My profile", "Mis objetivos": "My goals", "Movimiento": "Movement", "Alimentación": "Nutrition", "Mi semana": "My week", "Notificaciones": "Notifications", "Privacidad": "Privacy", "Apariencia": "Appearance", "Personalización": "Personalization", "Idioma": "Language", "Datos y copias de seguridad": "Data & backups", "Ayuda": "Help", "Mi cuenta": "My account", "Gestiona tus datos personales y tu identidad en Vuelve.": "Manage your personal details and your identity in Vuelve.", "Tu compromiso, tus metas y las herramientas de cálculo.": "Your commitment, your goals and the calculation tools.", "Tu nivel de actividad y tus días de entrenamiento.": "Your activity level and training days.", "Cómo comes y qué te proponemos en tu menú.": "How you eat and what we suggest in your menu.", "Cuándo cierras tu semana y cómo es tu check-in.": "When your week ends and how your check-in works.", "Elige qué avisos quieres recibir y dónde.": "Choose which alerts you want to receive and where.", "Tú decides qué comparte tu círculo. Lo demás es solo tuyo.": "You decide what your circle sees. Everything else is only yours.", "Modo claro u oscuro y paleta de colores.": "Light or dark mode and colour palette.", "Tus fotos de motivación y las imágenes de Vuelve.": "Your motivation photos and Vuelve's images.", "Elige en qué idioma quieres ver Vuelve.": "Choose the language you want to see Vuelve in.", "Sincronización y copias de tus registros.": "Syncing and backups of your records.", "Cómo funciona Vuelve y dónde está cada cosa.": "How Vuelve works and where everything is.", "Información de tu cuenta y sesión.": "Your account information and session.", "Tu identidad": "Your identity", "Editar avatar": "Edit avatar", "Nombre": "Name", "Nombre de usuario": "Username", "Correo electrónico": "Email", "País": "Country", "Edad": "Age", "Sexo": "Sex", "Altura (cm)": "Height (cm)", "Guardar cambios": "Save changes", "Los datos de tu perfil son privados.": "Your profile details are private.", "Cambios sin guardar": "Unsaved changes", "Cambios guardados ✓": "Changes saved ✓", "Guardado ✓": "Saved ✓", "Cambiar": "Change", "Elegir": "Choose", "Mujer": "Woman", "Hombre": "Man", "Mi compromiso": "My commitment", "Mis datos de cálculo": "My calculation data", "Editar mis datos": "Edit my data", "Con estos datos calculamos tus calorías y macros. Si cambias tu peso, tu objetivo o tu enfoque, se recalculan.": "We use this data to calculate your calories and macros. If you change your weight, goal or approach, they are recalculated.", "Tu compromiso personal con tu alimentación y tu movimiento. Gestiona tus cuentas atrás.": "Your personal commitment to your nutrition and movement. Manage your countdowns.", "Nivel de actividad": "Activity level", "Días de entrenamiento": "Training days", "Se usa para calcular tu gasto diario. Se guarda al cambiarlo.": "Used to calculate your daily expenditure. Saved when you change it.", "Marca los días en los que quieres moverte. Tu círculo y tus retos usan este objetivo.": "Mark the days you want to move. Your circle and challenges use this goal.", "Movilidad y esfuerzo": "Mobility and effort", "Tipo de menú, intolerancias y alergias": "Menu type, intolerances and allergies", "Tu mealprep solo te propondrá recetas que encajen. Puedes elegir varias; incluye sin lactosa, sin gluten y celíaca.": "Your meal prep will only suggest recipes that fit. You can pick several; includes lactose-free, gluten-free and coeliac.", "Tus calorías y macros": "Your calories and macros", "Se calculan con tus datos y tu objetivo.": "Calculated from your data and your goal.", "Carbohidratos": "Carbohydrates", "Proteínas": "Protein", "Grasas": "Fat", "Día de cierre de la semana": "Day your week ends", "Check-in semanal": "Weekly check-in", "Avisos en este dispositivo": "Alerts on this device", "Mi círculo y retos": "My circle and challenges", "Peticiones de círculo": "Circle requests", "Peticiones aceptadas": "Accepted requests", "Invitaciones a retos": "Challenge invitations", "Reacciones a mi actividad": "Reactions to my activity", "Comentarios": "Comments", "Ánimo de mi círculo (toques)": "Cheers from my circle (nudges)", "Elige qué avisos te llegan a la campana. Las invitaciones siempre se ven en tu círculo.": "Choose which alerts reach your bell. Invitations always show in your circle.", "Qué comparto con Mi círculo": "What I share with My circle", "Siempre privado": "Always private", "Visibilidad de mis fotos": "Photo visibility", "Mi perfil social y mis logros": "My social profile and achievements", "Gestionar mis fotos": "Manage my photos", "Ver mi perfil": "View my profile", "Modo": "Mode", "Claro": "Light", "Oscuro": "Dark", "Automático": "Automatic", "Paleta de colores": "Colour palette", "Automático sigue el modo de tu dispositivo. Se guarda en este dispositivo.": "Automatic follows your device's mode. Saved on this device.", "Cambia el idioma de toda la app.": "Changes the language of the whole app.", "Sincronización": "Sync", "Copia de seguridad": "Backup", "Descargar copia": "Download backup", "Importar copia": "Import backup", "Cómo funciona Vuelve": "How Vuelve works", "Volver a ver el tour": "Watch the tour again", "Dónde está cada cosa": "Where everything is", "Información de la cuenta": "Account information", "Sesión": "Session", "Cerrar sesión": "Log out", "Eliminar cuenta": "Delete account", "Eliminar mi cuenta": "Delete my account", "Cambiar de cuenta": "Switch account", "Cancelar": "Cancel", "Mis logros": "My achievements", "Tienda Vuelve": "Vuelve Store", "Mis compras y descargas": "My purchases and downloads", "Panel de administración": "Admin panel", "Administración": "Administration", "Mi espacio personal": "My personal space", "Cerrar": "Close", "Logros e insignias": "Achievements and badges", "Ver todas": "See all", "En Mi círculo": "In My circle", "Retos activos": "Active challenges", "Retos completados": "Completed challenges", "Logros": "Achievements", "Editar perfil": "Edit profile", "Editar frase": "Edit phrase", "+ Añadir una frase que te motive": "+ Add a phrase that motivates you", "Elegir mi @usuario": "Choose my @username", "Guardar": "Save", "Resumen": "Overview", "Estadísticas y visitas": "Stats and visits", "Gestión de usuarios": "User management", "Biblioteca de recetas": "Recipe library", "Lista de espera": "Waiting list", "Productos y tienda": "Products and store", "Retos oficiales": "Official challenges", "cuentas": "accounts", "activas esta semana": "active this week", "visitas en 7 días": "visits in 7 days", "en lista de espera": "on the waiting list", "recetas en la biblioteca": "recipes in the library", "productos en la tienda": "products in the store", "retos oficiales": "official challenges", "💡 Consejos del mes": "💡 Tips of the month", "Configuración de notificaciones": "Notification settings", "Resultados": "Results", "Miembro desde": "Member since"};
 Object.assign(EN,EN_CFG);
-const EN_CIR={"Añadir alimento":"Add food","Buscar alimento o marca…":"Search food or brand…","Escribir o dictar":"Type or dictate","Introducir datos":"Enter data","Crear receta":"Create recipe","Suplementos":"Supplements","Alimentos básicos":"Basic foods","Productos comerciales":"Packaged products","Recetas de Vuelve":"Vuelve recipes","Terminar":"Done","Selecciona un alimento para añadirlo":"Select a food to add it","Alimento añadido ✓":"Food added ✓","gramos":"grams","kilogramos":"kilograms","mililitros":"millilitres","litros":"litres","tazas":"cups","cucharadas":"tablespoons","cucharaditas":"teaspoons","pizca":"pinch","pizcas":"pinches","unidades":"units","Añadir ingrediente":"Add ingredient","Editar ingrediente":"Edit ingredient","Porciones que rinde":"Servings it makes","Ingredientes":"Ingredients","Falta cantidad":"Amount missing","Añadir foto (opcional)":"Add photo (optional)","Nutrición por porción":"Nutrition per serving","Añade ingredientes para calcularla.":"Add ingredients to calculate it.","Guardar y registrar":"Save and log","Supermercados de España":"Spanish supermarkets","Escribe al menos 2 letras para buscar.":"Type at least 2 letters to search.","Sin resultados en supermercados.":"No supermarket results.","Supermercados":"Supermarkets","Añadir a la receta":"Add to recipe","Cambiar ingrediente":"Change ingredient","Eliminar ingrediente":"Delete ingredient","Ingrediente eliminado":"Ingredient deleted","Indica la cantidad":"Enter the amount","Escribe un número válido, por ejemplo 0,5":"Enter a valid number, e.g. 0.5","Registrar porciones":"Log servings","Porciones consumidas":"Servings eaten","Confirmar registro":"Confirm","Indica cuántas porciones comiste":"Enter how many servings you ate","Volver a la receta":"Back to recipe","¿Seguro? Toca otra vez para borrarla":"Sure? Tap again to delete it","Ya registrado · {#} kcal por ración":"Logged before · {#} kcal per serving","Dictar":"Dictate","Datos":"Data","Receta":"Recipe","Resultados para “{#}”":"Results for “{#}”","{#} resultados":"{#} results","1 resultado":"1 result","Editar receta: ingredientes y cantidades":"Edit recipe: ingredients and amounts","Editar cantidad":"Edit amount","Editar receta (ingredientes)":"Edit recipe (ingredients)","Cambia ingredientes, cantidades o porciones. Lo que ya registraste se actualizará.":"Change ingredients, amounts or servings. What you already logged will be updated.","Actualizada también donde la registraste":"Also updated where you logged it","Actualizada también en {#} registros":"Also updated in {#} log entries","Desliza hacia arriba para ver el detalle":"Swipe up to see the details","{#}% de tu día":"{#}% of your day","{#}% del día":"{#}% of the day","máx. {#}% del día":"max. {#}% of the day","{#}% de tu objetivo del día":"{#}% of your daily target","Reducir":"Collapse","Editar alimento":"Edit food","Eliminar alimento":"Delete food","Alimento eliminado":"Food deleted","Deshacer":"Undo","Mover alimentos a otra comida":"Move foods to another meal","Quitar foto":"Remove photo","Quitar fotos":"Remove photos","Foto quitada":"Photo removed","Fotos quitadas":"Photos removed","Vaciar desayuno":"Clear breakfast","Vaciar comida":"Clear lunch","Vaciar cena":"Clear dinner","Vaciar snack":"Clear snack","Mover a…":"Move to…","La foto se conservará.":"The photo will be kept.","Eliminar 1 alimento":"Delete 1 food","Eliminar {#} alimentos":"Delete {#} foods","{#} alimentos eliminados":"{#} foods deleted","¿Eliminar los {#} alimentos del desayuno?":"Delete the {#} foods from breakfast?","¿Eliminar los {#} alimentos de la comida?":"Delete the {#} foods from lunch?","¿Eliminar los {#} alimentos de la cena?":"Delete the {#} foods from dinner?","¿Eliminar los {#} alimentos del snack?":"Delete the {#} foods from the snack?","¿Eliminar el alimento del desayuno?":"Delete the food from breakfast?","¿Eliminar el alimento de la comida?":"Delete the food from lunch?","¿Eliminar el alimento de la cena?":"Delete the food from dinner?","¿Eliminar el alimento del snack?":"Delete the food from the snack?","Guardando…":"Saving…","Cantidad":"Quantity","Unidad":"Unit","Volver a buscar":"Back to search","← Volver a buscar":"← Back to search","Proteínas":"Protein","Carbos":"Carbs","Grasas":"Fat","gramos (g)":"grams (g)","mililitros (ml)":"millilitres (ml)","Introducir etiqueta propia":"Enter my own label","Recientes":"Recent","Favoritos":"Favourites","Todos":"All","Tu siguiente medalla":"Your next medal","Tus medallas":"Your medals","Por conseguir":"To unlock","Puntos":"Points","Nivel":"Level","puntos":"points","Las medallas nuevas aparecen cuando subes de nivel. Lo que viene después es una sorpresa.":"New medals appear as you level up. What comes next is a surprise.","Silenciar notificaciones":"Mute notifications","Silenciar todos los avisos":"Mute all alerts","Pausa todos los avisos de tu círculo y tus retos en la campana. Tu actividad se sigue guardando y podrás verla cuando quieras.":"Pause all circle and challenge alerts in the bell. Your activity is still saved and you can see it any time.","Logros y registros de mi comunidad":"My community's achievements and logs","Sumas con cada día que registras (+5), te mueves (+10), cumples tu meta (+10) y terminas un reto (+50).":"You earn points for each day you log (+5), move (+10), hit your goal (+10) and finish a challenge (+50).","Medalla por conseguir":"Medal to unlock","Cargando tu camino…":"Loading your path…","¿Tienes una": "Do you have a", "meta?": "goal?", "Peso que quieres tener (kg)": "Weight you want to reach (kg)", "Grasa corporal deseada (%)": "Desired body fat (%)", "Si quieres, cuéntanos hacia dónde vas: un peso, una grasa corporal o una fecha especial. Todo es opcional y lo puedes cambiar cuando quieras.": "If you like, tell us where you are heading: a weight, a body fat % or a special date. Everything is optional and you can change it anytime.", "Peso que quieres tener": "Weight you want to reach", "Grasa corporal deseada": "Desired body fat", "Subir una foto": "Upload a photo", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Tu foto solo la ven las personas de tu círculo. O elige un icono y un color:": "Only people in your circle can see your photo. Or pick an icon and a color:", "Recibidas": "Received", "Enviadas": "Sent", "No tienes invitaciones recibidas.": "You have no received invitations.", "No has enviado invitaciones pendientes.": "You have no pending sent invitations.", "Explorar": "Explore", "Mi círculo": "My circle", "Acompañarnos también es cuidarnos.": "Looking out for each other is looking after ourselves.", "CRECER JUNTOS": "GROWING TOGETHER", "Todo empieza con alguien.": "It all starts with someone.", "Invita a alguien especial y compartid vuestros pequeños logros.": "Invite someone special and celebrate your small steps together.", "Invitar a mi círculo": "Invite to my circle", "Ver invitaciones pendientes": "See pending invitations", "Compartid pequeños logros": "Share small wins", "Enviaos ánimos": "Send each other cheers", "Cread retos juntos": "Create challenges together", "Compartís constancia, no datos personales.": "You share consistency, not personal data.", "Explorar retos": "Explore challenges", "+ Invitar": "+ Invite", "Los pequeños pasos nos unen.": "Small steps bring us together.", "Actividad de tu círculo": "Your circle's activity", "Todo": "All", "Logros": "Achievements", "Tus compis": "Your buddies", "Retos en común": "Challenges in common", "Enviar ánimo": "Send a cheer", "Vuestra meta semanal": "Your weekly goal", "¿Y si hacemos algo juntos esta semana?": "What if we did something together this week?", "Un reto pequeño, a vuestro ritmo.": "A small challenge, at your own pace.", "Crear un reto juntos": "Create a challenge together", "Ver detalle": "See details", "Ver reto": "See challenge", "Ver más": "See more", "Cargando…": "Loading…", "Cargando tu círculo…": "Loading your circle…", "Reintentar": "Try again", "Los pequeños momentos aparecerán aquí cuando alguien de tu círculo decida compartirlos.": "Small moments will show up here when someone in your circle decides to share them.", "Nada de este tipo por ahora.": "Nothing of this kind for now.", "Invita a alguien a tu círculo": "Invite someone to your circle", "Invitar a un reto": "Invite to a challenge", "Buscar por @usuario": "Search by @username", "Compartir mi enlace": "Share my link", "Invitar por email": "Invite by email", "Invitaciones pendientes": "Pending invitations", "Escribe su @usuario. Solo aparecen personas que ya han elegido el suyo en Vuelve.": "Type their @username. Only people who have already chosen one in Vuelve appear.", "Comparte Vuelve. Cuando se registre y elija su @usuario, búscala aquí y envíale la invitación.": "Share Vuelve. Once they sign up and choose their @username, find them here and send the invitation.", "Copiar enlace": "Copy link", "Compartir…": "Share…", "Email de la persona": "Their email", "Abrir mi correo": "Open my email", "Escribe un email válido.": "Enter a valid email.", "Te abrimos tu correo con el mensaje listo. Tu email y el suyo no pasan por Vuelve.": "We open your email app with the message ready. Neither email address goes through Vuelve.", "Invitar": "Invite", "Cancelar": "Cancel", "Aceptar": "Accept", "Rechazar": "Decline", "Ahora no": "Not now", "Invitación enviada": "Invitation sent", "Pendiente": "Pending", "Aceptada": "Accepted", "Te han invitado": "You've been invited", "Has invitado": "You've invited", "Quiere formar parte de tu círculo": "Wants to join your circle", "Esperando respuesta": "Waiting for a reply", "quiere formar parte de tu círculo": "wants to join your circle", "No tienes invitaciones pendientes.": "You have no pending invitations.", "¿Quieres invitarla a un reto concreto?": "Want to invite them to a specific challenge?", "← Volver a mi círculo": "← Back to my circle", "Esto es distinto de invitar a tu círculo: aquí invitas a alguien a un reto concreto. Le llegará a «Mis retos».": "This is different from inviting someone to your circle: here you invite them to one specific challenge. It will reach their “My challenges”.", "+ Crear un reto e invitar": "+ Create a challenge and invite", "Reto en pareja por email": "Pair challenge by email", "Aún no estás en ningún reto.": "You're not in any challenge yet.", "¡Vamos juntos!": "Let's go together!", "Un día a la vez": "One day at a time", "Qué bonito verte cuidarte": "So lovely to see you looking after yourself", "Estoy contigo": "I'm with you", "¡Celebremos este paso!": "Let's celebrate this step!", "Perfil": "Profile", "Logros compartidos": "Shared achievements", "Todavía no ha compartido logros.": "Hasn't shared any achievements yet.", "Aún no compartís ningún reto.": "You don't share any challenge yet.", "Silenciar su actividad": "Mute their activity", "Dejar de silenciar su actividad": "Unmute their activity", "Quitar de mi círculo": "Remove from my circle", "Bloquear": "Block", "Silenciada": "Muted", "Silenciadas y bloqueadas": "Muted and blocked", "Silenciadas": "Muted", "Bloqueadas": "Blocked", "Dejar de silenciar": "Unmute", "Desbloquear": "Unblock", "No has silenciado a nadie.": "You haven't muted anyone.", "No has bloqueado a nadie.": "You haven't blocked anyone.", "Esta persona ya no está en tu círculo.": "This person is no longer in your circle.", "Tu círculo": "Your circle", "Ver todos": "See all", "Tú": "You", "Has registrado tu movimiento": "You logged your movement", "Has registrado tu día": "You logged your day", "ha registrado su movimiento": "logged their movement", "ha registrado su día": "logged their day", "ha completado un reto": "completed a challenge", "Has completado un reto": "You completed a challenge", "ha compartido algo": "shared something", "Habéis": "You", "alcanzado vuestra meta semanal": "reached your weekly goal", "Esta semana": "This week", "Compartir mis logros": "Share my achievements", "Tu círculo verá cuándo consigues un logro nuevo": "Your circle will see when you earn a new achievement", "Compartir los retos que completo": "Share the challenges I complete", "Tu círculo verá que has completado un reto, nunca tus datos dentro de él": "Your circle will see that you completed a challenge, never your data inside it", "Tu círculo solo ve tu @usuario, tu frase y los logros que decidas compartir arriba. Lo demás es solo tuyo.": "Your circle only sees your @username, your phrase and the achievements you choose to share above. Everything else is only yours.", "Termina hoy": "Ends today", "Último día": "Last day", "Hace {#} min": "{#} min ago", "Hace {#} h": "{#} h ago", "Hace {#} días": "{#} days ago", "Ayer": "Yesterday", "Ahora mismo": "Just now", "Quedan {#} días": "{#} days left", "Quedan {#} día": "{#} day left", "{#} de {#} días de movimiento.": "{#} of {#} movement days.", "Día {#} de {#}": "Day {#} of {#}", "Ya no verás su actividad. Ella no lo sabrá.": "You'll no longer see their activity. They won't know.", "Vuelves a ver su actividad": "You see their activity again", "Invitación cancelada": "Invitation cancelled", "¡Ya está en tu círculo! 💜": "They're in your circle! 💜", "Invitación rechazada": "Invitation declined", "ha conseguido un nuevo logro: Primer paso": "earned a new achievement: First step", "Has conseguido un nuevo logro: Primer paso": "You earned a new achievement: First step", "Primer paso": "First step", "ha conseguido un nuevo logro: Constancia": "earned a new achievement: Consistency", "Has conseguido un nuevo logro: Constancia": "You earned a new achievement: Consistency", "Constancia": "Consistency", "ha conseguido un nuevo logro: Mejor compi": "earned a new achievement: Best buddy", "Has conseguido un nuevo logro: Mejor compi": "You earned a new achievement: Best buddy", "Mejor compi": "Best buddy", "ha conseguido un nuevo logro: Equilibrio": "earned a new achievement: Balance", "Has conseguido un nuevo logro: Equilibrio": "You earned a new achievement: Balance", "Equilibrio": "Balance", "ha conseguido un nuevo logro: Volver a empezar": "earned a new achievement: Starting again", "Has conseguido un nuevo logro: Volver a empezar": "You earned a new achievement: Starting again", "Volver a empezar": "Starting again", "ha conseguido un nuevo logro: Reto conquistado": "earned a new achievement: Challenge conquered", "Has conseguido un nuevo logro: Reto conquistado": "You earned a new achievement: Challenge conquered", "Reto conquistado": "Challenge conquered", "ha conseguido un nuevo logro: Juntos": "earned a new achievement: Together", "Has conseguido un nuevo logro: Juntos": "You earned a new achievement: Together", "Juntos": "Together"};Object.assign(EN,EN_CIR);
+const EN_CIR={"Añadir alimento":"Add food","Buscar alimento o marca…":"Search food or brand…","Escribir o dictar":"Type or dictate","Introducir datos":"Enter data","Crear receta":"Create recipe","Suplementos":"Supplements","Alimentos básicos":"Basic foods","Productos comerciales":"Packaged products","Recetas de Vuelve":"Vuelve recipes","Terminar":"Done","Selecciona un alimento para añadirlo":"Select a food to add it","Alimento añadido ✓":"Food added ✓","Menú semanal":"Weekly menu","Preferencias del menú semanal":"Weekly menu preferences","Semana anterior":"Previous week","Semana siguiente":"Next week","Plan de cocina":"Cooking plan","Ver nutrición":"See nutrition","Cambiar plato":"Change dish","Ver receta":"See recipe","No hay menú para esta semana":"No menu for this week","Crear mi menú":"Create my menu","Sin plato":"No dish","Tu ciclo y tu menú":"Your cycle and your menu","Pendientes ({#})":"To buy ({#})","En casa ({#})":"At home ({#})","Compartir lista":"Share list","Preparar":"Prep","Montar":"Assemble","Separa las raciones en táperes":"Portion into containers","Justo antes de servir":"Right before serving","No hay preparación para esta semana":"Nothing to prep this week","¿Qué tienes en casa?":"What do you have at home?","Limpiar":"Clear","De tu lista de la compra":"From your shopping list","Ver recetas":"See recipes","Recetas con lo que tienes":"Recipes with what you have","Editar ingredientes":"Edit ingredients","Puedes prepararlas":"You can make these","Te faltan ingredientes":"Missing ingredients","Tienes":"You have","Te falta":"Missing","Básicos y opcionales":"Basics and optional","Ver preparación":"See method","Añadir lo que falta":"Add what's missing","Poner en mi menú":"Add to my menu","Hueco libre":"Free slot","Sustituir plato":"Replace dish","Añadir al menú":"Add to menu","Calcular cantidades para una comida":"Calculate amounts for a meal","Añadir a la lista":"Add to list","Selección borrada":"Selection cleared","gramos":"grams","kilogramos":"kilograms","mililitros":"millilitres","litros":"litres","tazas":"cups","cucharadas":"tablespoons","cucharaditas":"teaspoons","pizca":"pinch","pizcas":"pinches","unidades":"units","Añadir ingrediente":"Add ingredient","Editar ingrediente":"Edit ingredient","Porciones que rinde":"Servings it makes","Ingredientes":"Ingredients","Falta cantidad":"Amount missing","Añadir foto (opcional)":"Add photo (optional)","Nutrición por porción":"Nutrition per serving","Añade ingredientes para calcularla.":"Add ingredients to calculate it.","Guardar y registrar":"Save and log","Supermercados de España":"Spanish supermarkets","Escribe al menos 2 letras para buscar.":"Type at least 2 letters to search.","Sin resultados en supermercados.":"No supermarket results.","Supermercados":"Supermarkets","Añadir a la receta":"Add to recipe","Cambiar ingrediente":"Change ingredient","Eliminar ingrediente":"Delete ingredient","Ingrediente eliminado":"Ingredient deleted","Indica la cantidad":"Enter the amount","Escribe un número válido, por ejemplo 0,5":"Enter a valid number, e.g. 0.5","Registrar porciones":"Log servings","Porciones consumidas":"Servings eaten","Confirmar registro":"Confirm","Indica cuántas porciones comiste":"Enter how many servings you ate","Volver a la receta":"Back to recipe","¿Seguro? Toca otra vez para borrarla":"Sure? Tap again to delete it","Ya registrado · {#} kcal por ración":"Logged before · {#} kcal per serving","Dictar":"Dictate","Datos":"Data","Receta":"Recipe","Resultados para “{#}”":"Results for “{#}”","{#} resultados":"{#} results","1 resultado":"1 result","Editar receta: ingredientes y cantidades":"Edit recipe: ingredients and amounts","Editar cantidad":"Edit amount","Editar receta (ingredientes)":"Edit recipe (ingredients)","Cambia ingredientes, cantidades o porciones. Lo que ya registraste se actualizará.":"Change ingredients, amounts or servings. What you already logged will be updated.","Actualizada también donde la registraste":"Also updated where you logged it","Actualizada también en {#} registros":"Also updated in {#} log entries","Desliza hacia arriba para ver el detalle":"Swipe up to see the details","{#}% de tu día":"{#}% of your day","{#}% del día":"{#}% of the day","máx. {#}% del día":"max. {#}% of the day","{#}% de tu objetivo del día":"{#}% of your daily target","Reducir":"Collapse","Editar alimento":"Edit food","Eliminar alimento":"Delete food","Alimento eliminado":"Food deleted","Deshacer":"Undo","Mover alimentos a otra comida":"Move foods to another meal","Quitar foto":"Remove photo","Quitar fotos":"Remove photos","Foto quitada":"Photo removed","Fotos quitadas":"Photos removed","Vaciar desayuno":"Clear breakfast","Vaciar comida":"Clear lunch","Vaciar cena":"Clear dinner","Vaciar snack":"Clear snack","Mover a…":"Move to…","La foto se conservará.":"The photo will be kept.","Eliminar 1 alimento":"Delete 1 food","Eliminar {#} alimentos":"Delete {#} foods","{#} alimentos eliminados":"{#} foods deleted","¿Eliminar los {#} alimentos del desayuno?":"Delete the {#} foods from breakfast?","¿Eliminar los {#} alimentos de la comida?":"Delete the {#} foods from lunch?","¿Eliminar los {#} alimentos de la cena?":"Delete the {#} foods from dinner?","¿Eliminar los {#} alimentos del snack?":"Delete the {#} foods from the snack?","¿Eliminar el alimento del desayuno?":"Delete the food from breakfast?","¿Eliminar el alimento de la comida?":"Delete the food from lunch?","¿Eliminar el alimento de la cena?":"Delete the food from dinner?","¿Eliminar el alimento del snack?":"Delete the food from the snack?","Guardando…":"Saving…","Cantidad":"Quantity","Unidad":"Unit","Volver a buscar":"Back to search","← Volver a buscar":"← Back to search","Proteínas":"Protein","Carbos":"Carbs","Grasas":"Fat","gramos (g)":"grams (g)","mililitros (ml)":"millilitres (ml)","Introducir etiqueta propia":"Enter my own label","Recientes":"Recent","Favoritos":"Favourites","Todos":"All","Tu siguiente medalla":"Your next medal","Tus medallas":"Your medals","Por conseguir":"To unlock","Puntos":"Points","Nivel":"Level","puntos":"points","Las medallas nuevas aparecen cuando subes de nivel. Lo que viene después es una sorpresa.":"New medals appear as you level up. What comes next is a surprise.","Silenciar notificaciones":"Mute notifications","Silenciar todos los avisos":"Mute all alerts","Pausa todos los avisos de tu círculo y tus retos en la campana. Tu actividad se sigue guardando y podrás verla cuando quieras.":"Pause all circle and challenge alerts in the bell. Your activity is still saved and you can see it any time.","Logros y registros de mi comunidad":"My community's achievements and logs","Sumas con cada día que registras (+5), te mueves (+10), cumples tu meta (+10) y terminas un reto (+50).":"You earn points for each day you log (+5), move (+10), hit your goal (+10) and finish a challenge (+50).","Medalla por conseguir":"Medal to unlock","Cargando tu camino…":"Loading your path…","¿Tienes una": "Do you have a", "meta?": "goal?", "Peso que quieres tener (kg)": "Weight you want to reach (kg)", "Grasa corporal deseada (%)": "Desired body fat (%)", "Si quieres, cuéntanos hacia dónde vas: un peso, una grasa corporal o una fecha especial. Todo es opcional y lo puedes cambiar cuando quieras.": "If you like, tell us where you are heading: a weight, a body fat % or a special date. Everything is optional and you can change it anytime.", "Peso que quieres tener": "Weight you want to reach", "Grasa corporal deseada": "Desired body fat", "Subir una foto": "Upload a photo", "Cambiar foto": "Change photo", "Quitar foto": "Remove photo", "Tu foto solo la ven las personas de tu círculo. O elige un icono y un color:": "Only people in your circle can see your photo. Or pick an icon and a color:", "Recibidas": "Received", "Enviadas": "Sent", "No tienes invitaciones recibidas.": "You have no received invitations.", "No has enviado invitaciones pendientes.": "You have no pending sent invitations.", "Explorar": "Explore", "Mi círculo": "My circle", "Acompañarnos también es cuidarnos.": "Looking out for each other is looking after ourselves.", "CRECER JUNTOS": "GROWING TOGETHER", "Todo empieza con alguien.": "It all starts with someone.", "Invita a alguien especial y compartid vuestros pequeños logros.": "Invite someone special and celebrate your small steps together.", "Invitar a mi círculo": "Invite to my circle", "Ver invitaciones pendientes": "See pending invitations", "Compartid pequeños logros": "Share small wins", "Enviaos ánimos": "Send each other cheers", "Cread retos juntos": "Create challenges together", "Compartís constancia, no datos personales.": "You share consistency, not personal data.", "Explorar retos": "Explore challenges", "+ Invitar": "+ Invite", "Los pequeños pasos nos unen.": "Small steps bring us together.", "Actividad de tu círculo": "Your circle's activity", "Todo": "All", "Logros": "Achievements", "Tus compis": "Your buddies", "Retos en común": "Challenges in common", "Enviar ánimo": "Send a cheer", "Vuestra meta semanal": "Your weekly goal", "¿Y si hacemos algo juntos esta semana?": "What if we did something together this week?", "Un reto pequeño, a vuestro ritmo.": "A small challenge, at your own pace.", "Crear un reto juntos": "Create a challenge together", "Ver detalle": "See details", "Ver reto": "See challenge", "Ver más": "See more", "Cargando…": "Loading…", "Cargando tu círculo…": "Loading your circle…", "Reintentar": "Try again", "Los pequeños momentos aparecerán aquí cuando alguien de tu círculo decida compartirlos.": "Small moments will show up here when someone in your circle decides to share them.", "Nada de este tipo por ahora.": "Nothing of this kind for now.", "Invita a alguien a tu círculo": "Invite someone to your circle", "Invitar a un reto": "Invite to a challenge", "Buscar por @usuario": "Search by @username", "Compartir mi enlace": "Share my link", "Invitar por email": "Invite by email", "Invitaciones pendientes": "Pending invitations", "Escribe su @usuario. Solo aparecen personas que ya han elegido el suyo en Vuelve.": "Type their @username. Only people who have already chosen one in Vuelve appear.", "Comparte Vuelve. Cuando se registre y elija su @usuario, búscala aquí y envíale la invitación.": "Share Vuelve. Once they sign up and choose their @username, find them here and send the invitation.", "Copiar enlace": "Copy link", "Compartir…": "Share…", "Email de la persona": "Their email", "Abrir mi correo": "Open my email", "Escribe un email válido.": "Enter a valid email.", "Te abrimos tu correo con el mensaje listo. Tu email y el suyo no pasan por Vuelve.": "We open your email app with the message ready. Neither email address goes through Vuelve.", "Invitar": "Invite", "Cancelar": "Cancel", "Aceptar": "Accept", "Rechazar": "Decline", "Ahora no": "Not now", "Invitación enviada": "Invitation sent", "Pendiente": "Pending", "Aceptada": "Accepted", "Te han invitado": "You've been invited", "Has invitado": "You've invited", "Quiere formar parte de tu círculo": "Wants to join your circle", "Esperando respuesta": "Waiting for a reply", "quiere formar parte de tu círculo": "wants to join your circle", "No tienes invitaciones pendientes.": "You have no pending invitations.", "¿Quieres invitarla a un reto concreto?": "Want to invite them to a specific challenge?", "← Volver a mi círculo": "← Back to my circle", "Esto es distinto de invitar a tu círculo: aquí invitas a alguien a un reto concreto. Le llegará a «Mis retos».": "This is different from inviting someone to your circle: here you invite them to one specific challenge. It will reach their “My challenges”.", "+ Crear un reto e invitar": "+ Create a challenge and invite", "Reto en pareja por email": "Pair challenge by email", "Aún no estás en ningún reto.": "You're not in any challenge yet.", "¡Vamos juntos!": "Let's go together!", "Un día a la vez": "One day at a time", "Qué bonito verte cuidarte": "So lovely to see you looking after yourself", "Estoy contigo": "I'm with you", "¡Celebremos este paso!": "Let's celebrate this step!", "Perfil": "Profile", "Logros compartidos": "Shared achievements", "Todavía no ha compartido logros.": "Hasn't shared any achievements yet.", "Aún no compartís ningún reto.": "You don't share any challenge yet.", "Silenciar su actividad": "Mute their activity", "Dejar de silenciar su actividad": "Unmute their activity", "Quitar de mi círculo": "Remove from my circle", "Bloquear": "Block", "Silenciada": "Muted", "Silenciadas y bloqueadas": "Muted and blocked", "Silenciadas": "Muted", "Bloqueadas": "Blocked", "Dejar de silenciar": "Unmute", "Desbloquear": "Unblock", "No has silenciado a nadie.": "You haven't muted anyone.", "No has bloqueado a nadie.": "You haven't blocked anyone.", "Esta persona ya no está en tu círculo.": "This person is no longer in your circle.", "Tu círculo": "Your circle", "Ver todos": "See all", "Tú": "You", "Has registrado tu movimiento": "You logged your movement", "Has registrado tu día": "You logged your day", "ha registrado su movimiento": "logged their movement", "ha registrado su día": "logged their day", "ha completado un reto": "completed a challenge", "Has completado un reto": "You completed a challenge", "ha compartido algo": "shared something", "Habéis": "You", "alcanzado vuestra meta semanal": "reached your weekly goal", "Esta semana": "This week", "Compartir mis logros": "Share my achievements", "Tu círculo verá cuándo consigues un logro nuevo": "Your circle will see when you earn a new achievement", "Compartir los retos que completo": "Share the challenges I complete", "Tu círculo verá que has completado un reto, nunca tus datos dentro de él": "Your circle will see that you completed a challenge, never your data inside it", "Tu círculo solo ve tu @usuario, tu frase y los logros que decidas compartir arriba. Lo demás es solo tuyo.": "Your circle only sees your @username, your phrase and the achievements you choose to share above. Everything else is only yours.", "Termina hoy": "Ends today", "Último día": "Last day", "Hace {#} min": "{#} min ago", "Hace {#} h": "{#} h ago", "Hace {#} días": "{#} days ago", "Ayer": "Yesterday", "Ahora mismo": "Just now", "Quedan {#} días": "{#} days left", "Quedan {#} día": "{#} day left", "{#} de {#} días de movimiento.": "{#} of {#} movement days.", "Día {#} de {#}": "Day {#} of {#}", "Ya no verás su actividad. Ella no lo sabrá.": "You'll no longer see their activity. They won't know.", "Vuelves a ver su actividad": "You see their activity again", "Invitación cancelada": "Invitation cancelled", "¡Ya está en tu círculo! 💜": "They're in your circle! 💜", "Invitación rechazada": "Invitation declined", "ha conseguido un nuevo logro: Primer paso": "earned a new achievement: First step", "Has conseguido un nuevo logro: Primer paso": "You earned a new achievement: First step", "Primer paso": "First step", "ha conseguido un nuevo logro: Constancia": "earned a new achievement: Consistency", "Has conseguido un nuevo logro: Constancia": "You earned a new achievement: Consistency", "Constancia": "Consistency", "ha conseguido un nuevo logro: Mejor compi": "earned a new achievement: Best buddy", "Has conseguido un nuevo logro: Mejor compi": "You earned a new achievement: Best buddy", "Mejor compi": "Best buddy", "ha conseguido un nuevo logro: Equilibrio": "earned a new achievement: Balance", "Has conseguido un nuevo logro: Equilibrio": "You earned a new achievement: Balance", "Equilibrio": "Balance", "ha conseguido un nuevo logro: Volver a empezar": "earned a new achievement: Starting again", "Has conseguido un nuevo logro: Volver a empezar": "You earned a new achievement: Starting again", "Volver a empezar": "Starting again", "ha conseguido un nuevo logro: Reto conquistado": "earned a new achievement: Challenge conquered", "Has conseguido un nuevo logro: Reto conquistado": "You earned a new achievement: Challenge conquered", "Reto conquistado": "Challenge conquered", "ha conseguido un nuevo logro: Juntos": "earned a new achievement: Together", "Has conseguido un nuevo logro: Juntos": "You earned a new achievement: Together", "Juntos": "Together"};Object.assign(EN,EN_CIR);
 const EN_NOTAS={"Mi cuaderno": "My notebook", "Mis notas": "My notes", "Tus metas, planes e ideas en un solo sitio. Solo los ves tú.": "Your goals, plans and ideas in one place. Only you can see them.", "Empieza con una plantilla": "Start from a template", "Página en blanco": "Blank page", "Mis metas": "My goals", "Plan de la semana": "Weekly plan", "Lista de la compra": "Shopping list", "Cómo me siento": "How I feel", "Tu cuaderno está vacío": "Your notebook is empty", "← Mi cuaderno": "← My notebook", "Guardado": "Saved", "Guardando…": "Saving…", "+ Añadir bloque": "+ Add block", "Pulsa": "Press", "al principio de una línea para cambiar el formato. Atajos:": "at the start of a line to change the format. Shortcuts:", "título,": "heading,", "lista,": "list,", "tarea,": "to-do,", "cita.": "quote.", "Convertir en": "Turn into", "Texto": "Text", "Escribe sin formato": "Plain text", "Título": "Heading", "Título grande": "Large heading", "Subtítulo": "Subheading", "Título mediano": "Medium heading", "Lista": "List", "Lista con viñetas": "Bulleted list", "Lista numerada": "Numbered list", "Lista con números": "List with numbers", "Tareas": "To-dos", "Casillas para marcar": "Checkboxes to tick", "Cita": "Quote", "Para destacar una frase": "To highlight a phrase", "Separador": "Divider", "Una línea para dividir": "A line to split sections", "Duplicar página": "Duplicate page", "Eliminar página": "Delete page", "Mi espacio": "My space", "Mi": "My", "cuaderno.": "notebook.", "Recordatorios de comidas": "Meal reminders", "Te avisamos a la hora que elijas. Si ya la has apuntado, no te molestamos.": "We'll remind you at the time you choose. If you've already logged it, we won't bother you.", "Media mañana": "Mid-morning", "Merienda": "Afternoon snack"};
 Object.assign(EN,EN_NOTAS);
 const EN_MED={"Tus medallas": "Your medals", "Ver colección": "View collection", "Ver todas las medallas": "View all medals", "Más medallas de tu colección": "More medals from your collection", "Próxima medalla": "Next medal", "Conseguida": "Earned", "Por conseguir": "To earn", "Mis medallas": "My medals", "Todas": "All", "Conseguidas": "Earned", "{#} de {#} conseguidas": "{#} of {#} earned", "Has conseguido {#} de {#} medallas. Lo que consigues es tuyo para siempre.": "You've earned {#} of {#} medals. What you earn is yours forever.", "Cargando tu colección…": "Loading your collection…", "Cargando tus medallas…": "Loading your medals…", "Cargando tu nivel…": "Loading your level…", "Tu primera medalla está cerca": "Your first medal is close", "Las medallas celebran lo que ya haces: registrar tu día, moverte o terminar un reto. Sin prisa y a tu ritmo.": "Medals celebrate what you already do: logging your day, moving or finishing a challenge. No rush, at your own pace.", "Colección completa": "Collection complete", "Tienes todas las medallas de Vuelve. Lo que has conseguido es tuyo para siempre 💜": "You have every Vuelve medal. What you've earned is yours forever 💜", "Ir a Mi círculo": "Go to My circle", "Ir a Retos": "Go to Challenges", "Ir a Ejercicio": "Go to Exercise", "Ir a Hoy": "Go to Today", "Destacar en mi perfil": "Feature on my profile", "Quitar de destacadas": "Remove from featured", "Destacar una medalla solo cambia tu perfil. No se comparte con tu círculo.": "Featuring a medal only changes your profile. It isn't shared with your circle.", "Ya tienes 3 destacadas. ¿Cuál cambias?": "You already have 3 featured. Which one do you swap?", "Ver medalla": "View medal", "¡Nueva medalla!": "New medal!", "+ Añadir frase": "+ Add a phrase", "En Vuelve desde {m} de {#}": "On Vuelve since {m} {#}", "Nivel {#} · ": "Level {#} · ", "{#} puntos": "{#} points", "{#} puntos hasta el nivel {#}": "{#} points to level {#}", "Has llegado al último nivel. Sigue volviendo a ti 💜": "You've reached the top level. Keep coming back to yourself 💜", "En Mi círculo": "In My circle", "Retos activos": "Active challenges", "Aún no tienes medallas": "You don't have any medals yet", "¡Las tienes todas!": "You have them all!", "Registra tu día, muévete o únete a un reto: la primera llega enseguida.": "Log your day, move or join a challenge: the first one comes quickly.", "Has completado la colección de Vuelve.": "You've completed the Vuelve collection.", "Primer registro": "First log", "Tres seguidos": "Three in a row", "Día redondo": "Perfect day", "Semana entera": "Full week", "Diez en movimiento": "Ten days moving", "Dos semanas": "Two weeks", "Diez en tu meta": "Ten on target", "Tres retos": "Three challenges", "Treinta en marcha": "Thirty days moving", "Un mes volviendo": "A month of coming back", "Treinta en tu meta": "Thirty on target", "Cinco retos": "Five challenges", "Dos meses": "Two months", "Cien días": "A hundred days", "Mejor compi": "Best buddy", "Constancia": "Consistency", "Equilibrio": "Balance", "Volver a empezar": "Starting again", "Reto conquistado": "Challenge conquered", "Juntos": "Together", "Cada paso cuenta.": "Every step counts.", "Volver siempre es posible.": "Coming back is always possible.", "Tu cuerpo ya conoce el camino.": "Your body already knows the way.", "Juntas llegamos más lejos.": "Together we go further.", "Te propusiste algo y lo cumpliste.": "You set out to do something and did it."};
