@@ -2976,6 +2976,14 @@ html.kbopen .ses .sesb{padding-bottom:20px}
 .meal.mealx .mxi2 small{font-size:12.5px;color:var(--muted)}
 .meal.mealx .mxi2 span{font-size:13px;font-weight:600}
 @media(max-width:380px){.mxa{gap:2px}.dmeals .meal.mealx .mxch{width:32px;height:32px}}
+
+/* Cabecera de comida: siempre alineada a la izquierda (también en escritorio) y flecha fija */
+.dmeals .meal.mealx .mxt{justify-content:flex-start!important;text-align:left!important}
+.dmeals .meal.mealx .mxt .mtx{align-items:flex-start!important;text-align:left!important;flex:1 1 auto}
+.dmeals .meal.mealx .mxt .mtx b,.dmeals .meal.mealx .mxt .mtx small{text-align:left!important;width:auto}
+.meal.vacia .mxt{padding-left:0!important}
+.dmeals .meal.mealx.vacia .mxch{opacity:1;background-color:var(--tile);border-color:var(--line);filter:grayscale(1);opacity:.45;cursor:not-allowed}
+.dmeals .meal.mealx.vacia .mxt{cursor:default}
 </style>
 </head>
 <body>
@@ -7318,7 +7326,7 @@ function mxMealHTML(log,m){
       <div class="mxi1"><b>${esc(nm)}</b><button class="mxb mxmore sm" data-fm="${f.i}" aria-label="Opciones de ${esc(nm)}">${MX_ICO.more}</button></div>
       <div class="mxi2"><small>${esc(mxQty(f))}</small>${n>1?`<span>${fmt(f.k)} kcal</span>`:''}</div>${n===1?macDots(f,fmt1,'mxmac sm'):''}</div>`}).join('');
   return `<div class="meal mealx ${op?'open':''}${vac?' vacia':''}${n===1?' uno':''}"><div class="mxh">
-    <button class="mxt" data-mx="${esc(m)}" aria-expanded="${op}"${vac?' disabled':''}>${vac?'':'<span class="mxch" aria-hidden="true"></span>'}${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${vac?'Sin registrar':n+(n===1?'\u00a0alimento':'\u00a0alimentos')+' · '+fmt(mt.k)+'\u00a0kcal'}</small></span></button>
+    <button class="mxt" data-mx="${esc(m)}" aria-expanded="${op}"${vac?' disabled aria-disabled="true" title="Aún no hay alimentos"':''}><span class="mxch" aria-hidden="true"></span>${MEALS.find(x=>x[0]===m)[1]}<span class="mtx"><b>${m}</b><small>${vac?'Sin registrar':n+(n===1?'\u00a0alimento':'\u00a0alimentos')+' · '+fmt(mt.k)+'\u00a0kcal'}</small></span></button>
     <span class="mxa">${foto}<button class="mxadd" data-meal="${esc(m)}" aria-label="Añadir alimento a ${esc(m)}">+</button>${more}</span></div>
     ${vac?'':macDots(mt,fmt,'mxmac mxsum')}${vac?'':`<div class="mitems">${items}</div>`}</div>`}
 function toastUndo(t,fn){document.querySelectorAll('.toast.undo').forEach(x=>x.remove());
