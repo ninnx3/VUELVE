@@ -3972,6 +3972,18 @@ svg.aura-ico.ai-hdr{width:22px;height:22px;display:block}
 /* estados */
 .aura-ico.is-active,.on>svg.aura-ico{color:inherit}
 :disabled svg.aura-ico,[aria-disabled="true"] svg.aura-ico{opacity:.4}
+
+/* ===== Navegación: Ejercicio en la barra principal; Hoy = Comidas · Menú · Ciclo ===== */
+/* Menú dentro de Hoy: selector redondeado igual que Calorías / Macros / Micros */
+#view.v-menu>.mtabs{display:flex;gap:8px;margin:2px 0 14px;padding:0;background:none;border:0}
+#view.v-menu>.mtabs button{flex:none;min-height:36px;padding:7px 18px;border:0;border-radius:999px;background:none;box-shadow:none;font:600 13px Montserrat,sans-serif;color:var(--muted);cursor:pointer;transition:background .15s,color .15s}
+#view.v-menu>.mtabs button.on{background:rgba(113,25,68,.1);color:#711944}
+#view.v-menu>.mtabs button::after,#view.v-menu>.mtabs::before,#view.v-menu>.mtabs::after{display:none!important}
+html[data-oscuro="1"] #view.v-menu>.mtabs button.on{background:var(--d-wine-tint);color:var(--d-wine)}
+html.aura-on[data-oscuro="1"] #view.v-menu>.mtabs button:not(.on){color:var(--d-mut)}
+/* Ejercicio sin pestañas de Hoy: sin el hueco reservado a la subnavegación */
+html.nosub.hoyrowm #view.v-movimiento>.axdash{margin-top:14px!important}
+html.nosub.hoyrow #view.v-movimiento>.axdash{margin-top:18px!important}
 </style>
 </head>
 <body>
@@ -7684,9 +7696,9 @@ function totals(foods){return (foods||[]).reduce((a,f)=>({k:a.k+f.k,p:a.p+f.p,c:
 const MET={Suave:3.5,Media:5.5,Alta:8};
 function exKcal(u,mov){return (mov||[]).reduce((a,m)=>a+exKcalM(u,m),0)}
 
-const HOY_V=['diario','movimiento','ciclo'];
+const HOY_V=['diario','menu','ciclo'];
 /* secciones con Aura v1.0 (luz ambiental + materiales) */
-const AURA_V=[...HOY_V,'menu'];
+const AURA_V=[...HOY_V,'movimiento'];
 /* ---------- Notificaciones (campana) y ajustes (engranaje) ---------- */
 const NOT={items:[],loaded:false,loading:null,iv:null};
 const NOT_TXT={amistad:'quiere formar parte de tu círculo',acepto:'ha aceptado tu petición',reto:'te ha invitado a un reto',reaccion:'ha reaccionado a tu actividad',animo:'te ha mandado ánimo',comentario:'te ha dejado un comentario',actividad:'ha compartido un logro'};
@@ -7775,11 +7787,11 @@ function renderApp(){
       <button class="hbtn ${UI.view==='config'?'on':''}" id="cog" aria-label="Configuración" title="Configuración" ${UI.view==='config'?'aria-current="page"':''}>${auraIcon('ui-cog','ai-hdr')}</button>
       <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" aria-label="Mi cuenta" aria-haspopup="menu" aria-expanded="false" style="${avStyle(u)}${UI.view==='perfil'?';box-shadow:0 0 0 3px #eadee9':''}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
-  ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['movimiento',ico('nav-movimiento','mi'),'Ejercicio'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
+  ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['menu',ico('nav-menu','mi'),'Menú'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
   ${SB_V.includes(UI.view)?cfgSidebar():''}
   <main class="wrap v-${UI.view}${SB_V.includes(UI.view)?' sb':''}" id="view"></main>
   ${SB_V.includes(UI.view)?'':`<nav class="tabs"><div class="in2">
-    ${[['diario',ico('nav-diario',''),'Hoy'],['menu',ico('nav-menu',''),'Menú'],['progreso',ico('nav-progreso',''),'Progreso'],['retos',ico('compartido',''),'Retos']].map(([k,i,t])=>{const on=k==='diario'?HOY_V.includes(UI.view):UI.view===k,dot=k==='diario'?HOY_V.some(navDot):navDot(k);return `<button data-v="${k}" class="${on?'on':''}"><span class="nic">${i}${dot?'<i class="ndot"></i>':''}</span>${t}</button>`}).join('')}
+    ${[['diario',ico('nav-diario',''),'Hoy'],['movimiento',ico('nav-movimiento',''),'Ejercicio'],['progreso',ico('nav-progreso',''),'Progreso'],['retos',ico('compartido',''),'Retos']].map(([k,i,t])=>{const on=k==='diario'?HOY_V.includes(UI.view):UI.view===k,dot=k==='diario'?HOY_V.some(navDot):navDot(k);return `<button data-v="${k}" class="${on?'on':''}"><span class="nic">${i}${dot?'<i class="ndot"></i>':''}</span>${t}</button>`}).join('')}
   </div></nav>`}`;
   $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
   $('#av').onclick=e=>{e.stopPropagation();toggleDD()};
@@ -8640,7 +8652,7 @@ function tick(){
 /* ---------- Modal ---------- */
 function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
-  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario,#view.v-movimiento'),dv=(dvd||!!document.querySelector('#view.v-movimiento,#view.v-ciclo'))&&!!sn,on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);if(on||onm){let t=hh+(onm?84:64);if(dvd)t=Math.max(...['.hero','.datenav'].concat(onm?['.strip']:[]).map(q=>{const e=document.querySelector('#view>'+q);return e?e.getBoundingClientRect().bottom+scrollY:0}));document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
+  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario,#view.v-movimiento'),mv=!!document.querySelector('#view.v-movimiento'),dv=(dvd&&(!!sn||mv))||(!!document.querySelector('#view.v-ciclo,#view.v-menu')&&!!sn),on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);document.documentElement.classList.toggle('nosub',dv&&!sn);if(on||onm){let t=hh+(onm?84:64);if(dvd)t=Math.max(...['.hero','.datenav'].concat(onm?['.strip']:[]).map(q=>{const e=document.querySelector('#view>'+q);return e?e.getBoundingClientRect().bottom+scrollY:0}));document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
   document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+snh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
@@ -11139,7 +11151,7 @@ function vMov(){
   const gm={fuerza:0,cardio:0,otro:0};log.mov.forEach(m=>gm[grp(m)]+=(+m.min||0));
   const wsd=weekStart(UI.date),wdone=[...Array(7)].filter((_,i)=>(u.logs[addDays(wsd,i)]?.mov||[]).length).length,ngoal=(u.profile.dias||[]).length;
   const rto=retosOf(u).filter(r=>(r.tipo==='mov'||r.tipo==='ambos')&&today()>=r.inicio&&today()<=retoFin(r))[0];
-  const topH=heroHTML('Tu actividad','Hoy','mueve.')+`<div class="datenav"><button class="ar" id="dp" aria-label="Día anterior">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>`;
+  const topH=heroHTML('Tu actividad','Ejercicio','mueve.')+`<div class="datenav"><button class="ar" id="dp" aria-label="Día anterior">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>`;
   const nom=x=>x.tipo==='fuerza'?(x.n||'Fuerza'):x.t,det=x=>{const p=movDetail(x).split(' · ').slice(1);if(x.tipo==='fuerza'||(x.ej||[]).length){p.unshift('Gimnasio');if((x.ej||[]).length)p.push(x.ej.length+(x.ej.length===1?' ejercicio':' ejercicios'))}return p.join(' · ')};
   const brk=[['fuerza','act-fuerza','Fuerza'],['cardio','corazon','Cardio'],['otro','act-tiempo','Otro']].filter(([k])=>gm[k]||k!=='otro');
   const draft=sesDraft(),P=u.profile.plan,D=P&&planDef(P.id),g=D&&planSig(P,D);
@@ -12592,7 +12604,7 @@ const CM_ICON={Desayuno:'comida-desayuno',Comida:'comida-almuerzo',Cena:'comida-
 function menuFaseHTML(){const u=me(),cd=faseActual(u);if(!cd)return '';const F=cd.F,mp=u.mealprep,pf=mp&&mp.prefs&&mp.prefs.fase;
   return `<div class="mpfase big" style="--fc:${F.col}"><span class="cic">${ico('corazon','mi')}</span><div style="flex:1;min-width:0"><b>Estás en tu fase ${F.n.toLowerCase()}</b><small>Te favorecen: ${F.come.slice(0,6).map(n=>n.replace(/ \(.*\)$/,'')).join(', ')}${pf&&pf===cd.f?' · tu mealprep ya está adaptado ✓':''}</small></div>${pf===cd.f?'':`<button class="btn sm" id="mpfase">${mp?'Rehacer para mi fase':'Mealprep para mi fase'}</button>`}</div>`}
 function bindMenuFase(){const b=$('#mpfase');if(b)b.onclick=()=>{const u=me();if(mpFor(u,MP.week||weekStartLunes(today()))&&!confirmar('Se creará un menú nuevo para esta semana adaptado a tu fase y sustituirá el actual. ¿Seguir?'))return;MP.genWeek=MP.week;MP.tab='semana';MP.prefs=u.mealprep?{...JSON.parse(JSON.stringify(u.mealprep.prefs)),fase:faseActual(u).f}:mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)}}
-function menuTabsHTML(){return `<div class="seg mnutabs"><button data-mt="semana" class="${MP.tab!=='comida'?'on':''}">Mealprep semanal</button><button data-mt="comida" class="${MP.tab==='comida'?'on':''}">Con lo que tengo</button></div>`}
+function menuTabsHTML(){return `<div class="mtabs mnutabs" role="tablist" aria-label="Tipo de menú"><button role="tab" data-mt="semana" aria-selected="${MP.tab!=='comida'}" class="${MP.tab!=='comida'?'on':''}">Mealprep semanal</button><button role="tab" data-mt="comida" aria-selected="${MP.tab==='comida'}" class="${MP.tab==='comida'?'on':''}">Con lo que tengo</button></div>`}
 function bindMenuTabs(){$$('[data-mt]').forEach(b=>b.onclick=()=>{MP.tab=b.dataset.mt;vMenu();scrollTo(0,0)})}
 
 /* =========================================================

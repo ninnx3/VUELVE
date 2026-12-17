@@ -3,7 +3,8 @@
 Aura es el **lenguaje visual** de VUELVE, no una cuarta skin. Se aplica sobre las tres skins existentes (Jardín, Bruma, Sage) y sus modos claro y oscuro, y conserva el logotipo, la tipografía Montserrat, las ilustraciones y la navegación.
 
 - Primera implementación oficial: sección de **Ejercicio** (panel, registro, rutinas, programa, entreno activo, cronómetro, catálogo, historial).
-- Secciones con Aura: **Ejercicio** (v1.0) · **Hoy** (Comidas, Ejercicio, Ciclo) · **Menú** (menú semanal, compra, cocina, con lo que tengo). Pendientes: Progreso, Retos, ajustes.
+- Navegación principal: **Hoy** (Comidas · Menú · Ciclo) · **Ejercicio** · **Progreso** · **Retos**.
+- Secciones con Aura: **Ejercicio** · **Hoy** (Comidas, Menú, Ciclo). Pendientes: Progreso, Retos, ajustes.
 - Referencia visual viva: `/aura-lab.html` (no indexada).
 - Código: bloque `AURA v1.0` al final del primer `<style>` de `index.html`.
 - Regla: las nuevas pantallas **reutilizan** estos tokens, materiales y componentes; no se crean tratamientos visuales nuevos por separado.
@@ -156,7 +157,7 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 
 ## 12. Cómo se activa Aura en una sección
 
-`renderApp()` pone la clase `aura-on` en `<html>` cuando la vista está en `AURA_V` (hoy: Hoy + Menú). Con ella:
+`renderApp()` pone la clase `aura-on` en `<html>` cuando la vista está en `AURA_V` (hoy: Hoy + Ejercicio). Con ella:
 - `html.aura-on body` lleva la luz ambiental fija detrás de todo.
 - Dentro de `#view`: el panel principal de cada pestaña es **Frosted** (`.dsum`, `.ctop`, `.chigh`, `.axsum`); el resto de tarjetas (`.card`, `.au-card`, `.wkc`) es **Solid**; el selector flotante (`.ctabs.stuck`) es **Liquid**.
 - Botones principales (`.btn`, `.au-btn`) y el día seleccionado en vino `var(--aura-wine)`.
