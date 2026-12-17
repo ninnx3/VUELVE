@@ -3869,6 +3869,50 @@ html[data-oscuro="1"] .aura-btn--secondary{background:hsl(0 0% 100% / .06);box-s
 html[data-oscuro="1"] .aura-input{background:var(--d-in)}
 .aura-label{font-size:var(--aura-fs-micro);font-weight:var(--aura-fw-semi);letter-spacing:.07em;text-transform:uppercase;color:var(--aura-muted)}
 .aura-num{font-variant-numeric:tabular-nums}
+
+/* ===== Aura v1.0 · sección Hoy (Comidas, Ejercicio, Ciclo) ===== */
+/* capa 1 · iluminación ambiental */
+html.aura-on body{background:var(--aura-base)!important;isolation:isolate}
+html.aura-on body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--aura-atm)}
+/* capa 3 · Aura Liquid (controles flotantes) */
+html.aura-on #view .ctabs.stuck{isolation:isolate;overflow:hidden;background:linear-gradient(135deg,var(--aura-lq-a),var(--aura-lq-b))!important;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);border:1px solid var(--aura-lq-edge)!important;
+  box-shadow:0 8px 24px var(--aura-shc),0 1px 2px rgba(30,25,28,.05),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.25)!important}
+html.aura-on #view .ctabs.stuck::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.34),transparent 42%,transparent 72%,rgba(255,255,255,.12)),radial-gradient(60% 120% at 22% -30%,rgba(255,255,255,.45),transparent 60%)}
+html.aura-on #view .ctabs.stuck::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.95),rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* capa 2 · Aura Frosted (cronómetro, ventanas, ejercicio activo) */
+html.aura-on #view .card.dsum,html.aura-on #view .card.ctop,html.aura-on #view .chigh,html.aura-on #view .au-card.axsum{position:relative;isolation:isolate;background:radial-gradient(120% 55% at 18% 0%,rgba(255,255,255,.4),transparent 62%),linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;-webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%);border:1px solid var(--aura-fr-edge)!important;
+  box-shadow:0 18px 42px -26px var(--aura-shc),0 2px 6px -4px rgba(30,25,28,.06),inset 0 1px 0 rgba(255,255,255,.75)!important}
+html.aura-on #view .card.dsum::before,html.aura-on #view .card.ctop::before,html.aura-on #view .chigh::before,html.aura-on #view .au-card.axsum::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 30%,rgba(255,255,255,.98) 70%,transparent)}
+/* Aura Solid (datos, tablas, listas) */
+html.aura-on #view .card:not(.dsum):not(.ctop),html.aura-on #view .au-card:not(.axsum),html.aura-on #view .wkc{background:var(--aura-so)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--aura-line)!important;box-shadow:0 1px 2px rgba(30,25,28,.04)!important}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.aura-on #view .ctabs.stuck,html.aura-on #view .card.dsum,html.aura-on #view .card.ctop,html.aura-on #view .chigh,html.aura-on #view .au-card.axsum{background:var(--aura-so)!important}}
+
+html.aura-on #view .card.dsum,html.aura-on #view .card.ctop,html.aura-on #view .chigh,html.aura-on #view .au-card.axsum{overflow:hidden}
+html.aura-on #view .chigh .hbox{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+html.aura-on #view .ctabs.stuck{border-radius:999px;padding:3px}
+html.aura-on #view .btn:not(.soft):not(.ghost):not(.danger):not(.mxdanger),html.aura-on #view .au-btn:not(.soft){background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
+html.aura-on #view .wkday.sel{background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
+html.aura-on #view .ctabs button.on{color:var(--aura-wine-text)}
+html[data-oscuro="1"] html.aura-on #view .card.dsum,html[data-oscuro="1"] html.aura-on #view .card.ctop,html[data-oscuro="1"] html.aura-on #view .chigh,html[data-oscuro="1"] html.aura-on #view .au-card.axsum{background:radial-gradient(120% 55% at 18% 0%,hsl(0 0% 100% / .06),transparent 62%),linear-gradient(180deg,var(--d-fr-a),var(--d-fr-b))!important;box-shadow:0 22px 48px -26px hsl(0 0% 0% / .7),inset 0 1px 0 hsl(0 0% 100% / .1)!important}
+html[data-oscuro="1"] html.aura-on #view .card.dsum::before,html[data-oscuro="1"] html.aura-on #view .card.ctop::before,html[data-oscuro="1"] html.aura-on #view .chigh::before,html[data-oscuro="1"] html.aura-on #view .au-card.axsum::before{background:linear-gradient(90deg,transparent,hsl(0 0% 100% / .26) 30%,hsl(0 0% 100% / .26) 70%,transparent)}
+html[data-oscuro="1"] html.aura-on #view .card:not(.dsum):not(.ctop),html[data-oscuro="1"] html.aura-on #view .au-card:not(.axsum),html[data-oscuro="1"] html.aura-on #view .wkc{box-shadow:0 1px 2px hsl(0 0% 0% / .3)!important}
+html[data-oscuro="1"] html.aura-on #view .chigh .hbox{background:hsl(0 0% 100% / .05);box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] html.aura-on #view .ctabs.stuck{background:linear-gradient(135deg,var(--d-lq-a),var(--d-lq-b) 55%,var(--d-lq-a2))!important;box-shadow:0 14px 32px -12px hsl(0 0% 0% / .6),inset 0 1px 1px hsl(0 0% 100% / .3)!important}
+html[data-oscuro="1"] html.aura-on #view .ctabs.stuck::before{background:radial-gradient(70% 90% at 30% -25%,hsl(0 0% 100% / .22),hsl(0 0% 100% / .04) 55%,transparent 70%)}
+html[data-oscuro="1"] html.aura-on #view .ctabs.stuck::after{background:linear-gradient(115deg,hsl(0 0% 100% / .6),hsl(0 0% 100% / .1) 30%,hsl(0 0% 100% / .02) 55%,hsl(0 0% 100% / .45))}
+html[data-oscuro="1"] html.aura-on #view .ctabs button.on{color:var(--d-wine)}
+
+/* Hoy · contraste: grises secundarios accesibles; cifras de macros en tinta (el color queda en la barra) */
+html.aura-on #view .axgoal,html.aura-on #view .axkc small,html.aura-on #view .axsub,html.aura-on #view .axhv,html.aura-on #view .axleg,html.aura-on #view .axpm small,html.aura-on #view .axrt small,html.aura-on #view .denergy .tiny.muted,html.aura-on #view .denergy .legend span,html.aura-on #view .dsum .remtile .l,html.aura-on #view .dsum .mac3 .l{color:var(--aura-muted)!important}
+html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axgoal,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axkc small,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axsub,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axhv,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axleg,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axpm small,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .axrt small,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .denergy .tiny.muted,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .denergy .legend span,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .dsum .remtile .l,html[data-sage="1"]:not([data-oscuro="1"]) html.aura-on #view .dsum .mac3 .l{color:hsl(150 5% 33%)!important}
+html.aura-on #view .dsum .mac3 b{color:var(--aura-ink)!important}
+html.aura-on #view .dsum .mac3 b small{color:var(--aura-muted)}
+
+/* Hoy · Sage: grises secundarios legibles */
+html.aura-on[data-oscuro="1"] #view{--muted:var(--d-mut)}
+html.aura-on[data-oscuro="1"] #view .muted,html.aura-on[data-oscuro="1"] #view small,html.aura-on[data-oscuro="1"] #view .wks span,html.aura-on[data-oscuro="1"] #view .ctabs button:not(.on),html.aura-on[data-oscuro="1"] #view .p2l2,html.aura-on[data-oscuro="1"] #view .axmt,html.aura-on[data-oscuro="1"] #view .axnone{color:var(--d-mut)}
+html.aura-on[data-sage="1"]:not([data-oscuro="1"]) #view .wkday.fut b{color:hsl(150 5% 36%)}
+html.aura-on #view .tipl .linkb{color:var(--aura-wine-text)}
 </style>
 </head>
 <body>
@@ -7656,7 +7700,7 @@ async function abrirNotificaciones(anchor){
 function renderApp(){
   SCREEN.busy=false;if(UI.view==='espacio'){UI.view='config';UI.cfgFrom=UI.cfgFrom||'diario';if(!wide()&&!UI._fam)UI.cfg=''}
   visTrack(UI.view==='retos'?'retos/'+(UI.rtab||'mis'):UI.view);
-  const u=me();avisosSync(u);
+  const u=me();avisosSync(u);document.documentElement.classList.toggle('aura-on',HOY_V.includes(UI.view));
   $('#root').innerHTML=`
   <header class="app"><div class="in2">
     <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>

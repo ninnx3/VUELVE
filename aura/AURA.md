@@ -3,6 +3,7 @@
 Aura es el **lenguaje visual** de VUELVE, no una cuarta skin. Se aplica sobre las tres skins existentes (Jardín, Bruma, Sage) y sus modos claro y oscuro, y conserva el logotipo, la tipografía Montserrat, las ilustraciones y la navegación.
 
 - Primera implementación oficial: sección de **Ejercicio** (panel, registro, rutinas, programa, entreno activo, cronómetro, catálogo, historial).
+- Secciones con Aura: **Ejercicio** (v1.0) · **Hoy** completo (Comidas, Ejercicio, Ciclo). Pendientes: Menú, Progreso, Retos, ajustes.
 - Referencia visual viva: `/aura-lab.html` (no indexada).
 - Código: bloque `AURA v1.0` al final del primer `<style>` de `index.html`.
 - Regla: las nuevas pantallas **reutilizan** estos tokens, materiales y componentes; no se crean tratamientos visuales nuevos por separado.
@@ -141,6 +142,16 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 - ≥ 1000px: entreno en dos columnas (panel principal ≤ 760px + panel lateral con cronómetro y resumen).
 - ≤ 359px: rejillas y miniaturas compactas.
 
-## 11. Pruebas antes de publicar
+## 11. Cómo se activa Aura en una sección
 
-La verificación (Playwright, fuera del repositorio) cubre: 3 skins × claro/oscuro, 320–1920px, desbordes, objetivos táctiles, contraste ≥ 4.5:1 del texto funcional, y flujos (registro, rutinas, programa, sesión, cronómetro, historial, pasos). Safari (WebKit) debe comprobarse en un iPhone real.
+`renderApp()` pone la clase `aura-on` en `<html>` cuando la vista pertenece a una sección con Aura (hoy: `HOY_V`). Con ella:
+- `html.aura-on body` lleva la luz ambiental fija detrás de todo.
+- Dentro de `#view`: el panel principal de cada pestaña es **Frosted** (`.dsum`, `.ctop`, `.chigh`, `.axsum`); el resto de tarjetas (`.card`, `.au-card`, `.wkc`) es **Solid**; el selector flotante (`.ctabs.stuck`) es **Liquid**.
+- Botones principales (`.btn`, `.au-btn`) y el día seleccionado en vino `var(--aura-wine)`.
+- La cabecera y la navegación global no cambian hasta que todas las secciones estén migradas.
+
+Para migrar otra sección: añadir sus vistas a la condición de `aura-on`, elegir un único panel Frosted por pantalla, dejar el resto en Solid y comprobar contraste en las 6 combinaciones.
+
+## 12. Pruebas antes de publicar
+
+La verificación (Playwright, fuera del repositorio) cubre: 3 skins × claro/oscuro, 320–1920px, desbordes, objetivos táctiles, contraste ≥ 4.5:1 del texto funcional, y flujos (registro, rutinas, programa, sesión, cronómetro, historial, pasos). Safari (WebKit) debe comprobarse en un iPhone real. En escritorio, ninguna tarjeta debe quedar por debajo de 220px de ancho (evita columnas aplastadas).
