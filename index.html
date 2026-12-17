@@ -3792,6 +3792,83 @@ html[data-oscuro="1"] .modal .sheet.exsel .aqbar{background:linear-gradient(hsl(
 html[data-oscuro="1"] .modal .sheet.exsel #spok{background:var(--d-wine-bg)!important;color:var(--d-white)!important;box-shadow:none!important}
 .modal .sheet.exsel .mfil button.on{background:#711944;border-color:#711944}
 .modal .sheet.exsel #spok{background:#711944}
+
+/* ===== Aura v1.0 · pulido final ===== */
+/* vino de marca en oscuro: derivado desaturado #884361 (6,9:1 con texto blanco) */
+html[data-oscuro="1"]{--d-wine-bg:hsl(334 34% 40%);--d-wine:hsl(334 40% 77%);--d-wine-line:hsl(334 40% 75% / .5);--d-wine-tint:hsl(334 40% 60% / .1);--d-wine-glow:hsl(334 40% 70% / .2)}
+/* separación tonal en oscuro: fondo más hondo, pendientes un paso por encima, activo dos */
+html[data-oscuro="1"]{--d-base:hsl(312 12% 8%);--d-so:hsl(316 13% 16% / .97);--d-fr-a:hsl(322 24% 28% / .54);--d-fr-b:hsl(318 20% 19% / .48);--d-fr-edge:hsl(330 45% 85% / .2)}
+html[data-oscuro="1"][data-gris="1"]{--d-base:hsl(196 22% 7.5%);--d-so:hsl(194 17% 16% / .97);--d-fr-a:hsl(192 17% 28% / .52);--d-fr-b:hsl(195 18% 18% / .48);--d-fr-edge:hsl(190 30% 85% / .2)}
+html[data-oscuro="1"][data-sage="1"]{--d-base:hsl(156 20% 7.5%);--d-so:hsl(152 16% 15.5% / .97);--d-fr-a:hsl(150 19% 26% / .52);--d-fr-b:hsl(152 18% 17% / .48);--d-fr-edge:hsl(140 30% 85% / .2)}
+/* profundidad óptica del cronómetro flotante: sombra interior inferior y aro fino, sin más brillo */
+.ses .srest.awpill{box-shadow:0 12px 30px -14px rgba(30,25,28,.24),0 2px 4px -2px rgba(30,25,28,.08),0 0 0 .5px rgba(30,25,28,.06),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.4),inset 0 -10px 16px -12px rgba(30,25,28,.12),inset 0 0 12px rgba(255,255,255,.18)!important}
+html[data-oscuro="1"] .ses .srest.awpill{box-shadow:0 14px 32px -12px hsl(0 0% 0% / .6),0 0 0 .5px hsl(0 0% 0% / .5),inset 0 1px 1px hsl(0 0% 100% / .3),inset 0 -1px 1px hsl(0 0% 100% / .08),inset 0 -12px 18px -12px hsl(0 0% 0% / .35),inset 0 0 16px hsl(0 0% 100% / .05)!important}
+/* catálogo: miniaturas que aprovechan mejor el espacio */
+.exthumb--catalog{--tw:96px;--th:80px;--tp:2px}
+@media(max-width:359px){.exthumb--catalog{--tw:80px;--th:68px}}
+
+/* =====================================================================
+   AURA v1.0 · sistema de diseño de VUELVE (documentación: aura/AURA.md)
+   Aura es el lenguaje visual, no una skin: se apoya en Jardín, Bruma y Sage.
+   ===================================================================== */
+:root{
+ /* tipografía (Montserrat) */
+ --aura-fs-display:60px;--aura-fs-h1:22px;--aura-fs-h2:17px;--aura-fs-body:15px;--aura-fs-small:13px;--aura-fs-caption:12px;--aura-fs-micro:11px;
+ --aura-fw-light:300;--aura-fw-reg:400;--aura-fw-med:500;--aura-fw-semi:600;
+ /* espacio (base 4) */
+ --aura-sp-1:4px;--aura-sp-2:8px;--aura-sp-3:12px;--aura-sp-4:16px;--aura-sp-5:20px;--aura-sp-6:24px;--aura-sp-8:32px;
+ /* radios */
+ --aura-r-xs:9px;--aura-r-sm:12px;--aura-r-md:16px;--aura-r-lg:22px;--aura-r-xl:28px;--aura-r-pill:999px;
+ /* objetivos táctiles */
+ --aura-tap:44px;--aura-tap-lg:52px;
+ /* materiales: desenfoque */
+ --aura-blur-liquid:20px;--aura-blur-frosted:36px;--aura-blur-header:28px;
+ /* movimiento */
+ --aura-ease:cubic-bezier(.2,.8,.2,1);--aura-t-fast:.12s;--aura-t:.2s;--aura-t-slow:.25s;
+ /* capas */
+ --aura-z-sticky:5;--aura-z-session:45;--aura-z-sheet:50;--aura-z-timer:55;
+}
+/* acentos de marca (claro): #711944 = vino que se conserva también en Sage; petróleo = descanso y completado */
+html{--aura-wine:#711944;--aura-wine-text:#711944;--aura-rest:#285958;--aura-rest-text:#285958;--aura-ink:#3a3538;--aura-muted:#5f5659;--aura-on-accent:#fefdfc}
+html[data-oscuro="1"]{--aura-base:var(--d-base);--aura-atm:var(--d-atm);--aura-so:var(--d-so);--aura-line:var(--d-line);--aura-fr-a:var(--d-fr-a);--aura-fr-b:var(--d-fr-b);--aura-fr-edge:var(--d-fr-edge);--aura-lq-a:var(--d-lq-a);--aura-lq-b:var(--d-lq-b);--aura-lq-edge:var(--d-lq-edge);--aura-shc:var(--d-sh);
+  --aura-wine:var(--d-wine-bg);--aura-wine-text:var(--d-wine);--aura-rest:var(--d-pet-bg);--aura-rest-text:var(--d-pet);--aura-ink:var(--d-ink);--aura-muted:var(--d-mut);--aura-on-accent:hsl(0 0% 100%)}
+/* materiales reutilizables: .aura-atmos (capa de luz) · .aura-liquid · .aura-frosted · .aura-solid */
+/* capa 1 · iluminación ambiental */
+.aura-atmos{position:relative;background:var(--aura-base)!important;isolation:isolate}
+.aura-atmos::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--aura-atm)}
+/* capa 3 · Aura Liquid (controles flotantes) */
+.aura-liquid{isolation:isolate;overflow:hidden;background:linear-gradient(135deg,var(--aura-lq-a),var(--aura-lq-b))!important;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);border:1px solid var(--aura-lq-edge)!important;
+  box-shadow:0 8px 24px var(--aura-shc),0 1px 2px rgba(30,25,28,.05),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.25)!important}
+.aura-liquid::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.34),transparent 42%,transparent 72%,rgba(255,255,255,.12)),radial-gradient(60% 120% at 22% -30%,rgba(255,255,255,.45),transparent 60%)}
+.aura-liquid::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.95),rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* capa 2 · Aura Frosted (cronómetro, ventanas, ejercicio activo) */
+.aura-frosted{position:relative;isolation:isolate;background:radial-gradient(120% 55% at 18% 0%,rgba(255,255,255,.4),transparent 62%),linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;-webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%);border:1px solid var(--aura-fr-edge)!important;
+  box-shadow:0 18px 42px -26px var(--aura-shc),0 2px 6px -4px rgba(30,25,28,.06),inset 0 1px 0 rgba(255,255,255,.75)!important}
+.aura-frosted::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 30%,rgba(255,255,255,.98) 70%,transparent)}
+/* Aura Solid (datos, tablas, listas) */
+.aura-solid{background:var(--aura-so)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--aura-line)!important;box-shadow:0 1px 2px rgba(30,25,28,.04)!important}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.aura-liquid,.aura-frosted{background:var(--aura-so)!important}}
+
+.aura-frosted,.aura-liquid{position:relative}
+html[data-oscuro="1"] .aura-liquid{background:linear-gradient(135deg,var(--d-lq-a),var(--d-lq-b) 55%,var(--d-lq-a2))!important;box-shadow:0 14px 32px -12px hsl(0 0% 0% / .6),inset 0 1px 1px hsl(0 0% 100% / .3),inset 0 -12px 18px -12px hsl(0 0% 0% / .35)!important}
+html[data-oscuro="1"] .aura-liquid::before{background:radial-gradient(70% 90% at 30% -25%,hsl(0 0% 100% / .22),hsl(0 0% 100% / .04) 55%,transparent 70%)}
+html[data-oscuro="1"] .aura-liquid::after{background:linear-gradient(115deg,hsl(0 0% 100% / .6),hsl(0 0% 100% / .1) 30%,hsl(0 0% 100% / .02) 55%,hsl(0 0% 100% / .45))}
+html[data-oscuro="1"] .aura-frosted{background:radial-gradient(120% 55% at 18% 0%,hsl(0 0% 100% / .06),transparent 62%),linear-gradient(180deg,var(--d-fr-a),var(--d-fr-b))!important;box-shadow:0 22px 48px -26px hsl(0 0% 0% / .7),inset 0 1px 0 hsl(0 0% 100% / .1)!important}
+html[data-oscuro="1"] .aura-frosted::before{background:linear-gradient(90deg,transparent,hsl(0 0% 100% / .26) 30%,hsl(0 0% 100% / .26) 70%,transparent)}
+html[data-oscuro="1"] .aura-solid{box-shadow:0 1px 2px hsl(0 0% 0% / .3)!important}
+/* componentes reutilizables */
+.aura-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--aura-sp-2);min-height:var(--aura-tap-lg);padding:0 var(--aura-sp-5);border:0;border-radius:var(--aura-r-pill);background:var(--aura-wine);color:var(--aura-on-accent);font:var(--aura-fw-semi) var(--aura-fs-body) Montserrat,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px -10px rgba(113,25,68,.5);transition:transform var(--aura-t-fast),filter var(--aura-t)}
+.aura-btn:active{transform:scale(.98);filter:brightness(1.08)}
+.aura-btn:disabled{opacity:.4;cursor:default}
+.aura-btn--rest{background:var(--aura-rest)}
+.aura-btn--secondary{min-height:46px;background:rgba(255,255,255,.4);color:var(--aura-ink);font-weight:var(--aura-fw-med);box-shadow:inset 0 0 0 1px var(--aura-line),inset 0 1px 0 rgba(255,255,255,.85)}
+.aura-btn--quiet{min-height:var(--aura-tap);padding:0 var(--aura-sp-3);background:transparent;color:var(--aura-wine-text);box-shadow:none;font-weight:var(--aura-fw-semi)}
+html[data-oscuro="1"] .aura-btn--secondary{background:hsl(0 0% 100% / .06);box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .1)}
+.aura-input{width:100%;min-height:var(--aura-tap);box-sizing:border-box;padding:0 var(--aura-sp-3);border:0;border-radius:var(--aura-r-sm);background:rgba(58,53,56,.035);box-shadow:inset 0 0 0 1px var(--aura-line);color:var(--aura-ink);font:var(--aura-fw-med) var(--aura-fs-body) Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.aura-input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--aura-wine-text)}
+html[data-oscuro="1"] .aura-input{background:var(--d-in)}
+.aura-label{font-size:var(--aura-fs-micro);font-weight:var(--aura-fw-semi);letter-spacing:.07em;text-transform:uppercase;color:var(--aura-muted)}
+.aura-num{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>

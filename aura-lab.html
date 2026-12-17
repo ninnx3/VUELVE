@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>VUELVE · Aura Material System</title>
+<title>VUELVE · Aura v1.0</title>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Montserrat,sans-serif;color:#3a3538;background:#f6f4f2}
@@ -58,8 +58,26 @@ header b{display:block;font-size:17px;font-weight:600}header small{color:#635b5e
 .pill{position:relative;display:flex;align-items:center;gap:10px;border-radius:99px;padding:8px 10px 8px 8px;min-height:56px;margin-top:auto}
 .pill .pd{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#285958;color:#fefdfc;font-size:10px}.pill div{flex:1}.pill small{display:block;font-size:11.5px;color:#635b5e}.pill b{font-size:20px;font-weight:400;font-variant-numeric:tabular-nums}
 .pill em{font-style:normal;font-size:12.5px;color:#635b5e;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.42)}.pill .ex{width:32px;text-align:center;color:#635b5e}
+.skin.dark{--aura-base:hsl(312 12% 8%);--aura-atm:radial-gradient(75% 50% at 10% 0%,hsl(326 40% 26% / .75),transparent 70%),radial-gradient(60% 45% at 100% 30%,hsl(338 45% 28% / .45),transparent 70%),radial-gradient(80% 45% at 95% 105%,hsl(22 60% 46% / .32),transparent 70%),radial-gradient(50% 30% at 0% 95%,hsl(36 60% 45% / .14),transparent 70%);--aura-so:hsl(316 13% 16% / .97);--aura-line:hsl(320 30% 85% / .1);--aura-fr-a:hsl(322 24% 28% / .54);--aura-fr-b:hsl(318 20% 19% / .48);--aura-fr-edge:hsl(330 45% 85% / .2);--aura-lq-a:hsl(330 40% 85% / .17);--aura-lq-b:hsl(330 30% 70% / .04);--aura-lq-edge:hsl(330 50% 92% / .3);--aura-shc:hsl(320 40% 3% / .6);--ink:hsl(330 18% 94%);--mut:hsl(325 12% 75%);--in:hsl(316 12% 19%);--in2:hsl(316 14% 24%);--pet:hsl(174 35% 66%);--petbg:hsl(177 40% 32%);--lqa2:hsl(330 40% 85% / .09);color:var(--ink)}
+.skin.bruma.dark{--aura-base:hsl(196 22% 7.5%);--aura-atm:radial-gradient(95% 50% at 50% -10%,hsl(178 32% 27% / .78),transparent 72%),radial-gradient(60% 45% at 100% 40%,hsl(195 18% 30% / .42),transparent 70%),radial-gradient(70% 40% at 50% 105%,hsl(196 14% 24% / .6),transparent 70%),radial-gradient(45% 30% at 0% 85%,hsl(331 40% 28% / .22),transparent 70%);--aura-so:hsl(194 17% 16% / .97);--aura-line:hsl(190 30% 85% / .1);--aura-fr-a:hsl(192 17% 28% / .52);--aura-fr-b:hsl(195 18% 18% / .48);--aura-fr-edge:hsl(190 30% 85% / .2);--aura-lq-a:hsl(190 30% 88% / .16);--aura-lq-b:hsl(190 30% 70% / .04);--aura-lq-edge:hsl(190 40% 94% / .3);--aura-shc:hsl(200 40% 3% / .6);--ink:hsl(190 18% 93%);--mut:hsl(192 10% 74%);--in:hsl(194 15% 19%);--in2:hsl(194 16% 24%);--pet:hsl(176 38% 64%);--petbg:hsl(178 40% 30%);--lqa2:hsl(190 30% 88% / .08);color:var(--ink)}
+.skin.sage.dark{--aura-base:hsl(156 20% 7.5%);--aura-atm:radial-gradient(75% 50% at 10% 0%,hsl(150 30% 22% / .72),transparent 70%),radial-gradient(60% 45% at 100% 45%,hsl(155 25% 26% / .45),transparent 70%),radial-gradient(80% 45% at 95% 105%,hsl(160 35% 40% / .32),transparent 70%),radial-gradient(50% 30% at 0% 95%,hsl(140 25% 30% / .2),transparent 70%);--aura-so:hsl(152 16% 15.5% / .97);--aura-line:hsl(140 30% 85% / .1);--aura-fr-a:hsl(150 19% 26% / .52);--aura-fr-b:hsl(152 18% 17% / .48);--aura-fr-edge:hsl(140 30% 85% / .2);--aura-lq-a:hsl(140 30% 88% / .16);--aura-lq-b:hsl(140 30% 70% / .04);--aura-lq-edge:hsl(140 40% 94% / .3);--aura-shc:hsl(160 40% 3% / .6);--ink:hsl(140 18% 93%);--mut:hsl(145 10% 74%);--in:hsl(152 14% 18%);--in2:hsl(152 15% 23%);--pet:hsl(165 35% 64%);--petbg:hsl(170 38% 30%);--lqa2:hsl(140 30% 88% / .08);color:var(--ink)}
+.skin.dark{--wine:hsl(334 40% 77%);--winebg:hsl(334 34% 40%)}
+.skin.dark header small,.skin.dark .mu,.skin.dark .lbl,.skin.dark .r.h,.skin.dark .list small,.skin.dark .pill small{color:var(--mut)}
+.skin.dark .cur{color:var(--wine)}.skin.dark .cur i{background:var(--wine);box-shadow:0 0 0 3px hsl(334 40% 70% / .2)}
+.skin.dark .in{background:var(--in)}.skin.dark .r.nx{box-shadow:inset 0 0 0 1px hsl(334 40% 75% / .5);background:hsl(334 40% 60% / .1)}.skin.dark .r.nx .in{background:var(--in2)}
+.skin.dark .r.ok{background:hsl(174 35% 50% / .13)}.skin.dark .r.ok .in{color:var(--pet);background:none}.skin.dark .ck{background:var(--petbg)}.skin.dark .ck0{border-color:var(--mut)}
+.skin.dark .big{color:var(--pet)}.skin.dark .solidbtn{background:var(--petbg)}.skin.dark .pill .pd{background:var(--petbg)}
+.skin.dark .pill em{background:hsl(0 0% 100% / .1);color:var(--ink)}.skin.dark .pill .ex{color:var(--mut)}
+.skin.dark .aura-liquid{background:linear-gradient(135deg,var(--aura-lq-a),var(--aura-lq-b) 55%,var(--lqa2))!important;box-shadow:0 14px 32px -12px hsl(0 0% 0% / .6),inset 0 1px 1px hsl(0 0% 100% / .3),inset 0 -12px 18px -12px hsl(0 0% 0% / .35)!important}
+.skin.dark .aura-liquid::before{background:radial-gradient(70% 90% at 30% -25%,hsl(0 0% 100% / .22),hsl(0 0% 100% / .04) 55%,transparent 70%)}
+.skin.dark .aura-liquid::after{background:linear-gradient(115deg,hsl(0 0% 100% / .6),hsl(0 0% 100% / .1) 30%,hsl(0 0% 100% / .02) 55%,hsl(0 0% 100% / .45))}
+.skin.dark .aura-frosted{background:radial-gradient(120% 55% at 18% 0%,hsl(0 0% 100% / .06),transparent 62%),linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;box-shadow:0 22px 48px -26px hsl(0 0% 0% / .7),inset 0 1px 0 hsl(0 0% 100% / .1)!important}
+.skin.dark .aura-frosted::before{background:linear-gradient(90deg,transparent,hsl(0 0% 100% / .26) 30%,hsl(0 0% 100% / .26) 70%,transparent)}
+.skin.dark .aura-solid{box-shadow:0 1px 2px hsl(0 0% 0% / .3)!important}
+.skin.dark::after{opacity:.6}
+
 </style></head><body>
-<div class="top"><h1>Aura Material System</h1><p>Capa 1 luz ambiental · Capa 2 Aura Frosted · Capa 3 Aura Liquid · Capa 4 Aura Solid y elementos funcionales. Página de pruebas, no indexada.</p></div>
+<div class="top"><h1>Aura v1.0 · referencia visual</h1><p>Capa 1 luz ambiental · Capa 2 Aura Frosted · Capa 3 Aura Liquid · Capa 4 Aura Solid y elementos funcionales. Página de pruebas, no indexada.</p></div>
 <div class="grid"><section class="skin "><header><b>Jardín</b><small>Luz cálida y atardecer</small></header>
   <div class="aura-frosted card"><span class="lbl">Aura Frosted · ejercicio activo</span>
     <p class="cur"><i></i>En curso · 2/6</p><h3>Flexiones</h3><p class="mu">Pecho · Tríceps</p>
@@ -85,6 +103,42 @@ header b{display:block;font-size:17px;font-weight:600}header small{color:#635b5e
   <div class="aura-liquid pill"><span class="pd">❚❚</span><div><small>Descanso</small><b>0:58</b></div><em>Serie 2/3</em><span class="ex">⌃</span></div>
   <span class="lbl out">Aura Liquid · cronómetro flotante</span>
 </section><section class="skin sage"><header><b>Sage</b><small>Luz verde orgánica</small></header>
+  <div class="aura-frosted card"><span class="lbl">Aura Frosted · ejercicio activo</span>
+    <p class="cur"><i></i>En curso · 2/6</p><h3>Flexiones</h3><p class="mu">Pecho · Tríceps</p>
+    <div class="aura-solid tbl"><div class="r h"><span>Serie</span><span>+ kg</span><span>Reps</span><span>Hecha</span></div>
+      <div class="r ok"><span>1</span><span class="in">—</span><span class="in">12</span><span class="ck">✓</span></div>
+      <div class="r nx"><span>2</span><span class="in">—</span><span class="in">12</span><span class="ck0"></span></div></div>
+  </div>
+  <span class="lbl out">Aura Solid · lista de ejercicios</span>
+  <div class="aura-solid list"><div>Remo con goma<small>0 de 3 series</small></div><div>Puente de glúteo<small>0 de 3 series</small></div></div>
+  <div class="aura-frosted sheet"><span class="lbl">Aura Frosted · cronómetro desplegado</span><div class="big">0:58</div><small class="mu">de descanso</small><button class="solidbtn">Saltar descanso</button></div>
+  <div class="aura-liquid pill"><span class="pd">❚❚</span><div><small>Descanso</small><b>0:58</b></div><em>Serie 2/3</em><span class="ex">⌃</span></div>
+  <span class="lbl out">Aura Liquid · cronómetro flotante</span>
+</section><section class="skin dark"><header><b>Jardín Dark</b><small>Ciruela profunda, burdeos y ámbar</small></header>
+  <div class="aura-frosted card"><span class="lbl">Aura Frosted · ejercicio activo</span>
+    <p class="cur"><i></i>En curso · 2/6</p><h3>Flexiones</h3><p class="mu">Pecho · Tríceps</p>
+    <div class="aura-solid tbl"><div class="r h"><span>Serie</span><span>+ kg</span><span>Reps</span><span>Hecha</span></div>
+      <div class="r ok"><span>1</span><span class="in">—</span><span class="in">12</span><span class="ck">✓</span></div>
+      <div class="r nx"><span>2</span><span class="in">—</span><span class="in">12</span><span class="ck0"></span></div></div>
+  </div>
+  <span class="lbl out">Aura Solid · lista de ejercicios</span>
+  <div class="aura-solid list"><div>Remo con goma<small>0 de 3 series</small></div><div>Puente de glúteo<small>0 de 3 series</small></div></div>
+  <div class="aura-frosted sheet"><span class="lbl">Aura Frosted · cronómetro desplegado</span><div class="big">0:58</div><small class="mu">de descanso</small><button class="solidbtn">Saltar descanso</button></div>
+  <div class="aura-liquid pill"><span class="pd">❚❚</span><div><small>Descanso</small><b>0:58</b></div><em>Serie 2/3</em><span class="ex">⌃</span></div>
+  <span class="lbl out">Aura Liquid · cronómetro flotante</span>
+</section><section class="skin bruma dark"><header><b>Bruma Dark</b><small>Grafito, cristal ahumado y petróleo</small></header>
+  <div class="aura-frosted card"><span class="lbl">Aura Frosted · ejercicio activo</span>
+    <p class="cur"><i></i>En curso · 2/6</p><h3>Flexiones</h3><p class="mu">Pecho · Tríceps</p>
+    <div class="aura-solid tbl"><div class="r h"><span>Serie</span><span>+ kg</span><span>Reps</span><span>Hecha</span></div>
+      <div class="r ok"><span>1</span><span class="in">—</span><span class="in">12</span><span class="ck">✓</span></div>
+      <div class="r nx"><span>2</span><span class="in">—</span><span class="in">12</span><span class="ck0"></span></div></div>
+  </div>
+  <span class="lbl out">Aura Solid · lista de ejercicios</span>
+  <div class="aura-solid list"><div>Remo con goma<small>0 de 3 series</small></div><div>Puente de glúteo<small>0 de 3 series</small></div></div>
+  <div class="aura-frosted sheet"><span class="lbl">Aura Frosted · cronómetro desplegado</span><div class="big">0:58</div><small class="mu">de descanso</small><button class="solidbtn">Saltar descanso</button></div>
+  <div class="aura-liquid pill"><span class="pd">❚❚</span><div><small>Descanso</small><b>0:58</b></div><em>Serie 2/3</em><span class="ex">⌃</span></div>
+  <span class="lbl out">Aura Liquid · cronómetro flotante</span>
+</section><section class="skin sage dark"><header><b>Sage Dark</b><small>Verde bosque y luz eucalipto</small></header>
   <div class="aura-frosted card"><span class="lbl">Aura Frosted · ejercicio activo</span>
     <p class="cur"><i></i>En curso · 2/6</p><h3>Flexiones</h3><p class="mu">Pecho · Tríceps</p>
     <div class="aura-solid tbl"><div class="r h"><span>Serie</span><span>+ kg</span><span>Reps</span><span>Hecha</span></div>
