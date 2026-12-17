@@ -2986,6 +2986,104 @@ html.kbopen .ses .sesb{padding-bottom:20px}
 .dmeals .meal.mealx.vacia .mxt{cursor:default}
 html.hoyrow .dbtns .btn.cerrar svg path,html.hoyrowm .dbtns .btn.cerrar svg path,html[data-tema] .dbtns .btn.cerrar svg path{fill:currentColor!important}
 html.hoyrow .dbtns .btn.cerrar .mi,html.hoyrowm .dbtns .btn.cerrar .mi{color:#285958!important;opacity:1!important}
+
+/* ================= Aura · componentes reutilizables (sección de ejercicio) ================= */
+:root{--au-surf:rgba(254,253,252,.68);--au-solid:#fefdfc;--au-edge:rgba(113,25,67,.08);--au-hl:inset 0 1px 0 rgba(255,255,255,.95);--au-sh:0 12px 32px -16px rgba(58,53,56,.18),0 2px 6px -3px rgba(58,53,56,.06);--au-blur:22px;--au-r:22px;--au-rs:14px;--au-tint:rgba(113,25,67,.05);--au-ok:#285958}
+.au-card{position:relative;background:var(--au-surf);-webkit-backdrop-filter:blur(var(--au-blur)) saturate(1.35);backdrop-filter:blur(var(--au-blur)) saturate(1.35);border:1px solid var(--au-edge);box-shadow:var(--au-hl),var(--au-sh);border-radius:var(--au-r);padding:16px 18px;box-sizing:border-box;color:var(--ink);text-align:left;font:inherit;width:100%}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.au-card{background:var(--au-solid)}}
+html[data-oscuro="1"] .au-card{background:rgba(42,36,40,.78);border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px -16px rgba(0,0,0,.6)}
+button.au-card{cursor:pointer}
+.au-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--plum,#711943);color:#fefdfc;font:600 14px Montserrat,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 16px -8px rgba(113,25,67,.55);transition:transform .15s,box-shadow .15s}
+.au-btn:active{transform:scale(.98)}.au-btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+.au-btn.soft{background:rgba(113,25,67,.07);color:var(--plum,#711943);box-shadow:inset 0 0 0 1px rgba(113,25,67,.12)}
+.au-btn:focus-visible,.au-card:focus-visible,.axlink:focus-visible,.axrow:focus-visible,.axgoal:focus-visible{outline:2px solid #285958;outline-offset:2px}
+.au-seg{display:flex;gap:2px;padding:3px;border-radius:99px;background:rgba(113,25,67,.06);box-shadow:inset 0 0 0 1px rgba(113,25,67,.06)}
+.au-seg button{flex:1;min-height:36px;border:0;border-radius:99px;background:none;color:#635b5e;font:500 13px Montserrat,sans-serif;cursor:pointer}
+.au-seg button.on{background:#fefdfc;color:var(--plum,#711943);font-weight:600;box-shadow:0 2px 8px -2px rgba(58,53,56,.18)}
+@media (prefers-reduced-motion:reduce){.au-btn,.axrp{transition:none!important}}
+/* ---------- Panel de ejercicio ---------- */
+.axdash{display:grid;gap:12px;margin-top:12px}
+.axdash h2{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.axhd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.axlink{border:0;background:none;padding:6px 0;min-height:32px;color:var(--plum,#711943);font:600 12.5px Montserrat,sans-serif;cursor:pointer;white-space:nowrap}
+.axchev{font-style:normal;color:#b0aeaf;font-size:20px;line-height:1}
+/* resumen */
+.axsum{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ring main kc" "add add add";align-items:center;gap:6px 14px;padding:16px}
+.axring{grid-area:ring;position:relative;width:84px;height:84px}
+.axring>svg{width:100%;height:100%;transform:rotate(-90deg)}
+.axrt{fill:none;stroke:rgba(40,89,88,.12);stroke-width:7}.axrp{fill:none;stroke:#285958;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.axri{position:absolute;inset:0;display:grid;place-items:center;color:#285958}.axri .mi{width:36px;height:36px}
+.axrok{position:absolute;right:2px;top:2px;width:22px;height:22px;border-radius:50%;background:#285958;color:#fefdfc;font:700 12px/22px Montserrat,sans-serif;text-align:center;font-style:normal}
+.axsm{grid-area:main;min-width:0}
+.axbig{margin:0;font-size:15px;font-weight:500;color:var(--ink);line-height:1.15}.axbig b{font-size:30px;font-weight:500;letter-spacing:-.02em;margin-right:2px}
+.axbrk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.axbrk li{display:flex;align-items:center;gap:6px;font-size:13px;color:#8a7f84}.axbrk li .mi{width:16px;height:16px;opacity:.7}
+.axbrk li b{font-weight:500;color:#8a7f84}.axbrk li.on span{color:var(--ink)}.axbrk li.on b{color:var(--ink)}
+.axgoal{margin-top:6px;padding:4px 0;min-height:28px;border:0;background:none;color:#8a7f84;font:500 11.5px Montserrat,sans-serif;text-decoration:underline;text-decoration-color:rgba(138,127,132,.35);text-underline-offset:3px;cursor:pointer}
+.axkc{grid-area:kc;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-left:14px;border-left:1px solid rgba(113,25,67,.08);text-align:center}
+.axkc b{font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1}.axkc small{margin-top:4px;font-size:11px;line-height:1.25;color:#8a7f84}
+.axadd{grid-area:add;width:100%;margin-top:8px}
+/* pasos + objetivo semanal */
+.axpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.axpair.one{grid-template-columns:1fr}
+.axhalf{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;min-width:0}
+.axht{display:flex;align-items:center;gap:7px;font-size:13px}.axht b{font-weight:600}.axht .mi{width:20px;height:20px;color:var(--plum,#711943)}
+.axhv{font-size:13px;color:#8a7f84}.axhv b{font-size:22px;font-weight:500;color:var(--ink);letter-spacing:-.02em;margin-right:2px}
+.axnone{display:inline-block;margin-top:4px;font-size:13px;font-weight:500;color:#635b5e;padding:3px 9px;border-radius:99px;background:rgba(113,25,67,.06)}
+.axsub{font-size:11.5px;color:#8a7f84}
+.axbar{display:block;width:100%;height:6px;border-radius:99px;background:rgba(40,89,88,.12);overflow:hidden}.axbar i{display:block;height:100%;border-radius:inherit;background:#285958}
+.axsync{display:flex;align-items:center;gap:5px;font-size:11px;color:#285958}.axsync .mi{width:14px;height:14px}.axsync.off{color:#8a7f84}
+.axsteps .au-btn{margin-top:auto;align-self:stretch}
+.axdots{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;width:100%;margin-top:2px}
+.axdots i{position:relative;aspect-ratio:1;max-width:30px;width:100%;justify-self:center;border-radius:50%;display:grid;place-items:center;font:500 10.5px Montserrat,sans-serif;font-style:normal;color:#b0aeaf}
+.axdots i.pl{box-shadow:inset 0 0 0 1.25px var(--plum,#711943);color:var(--plum,#711943)}
+.axdots i.dn{background:#285958;color:#fefdfc;box-shadow:none;font-weight:600}
+.axdots i s{position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:#fefdfc;color:#285958;font:800 7.5px/11px Montserrat,sans-serif;text-decoration:none;text-align:center;box-shadow:0 0 0 1px rgba(40,89,88,.35)}
+.axdots i.hy::after{content:'';position:absolute;bottom:-6px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#f2a15d}
+.axleg{display:flex;align-items:center;gap:5px;font-size:10.5px;color:#8a7f84;margin-top:2px}
+.axleg i{width:12px;height:12px;border-radius:50%;display:inline-grid;place-items:center;font:700 8px Montserrat,sans-serif;font-style:normal}
+.axleg i.dn{background:#285958;color:#fefdfc}.axleg i.pl{box-shadow:inset 0 0 0 1.25px var(--plum,#711943);margin-left:6px}.axleg{margin-top:6px}
+/* programa */
+.axprog{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:14px 16px}
+.axpi{flex-shrink:0;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(113,25,67,.06);color:var(--plum,#711943)}.axpi .mi{width:24px;height:24px}
+.axpm{flex:1;min-width:0}.axpm b{display:block;font-size:14.5px;font-weight:600}.axpm small{display:block;margin-top:2px;font-size:12.5px;color:#8a7f84}
+.axpst{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 9px 3px 7px;border-radius:99px;font-size:11.5px;font-weight:500}.axpst .mi{width:14px;height:14px}
+.axpst.due{background:rgba(40,89,88,.1);color:#285958}.axpst.rest{background:rgba(113,25,67,.06);color:#635b5e}
+.axpa{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-basis:100%;padding-left:54px}.axpa .au-btn{order:2}.axpa .axlink{order:1}
+.axpa:has(> .au-btn:only-child){justify-content:flex-end}
+.axrowb{border:1px solid var(--au-edge)}
+/* actividad */
+.axlist{display:grid}
+.axrow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 2px;border:0;border-top:1px solid rgba(113,25,67,.07);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.axrow:first-child{border-top:0}
+.axic{flex-shrink:0;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(113,25,67,.05);color:var(--plum,#711943)}.axic .mi{width:22px;height:22px}
+.axrt{flex:1;min-width:0}.axrt b{display:block;font-size:14px;font-weight:500}.axrt small{display:block;font-size:12px;color:#8a7f84;margin-top:1px}
+.axrow em{font-style:normal;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap}
+.axempty{margin:4px 0 2px;font-size:13px;color:#8a7f84}
+/* músculos */
+.axmw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;align-items:center}
+.axmw .mm{width:100%;height:auto;max-height:190px}
+.axml p{display:flex;align-items:center;gap:7px;margin:0;font-size:12px;font-weight:600;color:var(--plum,#711943)}
+.axml .axmt{display:block;margin:3px 0 10px 15px;font-weight:400;font-size:12.5px;color:#635b5e;line-height:1.4}
+.axml .dp{width:8px;height:8px;border-radius:50%;background:var(--plum,#711943)}.axml .dp.s{background:#c69dc3}
+/* reto */
+.axreto{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.axfoot{margin-top:14px}
+@media(max-width:359px){.axpair{grid-template-columns:1fr}.axsum{grid-template-columns:auto 1fr;grid-template-areas:"ring main" "kc kc" "add add"}.axkc{flex-direction:row;gap:8px;border-left:0;padding-left:0;justify-content:flex-start}}
+html.hoyrowm #view.v-movimiento>.axdash{margin-top:58px}html.hoyrow #view.v-movimiento>.axdash{margin-top:62px}
+@media(min-width:900px){
+  .axdash{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"sum pair" "prog mus" "act mus" "reto reto";align-items:start;gap:16px}
+  .axsum{grid-area:sum;align-self:stretch;align-content:center;grid-template-columns:auto 1fr auto;grid-template-areas:"ring main kc" "ring add add";padding:20px 22px}
+  .axring{width:104px;height:104px}.axri .mi{width:36px;height:36px}
+  .axadd{width:auto;justify-self:start;min-width:220px}
+  .axpair{grid-area:pair;grid-template-columns:1fr;align-self:stretch}
+  .axhalf{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px}
+  .axhalf .axht{grid-column:1}.axhalf .axhv{grid-column:1}.axhalf .axsub,.axhalf .axbar,.axhalf .axsync{grid-column:1}
+  .axsteps .au-btn{grid-column:2;grid-row:1/span 3;align-self:center;margin:0}
+  .axweek .axdots{grid-column:2;grid-row:1/span 3;width:218px}.axhalf .axht{white-space:nowrap}.axweek .axleg{grid-column:1}
+  .axprog{grid-area:prog;flex-wrap:nowrap}.axprog .axpa{flex-basis:auto;flex-direction:column;align-items:flex-end;padding-left:0;gap:2px}.axprog .axpa .au-btn{order:1}.axprog .axpa .axlink{order:2}.axact{grid-area:act}.axmus{grid-area:mus;align-self:stretch}.axreto{grid-area:reto}
+  .axmw{grid-template-columns:1fr;justify-items:center}.axmw .mm{max-height:240px;max-width:300px}.axml{width:100%}
+}
+@media(min-width:1280px){.axmw{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);justify-items:stretch}}
 </style>
 </head>
 <body>
@@ -10062,21 +10160,54 @@ function vMov(){
   const R=musRecencia(u,UI.date),hoyM=MUS_ORD.filter(k=>R[k]===0),recM=MUS_ORD.filter(k=>R[k]>=1&&R[k]<=2);
   const pasosRow=esSilla(u.profile)?`<div class="card mvx mvxst"><span class="mvxi">${ico('act-tiempo','mi')}</span><div><b>Minutos activos</b><small>${fmt(mins)} de ${objM} min</small></div><button class="btn ghost mvxsm" id="mobj">Objetivo</button></div>`
     :`<div class="card mvx mvxst"><span class="mvxi">${ico('act-pasos','mi')}</span><div><b>Pasos del día</b><small>${pasos==null?'Sin registrar':`${fmt(pasos)} pasos${pasos?` · ${fmt1(pasosKm(u,pasos))} km`:''} · objetivo ${fmt(objP)}`}</small>${pasos!=null?`<span class="mvxbar"><i style="width:${Math.min(pasos/objP*100,100)}%"></i></span>`:''}</div><button class="btn ghost mvxsm" id="pcard">${pasos==null?'Apuntar pasos':'Editar'}</button></div>`;
-  $('#view').innerHTML=topH+`
-  <div class="card mvx mvxsum mvsum"><p class="mvxbig"><b>${fmt(mins)}</b> min activos</p>
-    <p class="mvxbrk">${brk.map(([k,ic,l])=>`<span class="${gm[k]?'on':''}">${ico(ic,'mi')}<b>${l}</b> ${fmt(gm[k])} min</span>`).join('<i aria-hidden="true">·</i>')}</p>
-    <p class="mvxkc">${fmt(tot)} kcal estimadas</p>
-    <button class="btn block mvxadd" id="madd">+ Añadir actividad</button></div>
-  ${prog}
-  <div class="card mvx"><div class="mvxhr"><h2 class="mvxh">Actividad del día</h2><button class="mvxlink" id="mver">Ver historial ›</button></div>
-    ${log.mov.length?log.mov.map((x,i)=>{const A=ACTS[x.tipo];return `<button class="mitem" data-edm="${i}"><span class="mic">${A?A.ic:ico('act-ligera','mi')}</span><div><b>${esc(nom(x))}</b>${det(x)?`<small>${esc(det(x))}</small>`:''}</div><em>${fmt(x.min||0)} min</em><i>›</i></button>`}).join(''):`<p class="mvxempty">${UI.date===today()?'Aún no has registrado nada hoy. ¡Hasta un paseo cuenta!':'No registraste actividad este día.'}</p>`}
+  /* ---------- Aura · panel de ejercicio ---------- */
+  const silla=esSilla(u.profile),ringP=Math.min(mins/objM,1),RC=2*Math.PI*40;
+  const ring=`<div class="axring" role="img" aria-label="${fmt(mins)} de ${objM} minutos activos del objetivo diario"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="axrt"/><circle cx="50" cy="50" r="40" class="axrp" style="stroke-dasharray:${RC};stroke-dashoffset:${RC*(1-ringP)}"/></svg><span class="axri">${ico('act-ligera','mi')}</span>${mins>=objM?'<i class="axrok" aria-hidden="true">✓</i>':''}</div>`;
+  const sum=`<section class="au-card axsum" aria-label="Resumen de actividad">
+    ${ring}
+    <div class="axsm"><p class="axbig"><b>${fmt(mins)}</b> min activos</p>
+      <ul class="axbrk">${brk.map(([k,ic,l])=>`<li class="${gm[k]?'on':''}">${ico(ic,'mi')}<span>${l}</span> <b>${fmt(gm[k])} min</b></li>`).join('')}</ul>
+      <button class="axgoal" id="mobj">Objetivo diario: ${objM} min</button></div>
+    <div class="axkc"><b>${fmt(tot)}</b><small>kcal<br>estimadas</small></div>
+    <button class="au-btn axadd" id="madd"><span aria-hidden="true">+</span> Añadir actividad</button></section>`;
+  const DL=[...Array(7)].map((_,i)=>addDays(wsd,i)),plan=new Set(u.profile.dias||[]);
+  const week=`<button class="au-card axhalf axweek" id="mstrip" aria-label="Objetivo semanal: ${ngoal?`${wdone} de ${ngoal} días esta semana. Ajustar`:'sin definir. Elegir días'}">
+    <span class="axht">${ico('plan-fecha','mi')}<b>Objetivo semanal</b></span>
+    <span class="axhv">${ngoal?`<b>${wdone}</b> de ${ngoal} días`:'Sin definir'}</span>
+    <span class="axdots">${DL.map(d=>{const dw=parse(d).getDay(),done=(u.logs[d]?.mov||[]).length>0,pl=plan.has(dw);return `<i class="${done?'dn':''} ${pl?'pl':''} ${d===today()?'hy':''}" title="${cap(DOWL[dw])}${done?' · hecho':pl?' · previsto':''}">${DOW[dw]}</i>`}).join('')}</span>
+    <span class="axleg"><i class="dn"></i>Hecho <i class="pl"></i>Previsto</span></button>`;
+  const pasosC=silla?'':`<div class="au-card axhalf axsteps">
+    <span class="axht">${ico('act-pasos','mi')}<b>Pasos del día</b></span>
+    <span class="axhv">${pasos==null?'<span class="axnone">Sin registrar</span>':`<b>${fmt(pasos)}</b> de ${fmt(objP)}`}</span>
+    ${pasos!=null?`<span class="axbar" role="img" aria-label="${Math.round(Math.min(pasos/objP,1)*100)} % del objetivo"><i style="width:${Math.min(pasos/objP*100,100)}%"></i></span>`:`<span class="axsub">Objetivo ${fmt(objP)} pasos</span>`}
+    ${log.pasosAuto?`<span class="axsync">${ico('act-pasos-auto','mi')} Sincronizado</span>`:SERVER&&PAUTO.estado?`<span class="axsync off">${ico('act-pasos-auto','mi')} Automático activado · sin datos hoy</span>`:''}
+    <button class="au-btn soft sm" id="pcard">${pasos==null?'Apuntar pasos':'Editar'}</button></div>`;
+  const nextTxt=g?`${g.f===today()?'Hoy':g.f<today()?'Pendiente':cap(DOWL[parse(g.f).getDay()]).slice(0,3)+' '+parse(g.f).getDate()+' '+MON[parse(g.f).getMonth()]}`:'';
+  const progC=D?`<section class="au-card axprog"><span class="axpi">${ico('act-fuerza','mi')}</span>
+      <div class="axpm"><b>${esc(D.t)}</b><small>${g?`Semana ${g.w+1} · Próxima: ${esc(D.ses[g.s].n)}`:'¡Plan completado!'}</small>
+        ${g?`<span class="axpst ${g.f<=today()?'due':'rest'}">${g.f<=today()?`${ico('act-fuerza','mi')} ${nextTxt}`:`${ico('act-descanso','mi')} Hoy descanso · ${nextTxt}`}</span>`:''}</div>
+      <div class="axpa">${draft?`<button class="au-btn sm" id="sescont">Continuar sesión</button>`:g&&g.f<=today()?`<button class="au-btn sm" id="psg">Empezar sesión</button>`:`<button class="au-btn soft sm" id="pP">Ver mi programa</button>`}
+        ${(draft||(g&&g.f<=today()))?`<button class="axlink" id="pP">Ver mi programa ›</button>`:''}</div></section>`
+    :draft?`<section class="au-card axprog"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>${esc(draft.nom)}</b><small>Sesión en curso · ${draft.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0)} series hechas</small></div><div class="axpa"><button class="au-btn sm" id="sescont">Continuar sesión</button></div></section>`
+    :`<button class="au-card axprog axrowb" id="pP"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>Planes de entrenamiento</b><small>4 semanas con calendario</small></div><i class="axchev" aria-hidden="true">›</i></button>`;
+  const actC=`<section class="au-card axact"><div class="axhd"><h2>Actividad ${UI.date===today()?'de hoy':'del día'}</h2><button class="axlink" id="mver">Historial ›</button></div>
+    ${log.mov.length?`<div class="axlist">${log.mov.map((x,i)=>{const A=ACTS[x.tipo];return `<button class="axrow" data-edm="${i}"><span class="axic">${A?A.ic:ico('act-ligera','mi')}</span><span class="axrt"><b>${esc(nom(x))}</b>${det(x)?`<small>${esc(det(x))}</small>`:''}</span><em>${fmt(x.min||0)} min</em><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</div>`
+      :`<p class="axempty">${UI.date===today()?'Aún no has registrado nada hoy. ¡Hasta un paseo cuenta!':'No registraste actividad este día.'}</p>`}</section>`;
+  const musC=`<section class="au-card axmus"><div class="axhd"><h2>Músculos trabajados</h2><button class="axlink" id="musdet">Ver detalle ›</button></div>
+    <div class="axmw">${musMap(hoyM,recM)}<div class="axml">
+      <p><i class="dp"></i><span>${UI.date===today()?'Hoy':'Este día'}</span></p><p class="axmt">${hoyM.length?esc(musNames(hoyM)):'Sin entrenos con músculos registrados'}</p>
+      ${recM.length?`<p><i class="dp s"></i><span>1–2 días antes</span></p><p class="axmt">${esc(musNames(recM))}</p>`:''}</div></div></section>`;
+  const retoC=rto?`<button class="au-card axreto axrowb" id="mreto"><span class="axpi">${ico('menu-retos','mi')}</span><div class="axpm"><b>${esc(rto.nombre)}</b><small>Reto en curso · ver en Retos</small></div><i class="axchev" aria-hidden="true">›</i></button>`:'';
+  $('#view').innerHTML=topH+`<div class="axdash">
+    ${sum}
+    <div class="axpair ${silla?'one':''}">${pasosC}${week}</div>
+    ${progC}
+    ${actC}
+    ${musC}
+    ${retoC}
   </div>
-  ${pasosRow}
-  <div class="card mvx"><div class="mvxhr"><h2 class="mvxh">Músculos trabajados</h2></div>
-    <div class="mvxmus">${musMap(hoyM,recM)}<div><p class="mvxml"><i class="dp"></i><b>${UI.date===today()?'Trabajados hoy':'Trabajados este día'}</b></p><p class="mvxmt">${hoyM.length?esc(musNames(hoyM)):'Ningún entreno con músculos registrado.'}</p>${recM.length?`<p class="mvxml"><i class="dp s"></i><b>1–2 días antes</b></p><p class="mvxmt">${esc(musNames(recM))}</p>`:''}<button class="mvxlink" id="musdet">Ver detalle ›</button></div></div></div>
-  <button class="card mvx mvxrow" id="mstrip"><span class="mvxi">${ico('plan-fecha','mi')}</span><div><b>Objetivo semanal · ${ngoal?ngoal+(ngoal===1?' día':' días'):'sin definir'}</b><small>${ngoal?`Esta semana: ${wdone} de ${ngoal}`:'Elige qué días quieres moverte'}</small></div><span class="mvxaj">Ajustar ›</span></button>
-  ${rto?`<button class="card mvx mvxrow" id="mreto"><span class="mvxi">${ico('menu-retos','mi')}</span><div><b>Reto · ${esc(rto.nombre)}</b><small>Ver en Retos</small></div><i aria-hidden="true">›</i></button>`:''}
-  <p class="foot">Calorías estimadas con fórmulas del ACSM y valores MET, según tu peso (${fmt1(+u.profile.peso)} kg). Si tu máquina marca calorías, puedes usar las suyas.</p>`;
+  <p class="foot axfoot">Calorías estimadas con fórmulas del ACSM y valores MET, según tu peso (${fmt1(+u.profile.peso)} kg). Si tu máquina marca calorías, puedes usar las suyas.</p>`;
+  if($('#psg'))$('#psg').onclick=()=>planSes(g.w,g.s);
   bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vMov);
   if($('#hoy2'))$('#hoy2').onclick=()=>{UI.date=today();vMov()};
   $('#madd').onclick=()=>{const q=mxSheet('Añadir actividad',[
