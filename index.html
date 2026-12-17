@@ -3084,6 +3084,96 @@ html.hoyrowm #view.v-movimiento>.axdash{margin-top:58px}html.hoyrow #view.v-movi
   .axmw{grid-template-columns:1fr;justify-items:center}.axmw .mm{max-height:240px;max-width:300px}.axml{width:100%}
 }
 @media(min-width:1280px){.axmw{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);justify-items:stretch}}
+
+/* ================= Aura · Fase 2: añadir actividad, catálogo, registro rápido y rutinas ================= */
+/* hoja de opciones y diálogos centrados en escritorio */
+.mvxpick .mxsr{display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 14px;border-radius:16px;border:1px solid rgba(113,25,67,.08);background:rgba(254,253,252,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.mvxpick .mxsr span b{font-weight:600;font-size:14.5px}.mvxpick .mxsr span small{font-weight:400;color:#8a7f84;font-size:12px}
+.mvxpick .mxsr::after{content:'›';margin-left:auto;padding-left:8px;font-size:22px;color:#b0aeaf;line-height:1}
+.mvxpick .mxsr:active{transform:scale(.99);background:rgba(113,25,67,.05)}
+.mvxpick .mxst{font-weight:600}
+@media(min-width:900px){
+  .modal.aqcenter{align-items:center;padding:24px}
+  .modal.aqcenter>.sheet{max-width:460px;border-radius:24px;padding-bottom:22px}
+  .modal.aqcenter .mxgrab{display:none}
+}
+/* hoja Aura general */
+.aqsheet{background:rgba(254,253,252,.94);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)}
+html[data-oscuro="1"] .aqsheet{background:rgba(32,27,30,.96)}
+/* catálogo */
+.aqtop{position:sticky;top:-18px;z-index:3;margin:10px -16px 0;padding:10px 16px 10px;background:linear-gradient(rgba(254,253,252,.97) 80%,rgba(254,253,252,0))}
+html[data-oscuro="1"] .aqtop{background:linear-gradient(rgba(32,27,30,.97) 80%,rgba(32,27,30,0))}
+.aqs{position:relative;display:block}
+.aqs .aqsi{position:absolute;left:14px;top:50%;width:19px;height:19px;margin-top:-9.5px;color:#8a7f84;pointer-events:none}
+.aqs input.in{width:100%;padding-left:42px!important;padding-right:42px!important;min-height:46px;border-radius:99px;font-size:15px;-webkit-appearance:none;appearance:none}
+.aqs input::-webkit-search-cancel-button{display:none}
+.aqclr{position:absolute;right:6px;top:50%;width:34px;height:34px;margin-top:-17px;border:0;border-radius:50%;background:rgba(113,25,67,.07);color:#635b5e;font-size:13px;cursor:pointer}
+.aqclr[hidden]{display:none}
+.aqtop .apktabs{margin-top:10px}
+.apt{transition:transform .12s ease,box-shadow .12s ease}.apt:active{transform:scale(.97)}
+.apt:focus-visible,.apr:focus-visible{outline:2px solid #285958;outline-offset:2px}
+.apt b{font-weight:500}.apt b small{display:block;font-weight:400;font-size:11px;color:#8a7f84;margin-top:1px}
+@media(min-width:900px){
+  .modal:has(.aqsheet){align-items:center;padding:24px}
+  .modal>.aqsheet{max-width:760px;border-radius:26px}
+  .aqsheet .apg{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))!important}
+  .aqtop{margin:10px -20px 0;padding:10px 20px}
+}
+/* formulario de registro */
+.aqf .fzhead h2{font-weight:600}.aqf .fzhead small{font-weight:400}
+.aqgrp{margin-top:12px;background:rgba(254,253,252,.75);border:1px solid rgba(113,25,67,.08);border-radius:20px;padding:2px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px -18px rgba(58,53,56,.25)}
+html[data-oscuro="1"] .aqgrp{background:rgba(42,36,40,.7);border-color:rgba(255,255,255,.07)}
+.aqgrp .fzg{display:contents}
+.aqgrp .fzc{margin:0!important;padding:10px 0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(113,25,67,.07)!important;border-radius:0!important;box-shadow:none!important;min-height:0}
+.aqgrp>.fzc:last-child,.aqgrp>.aqkc:last-child{border-bottom:0!important}
+.aqgrp .fzc.aqrow{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:54px}
+.aqgrp .fzc.aqwide{display:block!important}.aqgrp .fzc.aqwide>.in{margin-top:8px!important;text-align:left;width:100%}
+.aqgrp .fzl{font-size:13.5px;font-weight:500;gap:10px;margin:0}
+.aqgrp .fzl .mi{width:20px;height:20px;opacity:.85}
+.aqgrp .fzopt{display:block;font-size:11px;font-weight:400;color:#8a7f84;margin-top:1px}
+.aqgrp .fzc.aqrow>.in,.aqgrp .fzc.aqrow>input{margin:0!important;width:128px;min-height:40px;padding:8px 12px;text-align:right;font-size:15px;border-radius:12px}
+.aqgrp .fzc.aqwide>.in{width:100%;text-align:left}
+.aqgrp .fzstep{margin:0!important}.aqgrp .fzc.aqrow .fzstep{width:auto!important;min-width:0;justify-self:end;max-width:190px}
+.aqgrp .fzc.aqrow>input[type=checkbox]{width:24px!important;min-height:24px!important;height:24px;padding:0;accent-color:#711943}
+.aqgrp .fzseg{margin:0}
+.aqgrp .fzc.aqfull{display:block}
+.aqgrp .aqtip{margin:8px 0 8px!important;padding:0 0 0 30px;font-size:11.5px;color:#8a7f84;position:relative}
+.aqgrp .aqtip::before{content:'i';position:absolute;left:2px;top:0;width:16px;height:16px;border-radius:50%;border:1px solid #b0aeaf;color:#8a7f84;font:600 10px/15px Montserrat,sans-serif;text-align:center}
+/* calorías: un solo bloque */
+.aqkc{margin:6px -6px;padding:4px 6px 8px;border-radius:14px;background:rgba(113,25,67,.035);border-bottom:0}
+.aqkc .fzc{border-bottom:0!important}
+.aqkc .aqkco{display:flex!important;justify-content:flex-end;padding:0 0 2px!important;min-height:0}
+.aqkc .fzkc{width:auto!important;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(40,89,88,.1);color:#285958;font-size:15px;font-weight:600}
+.aqkc .fzkc small{font-size:11.5px;font-weight:500;opacity:.8}
+.aqkc .fzkc.man{background:rgba(113,25,67,.08);color:var(--plum,#711943)}
+.aqf #apx{margin:6px 0 0!important;text-align:right;font-size:11.5px}
+.aqgrp .fzkc{font-weight:600}
+/* fuerza dentro del bloque */
+.aqfz .aqgrp .fzc.aqfull{padding:12px 0!important}
+/* guardar fijo */
+.aqbar{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:4;margin:12px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(254,253,252,0),rgba(254,253,252,.96) 30%)}
+html[data-oscuro="1"] .aqbar{background:linear-gradient(rgba(32,27,30,0),rgba(32,27,30,.96) 30%)}
+.aqbar #asave{margin:0!important;min-height:48px;font-weight:600;width:100%}
+.aqdel{margin-top:10px!important;min-height:40px;font-weight:500!important;font-size:13px!important}
+@media(min-width:900px){
+  .aqf .aqgrp{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding:4px 20px}
+  .aqf .aqgrp .aqfull,.aqf .aqgrp .aqkc{grid-column:1/-1}
+  .aqbar{margin:14px -20px -20px;padding:14px 20px 18px;bottom:-20px}
+}
+/* rutinas guardadas */
+.arvac{display:flex;align-items:center;gap:12px;margin-top:12px;padding:14px 16px}
+.arteal{background:#285958;box-shadow:0 6px 16px -8px rgba(40,89,88,.55)}
+.au-btn svg{width:15px;height:15px}
+.arh{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-size:15px;font-weight:600}
+.arh span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(113,25,67,.07);color:#635b5e}
+.arlist{padding:2px 12px}
+.arrow{display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 0;border-top:1px solid rgba(113,25,67,.07)}
+.arrow:first-child{border-top:0}
+.arrow .axrt small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.armore{flex-shrink:0;width:40px;height:40px;border:0;border-radius:50%;background:none;color:#635b5e;font-size:20px;letter-spacing:1px;cursor:pointer}
+.armore:active{background:rgba(113,25,67,.06)}
+@media(min-width:900px){.modal.aqcenter>.arsheet{max-width:620px}}
+@media(max-width:519px){.arrow .au-btn{width:44px;min-height:44px;padding:0;border-radius:50%;font-size:0;gap:0}.arrow .au-btn svg{width:17px;height:17px}}
 </style>
 </head>
 <body>
@@ -9761,13 +9851,17 @@ function sesion(o){
 /* Camino A: tengo mi rutina */
 function caminoA(){
   const u=me(),L=RUT(u);
+  const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
   const m=modal(`<div class="top"><b>Tengo mi rutina</b><button class="close">✕</button></div>
-    <button class="vpc" id="avac" style="margin-top:12px"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>Entreno vacío</b><small>Añade los ejercicios según vayas entrenando.</small></div><i>›</i></button>
-    <p class="eyebrow" style="margin:18px 0 6px">Mis rutinas</p>
-    ${L.length?L.map((r,i)=>`<div class="vpc rr" data-rr="${i}" role="button" tabindex="0"><span class="vpi">${ico('act-fuerza','mi')}</span><div><b>${esc(r.n)}</b><small>${r.ej.length} ejercicios · ${esc(musNames(musUnion(r.ej.map(x=>x.n)).p)||'—')}</small></div><button class="apx" data-rd="${i}" aria-label="Borrar rutina">✕</button></div>`).join(''):'<p class="muted small">Cuando termines un entreno podrás guardarlo aquí como rutina.</p>'}`);
+    <div class="au-card arvac"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>Entreno vacío</b><small>Añade los ejercicios según vayas entrenando.</small></div><button class="au-btn sm arteal" id="avac">${PLAY} Empezar</button></div>
+    <h3 class="arh">Mis rutinas${L.length?` <span>${L.length}</span>`:''}</h3>
+    ${L.length?`<div class="au-card arlist">${L.map((r,i)=>{const ms=musNames(musUnion(r.ej.map(x=>x.n)).p)||'';return `<div class="arrow"><span class="axic">${ico('act-fuerza','mi')}</span><div class="axrt"><b>${esc(r.n)}</b><small>${r.ej.length} ${r.ej.length===1?'ejercicio':'ejercicios'}${ms?' · '+esc(ms):''}</small></div><button class="au-btn soft sm" data-rr="${i}" aria-label="Comenzar ${esc(r.n)}">${PLAY} Comenzar</button><button class="armore" data-rm="${i}" aria-label="Opciones de ${esc(r.n)}">⋯</button></div>`}).join('')}</div>`:'<p class="muted small" style="margin:4px 2px">Cuando termines un entreno podrás guardarlo aquí como rutina.</p>'}`,'arsheet');
+  m.classList.add('aqcenter');
   m.querySelector('#avac').onclick=()=>{m.remove();sesion({n:'Entreno',ej:[]})};
-  m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-rd]'))return;const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
-  m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rd,1);save();m.remove();caminoA()})}
+  m.querySelectorAll('[data-rr]').forEach(b=>b.onclick=()=>{const r=L[+b.dataset.rr];m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})});
+  m.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rm,r=L[i];
+    const q=mxSheet(r.n,[{ic:ico('act-fuerza','mi'),t:'Comenzar entreno',fn:()=>{m.remove();sesion({n:r.n,ej:r.ej,rut:r.id})}},
+      {ic:'<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',t:'Borrar rutina',warn:true,fn:()=>{L.splice(i,1);save();m.remove();caminoA();toast('Rutina borrada')}}]);q.classList.add('aqcenter')})}
 /* ---------- Planes de entrenamiento: 4 semanas con calendario y sesión guiada ---------- */
 const PLN_SEM=[
  {t:'Toma de contacto',rir:'3',tx:'Deja unas 3 repeticiones en reserva. Aprende la técnica y encuentra tus pesos.'},
@@ -10214,7 +10308,7 @@ function vMov(){
       {ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',t:'Registro rápido',fn:()=>openActividad(null,{tab:'cardio'})},
       {ic:ico('act-fuerza','mi'),t:'Registrar por series',fn:()=>{const dr=sesDraft();dr?sesion({resume:true}):caminoA()}},
       {ic:ico('act-tiempo','mi'),t:'Buscar un entrenamiento',fn:()=>caminoB()}]);
-    const subs=['Anota una actividad que ya hiciste','Peso y repeticiones','Una propuesta según tu tiempo'];q.querySelectorAll('.mxsr span').forEach((s,i)=>{s.innerHTML=`<b>${s.textContent}</b><small>${subs[i]}</small>`});q.classList.add('mvxpick')};
+    const subs=['Registrar una actividad realizada','Registrar peso, resistencia y repeticiones','Encontrar una rutina adaptada a tus preferencias'];q.querySelectorAll('.mxsr span').forEach((s,i)=>{s.innerHTML=`<b>${s.textContent}</b><small>${subs[i]}</small>`});q.classList.add('mvxpick','aqcenter')};
   if($('#pP'))$('#pP').onclick=planHome;
   if($('#sescont'))$('#sescont').onclick=()=>sesion({resume:true});
   if($('#mreto'))$('#mreto').onclick=()=>{UI.view='retos';renderApp()};
@@ -10264,6 +10358,25 @@ let SES_CUR=null;
 function sesDraft(){if(SES_CUR)return SES_CUR;try{const x=JSON.parse(localStorage.getItem('vuelve_ses')||'null');if(x&&x.ej&&Date.now()-x.t0<36e5*18){SES_CUR=x;return x}}catch(e){}return null}
 function sesPersist(S){SES_CUR=S;try{const {ph,side,bp,piv,...o}=S;localStorage.setItem('vuelve_ses',JSON.stringify(o))}catch(e){}}
 function sesClear(){SES_CUR=null;try{localStorage.removeItem('vuelve_ses')}catch(e){}}
+/* Aura · registro rápido: un solo bloque de campos, calorías juntas y Guardar siempre a mano */
+function aqForm(m,root,A){
+  const sh=m.firstElementChild;sh.classList.add('aqsheet','aqf');sh.classList.toggle('aqfz',A.k==='fuerza');
+  const head=root.querySelector('.fzhead'),sv=root.querySelector('#asave');if(!head||!sv)return;
+  const grp=document.createElement('div');grp.className='aqgrp';
+  const mv=[];for(let n=head.nextSibling;n&&n!==sv;n=n.nextSibling)mv.push(n);mv.forEach(x=>grp.appendChild(x));head.after(grp);
+  grp.querySelectorAll('.fzc').forEach(c=>{
+    if(c.querySelector('.fzlist,.fzchips,#aniv')||c.matches('details'))c.classList.add('aqfull');
+    else c.classList.add('aqrow');
+    if(c.querySelector('#acn,#anot'))c.classList.add('aqwide','aqfull');
+    if(c.classList.contains('fzsv'))c.classList.add('aqfull')});
+  grp.querySelectorAll(':scope > p').forEach(p=>p.classList.add('aqtip','aqfull'));
+  const ki=root.querySelector('#akm'),ko=root.querySelector('#apv');
+  if(ki&&ko&&A.k!=='fuerza'){const cI=ki.closest('.fzc'),cO=ko.closest('.fzc'),box=document.createElement('div');box.className='aqkc aqfull';
+    cO.before(box);box.appendChild(cI);box.appendChild(cO);cO.querySelector('.fzl').remove();
+    const lb=cI.querySelector('.fzl > span');if(lb)lb.innerHTML=`Calorías de tu máquina<small class="fzopt">Opcional · si las pones, usamos esas</small>`}
+  const bar=document.createElement('div');bar.className='aqbar';sv.before(bar);bar.appendChild(sv);
+  const del=root.querySelector('#adel');if(del){del.classList.add('aqdel');grp.after(del)}
+}
 function openActividad(editIdx,pre){
   const u=me(),kg=pesoAct(u);let st={tipo:null,min:'',int:'Media',vel:'',inc:'',km:'',nivel:8,watts:'',kcalMaq:'',n:'',ej:[]};
   const orig=editIdx!=null?dayLog(u,UI.date).mov[editIdx]:null,pf0=pre&&typeof pre==='object'&&pre.pf?pre.pf:null,tab0=pre&&typeof pre==='object'?pre.tab:null;
@@ -10284,11 +10397,12 @@ function openActividad(editIdx,pre){
     const rowK=k=>`<button class="apr" data-ak="${k}"><span class="apri">${ACTS[k].ic}</span><div><b>${esc(ACTS[k].t)}</b>${A_SUB[k]?`<small>${A_SUB[k]}</small>`:''}</div><i>›</i></button>`;
     const tileK=k=>`<button class="apt" data-ak="${k}"><span class="aptp"><span class="apti">${ACTS[k].ic}</span><img src="img/act/${k}${actH(k)}.webp" alt="" loading="lazy" onerror="if(this.dataset.f||!this.src.includes('-h.')){this.remove()}else{this.dataset.f=1;this.src='img/act/${k}.webp'}"></span><b>${esc(ACTS[k].t)}</b></button>`;
     const tileM=(x,i)=>`<div class="apt" data-am="${i}" role="button" tabindex="0"><span class="aptp"><span class="apti">${ACTS['otro_'+x.cat].ic}</span></span><b>${esc(x.n)}</b><button class="apx" data-amx="${i}" aria-label="Quitar">✕</button></div>`;
-    const tileO=c=>`<button class="apt apo" data-ao="${c}"><span class="aptp"><span class="apti" style="font-size:34px;font-weight:700">+</span></span><b>Otro</b></button>`;
+    const tileO=c=>`<button class="apt apo" data-ao="${c}"><span class="aptp"><span class="apti" style="font-size:34px;font-weight:500">+</span></span><b>Otro<small>Crea la tuya</small></b></button>`;
     const rowM=(x,i)=>`<div class="apr" data-am="${i}" role="button" tabindex="0"><span class="apri">${ACTS['otro_'+x.cat].ic}</span><div><b>${esc(x.n)}</b><small>Tu actividad${x.min?' · '+x.min+' min':''}${x.kcalMaq?' · '+fmt(x.kcalMaq)+' kcal':''}</small></div><button class="apx" data-amx="${i}" aria-label="Quitar">✕</button></div>`;
     const rowR=(x,i)=>`<button class="apr" data-ar="${i}"><span class="apri">${ACTS[x.tipo]?ACTS[x.tipo].ic:ico('act-ligera','mi')}</span><div><b>${esc(ACTS[x.tipo]&&!ACTS[x.tipo].cu&&x.tipo!=='fuerza'?x.t:x.tipo==='fuerza'?'Gimnasio · Fuerza':x.t)}</b><small>${esc(movDetail(x))}</small></div><i>›</i></button>`;
     const otro=c=>`<button class="apr apo" data-ao="${c}"><span class="apri">+</span><div><b>Otro</b><small>Escribe el tuyo: nombre, calorías, tiempo e intensidad</small></div><i>›</i></button>`;
-    ab().innerHTML=`<input class="in" id="apq" placeholder="Busca una actividad" style="margin-top:12px"><div class="seg apktabs" id="apt">${TABS.map(([k,l])=>`<button data-at="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div><div id="apl"></div>`;
+    m.firstElementChild.classList.add('aqsheet');m.firstElementChild.classList.remove('aqf','aqfz');
+    ab().innerHTML=`<div class="aqtop"><label class="aqs"><svg class="aqsi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input class="in" id="apq" type="search" enterkeyhint="search" placeholder="Busca una actividad" aria-label="Busca una actividad" autocomplete="off"><button type="button" class="aqclr" id="apqx" aria-label="Borrar búsqueda" hidden>✕</button></label><div class="seg apktabs au-seg" id="apt" role="tablist">${TABS.map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-at="${k}" class="${tab===k?'on':''}">${l}</button>`).join('')}</div></div><div id="apl"></div>`;
     const draw=()=>{const q=norm(ab().querySelector('#apq').value.trim());let h='';
       const has=n=>!q||norm(n).includes(q);
       if(q){const all=[...L_FUERZA,...L_CARDIO,...L_DEP].filter(k=>okA(k)&&has(ACTS[k].t));
@@ -10303,7 +10417,7 @@ function openActividad(editIdx,pre){
       ab().querySelectorAll('[data-am]').forEach(b=>b.onclick=e=>{if(e.target.closest('[data-amx]'))return;const x=mis[+b.dataset.am];st=Object.assign(st,{tipo:'otro_'+x.cat,name:x.n,int:x.int||'Media',min:x.min||'',kcalMaq:x.kcalMaq||''});form()});
       ab().querySelectorAll('[data-amx]').forEach(b=>b.onclick=e=>{e.stopPropagation();pfl.misAct.splice(+b.dataset.amx,1);save();toast('Quitada de tus actividades');pickTipo(tab)});
       ab().querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>{const x=rec[+b.dataset.ar];st=Object.assign(stFrom(x),{n:''});form()})};
-    ab().querySelector('#apq').oninput=draw;
+    {const qi=ab().querySelector('#apq'),qx=ab().querySelector('#apqx');qi.oninput=()=>{qx.hidden=!qi.value;draw()};qx.onclick=()=>{qi.value='';qx.hidden=true;draw();qi.focus()}}
     ab().querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{curTab=b.dataset.at;pickTipo(curTab)});
     draw();
   };
@@ -10316,7 +10430,7 @@ function openActividad(editIdx,pre){
     if((A.k==='cinta'||A.k==='aire')&&st.min>0&&st.vel>0)extra=`${fmt1(st.vel*st.min/60)} km · ${dec(Math.round(st.vel*10)/10)} km/h · ritmo ${pace(st.vel)} min/km`;
     if((A.k==='nivel'||A.k==='bici'||A.k==='remo')&&st.min>0&&st.km>0)extra=`${fmt1(st.km)} km · ${fmt1(st.km/(st.min/60))} km/h de media`;
     if(A.k==='fuerza'){const vol=st.ej.reduce((a,e)=>a+(e.s||0)*(e.r||0)*(e.kg||0),0);extra=(vol?`Volumen total: ${fmt(vol)} kg levantados · `:'')+`calculado con tu peso actual (${fmt1(kg)} kg), tus series, repeticiones, peso y descansos`}
-    ab().querySelector('#apv').innerHTML=`≈ ${fmt(k)} kcal`;if(A.k==='fuerza')ab().querySelectorAll('[data-ej]').forEach(r=>{const e=st.ej[+r.dataset.ej],p=r.querySelector('.fzk');if(!p)return;if(e&&e.s>0&&e.r>0){const x=fzEj(st.tipo,e,kg);p.textContent=`${e.s} × ${e.r}${e.kg>0?' con '+dec(e.kg)+' kg':''} · ≈ ${fmt(Math.round(x.k))} kcal`}else p.textContent=''});const pe=ab().querySelector('#apx');if(pe)pe.remove();if(extra){const c=ab().querySelector('#apv').closest('.fzc');c.insertAdjacentHTML('afterend',`<p class="small muted" id="apx" style="margin:6px 6px 0">${extra}</p>`)}};
+    {const ap=ab().querySelector('#apv');ap.innerHTML=st.kcalMaq>0?`<small>De tu máquina</small> ${fmt(st.kcalMaq)} kcal`:`<small>Estimado</small> ≈ ${fmt(k)} kcal`;ap.classList.toggle('man',st.kcalMaq>0)}if(A.k==='fuerza')ab().querySelectorAll('[data-ej]').forEach(r=>{const e=st.ej[+r.dataset.ej],p=r.querySelector('.fzk');if(!p)return;if(e&&e.s>0&&e.r>0){const x=fzEj(st.tipo,e,kg);p.textContent=`${e.s} × ${e.r}${e.kg>0?' con '+dec(e.kg)+' kg':''} · ≈ ${fmt(Math.round(x.k))} kcal`}else p.textContent=''});const pe=ab().querySelector('#apx');if(pe)pe.remove();if(extra){const c=ab().querySelector('#apv').closest('.fzc');c.insertAdjacentHTML('afterend',`<p class="small muted" id="apx" style="margin:6px 6px 0">${extra}</p>`)}};
   const SV=(d,x='')=>`<svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${x}>${d}</svg>`;
   const I={clock:SV('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),pin:SV('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/>'),bars:SV('<path d="M5 20v-4M10 20v-8M15 20V8M20 20V4"/>'),bolt:SV('<path d="M13 3L5 13.500h6L10 21l8-10.500h-6z"/>'),flame:SV('<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.200 1 2 2 2 0-3-1-5 1-8z"/>'),note:SV('<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>'),speed:SV('<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/>'),incl:SV('<path d="M3 19h18L3 8z"/>')};
   const stepCard=(cls='')=>`<div class="fzc ${cls}"><span class="fzl">${I.clock}Duración</span><div class="fzstep" style="margin-top:12px"><button id="fzm" aria-label="Menos">−</button><input class="in dec" id="amin" type="text" inputmode="numeric" value="${esc(dec(st.min))}"><em>min</em><button id="fzp" aria-label="Más">+</button></div></div>`;
@@ -10368,7 +10482,7 @@ function openActividad(editIdx,pre){
     const A=ACTS[st.tipo];m.firstElementChild.classList.add('fz');if(!orig&&!st.min)st.min=30;m.querySelector('#atit').innerHTML=A.ic+' '+esc(A.t);
     let f=`<button class="back" id="aback">← Cambiar actividad</button>`;
     if(A.k==='fuerza')f=fzHTML();else f=actHTML(A);
-    ab().innerHTML=f;
+    ab().innerHTML=f;aqForm(m,ab(),A);
     if(ab().querySelector('#adel'))ab().querySelector('#adel').onclick=()=>{dayLog(u,UI.date).mov.splice(editIdx,1);save();m.remove();if(UI.view==='movimiento')vMov();toast('Actividad borrada')};
     ab().querySelector('#aback').onclick=()=>{read();pickTipo(curTab||undefined)};
     // Velocidad ↔ distancia: se calcula la que NO has escrito tú (y se recalcula si cambias los minutos).
