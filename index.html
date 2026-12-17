@@ -3393,6 +3393,64 @@ button.plday{cursor:pointer}
   .plrest{min-height:320px}
 }
 @media(max-width:380px){.plday{grid-template-columns:72px 22px 1fr auto}}
+
+/* ================= Aura · Fase 5 ================= */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* historial */
+.ahw{display:grid;gap:10px;margin-top:12px}
+.ahf{display:grid;gap:8px;position:sticky;top:-18px;z-index:3;margin:0 -16px;padding:4px 16px 10px;background:linear-gradient(rgba(254,253,252,.97) 85%,rgba(254,253,252,0))}
+.ahm{position:relative;display:block}.ahm svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:#8a7f84;pointer-events:none}
+.ahm select{width:100%;min-height:44px;padding-left:42px;border-radius:99px;font-size:14px}
+.ahl{display:grid;gap:10px}
+.ahd{padding:6px 14px 4px}
+.ahd h3{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:13.5px;font-weight:600}
+.ahd h3 svg{width:16px;height:16px;color:var(--plum,#711943)}.ahd h3 span{margin-left:auto;font-weight:500;color:#8a7f84;font-size:12.5px}
+@media(min-width:900px){
+  .modal.aqcenter>.ahsheet{max-width:880px;width:calc(100% - 48px)}
+  .ahw{grid-template-columns:220px 1fr;align-items:start}
+  .ahf{position:sticky;top:0;margin:0;padding:0;background:none}
+  .ahseg{flex-direction:column;border-radius:18px;padding:6px}.ahseg button{text-align:left;padding:0 14px;min-height:42px;border-radius:12px}
+}
+/* mapa muscular por recencia: colores fijos (hsl) para los tres estilos */
+.mm .z.mr0{fill:hsl(331,64%,27%)}.mm .z.mr1{fill:hsl(331,38%,52%)}.mm .z.mr2{fill:hsl(331,30%,74%)}.mm .z.mr3{fill:hsl(25,12%,72%)}.mm .z.mr4{fill:hsl(30,14%,84%)}
+.mm .z.msel{stroke:hsl(181,38%,25%);stroke-width:2.2}
+.mmr .z{cursor:pointer}
+.mdot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.mdot.mr0{background:hsl(331,64%,27%)}.mdot.mr1{background:hsl(331,38%,52%)}.mdot.mr2{background:hsl(331,30%,74%)}.mdot.mr3{background:hsl(25,12%,72%)}.mdot.mr4{background:hsl(30,14%,84%)}
+.mdnote{display:flex;align-items:flex-start;gap:8px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:rgba(113,25,67,.04);font-size:12.5px;color:#635b5e}
+.mdnote span{width:16px;height:16px;border-radius:50%;border:1px solid #b0aeaf;font:600 10px/14px Montserrat,sans-serif;text-align:center;flex-shrink:0;margin-top:1px}
+.mdw{display:grid;gap:14px;margin-top:12px}
+.mdmap{background:rgba(254,253,252,.7);border:1px solid rgba(113,25,67,.08);border-radius:20px;padding:12px}
+.mdmap .mm{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.mdfb{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:2px auto 0;text-align:center;font-size:11px;color:#8a7f84}
+.mdleg{display:grid;gap:10px}
+.mdl p{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13px}.mdl p b{font-weight:600}
+.mdchips{display:flex;flex-wrap:wrap;gap:6px;padding-left:20px}
+.mdchip{min-height:32px;padding:0 12px;border-radius:99px;border:1px solid rgba(113,25,67,.12);background:#fefdfc;color:#635b5e;font:500 12.5px Montserrat,sans-serif;cursor:pointer}
+.mdchip.on{background:#285958;border-color:#285958;color:#fefdfc}
+.mdhist{margin-top:14px}.mdhist h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;font-size:14px;font-weight:600}
+.mdrow{cursor:default}
+@media(min-width:900px){.modal.aqcenter>.mdsheet{max-width:960px;width:calc(100% - 48px)}.mdw{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}.mdmap{position:sticky;top:0}}
+/* pasos */
+.psstat{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(113,25,67,.04)}
+.pscur b{font-size:28px;font-weight:500;letter-spacing:-.02em}.pscur small{display:block;font-size:12px;color:#8a7f84}
+.psobj{display:grid;grid-template-columns:auto 18px;align-items:center;column-gap:8px;padding:6px 0 6px 14px;border:0;border-left:1px solid rgba(113,25,67,.1);background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.psobj small{grid-column:1;font-size:11px;color:#8a7f84}.psobj b{grid-column:1;font-size:14px;font-weight:600}.psobj svg{grid-column:2;grid-row:1/span 2;width:16px;height:16px;color:#8a7f84}
+.psbar{height:8px;margin-top:12px;border-radius:99px;background:rgba(40,89,88,.12);overflow:hidden}.psbar i{display:block;height:100%;background:#285958;border-radius:inherit}
+.pspc{margin:6px 2px 0;font-size:12px;color:#635b5e}
+.psin{display:block;margin-top:14px}.psin .in{width:100%;min-height:48px;font-size:17px;border-radius:14px}
+.psgo,.osgo{width:100%;margin-top:10px;min-height:48px}
+.pclr{display:block;margin:6px auto 0;color:#b3261e}
+.psauto{display:flex;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(113,25,67,.08)}
+.psauto p{display:flex;align-items:center;gap:8px;margin:0;font-size:14px}.psauto p b{font-weight:600}.psauto small{display:block;margin-top:2px;font-size:12px;color:#8a7f84}
+.pschip{font-size:11px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(113,25,67,.06);color:#635b5e}.pschip.on{background:rgba(40,89,88,.12);color:#285958}
+/* objetivo semanal */
+.osq{margin:12px 0 10px;font-size:14px;font-weight:500;text-align:center}
+.osdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.osd{aspect-ratio:1;max-height:48px;min-height:40px;border-radius:12px;border:1.25px solid rgba(113,25,67,.18);background:#fefdfc;color:#635b5e;font:500 15px Montserrat,sans-serif;cursor:pointer}
+.osd.on{background:#285958;border-color:#285958;color:#fefdfc;font-weight:600}
+.oscnt,.osprog{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:44px;border-radius:14px;background:rgba(113,25,67,.04);font-size:14px;color:#635b5e}
+.oscnt b,.osprog b{font-weight:600;color:var(--ink)}.oscnt svg,.osprog svg{width:18px;height:18px;color:var(--plum,#711943)}
 </style>
 </head>
 <body>
@@ -10591,38 +10649,10 @@ function vMov(){
   if($('#pP'))$('#pP').onclick=planHome;
   if($('#sescont'))$('#sescont').onclick=()=>sesion({resume:true});
   if($('#mreto'))$('#mreto').onclick=()=>{UI.view='retos';renderApp()};
-  $('#mstrip').onclick=()=>{
-    const sel=new Set(u.profile.dias||[]),mm=modal(`<div class="top"><b>Tu objetivo de ejercicio</b><button class="close">✕</button></div>
-      <p class="small muted" style="margin:10px 0 12px">¿Qué días de la semana quieres moverte?</p>
-      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px">${[[1,'L'],[2,'M'],[3,'X'],[4,'J'],[5,'V'],[6,'S'],[0,'D']].map(([n,l])=>`<button class="tag ${sel.has(n)?'on':''}" data-od="${n}" style="padding:12px 0">${l}</button>`).join('')}</div>
-      <button class="btn block" style="margin-top:16px" id="ods">Guardar</button>`);
-    mm.querySelector('.close').onclick=()=>mm.remove();
-    mm.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{const n=+b.dataset.od;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('on',sel.has(n))});
-    mm.querySelector('#ods').onclick=()=>{if(!sel.size){toast('Elige al menos un día');return}u.profile.dias=[...sel].sort((a,b)=>a-b);save();mm.remove();vMov()}};
-  $('#mver').onclick=()=>{const L=[];for(let k=0;k<45;k++){const d=addDays(today(),-k),mv=(u.logs[d]?.mov||[]);mv.forEach(x=>L.push([d,x]))}
-    modal(`<div class="top"><b>Historial de actividad</b><button class="close">✕</button></div>${L.length?L.map(([d,x])=>{const A=ACTS[x.tipo],pd=parse(d);return `<div class="mitem" style="cursor:default"><span class="mic">${A?A.ic:ico('act-ligera','mi')}</span><div><b>${esc(x.t)}</b><small>${cap(DOWL[pd.getDay()])} ${pd.getDate()} ${MON[pd.getMonth()]} · ${esc(movDetail(x))}</small></div></div>`}).join(''):'<p class="muted" style="margin-top:12px">Aún no hay actividad en los últimos 45 días.</p>'}`)};
-  $('#musdet').onclick=()=>{const cuando=k=>R[k]===0?(UI.date===today()?'hoy':'este día'):R[k]===1?'1 día antes':R[k]<14?R[k]+' días antes':null;
-    const G={};MUS_ORD.forEach(k=>{const c=cuando(k)||'Sin registros en los 14 días anteriores';(G[c]=G[c]||[]).push(k)});
-    const ord=Object.keys(G).sort((a,b)=>{const v=x=>x==='hoy'||x==='este día'?0:/^\d+/.test(x)?parseInt(x):999;return v(a)-v(b)});
-    modal(`<div class="top"><b>Músculos trabajados</b><button class="close">✕</button></div><p class="small muted" style="margin:8px 0 12px">Según los entrenos registrados hasta el ${dateShort(UI.date)}. Indica cuándo se registró cada grupo, no si está recuperado.</p>
-      ${ord.map(c=>`<div class="mvxmd"><p>${cap(c)}</p><span>${esc(musNames(G[c]))}</span></div>`).join('')}`)};
-  const openPasos=()=>{const pm=modal(`<div class="top"><b>Pasos del día</b><button class="close">✕</button></div>
-    <div class="row" style="margin-top:14px;gap:8px"><input class="in" id="ppas" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Ej. 8500" value="${pasos!=null?pasos:''}" style="font-size:20px;font-weight:800"><button class="btn" id="psave" style="padding:12px 16px">Guardar</button></div>
-    <p class="small muted" style="margin-top:10px">${log.pasosAuto?ico('act-pasos-auto','mi')+' ':''}Copia los pasos que marca la app Salud de tu iPhone o tu reloj.</p>
-    <div class="row between" style="margin-top:10px"><button class="sxlink" id="pobj">Objetivo: ${fmt(objP)} pasos</button>${pasos!=null?'<button class="sxlink" id="pclr" style="color:#b3261e">Quitar registro</button>':''}</div>
-    ${SERVER?`<button class="btn ghost block" style="margin-top:12px" id="pauto">${ico('act-pasos-auto','mi')} ${PAUTO.estado?'Pasos automáticos activados':'Que lleguen solos desde mi iPhone'}</button>`:''}`);
-    const savePasos=()=>{const raw=pm.querySelector('#ppas').value.trim();if(raw===''){toast('Escribe tus pasos');return}const v=Math.round(num(raw));if(!(v>=0)||v>150000){toast('Número de pasos no válido');return}
-      const lg=dayLog(u,UI.date),antes=lg.pasos||0,obj=u.profile.objPasos||8000;lg.pasos=v;save();pm.remove();vMov();
-      if(v>=obj&&antes<obj)celebrate('act-pasos','¡Objetivo de pasos cumplido!',`${fmt(v)} pasos`,{n:110,ms:3200});else toast('Pasos guardados ✓')};
-    pm.querySelector('#psave').onclick=savePasos;pm.querySelector('#ppas').onkeydown=e=>{if(e.key==='Enter')savePasos()};
-    const cl=pm.querySelector('#pclr');if(cl)cl.onclick=()=>{delete dayLog(u,UI.date).pasos;save();pm.remove();vMov();toast('Registro de pasos quitado')};
-    pm.querySelector('#pobj').onclick=()=>{pm.remove();const m=modal(`<div class="top"><b>Objetivo de pasos</b><button class="close">✕</button></div>
-      <label class="f"><span>Pasos al día</span><input class="in" id="po" type="text" inputmode="numeric" value="${objP}"></label>
-      <div class="optc three" style="margin-top:10px">${[6000,8000,10000].map(n=>`<button class="tag" data-po="${n}">${fmt(n)}</button>`).join('')}</div>
-      <button class="btn block" style="margin-top:14px" id="pos">Guardar</button>`);
-      m.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>m.querySelector('#po').value=b.dataset.po);
-      m.querySelector('#pos').onclick=()=>{const v=Math.round(num(m.querySelector('#po').value)||0);if(!(v>=1000&&v<=50000)){toast('Entre 1.000 y 50.000');return}u.profile.objPasos=v;save();m.remove();vMov()}};
-    const pa=pm.querySelector('#pauto');if(pa){pa.onclick=abrirPasosAuto;if(!PAUTO.checked)pasosEstado().then(e=>{if(e&&pm.isConnected)pa.innerHTML=ico('act-pasos-auto','mi')+' Pasos automáticos activados'})}};
+  $('#mstrip').onclick=()=>objSemanaSheet(u);
+  $('#mver').onclick=()=>actHist(u);
+  $('#musdet').onclick=()=>musDetalle(u,UI.date);
+  const openPasos=()=>pasosSheet(u,UI.date);
   if($('#pcard'))$('#pcard').onclick=openPasos;
   if($('#mobj'))$('#mobj').onclick=()=>{const m=modal(`<div class="top"><b>Minutos activos al día</b><button class="close">✕</button></div>
     <label class="f"><span>Minutos</span><input class="in" id="mo" type="text" inputmode="numeric" value="${objM}"></label>
@@ -10633,6 +10663,86 @@ function vMov(){
   $$('[data-edm]').forEach(b=>b.onclick=()=>openActividad(+b.dataset.edm));
 }
 const AW_RC=2*Math.PI*54;
+
+/* ================= Aura · Fase 5: historial, mapa muscular, pasos y objetivo semanal ================= */
+const MOVCAT=m=>{const A=ACTS[m.tipo];if(!A)return 'otro';if(A.k==='fuerza'||(L_FUERZA||[]).includes(m.tipo))return 'fuerza';if(CARDIO.includes(m.tipo))return 'cardio';if((L_DEP||[]).includes(m.tipo))return 'deporte';return 'otro'};
+const movNom=x=>x.tipo==='fuerza'?(x.n||'Gimnasio · fuerza'):(x.t||'Actividad');
+function actHist(u){
+  const keys=Object.keys(u.logs).filter(d=>(u.logs[d].mov||[]).length&&d<=today()).sort().reverse();
+  const meses=[...new Set(keys.map(d=>d.slice(0,7)))];
+  let F='todo',M='rec';
+  const MN=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const m=modal(`<div class="top"><b>Historial de actividad</b><button class="close">✕</button></div><div class="ahw"><aside class="ahf"><div class="au-seg ahseg" role="tablist" aria-label="Tipo de actividad">${[['todo','Todo'],['fuerza','Fuerza'],['cardio','Cardio'],['deporte','Deporte']].map(([k,l])=>`<button role="tab" data-hf="${k}" class="${k==='todo'?'on':''}" aria-selected="${k==='todo'}">${l}</button>`).join('')}</div>
+    <label class="ahm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><select class="in" id="ahsel" aria-label="Periodo"><option value="rec">Últimos 30 días</option>${meses.map(x=>`<option value="${x}">${cap(MN[+x.slice(5,7)-1])} ${x.slice(0,4)}</option>`).join('')}</select></label></aside><div class="ahl" id="ahl"></div></div>`,'aqsheet ahsheet');
+  m.classList.add('aqcenter');
+  const draw=()=>{const ds=keys.filter(d=>M==='rec'?d>addDays(today(),-30):d.startsWith(M));
+    const H=ds.map(d=>{const L=(u.logs[d].mov||[]).map((x,i)=>({x,i})).filter(o=>F==='todo'||MOVCAT(o.x)===F);if(!L.length)return '';const pd=parse(d),tot=L.reduce((a2,o)=>a2+(+o.x.min||0),0);
+      return `<section class="au-card ahd"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7"/></svg>${d===today()?'Hoy':d===addDays(today(),-1)?'Ayer':cap(DOWL[pd.getDay()])} ${pd.getDate()} ${MON[pd.getMonth()]}<span>${fmt(tot)} min</span></h3>
+        ${L.map(({x,i})=>{const A=ACTS[x.tipo],dt=movDetail(x).split(' · ').slice(1).join(' · ');return `<button class="axrow" data-hd="${d}" data-hi="${i}"><span class="axic">${A?A.ic:ico('act-ligera','mi')}</span><span class="axrt"><b>${esc(movNom(x))}</b>${dt?`<small>${esc(dt)}</small>`:''}</span><em>${fmt(x.min||0)} min</em><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</section>`}).join('');
+    m.querySelector('#ahl').innerHTML=H||`<p class="axempty" style="padding:18px 4px">${F==='todo'?'No hay actividad en este periodo.':'No hay actividad de este tipo en este periodo.'}</p>`;
+    m.querySelectorAll('[data-hd]').forEach(b=>b.onclick=()=>{m.remove();UI.date=b.dataset.hd;if(UI.view==='movimiento')vMov();openActividad(+b.dataset.hi)})};
+  m.querySelectorAll('[data-hf]').forEach(b=>b.onclick=()=>{F=b.dataset.hf;m.querySelectorAll('[data-hf]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});draw()});
+  m.querySelector('#ahsel').onchange=e=>{M=e.target.value;draw()};
+  draw()}
+/* Mapa muscular por recencia (colores iguales en los tres estilos) */
+const MUSR_LV=[[0,0,'Hoy'],[1,2,'Hace 1–2 días'],[3,7,'Hace 3–7 días'],[8,13,'Hace 8–13 días'],[14,99,'Sin registro en 14 días']];
+const musLv=d=>MUSR_LV.findIndex(([a,b2])=>d>=a&&d<=b2);
+function musFigR(v,R,sel,ox){const half=sx=>{let o=`<g class="sil">${MZ_SIL}</g>`;MZ_VIEW[v].forEach(k=>{o+=`<path class="z mr${musLv(R[k])} ${sel===k?'msel':''}" d="${MZ_L[k]}" data-mz="${k}"/>`});return sx?`<g transform="translate(100 0) scale(-1 1)">${o}</g>`:`<g>${o}</g>`};
+  return `<g transform="translate(${ox||0} 0)">${half(0)}${half(1)}</g>`}
+function musDetalle(u,ref){
+  const R=musRecencia(u,ref),esHoy=ref===today();let sel=null;
+  const lab=i=>i===0&&!esHoy?'Este día':MUSR_LV[i][2];
+  const acts=[];for(let k=0;k<14;k++){const d=addDays(ref,-k);(u.logs[d]?.mov||[]).forEach(x=>{const mm=movMus(x);if(mm.p.length||mm.s.length)acts.push({d,k,x,mm})})}
+  const m=modal(`<div class="top"><b>Mapa muscular</b><button class="close">✕</button></div><p class="mdnote"><span aria-hidden="true">i</span>El mapa indica cuándo entrenaste cada grupo muscular, no su estado de recuperación.</p><div class="mdw" id="mdw"></div>`,'aqsheet mdsheet');
+  m.classList.add('aqcenter');
+  const draw=()=>{
+    const grupos=MUSR_LV.map((_,i)=>MUS_ORD.filter(k=>musLv(R[k])===i));
+    const A2=sel?acts.filter(o=>o.mm.p.includes(sel)||o.mm.s.includes(sel)):acts;
+    m.querySelector('#mdw').innerHTML=`<div class="mdmap"><svg class="mm mmr" viewBox="0 0 210 214" role="img" aria-label="Mapa muscular por días desde el último entreno">${musFigR('f',R,sel,0)}${musFigR('b',R,sel,110)}</svg><div class="mdfb"><span>Delante</span><span>Detrás</span></div></div>
+      <div class="mdside"><div class="mdleg">${grupos.map((g,i)=>g.length?`<div class="mdl"><p><i class="mdot mr${i}"></i><b>${lab(i)}</b></p><div class="mdchips">${g.map(k=>`<button class="mdchip ${sel===k?'on':''}" data-mg="${k}" aria-pressed="${sel===k}">${MUSG[k][0]}</button>`).join('')}</div></div>`:'').join('')}</div>
+      <div class="mdhist"><h3>${sel?`Actividad con ${esc(MUSG[sel][0].toLowerCase())}`:'Actividad de los últimos 14 días'}${sel?'<button class="axlink" id="mdclr">Ver todo</button>':''}</h3>
+        ${A2.length?A2.map(o=>{const pd=parse(o.d),A=ACTS[o.x.tipo];return `<div class="axrow mdrow"><span class="axic">${A?A.ic:ico('act-ligera','mi')}</span><span class="axrt"><b>${esc(movNom(o.x))}</b><small>${o.k===0?(esHoy?'Hoy':'Este día'):o.k===1?'Ayer':cap(DOWL[pd.getDay()])+' '+pd.getDate()+' '+MON[pd.getMonth()]} · ${esc(musNames(o.mm.p))}</small></span><em>${fmt(o.x.min||0)} min</em></div>`}).join(''):`<p class="axempty">${sel?'Sin registros de este músculo en los últimos 14 días.':'Aún no hay entrenos con músculos en los últimos 14 días.'}</p>`}</div></div>`;
+    m.querySelectorAll('[data-mg],[data-mz]').forEach(b=>b.onclick=()=>{const k=b.dataset.mg||b.dataset.mz;sel=sel===k?null:k;draw()});
+    const c=m.querySelector('#mdclr');if(c)c.onclick=()=>{sel=null;draw()}};
+  draw()}
+function pasosSheet(u,d){
+  const log=peekLog(u,d),pasos=log.pasos,objP=+u.profile.objPasos||8000,pc=pasos!=null?Math.min(pasos/objP,1):0;
+  const pm=modal(`<div class="top"><b>${ico('act-pasos','mi')} Pasos del día</b><button class="close">✕</button></div>
+    <div class="psstat"><div class="pscur">${pasos==null?'<span class="axnone">Sin registrar</span>':`<b>${fmt(pasos)}</b><small>pasos${log.pasosAuto?' · automáticos':''}</small>`}</div><button class="psobj" id="pobj" aria-label="Cambiar objetivo de pasos"><small>Objetivo</small><b>${fmt(objP)} pasos</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button></div>
+    ${pasos!=null?`<div class="psbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pc*100)}"><i style="width:${pc*100}%"></i></div><p class="pspc">${pasos>=objP?'¡Objetivo cumplido!':`${Math.round(pc*100)} % · faltan ${fmt(objP-pasos)} pasos`}</p>`:''}
+    <label class="psin"><span class="sr">Introduce tus pasos</span><input class="in" id="ppas" type="text" inputmode="numeric" pattern="[0-9]*" enterkeyhint="done" placeholder="Introduce tus pasos" value="${pasos!=null?pasos:''}"></label>
+    <button class="au-btn psgo" id="psave">Guardar</button>
+    ${pasos!=null?'<button class="axlink pclr" id="pclr">Quitar registro</button>':''}
+    <div class="psauto"><span class="axic">${ico('act-pasos-auto','mi')}</span><div><p><b>Registro automático</b>${SERVER?`<span class="pschip ${PAUTO.estado?'on':''}" id="pastate">${PAUTO.estado?'Activado':'Desactivado'}</span>`:''}</p>
+      <small id="pasub">${log.pasosAuto?'Datos sincronizados para este día.':SERVER&&PAUTO.estado?'Activado, pero aún no han llegado datos de este día.':SERVER?'Que tus pasos lleguen solos desde la app Salud del iPhone.':'Copia los pasos que marca la app Salud de tu iPhone o tu reloj.'}</small>
+      ${SERVER?'<button class="axlink" id="pauto">Gestionar sincronización ›</button>':''}</div></div>`,'aqsheet pssheet');
+  pm.classList.add('aqcenter');
+  const savePasos=()=>{const raw=pm.querySelector('#ppas').value.trim();if(raw===''){toast('Escribe tus pasos');return}const v=Math.round(num(raw));if(!(v>=0)||v>150000){toast('Número de pasos no válido');return}
+    const lg=dayLog(u,d),antes=lg.pasos||0,obj=u.profile.objPasos||8000;lg.pasos=v;save();pm.remove();vMov();
+    if(v>=obj&&antes<obj)celebrate('act-pasos','¡Objetivo de pasos cumplido!',`${fmt(v)} pasos`,{n:110,ms:3200});else toast('Pasos guardados ✓')};
+  pm.querySelector('#psave').onclick=savePasos;pm.querySelector('#ppas').onkeydown=e=>{if(e.key==='Enter')savePasos()};
+  const cl=pm.querySelector('#pclr');if(cl)cl.onclick=()=>{delete dayLog(u,d).pasos;save();pm.remove();vMov();toast('Registro de pasos quitado')};
+  pm.querySelector('#pobj').onclick=()=>{pm.remove();const m=modal(`<div class="top"><b>Objetivo de pasos</b><button class="close">✕</button></div>
+    <label class="f"><span>Pasos al día</span><input class="in" id="po" type="text" inputmode="numeric" value="${objP}"></label>
+    <div class="optc three" style="margin-top:10px">${[6000,8000,10000].map(n=>`<button class="tag" data-po="${n}">${fmt(n)}</button>`).join('')}</div>
+    <button class="au-btn" style="width:100%;margin-top:14px" id="pos">Guardar</button>`,'aqsheet');m.classList.add('aqcenter');
+    m.querySelectorAll('[data-po]').forEach(b=>b.onclick=()=>m.querySelector('#po').value=b.dataset.po);
+    m.querySelector('#pos').onclick=()=>{const v=Math.round(num(m.querySelector('#po').value)||0);if(!(v>=1000&&v<=50000)){toast('Entre 1.000 y 50.000');return}u.profile.objPasos=v;save();m.remove();vMov()}};
+  const pa=pm.querySelector('#pauto');if(pa){pa.onclick=abrirPasosAuto;if(!PAUTO.checked)Promise.resolve(pasosEstado()).then(e=>{if(!pm.isConnected)return;const c=pm.querySelector('#pastate');if(c){c.textContent=e?'Activado':'Desactivado';c.classList.toggle('on',!!e)}if(e&&!log.pasosAuto)pm.querySelector('#pasub').textContent='Activado, pero aún no han llegado datos de este día.'}).catch(()=>{})}}
+function objSemanaSheet(u){
+  const sel=new Set(u.profile.dias||[]),wsd=weekStart(UI.date),wdone=[...Array(7)].filter((_,i)=>(u.logs[addDays(wsd,i)]?.mov||[]).length).length;
+  const DAYS=[...Array(7)].map((_,i)=>parse(addDays(wsd,i)).getDay());
+  const mm=modal(`<div class="top"><b>${ico('plan-fecha','mi')} Tu objetivo de ejercicio</b><button class="close">✕</button></div>
+    <p class="osq">¿Qué días de la semana quieres moverte?</p>
+    <div class="osdays" role="group" aria-label="Días de la semana">${DAYS.map(n=>`<button class="osd ${sel.has(n)?'on':''}" data-od="${n}" aria-pressed="${sel.has(n)}" aria-label="${cap(DOWL[n])}">${DOW[n]}</button>`).join('')}</div>
+    <div class="oscnt" id="oscnt"></div>
+    <div class="osprog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17" stroke="currentColor" stroke-width="1.7"/></svg><span>Esta semana llevas <b>${wdone}</b> ${wdone===1?'día':'días'} con actividad</span></div>
+    <button class="au-btn osgo" id="ods">Guardar</button>`,'aqsheet ossheet');
+  mm.classList.add('aqcenter');
+  const cnt=()=>{const n=sel.size;mm.querySelector('#oscnt').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-4M10 20v-8M15 20V8M20 20V4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>${n?`<b>${n}</b> ${n===1?'día':'días'} por semana`:'Elige al menos un día'}`};cnt();
+  mm.querySelectorAll('[data-od]').forEach(b=>b.onclick=()=>{const n=+b.dataset.od;sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('on',sel.has(n));b.setAttribute('aria-pressed',sel.has(n));cnt()});
+  mm.querySelector('#ods').onclick=()=>{if(!sel.size){toast('Elige al menos un día');return}u.profile.dias=[...sel].sort((a,b2)=>a-b2);save();mm.remove();vMov()}}
+
 /* Sesión por series en curso (borrador) */
 let SES_CUR=null;
 function sesDraft(){if(SES_CUR)return SES_CUR;try{const x=JSON.parse(localStorage.getItem('vuelve_ses')||'null');if(x&&x.ej&&Date.now()-x.t0<36e5*18){SES_CUR=x;return x}}catch(e){}return null}
