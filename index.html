@@ -2991,7 +2991,6 @@ html.hoyrow .dbtns .btn.cerrar .mi,html.hoyrowm .dbtns .btn.cerrar .mi{color:#28
 :root{--au-surf:rgba(254,253,252,.68);--au-solid:#fefdfc;--au-edge:rgba(113,25,67,.08);--au-hl:inset 0 1px 0 rgba(255,255,255,.95);--au-sh:0 12px 32px -16px rgba(58,53,56,.18),0 2px 6px -3px rgba(58,53,56,.06);--au-blur:22px;--au-r:22px;--au-rs:14px;--au-tint:rgba(113,25,67,.05);--au-ok:#285958}
 .au-card{position:relative;background:var(--au-surf);-webkit-backdrop-filter:blur(var(--au-blur)) saturate(1.35);backdrop-filter:blur(var(--au-blur)) saturate(1.35);border:1px solid var(--au-edge);box-shadow:var(--au-hl),var(--au-sh);border-radius:var(--au-r);padding:16px 18px;box-sizing:border-box;color:var(--ink);text-align:left;font:inherit;width:100%}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.au-card{background:var(--au-solid)}}
-html[data-oscuro="1"] .au-card{background:rgba(42,36,40,.78);border-color:rgba(255,255,255,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 30px -16px rgba(0,0,0,.6)}
 button.au-card{cursor:pointer}
 .au-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--plum,#711943);color:#fefdfc;font:600 14px Montserrat,sans-serif;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 16px -8px rgba(113,25,67,.55);transition:transform .15s,box-shadow .15s}
 .au-btn:active{transform:scale(.98)}.au-btn.sm{min-height:38px;padding:0 14px;font-size:13px}
@@ -3099,10 +3098,8 @@ html.hoyrowm #view.v-movimiento>.axdash{margin-top:58px}html.hoyrow #view.v-movi
 }
 /* hoja Aura general */
 .aqsheet{background:rgba(254,253,252,.94);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3)}
-html[data-oscuro="1"] .aqsheet{background:rgba(32,27,30,.96)}
 /* catálogo */
 .aqtop{position:sticky;top:-18px;z-index:3;margin:10px -16px 0;padding:10px 16px 10px;background:linear-gradient(rgba(254,253,252,.97) 80%,rgba(254,253,252,0))}
-html[data-oscuro="1"] .aqtop{background:linear-gradient(rgba(32,27,30,.97) 80%,rgba(32,27,30,0))}
 .aqs{position:relative;display:block}
 .aqs .aqsi{position:absolute;left:14px;top:50%;width:19px;height:19px;margin-top:-9.5px;color:#8a7f84;pointer-events:none}
 .aqs input.in{width:100%;padding-left:42px!important;padding-right:42px!important;min-height:46px;border-radius:99px;font-size:15px;-webkit-appearance:none;appearance:none}
@@ -3122,7 +3119,6 @@ html[data-oscuro="1"] .aqtop{background:linear-gradient(rgba(32,27,30,.97) 80%,r
 /* formulario de registro */
 .aqf .fzhead h2{font-weight:600}.aqf .fzhead small{font-weight:400}
 .aqgrp{margin-top:12px;background:rgba(254,253,252,.75);border:1px solid rgba(113,25,67,.08);border-radius:20px;padding:2px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 28px -18px rgba(58,53,56,.25)}
-html[data-oscuro="1"] .aqgrp{background:rgba(42,36,40,.7);border-color:rgba(255,255,255,.07)}
 .aqgrp .fzg{display:contents}
 .aqgrp .fzc{margin:0!important;padding:10px 0!important;background:none!important;border:0!important;border-bottom:1px solid rgba(113,25,67,.07)!important;border-radius:0!important;box-shadow:none!important;min-height:0}
 .aqgrp>.fzc:last-child,.aqgrp>.aqkc:last-child{border-bottom:0!important}
@@ -3152,7 +3148,6 @@ html[data-oscuro="1"] .aqgrp{background:rgba(42,36,40,.7);border-color:rgba(255,
 .aqfz .aqgrp .fzc.aqfull{padding:12px 0!important}
 /* guardar fijo */
 .aqbar{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));z-index:4;margin:12px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(254,253,252,0),rgba(254,253,252,.96) 30%)}
-html[data-oscuro="1"] .aqbar{background:linear-gradient(rgba(32,27,30,0),rgba(32,27,30,.96) 30%)}
 .aqbar #asave{margin:0!important;min-height:48px;font-weight:600;width:100%}
 .aqdel{margin-top:10px!important;min-height:40px;font-weight:500!important;font-size:13px!important}
 @media(min-width:900px){
@@ -3451,6 +3446,26 @@ button.plday{cursor:pointer}
 .osd.on{background:#285958;border-color:#285958;color:#fefdfc;font-weight:600}
 .oscnt,.osprog{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:44px;border-radius:14px;background:rgba(113,25,67,.04);font-size:14px;color:#635b5e}
 .oscnt b,.osprog b{font-weight:600;color:var(--ink)}.oscnt svg,.osprog svg{width:18px;height:18px;color:var(--plum,#711943)}
+
+/* ================= Aura · Fase 6: ajustes de pantallas estrechas y zonas táctiles ================= */
+.axdash{grid-template-columns:minmax(0,1fr)}.axdash>*{min-width:0}
+.axpa{flex-wrap:wrap;row-gap:4px}
+@media(max-width:359px){.axpa{padding-left:0}.axpa .au-btn{flex:1}}
+.axgoal{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 -10px}
+.axlink{min-height:44px;display:inline-flex;align-items:center}
+.mxgrab{position:relative}.mxgrab::after{content:'';position:absolute;inset:-16px -40px}
+.aqf .fzback,.aqf .fzx{width:44px!important;height:44px!important;min-width:44px}
+.aqgrp .fzstep button{width:40px!important;height:40px!important;min-width:40px}
+.aqgrp .fzstep input,#amin{min-height:40px}
+.mslide input[type=range]{height:32px;cursor:pointer;background-size:100% 8px!important;background-position:center!important;background-repeat:no-repeat!important;background-color:transparent!important}
+.mdchip{min-height:36px}
+
+.osd{min-width:0;padding:0}
+@media(max-width:359px){
+  .aqgrp .fzc.aqrow:has(.fzstep){display:block!important}.aqgrp .fzc.aqrow:has(.fzstep) .fzstep{max-width:none;width:100%!important;margin-top:8px!important}
+  .tbseg button{font-size:12px;padding:0 4px}
+  .osdays{gap:4px}.osd{font-size:14px}
+}
 </style>
 </head>
 <body>
