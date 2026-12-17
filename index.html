@@ -3486,7 +3486,7 @@ button.plday{cursor:pointer}
 .oscnt b,.osprog b{font-weight:600;color:var(--ink)}.oscnt svg,.osprog svg{width:18px;height:18px;color:var(--plum,#711943)}
 
 /* ================= Aura · Fase 6: ajustes de pantallas estrechas y zonas táctiles ================= */
-.axdash{grid-template-columns:minmax(0,1fr)}.axdash>*{min-width:0}
+@media(max-width:899px){.axdash{grid-template-columns:minmax(0,1fr)}}.axdash>*{min-width:0}
 .axpa{flex-wrap:wrap;row-gap:4px}
 @media(max-width:359px){.axpa{padding-left:0}.axpa .au-btn{flex:1}}
 .axgoal{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 -10px}
