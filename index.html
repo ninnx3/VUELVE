@@ -3506,6 +3506,90 @@ button.plday{cursor:pointer}
 }
 .ahsheet{height:min(92vh,calc(100dvh - 24px))}
 @media(min-width:900px){.modal.aqcenter>.ahsheet{height:min(760px,88vh)}}
+/* ===== Entreno activo · refinado Aura (dic 2026) ===== */
+.ses{--cg-s:rgba(254,253,252,.62);--cg-a:rgba(246,221,223,.7);--cg-b:rgba(242,161,93,.14);--cg-e:rgba(255,255,255,.75)}
+html[data-gris="1"] .ses{--cg-a:rgba(236,238,240,.8);--cg-b:rgba(40,89,88,.08)}
+html[data-sage="1"] .ses{--cg-a:rgba(230,241,236,.85);--cg-b:rgba(112,174,148,.14)}
+.ses svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ses .awmore svg circle{fill:currentColor;stroke:none}
+/* cabecera fija, compacta, cristal al hacer scroll */
+.awtop{position:absolute;top:0;left:0;right:0;z-index:5;transition:background .2s,box-shadow .2s}
+.awtop.sc{background:rgba(254,253,252,.72);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 1px 0 rgba(113,25,67,.07),0 10px 24px -20px rgba(58,53,56,.35)}
+.ses .awtop .awh{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:8px 12px 8px 8px;min-height:52px}
+.ses .awtop .awht b{font-size:15.5px}
+.awtop .awprog{margin:0 14px 0;border-radius:99px;height:3px}
+.awtop .awprog i{border-radius:99px}
+.sesw .sesb,.sesa{padding-top:calc(var(--awhh,60px) + 10px)!important}
+/* ejercicio abierto: tarjeta de cristal */
+.awx.open{position:relative;margin:2px 0 14px;border-radius:22px;border:1px solid var(--cg-e);
+  background:radial-gradient(120% 60% at 0% 0%,var(--cg-a),transparent 60%),radial-gradient(70% 50% at 100% 100%,var(--cg-b),transparent 70%),var(--cg-s);
+  -webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 12px 30px -24px rgba(58,53,56,.4)}
+.awx.open:not(.cur){background:rgba(254,253,252,.6);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(113,25,67,.05);border-color:transparent}
+.awx.open:not(.cur) .awdemo{width:60px;height:60px}
+.awx.open.cur{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(113,25,67,.1),0 14px 34px -22px rgba(113,25,67,.3)}
+.awx.open .awxt{padding:14px 6px 4px 14px;align-items:center}
+.awx.open .awdemo{width:76px;height:76px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(113,25,67,.05)}
+.awx.open .awn b{font-size:17px;line-height:1.25}
+.awx.open .awn .mln{margin-top:2px;font-size:12.5px;color:#8a7f84}
+.awcur{display:inline-flex;align-items:center;gap:6px;margin-bottom:3px;font-size:12px;font-weight:600;color:#285958}
+.awcur i{width:7px;height:7px;border-radius:50%;background:#285958;box-shadow:0 0 0 3px rgba(40,89,88,.14)}
+.awcur.pend{color:#8a7f84;font-weight:500}
+.awcur.ok{color:#285958}.awcur.ok::before{content:'✓';font-weight:700}
+.awmore,.awtog{width:44px;height:44px;display:grid;place-items:center;color:#8a7f84}
+.awmore svg,.awtog svg{width:20px;height:20px}
+.awprev{display:flex;align-items:center;gap:7px;margin:4px 14px 6px;font-size:12.5px;color:#635b5e;font-variant-numeric:tabular-nums}
+.awprev svg{width:15px;height:15px;flex-shrink:0;color:var(--plum,#711943)}
+/* tabla de series: misma rejilla para cabecera y filas */
+.awtbl{padding:2px 10px 0}
+.awtr0,.awr{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr) 52px!important;gap:8px;justify-items:center}
+.awtr0{padding:6px 6px 6px;font-size:11px;font-weight:500;letter-spacing:.02em;text-transform:none;color:#8a7f84}
+.awtr0 span{width:100%;text-align:center!important;justify-self:center!important}
+.awr{min-height:52px;margin-bottom:6px;border-radius:14px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.awr>b{font-weight:500;color:#8a7f84;font-variant-numeric:tabular-nums}
+.awr .in,.awr .sxband{width:100%;max-width:150px;justify-self:center}
+.awr .in{min-height:44px;font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.55)!important;box-shadow:inset 0 0 0 1px rgba(113,25,67,.06)!important}
+.awr .in::placeholder{color:#c9c2c5;opacity:1;font-weight:400}
+.awr .awok{justify-self:center!important}
+.awr.nx{border-color:rgba(113,25,67,.28);background:rgba(113,25,67,.035)}
+.awr.nx .in{background:rgba(255,255,255,.85)!important}
+.awr.done{background:rgba(40,89,88,.08);border-color:transparent}
+.awr.done .in{background:rgba(255,255,255,.45)!important;box-shadow:none!important;color:#285958}
+.awr:not(.nx):not(.done) .in{background:rgba(255,255,255,.4)!important;box-shadow:inset 0 0 0 1px rgba(113,25,67,.05)!important}
+.awok{width:38px!important;height:38px!important;position:relative}
+.awok::after{content:'';position:absolute;inset:-4px}
+/* gestión de series */
+.awsa{display:flex;justify-content:space-between;gap:8px;padding:2px 10px 10px}
+.awsa button{flex:0 0 auto;min-height:44px;padding:0 10px;border:0!important;border-radius:12px;background:transparent!important;font:500 13.5px Montserrat,sans-serif;cursor:pointer;transition:background .15s,transform .12s}
+.awsa .awsrm{color:#8a7f84}
+.awsa .awsad{color:var(--plum,#711943);font-weight:600}
+.awsa button:not(:disabled):active{background:rgba(113,25,67,.06)!important;transform:scale(.97)}
+.awsa button:disabled{opacity:.35}
+/* ejercicios plegados agrupados */
+.awlbl{margin:16px 4px 8px;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#8a7f84}
+.awlbl:first-child{margin-top:2px}
+.awlist{margin-bottom:12px;border-radius:18px;background:rgba(254,253,252,.6);box-shadow:inset 0 0 0 1px rgba(113,25,67,.06);overflow:hidden}
+.awlist .awx{margin:0;border:0;border-radius:0;background:none!important;box-shadow:none}
+.awlist .awx+.awx{border-top:1px solid rgba(113,25,67,.06)}
+.awlist .awxh{min-height:64px;padding:8px 8px 8px 12px}
+.awlist .awxh:active{background:rgba(113,25,67,.03)}
+.awlist .awn b{font-size:14.5px;font-weight:500}
+.awlist .awth{width:42px;height:42px;background:rgba(255,255,255,.7)}
+.awst{width:24px;height:24px;flex-shrink:0}
+.awst svg{width:14px;height:14px;stroke-width:2.4}
+.awst.dot{width:10px;height:10px;margin:0 7px;background:#285958;border-radius:50%;box-shadow:0 0 0 3px rgba(40,89,88,.14)}
+.awx.ok .awst{background:#285958;color:#fefdfc}
+.awlist .awx.ok .awn b{color:#635b5e}
+.awlist .awx.ok .awn small{color:#285958}
+.awlist .awx.ok .awth{opacity:.75}
+.awchev{width:36px;height:36px;display:grid;place-items:center;color:#b0aeaf}.awchev svg{width:18px;height:18px}
+@media(min-width:1000px){
+  .sesw .sesb{max-width:760px}
+  .awtop .awprog{max-width:1132px;margin:0 auto;width:calc(100% - 48px)}
+  .awtr0,.awr{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 72px!important}
+  .awtr0 span:last-child,.awr .awok{justify-self:center!important;text-align:center!important}
+  .awr .in,.awr .sxband{max-width:180px}
+}
+@media(max-width:359px){.awtr0,.awr{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px!important;gap:6px}.awx.open .awdemo{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -10162,25 +10246,31 @@ function sesion(o){
   const popOpen=()=>{if(!document.querySelector('.scp')){const pp=document.createElement('div');pp.className='scp';document.body.appendChild(pp)}popRender()};
   const fila=(x,i)=>{const mu=ejTipoMus(x.t,x.n),pv=x.prev,cur=curIdx(),dn=x.sets.filter(z=>z.done).length,all=x.sets.length>0&&dn===x.sets.length,op=S.op.includes(x.n);
     const nxt=nextUndone(),cls=`awx ${all?'ok':''} ${i===cur&&!all?'cur':''} ${op?'open':''}`;
-    if(!op)return `<div class="${cls}" id="awx${i}"><button class="awxh" data-tog="${i}" aria-expanded="false"><span class="awth">${ejVis(x.n,x.t)}</span><span class="awn"><b>${esc(x.n)}</b><small>${all?'Completado · ':''}${dn} de ${x.sets.length} series</small></span><span class="awst" aria-hidden="true">${all?'✓':i===cur?'●':''}</span><i class="awchev" aria-hidden="true">⌄</i></button></div>`;
+    if(!op)return `<div class="${cls}" id="awx${i}"><button class="awxh" data-tog="${i}" aria-expanded="false"><span class="awth">${ejVis(x.n,x.t)}</span><span class="awn"><b>${esc(x.n)}</b><small>${all?'Completado · ':i===cur?'En curso · ':''}${dn} de ${x.sets.length} series</small></span>${all?'<span class="awst" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 12.5l4 4 9-9"/></svg></span>':i===cur?'<span class="awst dot" aria-hidden="true"></span>':''}<i class="awchev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></i></button></div>`;
     const kl=x.t==='gomas'?'Banda':x.t==='calistenia'||x.t==='barre'?'+ kg':'kg';
     return `<div class="${cls}" id="awx${i}"><div class="awxt"><span class="sxp awdemo" data-ei="${i}" role="button" tabindex="0" aria-label="Ver cómo se hace ${esc(x.n)}">${ejVis(x.n,x.t)}</span>
-        <div class="awn"><b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}${pv?`<small class="sxprev"><em>Sesión anterior</em> ${prevCarga(x.t,pv)}${pv.r} · ${pv.s} series</small>`:'<small class="sxprev none">Primera vez: sin referencia anterior</small>'}</div>
-        <button class="awmore" data-xm="${i}" aria-label="Opciones de ${esc(x.n)}">⋯</button><button class="awtog" data-tog="${i}" aria-expanded="true" aria-label="Contraer ${esc(x.n)}">⌃</button></div>
+        <div class="awn">${all?'<span class="awcur ok">Completado</span>':i===cur?`<span class="awcur"><i aria-hidden="true"></i>En curso · ${i+1}/${S.ej.length}</span>`:`<span class="awcur pend">Ejercicio ${i+1}/${S.ej.length}</span>`}<b>${esc(x.n)}</b>${mu.p.length?`<small class="mln">${esc(musNames(mu.p))}</small>`:''}</div>
+        <button class="awmore" data-xm="${i}" aria-label="Opciones de ${esc(x.n)}"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg></button><button class="awtog" data-tog="${i}" aria-expanded="true" aria-label="Contraer ${esc(x.n)}"><svg viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></svg></button></div>
+      <p class="awprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v3.2h3.2M12 8.5V12l2.5 1.6"/></svg>${pv?`<span>Última sesión · ${pv.s} × ${pv.r} reps${x.t==='gomas'?(pv.kg>0?' · banda nivel '+bandLv(pv.kg):''):(pv.kg?' · '+fmt(pv.kg)+' kg':'')}</span>`:'<span>Primera vez con este ejercicio</span>'}</p>
       <div class="awtbl" role="table" aria-label="Series de ${esc(x.n)}"><div class="awtr0" role="row"><span role="columnheader">Serie</span><span role="columnheader">${kl}</span><span role="columnheader">Reps</span><span role="columnheader">Hecha</span></div>
-      ${x.sets.map((z,j)=>`<div class="awr ${z.done?'done':''} ${nxt&&nxt[0]===i&&nxt[1]===j?'nx':''}" role="row"><b>${j+1}</b>${x.t==='gomas'?`<button class="sxband" data-bd="${i}.${j}" aria-label="Nivel de banda"><span class="bdots">${bandDots(z.lv||0)}</span><small>${z.lv?BANDS[z.lv-1][0]:'Elige'}</small></button>`:`<input class="in" inputmode="decimal" aria-label="${kl} serie ${j+1}" placeholder="${x.t==='calistenia'||x.t==='barre'?'0':'—'}" data-k="${i}.${j}.kg" value="${esc(dec(z.kg))}">`}<input class="in" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" aria-label="Repeticiones serie ${j+1}" placeholder="—" data-k="${i}.${j}.r" value="${esc(z.r)}"><button class="sxok awok" data-ok="${i}.${j}" aria-pressed="${!!z.done}" aria-label="${z.done?'Serie hecha, desmarcar':'Marcar serie hecha'}">${z.done?'✓':''}</button></div>`).join('')}</div>
-      <div class="awsa"><button data-srm="${i}" ${x.sets.length>1&&!x.sets[x.sets.length-1].done?'':'disabled'}>− Quitar serie</button><button data-sa="${i}">+ Añadir serie</button></div></div>`};
+      ${x.sets.map((z,j)=>`<div class="awr ${z.done?'done':''} ${nxt&&nxt[0]===i&&nxt[1]===j?'nx':''}" role="row"><b>${j+1}</b>${x.t==='gomas'?`<button class="sxband" data-bd="${i}.${j}" aria-label="Nivel de banda"><span class="bdots">${bandDots(z.lv||0)}</span><small>${z.lv?BANDS[z.lv-1][0]:'Elige'}</small></button>`:`<input class="in" inputmode="decimal" aria-label="${kl} serie ${j+1}" placeholder="—" data-k="${i}.${j}.kg" value="${esc(dec(z.kg))}">`}<input class="in" inputmode="numeric" pattern="[0-9]*" enterkeyhint="next" aria-label="Repeticiones serie ${j+1}" placeholder="—" data-k="${i}.${j}.r" value="${esc(z.r)}"><button class="sxok awok" data-ok="${i}.${j}" aria-pressed="${!!z.done}" aria-label="${z.done?'Serie hecha, desmarcar':'Marcar serie hecha'}">${z.done?'✓':''}</button></div>`).join('')}</div>
+      <div class="awsa"><button class="awsrm" data-srm="${i}" ${x.sets.length>1&&!x.sets[x.sets.length-1].done?'':'disabled'} aria-label="Quitar la última serie">− Quitar serie</button><button class="awsad" data-sa="${i}">+ Añadir serie</button></div></div>`};
+  const filas=()=>{const cur=curIdx();let h='',g=[];const flush=()=>{if(!g.length)return;const allok=g.every(k=>{const x=S.ej[k];return x.sets.length&&x.sets.every(z=>z.done)}),after=g.some(k=>k>cur);
+      h+=`<p class="awlbl">${allok?'Completados':after?'Próximos ejercicios':'Ejercicios'}</p><div class="awlist">${g.map(k=>fila(S.ej[k],k)).join('')}</div>`;g=[]};
+    S.ej.forEach((x,i)=>{if(S.op.includes(x.n)){flush();h+=fila(x,i)}else g.push(i)});flush();return h};
   const draw=()=>{const sc=w.querySelector('.sesb');const top=sc?sc.scrollTop:0;
     if(!S.opInit&&S.ej.length){S.opInit=1;if(!S.op.length)openEx(S.ej[curIdx()].n)}
     const desk=innerWidth>=1000,dN=doneN(),tN=totN();
-    w.innerHTML=`<div class="sesh awh"><button class="gpback" id="sx" aria-label="Salir del entreno"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="awht"><b>${esc(S.nom)}</b><small><span id="sel">0:00</span><i aria-hidden="true">·</i>${dN}/${tN} series</small></div><button class="au-btn sm awfin" id="sfin">Finalizar</button></div>
-      <div class="awprog" role="progressbar" aria-label="Series hechas" aria-valuemin="0" aria-valuemax="${tN}" aria-valuenow="${dN}"><i style="width:${tN?dN/tN*100:0}%"></i></div>
+    w.innerHTML=`<div class="awtop"><div class="sesh awh"><button class="gpback" id="sx" aria-label="Salir del entreno"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="awht"><b>${esc(S.nom)}</b><small><span id="sel">0:00</span><i aria-hidden="true">·</i>${dN}/${tN} series</small></div><button class="au-btn sm awfin" id="sfin">Finalizar</button></div>
+      <div class="awprog" role="progressbar" aria-label="Series hechas" aria-valuemin="0" aria-valuemax="${tN}" aria-valuenow="${dN}"><i style="width:${tN?dN/tN*100:0}%"></i></div></div>
       <div class="sesw"><div class="sesb">
-      ${S.ej.length?S.ej.map(fila).join(''):'<p class="muted" style="text-align:center;padding:30px 10px">Aún no hay ejercicios. Añade el primero.</p>'}
+      ${S.ej.length?filas():'<p class="muted" style="text-align:center;padding:30px 10px">Aún no hay ejercicios. Añade el primero.</p>'}
       <button class="au-btn soft awadd" id="sadd">+ Añadir ejercicio</button>${S.ej.length?'<button class="au-btn awfin2" id="sfin2">Finalizar entrenamiento</button>':''}<p class="tiny muted awtip">Marca ✓ al terminar cada serie: empieza tu descanso.${S.ej.some(x=>x.t==='calistenia'||x.t==='barre')?'<br>En calistenia, «+ kg» es solo si añades peso extra; déjalo vacío si usas tu peso corporal.':''}</p></div>
       ${desk?`<aside class="sesa"><div class="scp inl"></div><div class="au-card awov"><p class="awovh">Sesión <span>${dN}/${tN}</span></p>${S.ej.map((x,i)=>{const d=x.sets.filter(z=>z.done).length,al=x.sets.length&&d===x.sets.length;return `<button class="awovr ${al?'ok':''} ${i===curIdx()&&!al?'cur':''}" data-go="${i}"><i aria-hidden="true">${al?'✓':''}</i><span class="awnth">${ejVis(x.n,x.t)}</span><span>${esc(x.n)}<small>${d}/${x.sets.length}</small></span></button>`}).join('')}<button class="axlink" id="sadd2">+ Añadir ejercicio</button></div></aside>`:''}</div>
       ${desk?'':`<div class="srest on awpill" id="srest" role="button" tabindex="0" aria-label="Abrir cronómetro" data-k="ejercicio"><span class="awpd" aria-hidden="true">${AWI.ejercicio}</span><div><small>Ejercicio</small><b>0:00</b></div><em></em><span class="awpx" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></svg></span><i></i></div>`}`;
     if(desk)popRender();
+    {const tp=w.querySelector('.awtop'),sb=w.querySelector('.sesb'),sa=w.querySelector('.sesa'),hh=()=>w.style.setProperty('--awhh',tp.offsetHeight+'px');hh();requestAnimationFrame(hh);
+     const sc=()=>tp.classList.toggle('sc',sb.scrollTop>4||(sa&&sa.scrollTop>4));sb.addEventListener('scroll',sc,{passive:true});if(sa)sa.addEventListener('scroll',sc,{passive:true});setTimeout(sc)}
     w.querySelector('.sesb').scrollTop=top;paint();tick();if(w.querySelector('#srest'))w.querySelector('#srest').onclick=popOpen;
     if(w.querySelector('#sadd2'))w.querySelector('#sadd2').onclick=pick;
     w.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const n=S.ej[+b.dataset.tog].n,k=S.op.indexOf(n);if(k>=0)S.op.splice(k,1);else S.op.push(n);draw()});
