@@ -3590,6 +3590,50 @@ html[data-sage="1"] .ses{--cg-a:rgba(230,241,236,.85);--cg-b:rgba(112,174,148,.1
   .awr .in,.awr .sxband{max-width:180px}
 }
 @media(max-width:359px){.awtr0,.awr{grid-template-columns:30px minmax(0,1fr) minmax(0,1fr) 44px!important;gap:6px}.awx.open .awdemo{width:60px;height:60px}}
+/* ===== Aura Material System (dic 2026): Liquid · Frosted · Solid sobre luz ambiental ===== */
+html{--aura-base:#fbf7f1;
+ --aura-atm:radial-gradient(70% 45% at 12% 0%,rgba(255,231,186,.9),transparent 70%),radial-gradient(55% 38% at 100% 16%,rgba(255,246,232,.95),transparent 70%),radial-gradient(75% 46% at 100% 100%,rgba(247,168,128,.5),transparent 70%),radial-gradient(55% 36% at 0% 100%,rgba(240,150,150,.26),transparent 70%);
+ --aura-lq-a:rgba(255,252,247,.5);--aura-lq-b:rgba(255,249,242,.16);--aura-lq-edge:rgba(255,255,255,.66);
+ --aura-fr-a:rgba(255,253,250,.68);--aura-fr-b:rgba(255,250,245,.54);--aura-fr-edge:rgba(255,255,255,.6);
+ --aura-so:rgba(254,253,252,.94);--aura-line:rgba(58,53,56,.07);--aura-shc:rgba(60,40,35,.1)}
+html[data-gris="1"]{--aura-base:rgb(239,241,242);
+ --aura-atm:radial-gradient(95% 42% at 50% -10%,rgba(30,72,77,.32),transparent 72%),radial-gradient(60% 40% at 100% 32%,rgba(196,207,213,.6),transparent 70%),radial-gradient(75% 40% at 50% 104%,rgba(228,223,225,.95),transparent 70%),radial-gradient(45% 30% at 0% 82%,rgba(113,25,67,.07),transparent 70%);
+ --aura-lq-a:rgba(250,252,253,.46);--aura-lq-b:rgba(230,237,240,.16);--aura-lq-edge:rgba(255,255,255,.62);
+ --aura-fr-a:rgba(250,251,252,.68);--aura-fr-b:rgba(237,241,243,.56);--aura-fr-edge:rgba(255,255,255,.58);
+ --aura-so:rgba(252,253,253,.95);--aura-line:rgba(30,50,55,.08);--aura-shc:rgba(20,40,45,.12)}
+html[data-sage="1"]{--aura-base:rgb(250,252,249);
+ --aura-atm:radial-gradient(70% 45% at 10% 0%,rgba(255,255,248,.95),transparent 70%),radial-gradient(60% 45% at 100% 52%,rgba(168,213,176,.42),transparent 70%),radial-gradient(85% 46% at 92% 106%,rgba(58,138,98,.4),transparent 70%),radial-gradient(50% 30% at 0% 90%,rgba(206,230,200,.5),transparent 70%);
+ --aura-lq-a:rgba(252,255,252,.5);--aura-lq-b:rgba(238,248,241,.16);--aura-lq-edge:rgba(255,255,255,.66);
+ --aura-fr-a:rgba(253,255,253,.7);--aura-fr-b:rgba(243,250,245,.56);--aura-fr-edge:rgba(255,255,255,.6);
+ --aura-so:rgba(254,255,254,.95);--aura-line:rgba(40,70,55,.08);--aura-shc:rgba(30,60,45,.1)}
+
+/* capa 1 · iluminación ambiental */
+.ses{background:var(--aura-base)!important;isolation:isolate}
+.ses::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--aura-atm)}
+/* capa 3 · Aura Liquid (controles flotantes) */
+.ses .srest.awpill{isolation:isolate;overflow:hidden;background:linear-gradient(135deg,var(--aura-lq-a),var(--aura-lq-b))!important;-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%);border:1px solid var(--aura-lq-edge)!important;
+  box-shadow:0 8px 24px var(--aura-shc),0 1px 2px rgba(30,25,28,.05),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.25)!important}
+.ses .srest.awpill::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.34),transparent 42%,transparent 72%,rgba(255,255,255,.12)),radial-gradient(60% 120% at 22% -30%,rgba(255,255,255,.45),transparent 60%)}
+.ses .srest.awpill::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.95),rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 62%,rgba(255,255,255,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+/* capa 2 · Aura Frosted (cronómetro, ventanas, ejercicio activo) */
+.scp .scs.awt,.ses .awx.open.cur,.modal .sheet.mxsheet{position:relative;isolation:isolate;background:radial-gradient(120% 55% at 18% 0%,rgba(255,255,255,.4),transparent 62%),linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;-webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%);border:1px solid var(--aura-fr-edge)!important;
+  box-shadow:0 18px 42px -26px var(--aura-shc),0 2px 6px -4px rgba(30,25,28,.06),inset 0 1px 0 rgba(255,255,255,.75)!important}
+.scp .scs.awt::before,.ses .awx.open.cur::before,.modal .sheet.mxsheet::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 30%,rgba(255,255,255,.98) 70%,transparent)}
+/* Aura Solid (datos, tablas, listas) */
+.ses .awlist,.ses .awx.open:not(.cur),.ses .awx.open .awtbl{background:var(--aura-so)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--aura-line)!important;box-shadow:0 1px 2px rgba(30,25,28,.04)!important}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.ses .srest.awpill,.scp .scs.awt,.ses .awx.open.cur,.modal .sheet.mxsheet{background:var(--aura-so)!important}}
+
+.scp:not(.inl){background:rgba(30,25,28,.12)}
+.ses .awx.open.cur{--aura-fr-a:rgba(255,255,255,.56);--aura-fr-b:rgba(255,255,255,.4)}
+.modal:has(>.sheet.mxsheet){background:rgba(40,30,36,.2)}
+.ses .awx.open .awtbl{margin:6px 10px 2px;padding:6px 6px 2px;border-radius:16px}
+.ses .awx.open:not(.cur) .awtbl{background:transparent!important;border:0!important;box-shadow:none!important;margin:2px 4px}
+.ses .awtop.sc{background:linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b));-webkit-backdrop-filter:blur(28px) saturate(145%);backdrop-filter:blur(28px) saturate(145%);box-shadow:0 1px 0 var(--aura-line),0 10px 24px -22px var(--aura-shc)}
+.ses .awr .in{background:rgba(58,53,56,.035)!important;box-shadow:inset 0 0 0 1px var(--aura-line)!important}
+.ses .awr.nx .in{background:#fefdfc!important}
+.ses .awr.done .in{background:transparent!important;box-shadow:none!important}
+.ses .awpill em{background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
+.ses .awlist .awth,.ses .awx.open .awdemo{background:#fefdfc}
 </style>
 </head>
 <body>
