@@ -3596,12 +3596,12 @@ html{--aura-base:#fbf7f1;
  --aura-lq-a:rgba(255,252,247,.5);--aura-lq-b:rgba(255,249,242,.16);--aura-lq-edge:rgba(255,255,255,.66);
  --aura-fr-a:rgba(255,253,250,.68);--aura-fr-b:rgba(255,250,245,.54);--aura-fr-edge:rgba(255,255,255,.6);
  --aura-so:rgba(254,253,252,.94);--aura-line:rgba(58,53,56,.07);--aura-shc:rgba(60,40,35,.1)}
-html[data-gris="1"]{--aura-base:rgb(239,241,242);
+html[data-gris="1"]{--aura-base:rgba(239,241,242,1);
  --aura-atm:radial-gradient(95% 42% at 50% -10%,rgba(30,72,77,.32),transparent 72%),radial-gradient(60% 40% at 100% 32%,rgba(196,207,213,.6),transparent 70%),radial-gradient(75% 40% at 50% 104%,rgba(228,223,225,.95),transparent 70%),radial-gradient(45% 30% at 0% 82%,rgba(113,25,67,.07),transparent 70%);
  --aura-lq-a:rgba(250,252,253,.46);--aura-lq-b:rgba(230,237,240,.16);--aura-lq-edge:rgba(255,255,255,.62);
  --aura-fr-a:rgba(250,251,252,.68);--aura-fr-b:rgba(237,241,243,.56);--aura-fr-edge:rgba(255,255,255,.58);
  --aura-so:rgba(252,253,253,.95);--aura-line:rgba(30,50,55,.08);--aura-shc:rgba(20,40,45,.12)}
-html[data-sage="1"]{--aura-base:rgb(250,252,249);
+html[data-sage="1"]{--aura-base:rgba(250,252,249,1);
  --aura-atm:radial-gradient(70% 45% at 10% 0%,rgba(255,255,248,.95),transparent 70%),radial-gradient(60% 45% at 100% 52%,rgba(168,213,176,.42),transparent 70%),radial-gradient(85% 46% at 92% 106%,rgba(58,138,98,.4),transparent 70%),radial-gradient(50% 30% at 0% 90%,rgba(206,230,200,.5),transparent 70%);
  --aura-lq-a:rgba(252,255,252,.5);--aura-lq-b:rgba(238,248,241,.16);--aura-lq-edge:rgba(255,255,255,.66);
  --aura-fr-a:rgba(253,255,253,.7);--aura-fr-b:rgba(243,250,245,.56);--aura-fr-edge:rgba(255,255,255,.6);
@@ -3634,6 +3634,53 @@ html[data-sage="1"]{--aura-base:rgb(250,252,249);
 .ses .awr.done .in{background:transparent!important;box-shadow:none!important}
 .ses .awpill em{background:rgba(255,255,255,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .ses .awlist .awth,.ses .awx.open .awdemo{background:#fefdfc}
+/* ===== Aura · pasada final: contraste, diferenciación de materiales y acentos de marca ===== */
+/* #711944 = vino de marca que se conserva también en Sage */
+.ses,.scp{--aw-wine:#711944;--cg-k:#711944}
+/* contraste de texto funcional */
+.ses .awcur.pend,.ses .awnow small,.ses .awcap,.scp .awcap,.ses .awtot p,.scp .awtot p,.ses .awtot small,.scp .awtot small,.ses .awlbl,.ses .awx .mln,.ses .awlist .awn small,.ses .awr>b,.scp .awnow small{color:#5f5659!important}
+.ses .awtr0{font-size:12px;font-weight:600;letter-spacing:.01em;color:#4f474a}
+.ses .awht small,.ses .awprev,.ses .awpill small,.ses .awpill em,.scp .awun,.scp .awnow em,.scp .awfold summary b,.scp .awlog,.scp .awsw,.scp .awadj button,.ses .awsa .awsrm,.ses .awmore,.ses .awtog,.scp .scx,.ses .awpx{color:#4f474a}
+.ses .awchev,.scp .awfold summary::after{color:#7a6f74;border-color:#7a6f74}
+.ses .awr .in::placeholder{color:#a69ca0}
+.ses .awr .in{color:#2f2a2c}
+.scp .awtot b{font-weight:500;color:#2f2a2c}
+/* acentos de vino en las tres skins; el petróleo acompaña (descanso y completado) */
+.ses .awtop .awprog i{background:var(--aw-wine)}
+.ses .awcur{color:var(--aw-wine)}.ses .awcur i{background:var(--aw-wine);box-shadow:0 0 0 3px rgba(113,25,68,.14)}
+.ses .awcur.ok{color:#285958}
+.ses .awst.dot{background:var(--aw-wine);box-shadow:0 0 0 3px rgba(113,25,68,.14)}
+.ses .awr.nx{border-color:rgba(113,25,68,.34);background:rgba(113,25,68,.04)}
+.ses .awsa .awsad,.ses .awprev svg{color:var(--aw-wine)}
+.ses .awfin{color:var(--aw-wine);box-shadow:inset 0 0 0 1.25px var(--aw-wine)}
+.ses .gpback{color:var(--aw-wine)}
+.ses .awfin2{background:var(--aw-wine)!important;color:#fefdfc!important}
+.scp .awt .scmain{background:var(--aw-wine);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -10px rgba(113,25,68,.55)}
+.scp .awt[data-ph=descanso] .scmain{background:#285958;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 6px 16px -10px rgba(40,89,88,.55)}
+/* Aura Solid: nítido y casi opaco */
+.ses .awlist,.ses .awx.open:not(.cur),.ses .awx.open .awtbl{background:rgba(254,253,252,.97)!important;border:1px solid rgba(58,53,56,.08)!important;box-shadow:0 1px 2px rgba(30,25,28,.05)!important}
+.ses .awx.open .awtbl{border-color:rgba(58,53,56,.07)!important}
+/* Aura Frosted: más esmerilado, lectura cómoda */
+.scp .scs.awt{--aura-fr-a:rgba(255,254,252,.76);--aura-fr-b:rgba(255,252,249,.64);-webkit-backdrop-filter:blur(40px) saturate(150%);backdrop-filter:blur(40px) saturate(150%)}
+.ses .awx.open.cur{--aura-fr-a:rgba(255,255,255,.58);--aura-fr-b:rgba(255,255,255,.42);-webkit-backdrop-filter:blur(36px) saturate(150%);backdrop-filter:blur(36px) saturate(150%)}
+/* Aura Liquid: cristal óptico más marcado */
+.ses .srest.awpill{background:linear-gradient(135deg,rgba(255,255,255,.44),rgba(255,255,255,.1) 55%,rgba(255,255,255,.2))!important;-webkit-backdrop-filter:blur(20px) saturate(185%) brightness(1.04);backdrop-filter:blur(20px) saturate(185%) brightness(1.04);border-color:rgba(255,255,255,.55)!important;
+  box-shadow:0 10px 28px -12px rgba(30,25,28,.22),0 1px 3px rgba(30,25,28,.06),inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),inset 0 0 12px rgba(255,255,255,.18)!important}
+.ses .srest.awpill::before{background:radial-gradient(70% 90% at 30% -25%,rgba(255,255,255,.62),rgba(255,255,255,.12) 55%,transparent 70%),linear-gradient(180deg,transparent 62%,rgba(255,255,255,.16)),linear-gradient(100deg,transparent 58%,rgba(255,255,255,.22) 66%,transparent 74%)}
+.ses .srest.awpill::after{background:linear-gradient(115deg,rgba(255,255,255,1),rgba(255,255,255,.18) 30%,rgba(255,255,255,.04) 55%,rgba(255,255,255,.5) 85%,rgba(255,255,255,.85))}
+.ses .awpill em{background:rgba(255,255,255,.5)}
+
+/* Sage aclara los grises automáticamente: aquí se fijan en hsl (el motor no los toca) */
+html[data-sage="1"] .ses .awcur.pend,html[data-sage="1"] .ses .awnow small,html[data-sage="1"] .ses .awcap,html[data-sage="1"] .scp .awcap,html[data-sage="1"] .ses .awtot p,html[data-sage="1"] .scp .awtot p,html[data-sage="1"] .ses .awtot small,html[data-sage="1"] .scp .awtot small,html[data-sage="1"] .ses .awlbl,html[data-sage="1"] .ses .awx .mln,html[data-sage="1"] .ses .awlist .awn small,html[data-sage="1"] .ses .awr>b,html[data-sage="1"] .scp .awnow small{color:hsl(150 5% 33%)!important}
+html[data-sage="1"] .ses .awht small,html[data-sage="1"] .ses .awprev,html[data-sage="1"] .ses .awpill small,html[data-sage="1"] .ses .awpill em,html[data-sage="1"] .scp .awun,html[data-sage="1"] .scp .awnow em,html[data-sage="1"] .scp .awfold summary b,html[data-sage="1"] .scp .awlog,html[data-sage="1"] .scp .awsw,html[data-sage="1"] .scp .awadj button,html[data-sage="1"] .ses .awsa .awsrm,html[data-sage="1"] .ses .awmore,html[data-sage="1"] .ses .awtog,html[data-sage="1"] .scp .scx,html[data-sage="1"] .ses .awpx,html[data-sage="1"] .ses .awtr0{color:hsl(150 5% 27%)}
+html[data-sage="1"][data-oscuro="1"] .ses .awcur.pend,html[data-sage="1"][data-oscuro="1"] .ses .awnow small,html[data-sage="1"][data-oscuro="1"] .ses .awcap,html[data-sage="1"][data-oscuro="1"] .scp .awcap,html[data-sage="1"][data-oscuro="1"] .ses .awtot p,html[data-sage="1"][data-oscuro="1"] .scp .awtot p,html[data-sage="1"][data-oscuro="1"] .ses .awtot small,html[data-sage="1"][data-oscuro="1"] .scp .awtot small,html[data-sage="1"][data-oscuro="1"] .ses .awlbl,html[data-sage="1"][data-oscuro="1"] .ses .awx .mln,html[data-sage="1"][data-oscuro="1"] .ses .awlist .awn small,html[data-sage="1"][data-oscuro="1"] .ses .awr>b,html[data-sage="1"][data-oscuro="1"] .scp .awnow small{color:hsl(150 5% 70%)!important}
+html[data-sage="1"][data-oscuro="1"] .ses .awht small,html[data-sage="1"][data-oscuro="1"] .ses .awprev,html[data-sage="1"][data-oscuro="1"] .ses .awpill small,html[data-sage="1"][data-oscuro="1"] .ses .awpill em,html[data-sage="1"][data-oscuro="1"] .scp .awun,html[data-sage="1"][data-oscuro="1"] .scp .awnow em,html[data-sage="1"][data-oscuro="1"] .scp .awfold summary b,html[data-sage="1"][data-oscuro="1"] .scp .awlog,html[data-sage="1"][data-oscuro="1"] .scp .awsw,html[data-sage="1"][data-oscuro="1"] .scp .awadj button,html[data-sage="1"][data-oscuro="1"] .ses .awsa .awsrm,html[data-sage="1"][data-oscuro="1"] .ses .awmore,html[data-sage="1"][data-oscuro="1"] .ses .awtog,html[data-sage="1"][data-oscuro="1"] .scp .scx,html[data-sage="1"][data-oscuro="1"] .ses .awpx,html[data-sage="1"][data-oscuro="1"] .ses .awtr0{color:hsl(150 5% 78%)}
+/* modo oscuro: luz ambiental propia (hsl: el motor no la invierte) */
+html[data-oscuro="1"]{--aura-base:hsl(20 8% 9%);--aura-atm:radial-gradient(70% 45% at 12% 0%,hsl(32 55% 32% / .34),transparent 70%),radial-gradient(75% 46% at 100% 100%,hsl(14 55% 36% / .26),transparent 70%),radial-gradient(55% 36% at 0% 100%,hsl(340 40% 32% / .16),transparent 70%)}
+html[data-oscuro="1"][data-gris="1"]{--aura-base:hsl(195 8% 9%);--aura-atm:radial-gradient(95% 42% at 50% -10%,hsl(186 45% 24% / .5),transparent 72%),radial-gradient(60% 40% at 100% 32%,hsl(200 10% 28% / .32),transparent 70%),radial-gradient(45% 30% at 0% 82%,hsl(331 50% 28% / .16),transparent 70%)}
+html[data-oscuro="1"][data-sage="1"]{--aura-base:hsl(140 8% 8%);--aura-atm:radial-gradient(60% 45% at 100% 52%,hsl(140 30% 26% / .32),transparent 70%),radial-gradient(85% 46% at 92% 106%,hsl(150 40% 28% / .4),transparent 70%)}
+/* el cronómetro flotante nunca tapa el contenido */
+.ses .sesw .sesb{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -10304,6 +10351,7 @@ function sesion(o){
     S.ej.forEach((x,i)=>{if(S.op.includes(x.n)){flush();h+=fila(x,i)}else g.push(i)});flush();return h};
   const draw=()=>{const sc=w.querySelector('.sesb');const top=sc?sc.scrollTop:0;
     if(!S.opInit&&S.ej.length){S.opInit=1;if(!S.op.length)openEx(S.ej[curIdx()].n)}
+    if(!Array.isArray(S.opK))S.opK=[];S.op=S.op.filter(n=>{const x=S.ej.find(e=>e.n===n);return !x||!(x.sets.length&&x.sets.every(z=>z.done))||S.opK.includes(n)});
     const desk=innerWidth>=1000,dN=doneN(),tN=totN();
     w.innerHTML=`<div class="awtop"><div class="sesh awh"><button class="gpback" id="sx" aria-label="Salir del entreno"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="awht"><b>${esc(S.nom)}</b><small><span id="sel">0:00</span><i aria-hidden="true">·</i>${dN}/${tN} series</small></div><button class="au-btn sm awfin" id="sfin">Finalizar</button></div>
       <div class="awprog" role="progressbar" aria-label="Series hechas" aria-valuemin="0" aria-valuemax="${tN}" aria-valuenow="${dN}"><i style="width:${tN?dN/tN*100:0}%"></i></div></div>
@@ -10317,7 +10365,7 @@ function sesion(o){
      const sc=()=>tp.classList.toggle('sc',sb.scrollTop>4||(sa&&sa.scrollTop>4));sb.addEventListener('scroll',sc,{passive:true});if(sa)sa.addEventListener('scroll',sc,{passive:true});setTimeout(sc)}
     w.querySelector('.sesb').scrollTop=top;paint();tick();if(w.querySelector('#srest'))w.querySelector('#srest').onclick=popOpen;
     if(w.querySelector('#sadd2'))w.querySelector('#sadd2').onclick=pick;
-    w.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const n=S.ej[+b.dataset.tog].n,k=S.op.indexOf(n);if(k>=0)S.op.splice(k,1);else S.op.push(n);draw()});
+    w.querySelectorAll('[data-tog]').forEach(b=>b.onclick=()=>{const x=S.ej[+b.dataset.tog],n=x.n,k=S.op.indexOf(n);if(!Array.isArray(S.opK))S.opK=[];if(k>=0){S.op.splice(k,1);S.opK=S.opK.filter(m=>m!==n)}else{S.op.push(n);if(x.sets.length&&x.sets.every(z=>z.done))S.opK.push(n)}draw()});
     w.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const i=+b.dataset.go;openEx(S.ej[i].n);draw();const el=w.querySelector('#awx'+i);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})});
     w.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{const ix=+b.dataset.xm,x=S.ej[ix];
       const q=mxSheet(x.n,[{ic:ico('act-fuerza','mi'),t:'Ver cómo se hace o cambiarlo',fn:()=>exInfo(ix)},
