@@ -136,14 +136,25 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 | `hero` | 104×92 | ficha del ejercicio |
 | `detail` | 100%×200 (máx. 320) | detalle ampliado |
 
-## 10. Comportamiento responsive
+## 10. Iconografía (AuraIcon)
+
+- **Fuentes:** Iconoir v7.12.2 (principal), Lucide v1.94.0 (complemento) y 7 iconos dibujados a medida en la misma rejilla donde ninguna librería tenía un equivalente fiel: bici estática, spinning, remo (remo/pala), peso (báscula de baño) y medallas 1.º/2.º/3.º (numeradas). «Día cerrado» conserva el brote original como detalle de marca.
+- **Uso:** `ico(nombre, clase)` o `auraIcon(nombre, clase)`. Los SVG están incrustados en `ICO_AURA` (sin URLs externas). Para añadir uno: copiar el interior del SVG de `iconoir/icons/regular/*.svg` o `lucide-static/icons/*.svg` sin atributos de trazo.
+- **Estilo:** 24×24, `fill:none`, `stroke:currentColor`, extremos y uniones redondeados. El trazo se mide en píxeles de pantalla (`vector-effect: non-scaling-stroke`) para que Iconoir y Lucide pesen igual a cualquier tamaño.
+- **Grosor:** 1,5px por defecto; **1,75px** en navegación (barra inferior/lateral, pestañas), cabecera e iconos pequeños (`.mi`, ≤20px).
+- **Color y estados:** heredan el color del texto; activo = color del control activo; inactivo = `--aura-muted`; desactivado = 40%.
+- **Selección aprobada (Lucide):** Hoy book-open · Menú utensils · Pasos footprints · Pasos automáticos zap · Cambio de material arrow-left-right · Código de barras scan-barcode · Recetas book-open-text · Celebración party-popper · Muy mal angry · Medidas ruler · Calorías exactas target · Longevidad heart-pulse · Volumen biceps-flexed · Recomposición scale · Capricho chocolate-bar · Escaladora stairs-arrow-up-right. Progreso graph-up y Retos group de Iconoir.
+- **No se tocan:** logotipo, ilustraciones de ejercicios, mapas anatómicos ni arte decorativo.
+- Tablero de comparación: artefacto «VUELVE · Iconografía Aura».
+
+## 11. Comportamiento responsive
 
 - Móvil: cronómetro desplegado como hoja inferior (≈65% de alto, scroll interno, safe area); flotante centrado con `env(safe-area-inset-bottom)`; contenido con margen inferior suficiente.
 - ≥ 900px: hojas como modales centrados.
 - ≥ 1000px: entreno en dos columnas (panel principal ≤ 760px + panel lateral con cronómetro y resumen).
 - ≤ 359px: rejillas y miniaturas compactas.
 
-## 11. Cómo se activa Aura en una sección
+## 12. Cómo se activa Aura en una sección
 
 `renderApp()` pone la clase `aura-on` en `<html>` cuando la vista está en `AURA_V` (hoy: Hoy + Menú). Con ella:
 - `html.aura-on body` lleva la luz ambiental fija detrás de todo.
@@ -153,6 +164,6 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 
 Para migrar otra sección: añadir sus vistas a la condición de `aura-on`, elegir un único panel Frosted por pantalla, dejar el resto en Solid y comprobar contraste en las 6 combinaciones.
 
-## 12. Pruebas antes de publicar
+## 13. Pruebas antes de publicar
 
 La verificación (Playwright, fuera del repositorio) cubre: 3 skins × claro/oscuro, 320–1920px, desbordes, objetivos táctiles, contraste ≥ 4.5:1 del texto funcional, y flujos (registro, rutinas, programa, sesión, cronómetro, historial, pasos). Safari (WebKit) debe comprobarse en un iPhone real. En escritorio, ninguna tarjeta debe quedar por debajo de 220px de ancho (evita columnas aplastadas).
