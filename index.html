@@ -3466,6 +3466,8 @@ button.plday{cursor:pointer}
   .tbseg button{font-size:12px;padding:0 4px}
   .osdays{gap:4px}.osd{font-size:14px}
 }
+.ahsheet{height:min(92vh,calc(100dvh - 24px))}
+@media(min-width:900px){.modal.aqcenter>.ahsheet{height:min(760px,88vh)}}
 </style>
 </head>
 <body>
@@ -9992,7 +9994,7 @@ function guiaDetalle(id){const g=GUIAS.find(x=>x.id===id);if(!g)return;
 function guiaPlayer(id){const g=GUIAS.find(x=>x.id===id);if(!g)return;const F=guiaFases(g),tot=F.reduce((a,x)=>a+x.s,0);
   let sel=0,i=-1,t=0,run=false,iv=null,fin=false;
   const w=document.createElement('div');w.className='gplay';document.body.appendChild(w);document.body.classList.add('gpo');wakeOn();
-  const close=()=>{clearInterval(iv);w.remove();document.body.classList.remove('gpo');wakeOff();removeEventListener('keydown',kd)};
+  const close=()=>{clearInterval(iv);w.remove();document.body.classList.remove('gpo');wakeOff();setTimeout(audioSleep,1500);removeEventListener('keydown',kd)};
   const kd=e=>{if(e.key==='Escape')close()};addEventListener('keydown',kd);
   const buz=()=>{try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}};
   const go=n=>{i=n;if(i>=F.length){clearInterval(iv);run=false;fin=true;i=F.length-1;draw();return}t=F[i].s;sel=F[i].ex;buz();draw()};
@@ -10036,12 +10038,16 @@ function wakeOff(){try{_WL&&_WL.release()}catch(e){}_WL=null;try{_WV&&_WV.pause(
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&document.body.classList.contains('gpo'))wakeOn()});
 let _AC=null,_AU=null;
 function _wav(f,ms,v){const sr=22050,n=Math.round(sr*ms/1000),b=new ArrayBuffer(44+n*2),d=new DataView(b);const W=(o,t)=>{for(let i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};W(0,'RIFF');d.setUint32(4,36+n*2,true);W(8,'WAVE');W(12,'fmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,sr,true);d.setUint32(28,sr*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);W(36,'data');d.setUint32(40,n*2,true);for(let i=0;i<n;i++){const e=Math.min(1,i/(sr*.01),(n-i)/(sr*.03));d.setInt16(44+i*2,Math.sin(2*Math.PI*f*i/sr)*e*v*32767,true)}return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}
+const _hasAC=()=>!!(window.AudioContext||window.webkitAudioContext);
+const _enEntreno=()=>!!document.querySelector('.ses,.gplay');
 function _audioInit(){if(_AU)return _AU;try{_AU={c:new Audio(_wav(880,110,.7)),l:new Audio(_wav(1175,800,.8)),m:new Audio(_wav(1175,600,.8))};Object.values(_AU).forEach(a=>{a.preload='auto'})}catch(e){_AU={}}return _AU}
-function audioUnlock(){try{Object.values(_audioInit()).forEach(a=>{if(a._ok)return;a._ok=1;a.muted=true;a.volume=0;const p=a.play();const fin=()=>{a.muted=false;a.volume=1};if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;fin()}).catch(()=>{a._ok=0;fin()});else{a.pause();fin()}})}catch(e){}
-  try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!_AC||_AC.state==='closed')_AC=new C();if(_AC.state!=='running')_AC.resume().catch(()=>{})}}catch(e){}}
+function audioUnlock(){if(!_hasAC())try{Object.values(_audioInit()).forEach(a=>{if(a._ok)return;a._ok=1;a.muted=true;a.volume=0;const p=a.play();const fin=()=>{a.muted=false;a.volume=1};if(p&&p.then)p.then(()=>{a.pause();a.currentTime=0;fin()}).catch(()=>{a._ok=0;fin()});else{a.pause();fin()}})}catch(e){}
+  try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!_AC||_AC.state==='closed')_AC=new C();if(_AC.state!=='running')_AC.resume().catch(()=>{});if(!_AC._unl){_AC._unl=1;const b=_AC.createBuffer(1,1,22050),sn=_AC.createBufferSource();sn.buffer=b;sn.connect(_AC.destination);sn.start(0)}}}catch(e){}}
+function audioSleep(){try{if(_AC&&_AC.state==='running')_AC.suspend()}catch(e){}}
 function _webBeep(f,ms,v){try{audioUnlock();if(!_AC)return;const o=_AC.createOscillator(),g=_AC.createGain(),t=_AC.currentTime,d=ms/1000;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+Math.max(.02,d-.04));g.gain.linearRampToValueAtTime(0,t+d);o.connect(g);g.connect(_AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
-function beep(f,ms,v){f=f||880;ms=ms||120;v=v||.3;try{const A=_audioInit(),a=ms<200?A.c:ms>=700?A.l:A.m;if(!a){_webBeep(f,ms,v);return}a.muted=false;a.volume=1;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>_webBeep(f,ms,v))}catch(e){_webBeep(f,ms,v)}}
-document.addEventListener('pointerdown',()=>{if(document.body.classList.contains('gpo'))audioUnlock()},{passive:true});
+function beep(f,ms,v){f=f||880;ms=ms||120;v=v||.3;if(!_enEntreno())return;if(_hasAC()){_webBeep(f,ms,v);return}try{const A=_audioInit(),a=ms<200?A.c:ms>=700?A.l:A.m;if(!a){_webBeep(f,ms,v);return}a.muted=false;a.volume=1;a.currentTime=0;const p=a.play();if(p&&p.catch)p.catch(()=>_webBeep(f,ms,v))}catch(e){_webBeep(f,ms,v)}}
+document.addEventListener('pointerdown',()=>{if(_enEntreno())audioUnlock()},{passive:true});
 document.addEventListener('visibilitychange',()=>{try{Object.values(_AU||{}).forEach(a=>{if(document.visibilityState==='visible')a._ok=0;else{a.pause();a.currentTime=0}})}catch(e){}});
 const fmtT=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function musRecencia(u,ref){const R={};MUS_ORD.forEach(k=>R[k]=99);for(let k=0;k<14;k++){(u.logs[addDays(ref,-k)]?.mov||[]).forEach(m=>movMus(m).p.forEach(z=>{R[z]=Math.min(R[z],k)}))}return R}
@@ -10054,7 +10060,7 @@ function sesion(o){
   const S=dr?{...dr,ph:null,side:null,bp:null,piv:null}:{nom:o.n||'Entreno',t0:Date.now(),date:UI.date,ej:(o.ej||[]).map(x=>sesEj(u,x.n,x.t,x.def)),rest:+u.profile.descanso||60,ph:null,side:null,seg:[],bp:null,piv:null,rut:o.rut||null,planK:o.planK||null};
   const w=document.createElement('div');w.className='ses';document.body.appendChild(w);document.body.classList.add('gpo');wakeOn();
   let tiv=null;
-  const close=()=>{clearInterval(tiv);clearInterval(S.piv);document.querySelectorAll('.scp').forEach(x=>x.remove());w.remove();document.body.classList.remove('gpo');wakeOff();if(UI.view==='movimiento')vMov()};
+  const close=()=>{clearInterval(tiv);clearInterval(S.piv);setTimeout(audioSleep,1500);document.querySelectorAll('.scp').forEach(x=>x.remove());w.remove();document.body.classList.remove('gpo');wakeOff();if(UI.view==='movimiento')vMov()};
   const hasData=()=>S.ej.length>0;
   const doneN=()=>S.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0);
   const salir=()=>{if(!hasData()){sesClear();close();return}const q=modal(`<div class="top"><b>¿Salir del entreno?</b><button class="close">✕</button></div><p class="muted" style="margin:10px 0 16px">Llevas ${doneN()} ${doneN()===1?'serie hecha':'series hechas'}. Puedes dejarlo en pausa y continuarlo desde Ejercicio.</p><button class="btn block" id="sq1">Seguir entrenando</button><button class="btn ghost block" style="margin-top:8px" id="sq3">Pausar y salir</button><button class="sxlink" style="display:block;margin:12px auto 0;color:#b3261e" id="sq2">Descartar entreno</button>`);q.querySelector('#sq1').onclick=()=>q.remove();q.querySelector('#sq3').onclick=()=>{q.remove();sesPersist(S);close();toast('Sesión en pausa. Puedes continuarla desde Ejercicio')};q.querySelector('#sq2').onclick=()=>{q.remove();sesClear();close()}};
