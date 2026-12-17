@@ -3795,7 +3795,7 @@ html[data-oscuro="1"] .modal .sheet.exsel #spok{background:var(--d-wine-bg)!impo
 
 /* ===== Aura v1.0 · pulido final ===== */
 /* vino de marca en oscuro: derivado desaturado #884361 (6,9:1 con texto blanco) */
-html[data-oscuro="1"]{--d-wine-bg:hsl(334 34% 40%);--d-wine:hsl(334 40% 77%);--d-wine-line:hsl(334 40% 75% / .5);--d-wine-tint:hsl(334 40% 60% / .1);--d-wine-glow:hsl(334 40% 70% / .2)}
+html[data-oscuro="1"],html[data-oscuro="1"][data-gris="1"],html[data-oscuro="1"][data-sage="1"]{--d-wine-bg:hsl(334 34% 40%);--d-wine:hsl(334 40% 77%);--d-wine-line:hsl(334 40% 75% / .5);--d-wine-tint:hsl(334 40% 60% / .1);--d-wine-glow:hsl(334 40% 70% / .2)}
 /* separación tonal en oscuro: fondo más hondo, pendientes un paso por encima, activo dos */
 html[data-oscuro="1"]{--d-base:hsl(312 12% 8%);--d-so:hsl(316 13% 16% / .97);--d-fr-a:hsl(322 24% 28% / .54);--d-fr-b:hsl(318 20% 19% / .48);--d-fr-edge:hsl(330 45% 85% / .2)}
 html[data-oscuro="1"][data-gris="1"]{--d-base:hsl(196 22% 7.5%);--d-so:hsl(194 17% 16% / .97);--d-fr-a:hsl(192 17% 28% / .52);--d-fr-b:hsl(195 18% 18% / .48);--d-fr-edge:hsl(190 30% 85% / .2)}
@@ -3890,7 +3890,7 @@ html.aura-on #view .card:not(.dsum):not(.ctop),html.aura-on #view .au-card:not(.
 html.aura-on #view .card.dsum,html.aura-on #view .card.ctop,html.aura-on #view .chigh,html.aura-on #view .au-card.axsum{overflow:hidden}
 html.aura-on #view .chigh .hbox{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 html.aura-on #view .ctabs.stuck{border-radius:999px;padding:3px}
-html.aura-on #view .btn:not(.soft):not(.ghost):not(.danger):not(.mxdanger),html.aura-on #view .au-btn:not(.soft){background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
+html.aura-on #view .btn:not(.soft):not(.ghost):not(.danger):not(.mxdanger):not(.cerrar),html.aura-on #view .au-btn:not(.soft){background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
 html.aura-on #view .wkday.sel{background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
 html.aura-on #view .ctabs button.on{color:var(--aura-wine-text)}
 html[data-oscuro="1"] html.aura-on #view .card.dsum,html[data-oscuro="1"] html.aura-on #view .card.ctop,html[data-oscuro="1"] html.aura-on #view .chigh,html[data-oscuro="1"] html.aura-on #view .au-card.axsum{background:radial-gradient(120% 55% at 18% 0%,hsl(0 0% 100% / .06),transparent 62%),linear-gradient(180deg,var(--d-fr-a),var(--d-fr-b))!important;box-shadow:0 22px 48px -26px hsl(0 0% 0% / .7),inset 0 1px 0 hsl(0 0% 100% / .1)!important}
@@ -3913,6 +3913,51 @@ html.aura-on[data-oscuro="1"] #view{--muted:var(--d-mut)}
 html.aura-on[data-oscuro="1"] #view .muted,html.aura-on[data-oscuro="1"] #view small,html.aura-on[data-oscuro="1"] #view .wks span,html.aura-on[data-oscuro="1"] #view .ctabs button:not(.on),html.aura-on[data-oscuro="1"] #view .p2l2,html.aura-on[data-oscuro="1"] #view .axmt,html.aura-on[data-oscuro="1"] #view .axnone{color:var(--d-mut)}
 html.aura-on[data-sage="1"]:not([data-oscuro="1"]) #view .wkday.fut b{color:hsl(150 5% 36%)}
 html.aura-on #view .tipl .linkb{color:var(--aura-wine-text)}
+
+/* ===== Aura v1.0 · sección Menú (menú semanal, compra, cocina, con lo que tengo) ===== */
+/* capa 2 · Aura Frosted (cronómetro, ventanas, ejercicio activo) */
+html.aura-on #view .mpxrows,html.aura-on #view .mpxnota{position:relative;isolation:isolate;background:radial-gradient(120% 55% at 18% 0%,rgba(255,255,255,.4),transparent 62%),linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;-webkit-backdrop-filter:blur(32px) saturate(145%);backdrop-filter:blur(32px) saturate(145%);border:1px solid var(--aura-fr-edge)!important;
+  box-shadow:0 18px 42px -26px var(--aura-shc),0 2px 6px -4px rgba(30,25,28,.06),inset 0 1px 0 rgba(255,255,255,.75)!important}
+html.aura-on #view .mpxrows::before,html.aura-on #view .mpxnota::before{content:'';position:absolute;left:18px;right:18px;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98) 30%,rgba(255,255,255,.98) 70%,transparent)}
+/* Aura Solid (datos, tablas, listas) */
+html.aura-on #view .mpxempty,html.aura-on #view .mpxfase,html.aura-on #view .cpsec,html.aura-on #view .ckt,html.aura-on #view .cmxcalc,html.aura-on #view .mpxd button:not(.on),html.aura-on #view .mpxiw:not(.big),html.aura-on #view .cmxs .rcxsearch,html.aura-on #view .seg.mpxseg{background:var(--aura-so)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--aura-line)!important;box-shadow:0 1px 2px rgba(30,25,28,.04)!important}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){html.aura-on #view .mpxrows,html.aura-on #view .mpxnota{background:var(--aura-so)!important}}
+
+html.aura-on #view .mpxrows{border-radius:22px;padding:6px 14px}
+html.aura-on #view .mpxrows .mpxr+.mpxr{border-top:1px solid var(--aura-line)}
+html.aura-on #view .mpxnota{border-radius:18px}
+html.aura-on #view .cpsec{overflow:hidden}
+html.aura-on #view .cpsec>summary,html.aura-on #view .ckh{background:rgba(113,25,68,.04)!important}
+/* selector de secciones fijo: barra esmerilada al quedarse pegado */
+html.aura-on #view .seg.mnutabs.stuck{background:linear-gradient(180deg,var(--aura-fr-a),var(--aura-fr-b))!important;-webkit-backdrop-filter:blur(var(--aura-blur-header)) saturate(145%)!important;backdrop-filter:blur(var(--aura-blur-header)) saturate(145%)!important}
+/* acentos de marca */
+html.aura-on #view .seg.mnutabs button.on{color:var(--aura-wine-text)!important}
+html.aura-on #view .seg.mnutabs button::after{background:var(--aura-wine-text)!important}
+html.aura-on body #view .seg.mnutabs button.on{border-bottom-color:var(--aura-wine-text)!important}
+html.aura-on #view .mpxd button.on{background:var(--aura-wine)!important;border-color:var(--aura-wine)!important;color:var(--aura-on-accent)!important}
+html.aura-on #view .mpxd button.hoy:not(.on){border-color:var(--aura-wine-text)!important}
+html.aura-on #view .seg.mpxseg{padding:4px!important;border-radius:999px!important}
+html.aura-on #view .seg.mpxseg button.on{background:var(--aura-wine)!important;color:var(--aura-on-accent)!important;box-shadow:none!important}
+html.aura-on #view .mpxa button{background:rgba(255,255,255,.45)!important;border:1px solid var(--aura-line)!important;color:var(--aura-wine-text)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.8)!important}
+html.aura-on #view .mpxiw,html.aura-on #view .mpxlink,html.aura-on #view .cmxs .rcxsearch svg{color:var(--aura-wine-text)!important}
+html.aura-on #view .cmxs .rcxsearch:focus-within{box-shadow:inset 0 0 0 1.5px var(--aura-wine-text)!important}
+/* oscuro */
+html[data-oscuro="1"] html.aura-on #view .mpxrows,html[data-oscuro="1"] html.aura-on #view .mpxnota{background:radial-gradient(120% 55% at 18% 0%,hsl(0 0% 100% / .06),transparent 62%),linear-gradient(180deg,var(--d-fr-a),var(--d-fr-b))!important;box-shadow:0 22px 48px -26px hsl(0 0% 0% / .7),inset 0 1px 0 hsl(0 0% 100% / .1)!important;color:var(--d-ink)}
+html[data-oscuro="1"] html.aura-on #view .mpxrows::before,html[data-oscuro="1"] html.aura-on #view .mpxnota::before{background:linear-gradient(90deg,transparent,hsl(0 0% 100% / .26) 30%,hsl(0 0% 100% / .26) 70%,transparent)}
+html[data-oscuro="1"] html.aura-on #view .mpxempty,html[data-oscuro="1"] html.aura-on #view .mpxfase,html[data-oscuro="1"] html.aura-on #view .cpsec,html[data-oscuro="1"] html.aura-on #view .ckt,html[data-oscuro="1"] html.aura-on #view .cmxcalc,html[data-oscuro="1"] html.aura-on #view .mpxd button:not(.on),html[data-oscuro="1"] html.aura-on #view .mpxiw:not(.big),html[data-oscuro="1"] html.aura-on #view .cmxs .rcxsearch,html[data-oscuro="1"] html.aura-on #view .seg.mpxseg{box-shadow:0 1px 2px hsl(0 0% 0% / .3)!important}
+html[data-oscuro="1"] html.aura-on #view .cpsec>summary,html[data-oscuro="1"] html.aura-on #view .ckh{background:hsl(0 0% 100% / .04)!important;color:var(--d-ink)}
+html[data-oscuro="1"] html.aura-on #view .mpxa button{background:hsl(0 0% 100% / .06)!important;box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .08)!important}
+html[data-oscuro="1"] html.aura-on #view .seg.mnutabs.stuck{background:linear-gradient(180deg,var(--d-fr-a),var(--d-fr-b))!important}
+
+/* Cerrar mi día: acción distinta → verde claro con texto e icono de alto contraste (hsl: igual en las 3 skins y en oscuro) */
+html #view .dbtns .btn.cerrar,html.aura-on #view .dbtns .btn.cerrar{background:hsl(146 48% 86%)!important;border:1px solid hsl(150 35% 72%)!important;color:hsl(158 55% 16%)!important;box-shadow:inset 0 1px 0 hsl(0 0% 100% / .5),0 6px 16px -10px hsl(158 50% 20% / .45)!important}
+html #view .dbtns .btn.cerrar:hover,html.aura-on #view .dbtns .btn.cerrar:hover{background:hsl(146 45% 81%)!important}
+html #view .dbtns .btn.cerrar.done,html.aura-on #view .dbtns .btn.cerrar.done{background:hsl(146 40% 92%)!important}
+html #view .dbtns .btn.cerrar svg,html #view .dbtns .btn.cerrar svg path{color:hsl(158 55% 16%)!important;fill:hsl(158 55% 16%)!important}
+/* Menú · contraste */
+html.aura-on #view .mpxd button.on small,html.aura-on #view .mpxd button.on b{color:var(--aura-on-accent)!important;opacity:1!important}
+html.aura-on #view .cpsec>summary span{color:var(--aura-muted)}
+html.aura-on[data-sage="1"]:not([data-oscuro="1"]) #view .cpsec>summary span{color:hsl(150 5% 33%)}
 </style>
 </head>
 <body>
@@ -7621,6 +7666,8 @@ const MET={Suave:3.5,Media:5.5,Alta:8};
 function exKcal(u,mov){return (mov||[]).reduce((a,m)=>a+exKcalM(u,m),0)}
 
 const HOY_V=['diario','movimiento','ciclo'];
+/* secciones con Aura v1.0 (luz ambiental + materiales) */
+const AURA_V=[...HOY_V,'menu'];
 /* ---------- Notificaciones (campana) y ajustes (engranaje) ---------- */
 const NOT={items:[],loaded:false,loading:null,iv:null};
 const NOT_TXT={amistad:'quiere formar parte de tu círculo',acepto:'ha aceptado tu petición',reto:'te ha invitado a un reto',reaccion:'ha reaccionado a tu actividad',animo:'te ha mandado ánimo',comentario:'te ha dejado un comentario',actividad:'ha compartido un logro'};
@@ -7700,7 +7747,7 @@ async function abrirNotificaciones(anchor){
 function renderApp(){
   SCREEN.busy=false;if(UI.view==='espacio'){UI.view='config';UI.cfgFrom=UI.cfgFrom||'diario';if(!wide()&&!UI._fam)UI.cfg=''}
   visTrack(UI.view==='retos'?'retos/'+(UI.rtab||'mis'):UI.view);
-  const u=me();avisosSync(u);document.documentElement.classList.toggle('aura-on',HOY_V.includes(UI.view));
+  const u=me();avisosSync(u);document.documentElement.classList.toggle('aura-on',AURA_V.includes(UI.view));
   $('#root').innerHTML=`
   <header class="app"><div class="in2">
     <a class="logo" id="home" href="#" title="Ir al Diario">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></a>

@@ -3,7 +3,7 @@
 Aura es el **lenguaje visual** de VUELVE, no una cuarta skin. Se aplica sobre las tres skins existentes (Jardín, Bruma, Sage) y sus modos claro y oscuro, y conserva el logotipo, la tipografía Montserrat, las ilustraciones y la navegación.
 
 - Primera implementación oficial: sección de **Ejercicio** (panel, registro, rutinas, programa, entreno activo, cronómetro, catálogo, historial).
-- Secciones con Aura: **Ejercicio** (v1.0) · **Hoy** completo (Comidas, Ejercicio, Ciclo). Pendientes: Menú, Progreso, Retos, ajustes.
+- Secciones con Aura: **Ejercicio** (v1.0) · **Hoy** (Comidas, Ejercicio, Ciclo) · **Menú** (menú semanal, compra, cocina, con lo que tengo). Pendientes: Progreso, Retos, ajustes.
 - Referencia visual viva: `/aura-lab.html` (no indexada).
 - Código: bloque `AURA v1.0` al final del primer `<style>` de `index.html`.
 - Regla: las nuevas pantallas **reutilizan** estos tokens, materiales y componentes; no se crean tratamientos visuales nuevos por separado.
@@ -31,7 +31,7 @@ Por tanto:
 ### Acentos de marca
 | Token | Claro (las 3 skins) | Oscuro |
 |---|---|---|
-| `--aura-wine` (fondos de botón) | `#711944` | `hsl(334 34% 40%)` ≈ `#884361` (6,9:1 con blanco) |
+| `--aura-wine` (fondos de botón) | `#711944` | `hsl(334 34% 40%)` ≈ `#884361` (6,9:1 con blanco), igual en las 3 skins oscuras |
 | `--aura-wine-text` (texto, contornos) | `#711944` | `hsl(334 40% 77%)` |
 | `--aura-rest` (descanso y completado) | `#285958` | `hsl(177 40% 32%)` / `hsl(178 40% 30%)` / `hsl(170 38% 30%)` |
 | `--aura-rest-text` | `#285958` | `hsl(174 35% 66%)` / `hsl(176 38% 64%)` / `hsl(165 35% 64%)` |
@@ -118,6 +118,7 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 | Descanso | anillo de cuenta atrás petróleo + icono pausa |
 | Cambio de material | anillo discontinuo + icono de flechas, ámbar |
 | Pulsado | `scale(.96–.98)`, 120ms |
+| Cerrar el día | verde claro `hsl(146 48% 86%)` con texto e icono `hsl(158 55% 16%)` (≈10:1), igual en todas las skins y modos |
 
 ## 9. ExerciseThumbnail
 
@@ -144,7 +145,7 @@ Números siempre con `font-variant-numeric: tabular-nums` (`.aura-num`).
 
 ## 11. Cómo se activa Aura en una sección
 
-`renderApp()` pone la clase `aura-on` en `<html>` cuando la vista pertenece a una sección con Aura (hoy: `HOY_V`). Con ella:
+`renderApp()` pone la clase `aura-on` en `<html>` cuando la vista está en `AURA_V` (hoy: Hoy + Menú). Con ella:
 - `html.aura-on body` lleva la luz ambiental fija detrás de todo.
 - Dentro de `#view`: el panel principal de cada pestaña es **Frosted** (`.dsum`, `.ctop`, `.chigh`, `.axsum`); el resto de tarjetas (`.card`, `.au-card`, `.wkc`) es **Solid**; el selector flotante (`.ctabs.stuck`) es **Liquid**.
 - Botones principales (`.btn`, `.au-btn`) y el día seleccionado en vino `var(--aura-wine)`.
