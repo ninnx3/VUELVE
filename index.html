@@ -4053,6 +4053,43 @@ html[data-oscuro="1"] .xclose{background:var(--d-so,hsl(316 13% 16%));border-col
 html[data-oscuro="1"] .hero .h1 span{color:var(--d-wine,hsl(334 40% 77%))!important}
 html[data-oscuro="1"] body #view .hero .eyebrow,html[data-oscuro="1"] body .hero .eyebrow{background:hsl(179 38% 25%)!important;color:hsl(30 52% 91%)!important;opacity:1!important}
 html[data-oscuro="1"][data-sage="1"] body #view .hero .eyebrow,html[data-oscuro="1"][data-sage="1"] body .hero .eyebrow{color:hsl(153 28% 92%)!important}
+
+/* ===== Check-in semanal (Aura) ===== */
+.sheet.cisheet{scroll-padding:24px 0 140px}
+.cisheet .top{min-height:44px}
+.cisheet .cidw{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.cisheet .cidw .in{min-height:46px}
+.cimh{margin-top:18px;font-size:15px;font-weight:700;color:var(--ink);letter-spacing:-.1px}
+.cimh span{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:4px}
+.cimed{--sf:rgba(113,25,68,.075);--sl:rgba(113,25,68,.42);--sr:#711944;--sc:rgba(113,25,68,.55);position:relative;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:16px;margin-top:12px}
+.cimed.m{--sf:rgba(40,89,88,.09);--sl:rgba(40,89,88,.5)}
+.cifig{display:flex;align-items:center;justify-content:center;min-width:0}
+.cifig svg{width:100%;height:auto;max-height:400px;overflow:visible;display:block}
+.cib path,.cib ellipse{fill:var(--sf);stroke:var(--sl);stroke-width:1.1;stroke-linejoin:round}
+.cir ellipse{fill:none;stroke:var(--sr);stroke-width:1.15;stroke-dasharray:2.6 2;opacity:.9}
+.cilead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cilead path{fill:none;stroke:var(--sc);stroke-width:1;stroke-linejoin:round}
+.cilead circle{fill:var(--sr)}
+.cifields{display:flex;flex-direction:column;gap:10px;min-width:0;position:relative;z-index:1}
+.cif{display:flex;flex-direction:column;gap:5px;min-width:0}
+.cil{font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cibox{display:flex;align-items:center;min-height:46px;border-radius:14px;border:1px solid var(--line);background:#fefdfc;box-shadow:0 1px 2px rgba(55,35,51,.04);padding:0 14px 0 4px;min-width:0;transition:border-color .15s,box-shadow .15s}
+.cibox:focus-within{border-color:rgba(113,25,68,.45);box-shadow:0 0 0 3px rgba(113,25,68,.1)}
+html body .cibox input.in{flex:1;min-width:0;width:100%!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:10px 8px!important;font-size:16px;text-align:left;min-height:44px;outline:none}
+.cibox small{flex:none;font-size:13px;color:var(--muted);font-weight:500}
+.cimed.stack{grid-template-columns:1fr;row-gap:14px}
+.cimed.stack .cifig svg{max-height:220px;width:auto}
+.cimed.stack .cilead{display:none}
+.ciact{margin-top:14px}
+@media(min-height:640px){.ciact{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));margin:14px -16px calc(-20px - env(safe-area-inset-bottom));padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(254,253,252,0),rgba(254,253,252,.92) 22%);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:2}}
+@media(min-height:640px) and (min-width:521px){.ciact{bottom:-20px;margin:14px -20px -20px;padding:12px 20px 18px}}
+html[data-oscuro="1"] .cimed{--sf:hsl(334 40% 77% / .1);--sl:hsl(334 40% 77% / .5);--sr:hsl(334 55% 72%);--sc:hsl(334 40% 77% / .55)}
+html[data-oscuro="1"] .cimed.m{--sf:hsl(170 28% 66% / .11);--sl:hsl(170 28% 66% / .55)}
+html[data-oscuro="1"] .cimh,html[data-oscuro="1"] .cil{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .cimh span,html[data-oscuro="1"] .cibox small{color:var(--d-mut,hsl(320 10% 70%))}
+html[data-oscuro="1"] .cibox{background:hsl(0 0% 100% / .05);border-color:hsl(0 0% 100% / .14);box-shadow:none}
+html[data-oscuro="1"] .cibox:focus-within{border-color:hsl(334 55% 72% / .6);box-shadow:0 0 0 3px hsl(334 55% 72% / .15)}
+html[data-oscuro="1"] .ciact{background:linear-gradient(to bottom,hsl(312 12% 10% / 0),hsl(312 12% 10% / .92) 22%)}
 </style>
 </head>
 <body>
@@ -11729,6 +11766,36 @@ function silFig(sx,rows,H=380){
     ${rows.map((r,i)=>`<div class="silr" style="top:${Math.round(SIL_SLOTS[i]*k)-26}px">${r}</div>`).join('')}
   </div>`;
 }
+const CI_SIL={"Mujer":{"d":"M105.5,56.4 C105.8,54.3 106.4,62.3 107.5,66.0 C108.6,69.7 109.2,71.8 112.0,74.0 C114.8,76.2 120.0,77.3 124.0,79.0 C128.0,80.7 132.8,81.7 136.0,84.0 C139.2,86.3 141.3,89.3 143.0,93.0 C144.7,96.7 145.2,100.5 146.0,106.0 C146.8,111.5 147.2,118.7 148.0,126.0 C148.8,133.3 150.0,142.0 151.0,150.0 C152.0,158.0 152.8,166.0 154.0,174.0 C155.2,182.0 156.7,190.0 158.0,198.0 C159.3,206.0 160.8,215.0 162.0,222.0 C163.2,229.0 164.0,235.0 165.0,240.0 C166.0,245.0 167.3,248.2 168.0,252.0 C168.7,255.8 169.3,260.0 169.0,263.0 C168.7,266.0 166.5,268.8 166.0,270.0 C165.3,269.3 163.0,268.3 162.0,266.0 C161.0,263.7 160.7,259.5 160.0,256.0 C159.3,252.5 159.0,250.0 158.0,245.0 C157.0,240.0 155.5,232.8 154.0,226.0 C152.5,219.2 150.7,211.3 149.0,204.0 C147.3,196.7 145.5,189.3 144.0,182.0 C142.5,174.7 141.2,167.0 140.0,160.0 C138.8,153.0 138.0,146.0 137.0,140.0 C136.0,134.0 134.5,126.7 134.0,124.0 C133.8,126.0 133.2,132.0 133.0,136.0 C132.8,140.0 133.5,143.7 133.0,148.0 C132.5,152.3 131.0,157.3 130.0,162.0 C129.0,166.7 127.7,171.3 127.0,176.0 C126.3,180.7 125.7,184.7 126.0,190.0 C126.3,195.3 127.5,202.0 129.0,208.0 C130.5,214.0 133.5,220.0 135.0,226.0 C136.5,232.0 137.7,237.3 138.0,244.0 C138.3,250.7 137.7,258.3 137.0,266.0 C136.3,273.7 135.2,282.0 134.0,290.0 C132.8,298.0 131.2,306.0 130.0,314.0 C128.8,322.0 127.3,330.3 127.0,338.0 C126.7,345.7 128.0,352.3 128.0,360.0 C128.0,367.7 128.0,376.7 127.0,384.0 C126.0,391.3 123.3,398.3 122.0,404.0 C120.7,409.7 119.0,414.0 119.0,418.0 C119.0,422.0 122.5,425.5 122.0,428.0 C121.5,430.5 118.5,432.2 116.0,433.0 C113.5,433.8 108.5,433.0 107.0,433.0 C106.8,431.2 106.0,426.5 106.0,422.0 C106.0,417.5 107.0,412.3 107.0,406.0 C107.0,399.7 106.3,391.7 106.0,384.0 C105.7,376.3 105.2,367.3 105.0,360.0 C104.8,352.7 105.2,347.0 105.0,340.0 C104.8,333.0 104.3,325.0 104.0,318.0 C103.7,311.0 103.7,303.7 103.0,298.0 C102.3,292.3 100.5,286.3 100.0,284.0 C99.5,286.3 97.7,292.3 97.0,298.0 C96.3,303.7 96.3,311.0 96.0,318.0 C95.7,325.0 95.2,333.0 95.0,340.0 C94.8,347.0 95.2,352.7 95.0,360.0 C94.8,367.3 94.3,376.3 94.0,384.0 C93.7,391.7 93.0,399.7 93.0,406.0 C93.0,412.3 94.0,417.5 94.0,422.0 C94.0,426.5 93.2,431.2 93.0,433.0 C91.5,433.0 86.5,433.8 84.0,433.0 C81.5,432.2 78.5,430.5 78.0,428.0 C77.5,425.5 81.0,422.0 81.0,418.0 C81.0,414.0 79.3,409.7 78.0,404.0 C76.7,398.3 74.0,391.3 73.0,384.0 C72.0,376.7 72.0,367.7 72.0,360.0 C72.0,352.3 73.3,345.7 73.0,338.0 C72.7,330.3 71.2,322.0 70.0,314.0 C68.8,306.0 67.2,298.0 66.0,290.0 C64.8,282.0 63.7,273.7 63.0,266.0 C62.3,258.3 61.7,250.7 62.0,244.0 C62.3,237.3 63.5,232.0 65.0,226.0 C66.5,220.0 69.5,214.0 71.0,208.0 C72.5,202.0 73.7,195.3 74.0,190.0 C74.3,184.7 73.7,180.7 73.0,176.0 C72.3,171.3 71.0,166.7 70.0,162.0 C69.0,157.3 67.5,152.3 67.0,148.0 C66.5,143.7 67.2,140.0 67.0,136.0 C66.8,132.0 66.2,126.0 66.0,124.0 C65.5,126.7 64.0,134.0 63.0,140.0 C62.0,146.0 61.2,153.0 60.0,160.0 C58.8,167.0 57.5,174.7 56.0,182.0 C54.5,189.3 52.7,196.7 51.0,204.0 C49.3,211.3 47.5,219.2 46.0,226.0 C44.5,232.8 43.0,240.0 42.0,245.0 C41.0,250.0 40.7,252.5 40.0,256.0 C39.3,259.5 39.0,263.7 38.0,266.0 C37.0,268.3 34.7,269.3 34.0,270.0 C33.5,268.8 31.3,266.0 31.0,263.0 C30.7,260.0 31.3,255.8 32.0,252.0 C32.7,248.2 34.0,245.0 35.0,240.0 C36.0,235.0 36.8,229.0 38.0,222.0 C39.2,215.0 40.7,206.0 42.0,198.0 C43.3,190.0 44.8,182.0 46.0,174.0 C47.2,166.0 48.0,158.0 49.0,150.0 C50.0,142.0 51.2,133.3 52.0,126.0 C52.8,118.7 53.2,111.5 54.0,106.0 C54.8,100.5 55.3,96.7 57.0,93.0 C58.7,89.3 60.8,86.3 64.0,84.0 C67.2,81.7 72.0,80.7 76.0,79.0 C80.0,77.3 85.2,76.2 88.0,74.0 C90.8,71.8 91.4,69.7 92.5,66.0 C93.6,62.3 94.2,54.3 94.5,56.4 A17.5,21.5 0 0 0 105.5,56.4 Z","head":[100,36,17.5,21.5],"m":{"pecho":[146,100,33.1],"brazo":[150,144.8,6.3],"cintura":[190,100,26.0],"cadera":[246,100,38.1],"muslo":[300,117.8,14.5]}},"Hombre":{"d":"M107,56.8 C107.5,56.3 108.2,64.3 110.0,68.0 C111.8,71.7 114.3,73.8 118.0,76.0 C121.7,78.2 127.5,79.2 132.0,81.0 C136.5,82.8 141.7,84.2 145.0,87.0 C148.3,89.8 150.3,93.5 152.0,98.0 C153.7,102.5 154.2,107.3 155.0,114.0 C155.8,120.7 156.2,130.0 157.0,138.0 C157.8,146.0 159.0,154.0 160.0,162.0 C161.0,170.0 161.8,178.0 163.0,186.0 C164.2,194.0 165.8,202.3 167.0,210.0 C168.2,217.7 169.2,226.0 170.0,232.0 C170.8,238.0 171.3,241.8 172.0,246.0 C172.7,250.2 173.8,253.3 174.0,257.0 C174.2,260.7 173.8,265.2 173.0,268.0 C172.2,270.8 169.7,273.0 169.0,274.0 C168.3,273.2 166.0,271.7 165.0,269.0 C164.0,266.3 163.7,261.8 163.0,258.0 C162.3,254.2 161.8,251.0 161.0,246.0 C160.2,241.0 159.2,234.7 158.0,228.0 C156.8,221.3 155.5,213.7 154.0,206.0 C152.5,198.3 150.5,189.7 149.0,182.0 C147.5,174.3 146.2,166.7 145.0,160.0 C143.8,153.3 143.0,147.3 142.0,142.0 C141.0,136.7 139.5,130.3 139.0,128.0 C138.8,130.3 138.3,137.0 138.0,142.0 C137.7,147.0 137.7,152.3 137.0,158.0 C136.3,163.7 134.8,170.0 134.0,176.0 C133.2,182.0 132.2,187.7 132.0,194.0 C131.8,200.3 132.5,207.7 133.0,214.0 C133.5,220.3 134.5,226.0 135.0,232.0 C135.5,238.0 136.0,243.3 136.0,250.0 C136.0,256.7 135.5,264.3 135.0,272.0 C134.5,279.7 133.8,288.3 133.0,296.0 C132.2,303.7 130.8,310.7 130.0,318.0 C129.2,325.3 128.2,332.7 128.0,340.0 C127.8,347.3 129.0,354.7 129.0,362.0 C129.0,369.3 128.8,377.0 128.0,384.0 C127.2,391.0 125.2,398.3 124.0,404.0 C122.8,409.7 121.0,414.0 121.0,418.0 C121.0,422.0 124.7,425.3 124.0,428.0 C123.3,430.7 119.8,433.0 117.0,434.0 C114.2,435.0 108.7,434.0 107.0,434.0 C106.8,432.0 106.0,426.7 106.0,422.0 C106.0,417.3 107.0,412.3 107.0,406.0 C107.0,399.7 106.3,391.3 106.0,384.0 C105.7,376.7 105.2,369.3 105.0,362.0 C104.8,354.7 105.2,347.3 105.0,340.0 C104.8,332.7 104.3,325.0 104.0,318.0 C103.7,311.0 103.7,303.0 103.0,298.0 C102.3,293.0 100.5,289.7 100.0,288.0 C99.5,289.7 97.7,293.0 97.0,298.0 C96.3,303.0 96.3,311.0 96.0,318.0 C95.7,325.0 95.2,332.7 95.0,340.0 C94.8,347.3 95.2,354.7 95.0,362.0 C94.8,369.3 94.3,376.7 94.0,384.0 C93.7,391.3 93.0,399.7 93.0,406.0 C93.0,412.3 94.0,417.3 94.0,422.0 C94.0,426.7 93.2,432.0 93.0,434.0 C91.3,434.0 85.8,435.0 83.0,434.0 C80.2,433.0 76.7,430.7 76.0,428.0 C75.3,425.3 79.0,422.0 79.0,418.0 C79.0,414.0 77.2,409.7 76.0,404.0 C74.8,398.3 72.8,391.0 72.0,384.0 C71.2,377.0 71.0,369.3 71.0,362.0 C71.0,354.7 72.2,347.3 72.0,340.0 C71.8,332.7 70.8,325.3 70.0,318.0 C69.2,310.7 67.8,303.7 67.0,296.0 C66.2,288.3 65.5,279.7 65.0,272.0 C64.5,264.3 64.0,256.7 64.0,250.0 C64.0,243.3 64.5,238.0 65.0,232.0 C65.5,226.0 66.5,220.3 67.0,214.0 C67.5,207.7 68.2,200.3 68.0,194.0 C67.8,187.7 66.8,182.0 66.0,176.0 C65.2,170.0 63.7,163.7 63.0,158.0 C62.3,152.3 62.3,147.0 62.0,142.0 C61.7,137.0 61.2,130.3 61.0,128.0 C60.5,130.3 59.0,136.7 58.0,142.0 C57.0,147.3 56.2,153.3 55.0,160.0 C53.8,166.7 52.5,174.3 51.0,182.0 C49.5,189.7 47.5,198.3 46.0,206.0 C44.5,213.7 43.2,221.3 42.0,228.0 C40.8,234.7 39.8,241.0 39.0,246.0 C38.2,251.0 37.7,254.2 37.0,258.0 C36.3,261.8 36.0,266.3 35.0,269.0 C34.0,271.7 31.7,273.2 31.0,274.0 C30.3,273.0 27.8,270.8 27.0,268.0 C26.2,265.2 25.8,260.7 26.0,257.0 C26.2,253.3 27.3,250.2 28.0,246.0 C28.7,241.8 29.2,238.0 30.0,232.0 C30.8,226.0 31.8,217.7 33.0,210.0 C34.2,202.3 35.8,194.0 37.0,186.0 C38.2,178.0 39.0,170.0 40.0,162.0 C41.0,154.0 42.2,146.0 43.0,138.0 C43.8,130.0 44.2,120.7 45.0,114.0 C45.8,107.3 46.3,102.5 48.0,98.0 C49.7,93.5 51.7,89.8 55.0,87.0 C58.3,84.2 63.5,82.8 68.0,81.0 C72.5,79.2 78.3,78.2 82.0,76.0 C85.7,73.8 88.2,71.7 90.0,68.0 C91.8,64.3 92.5,56.3 93.0,56.8 A18.5,22.5 0 0 0 107,56.8 Z","head":[100,36,18.5,22.5],"m":{"pecho":[146,100,37.8],"brazo":[150,150.9,7.5],"cintura":[196,100,32.0],"cadera":[246,100,35.9],"muslo":[300,117.9,14.6]}}};
+/* Check-in: silueta + campos en grid (40/60). Las líneas guía se calculan con la posición real de los campos. */
+function ciMedHTML(prev){
+  const sx=me()?.profile?.sexo==='Hombre'?'Hombre':'Mujer',G=CI_SIL[sx],h=G.head;
+  const ring=k=>{const [y,cx,rx]=G.m[k],thin=k==='brazo'||k==='muslo';return `<ellipse cx="${cx}" cy="${y}" rx="${rx+1.6}" ry="${thin?3:4.2}"/>`};
+  return `<div class="cimed ${sx==='Hombre'?'m':'f'}">
+    <div class="cifig"><svg viewBox="22 8 156 432" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <g class="cib"><path d="${G.d}"/><ellipse cx="${h[0]}" cy="${h[1]}" rx="${h[2]}" ry="${h[3]}"/></g>
+      <g class="cir">${MEDIDAS.map(m=>ring(m[0])).join('')}</g></svg></div>
+    <div class="cifields">${MEDIDAS.map(([id,lab])=>`<label class="cif"><span class="cil">${lab}</span><span class="cibox"><input class="in dec" type="text" inputmode="decimal" data-med="${id}" placeholder="${prev&&prev[id]?dec(prev[id]):'—'}" aria-label="${lab} (cm)"><small>cm</small></span></label>`).join('')}</div>
+    <svg class="cilead" aria-hidden="true"></svg></div>`;
+}
+function ciLeads(box){
+  if(!box||!box.isConnected)return;const sx=box.classList.contains('m')?'Hombre':'Mujer',G=CI_SIL[sx];
+  const W=box.clientWidth;box.classList.toggle('stack',W<250);
+  const L=box.querySelector('.cilead'),fig=box.querySelector('.cifig svg');
+  if(box.classList.contains('stack')){L.innerHTML='';return}
+  const B=box.getBoundingClientRect(),M=fig.getScreenCTM();if(!M)return;
+  const pt=fig.createSVGPoint();let out='';
+  MEDIDAS.forEach(([id],i)=>{const [y,cx,rx]=G.m[id];pt.x=cx+rx+1.6;pt.y=y;const p=pt.matrixTransform(M),ax=p.x-B.left,ay=p.y-B.top;
+    const inp=box.querySelectorAll('.cibox')[i].getBoundingClientRect(),fx=inp.left-B.left,fy=inp.top+inp.height/2-B.top;
+    out+=`<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${(ax+5).toFixed(1)},${ay.toFixed(1)} L${(fx-8).toFixed(1)},${fy.toFixed(1)} L${fx.toFixed(1)},${fy.toFixed(1)}"/><circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.1"/>`});
+  L.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);L.innerHTML=out;
+}
+function ciMedBind(m){
+  const box=m.querySelector('.cimed');if(!box)return;const go=()=>ciLeads(box);
+  requestAnimationFrame(go);setTimeout(go,260);
+  if(window.ResizeObserver){const ro=new ResizeObserver(go);ro.observe(box);const mo=new MutationObserver(()=>{if(!m.isConnected){ro.disconnect();mo.disconnect()}});mo.observe(document.body,{childList:true})}
+  m.querySelectorAll('.sheet input').forEach(i=>i.addEventListener('focus',()=>setTimeout(()=>{try{i.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},280)));
+}
 const SIL_H=396;
 function siluetaHTML(prev){
   const sx=me()?.profile?.sexo==='Hombre'?'Hombre':'Mujer';
@@ -11744,18 +11811,19 @@ function checkin(auto){
   const u=me(),M=u.medidas||[],prev=M.at(-1)||null;
   const fri=parse(today()).getDay()===5;
   const m=modal(`<div class="top"><b>${auto?(fri?'✨ Check-in del viernes':'✨ Te falta el check-in del viernes'):'Check-in'}</b><button class="close">✕</button></div>
-    <h3 class="h2" style="font-size:24px;margin-top:12px">¿Cómo vamos <span>esta semana?</span></h3>
+    <h3 class="h2" style="font-size:24px;margin-top:4px">¿Cómo vamos <span>esta semana?</span></h3>
     <p class="small muted" style="margin-top:6px">Pésate en ayunas, después de ir al baño. Mide con la cinta ajustada pero sin apretar, siempre en el mismo punto.</p>
-    <div class="grid2" style="margin-top:6px"><label class="f"><span>Fecha</span><input class="in" type="date" id="cdt" value="${today()}" max="${today()}"></label>
+    <div class="grid2 cidw" style="margin-top:10px"><label class="f"><span>Fecha</span><input class="in" type="date" id="cdt" value="${today()}" max="${today()}"></label>
       <label class="f"><span>Peso (kg)</span><input class="in dec" type="text" inputmode="decimal" id="ck" placeholder="${dec(u.weights.at(-1)?.kg??'')||'Ej. 68,4'}"></label></div>
     <label class="row small" style="margin-top:10px;gap:8px"><input type="checkbox" id="cu" checked> Actualizar mi plan con este peso</label>
-    <p class="eyebrow" style="margin-top:18px">Medidas <span class="muted" style="text-transform:none;letter-spacing:0">(opcional)</span></p>
-    <p class="tiny muted" style="margin-top:6px">Brazo: mide el contorno en el punto del bícep donde más grasa acumulas, y repite siempre en el mismo sitio.</p>
-    ${siluetaHTML(prev)}
+    <p class="cimh">Medidas <span>(opcional)</span></p>
+    <p class="tiny muted" style="margin-top:4px">Brazo: mide el contorno en el punto del bícep donde más grasa acumulas, y repite siempre en el mismo sitio.</p>
+    ${ciMedHTML(prev)}
     ${prev?`<p class="tiny muted" style="margin-top:4px">En gris, tus últimas medidas (${parse(prev.date).getDate()} ${MON[parse(prev.date).getMonth()]}).</p>`:''}
     <div class="err" id="cerr"></div>
-    <button class="btn block" style="margin-top:14px" id="cs">Guardar check-in</button>
-    <button class="btn soft block" style="margin-top:8px" id="cl">${auto?'Recuérdamelo mañana':'Ahora no'}</button>`);
+    <div class="ciact"><button class="btn block" id="cs">Guardar check-in</button>
+    <button class="btn soft block" style="margin-top:8px" id="cl">${auto?'Recuérdamelo mañana':'Ahora no'}</button></div>`,'cisheet');
+  ciMedBind(m);
   m.querySelector('#cl').onclick=()=>{if(auto){u.ciSkip=today();save()}m.remove()};
   m.querySelector('.close').addEventListener('click',()=>{if(auto){u.ciSkip=today();save()}});
   m.querySelector('#cs').onclick=()=>{
