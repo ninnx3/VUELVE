@@ -4184,6 +4184,21 @@ html[data-oscuro="1"] .awp .awlog>div b,html[data-oscuro="1"] .awp .awrd p,html[
 /* escritorio (panel en la columna lateral) */
 .scp.inl .awp .scx{display:none}
 .scp.inl .awp .awbig{font-size:60px!important}
+
+/* cronómetro: degradado abstracto por tema (centro claro para leer; color en las esquinas) */
+.scp .awp{--g1:hsl(152 48% 58% / .78);--g2:hsl(46 98% 62% / .75);--g3:hsl(345 85% 80% / .62);--gw:hsl(40 60% 99% / .9);--gb:hsl(40 50% 99%)}
+html[data-gris="1"] .scp .awp{--g1:hsl(212 66% 66% / .75);--g2:hsl(46 95% 68% / .65);--g3:hsl(220 10% 70% / .65);--gw:hsl(210 30% 99% / .9);--gb:hsl(210 20% 99%)}
+html[data-sage="1"] .scp .awp{--g1:hsl(177 42% 27% / .72);--g2:hsl(48 95% 76% / .9);--g3:hsl(160 32% 76% / .55);--gw:hsl(60 40% 99% / .9);--gb:hsl(60 30% 99%)}
+html body .scp .scs.awt.awp{background:
+  radial-gradient(58% 44% at 46% 50%,var(--gw),transparent 80%),
+  radial-gradient(75% 70% at 104% -6%,var(--g1),transparent 70%),
+  radial-gradient(70% 62% at -6% 106%,var(--g2),transparent 70%),
+  radial-gradient(55% 50% at 104% 104%,var(--g3),transparent 72%),
+  radial-gradient(40% 40% at -8% 18%,var(--g3),transparent 75%),
+  var(--gb)!important}
+html[data-oscuro="1"] .scp .awp{--g1:hsl(152 40% 45% / .32);--g2:hsl(46 80% 55% / .22);--g3:hsl(345 60% 60% / .22);--gw:hsl(316 10% 13% / .85);--gb:hsl(316 10% 13%)}
+html[data-oscuro="1"][data-gris="1"] .scp .awp{--g1:hsl(212 50% 55% / .32);--g2:hsl(46 80% 60% / .2);--g3:hsl(220 8% 60% / .25);--gw:hsl(220 8% 13% / .85);--gb:hsl(220 8% 13%)}
+html[data-oscuro="1"][data-sage="1"] .scp .awp{--g1:hsl(177 45% 38% / .42);--g2:hsl(48 80% 70% / .2);--g3:hsl(160 30% 55% / .2);--gw:hsl(170 10% 11% / .85);--gb:hsl(170 10% 11%)}
 </style>
 </head>
 <body>
