@@ -4199,6 +4199,83 @@ html body .scp .scs.awt.awp{background:
 html[data-oscuro="1"] .scp .awp{--g1:hsl(152 40% 45% / .32);--g2:hsl(46 80% 55% / .22);--g3:hsl(345 60% 60% / .22);--gw:hsl(316 10% 13% / .85);--gb:hsl(316 10% 13%)}
 html[data-oscuro="1"][data-gris="1"] .scp .awp{--g1:hsl(212 50% 55% / .32);--g2:hsl(46 80% 60% / .2);--g3:hsl(220 8% 60% / .25);--gw:hsl(220 8% 13% / .85);--gb:hsl(220 8% 13%)}
 html[data-oscuro="1"][data-sage="1"] .scp .awp{--g1:hsl(177 45% 38% / .42);--g2:hsl(48 80% 70% / .2);--g3:hsl(160 30% 55% / .2);--gw:hsl(170 10% 11% / .85);--gb:hsl(170 10% 11%)}
+
+/* ===== Dic 2026: sin títulos grandes; navegación por días común ===== */
+#view .hero .h1,#view>.progh{display:none!important}
+#view .hero:not(:has(.eyebrow:not(:empty))):not(:has(button)){display:none!important}
+#view .hero{margin-bottom:6px}
+html.hoyotra #view::before{content:none!important;display:none!important}
+#view.v-ciclo>.hero{display:none!important}
+/* cabecera de la tira */
+.dstrip .wkh{min-height:34px}
+.dstrip .dsel{font-size:13.5px;font-weight:700;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wkc .dsa{display:inline-flex;align-items:center;gap:8px;flex:none}
+.dhoy{border:0;background:rgba(113,25,68,.08);color:#711944;border-radius:99px;padding:6px 11px;font:600 12px Montserrat,sans-serif;cursor:pointer;white-space:nowrap;min-height:32px}
+.wkb.dcal{color:#711944}
+.wkb.dcal .calico{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.wkb.dcal.ico1{padding:0!important;width:34px;height:34px;justify-content:center;border-radius:50%!important}
+.dstrip .wkday{min-height:52px}
+.dstrip .wkday i{width:6px;height:6px;border-radius:50%}
+#view .dstrip{margin:4px 0 14px}
+html.hoyrowm #view>.dstrip,html.hoyrow #view>.dstrip{padding:12px 14px 14px}
+.mpx .dstrip{margin:10px 0 12px}
+@media(max-width:380px){.dstrip .wkb.dcal span{display:none}.dstrip .wkb.dcal{padding:0!important;width:34px;height:34px;justify-content:center;border-radius:50%!important}}
+/* calendario del mes */
+.calsheet .top b{display:flex;align-items:center;gap:8px}
+.calsheet .top .calico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.calh{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.calh b{font-size:17px;font-weight:700}
+.calh .wka{width:44px;height:44px;font-size:24px}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calg>span{text-align:center;font-size:11.5px;font-weight:600;color:var(--muted);padding-bottom:4px}
+.calday{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;border-radius:14px;border:1.5px solid transparent;background:#f6f1ee;color:var(--ink);font:inherit;cursor:pointer;padding:0}
+.calday b{font-size:15px;font-weight:600}
+.calday i{width:6px;height:6px;border-radius:50%;background:transparent}
+.calday.reg i{background:#285958}
+.calday.out{opacity:.45}
+.calday.hoy{border:1.5px dashed #711944;background:#fefdfc}
+.calday.sel{background:#711944;border-color:#711944;color:hsl(30 50% 99%)}
+.calday.sel i{background:hsl(30 50% 99%)!important}
+.calday:disabled{opacity:.25;cursor:default}
+.callg{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.callg i{width:6px;height:6px;border-radius:50%;background:#285958;flex:none}
+/* ciclo: lo que apuntaste */
+.crres .crresl{margin-top:8px;display:grid;gap:6px}
+.crres .crresl p{display:flex;justify-content:space-between;gap:14px;font-size:13.5px}
+.crres .crresl span{color:var(--muted)}
+.crres .crresl b{font-weight:600;text-align:right}
+/* retos: semanas */
+.cmwnav{display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px}
+.cmwnav .eyebrow{margin:0!important}
+.cmwnav .wka{width:44px;height:44px}
+/* oscuro */
+html[data-oscuro="1"] .calday{background:hsl(0 0% 100% / .06);color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .calday.hoy{background:transparent;border-color:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .calday.sel{background:var(--d-wine-bg,hsl(334 34% 40%));border-color:var(--d-wine-bg,hsl(334 34% 40%));color:hsl(0 0% 100%)}
+html[data-oscuro="1"] .calday.reg i,html[data-oscuro="1"] .callg i{background:var(--d-pet,hsl(172 35% 62%))}
+html[data-oscuro="1"] .dhoy{background:hsl(334 40% 77% / .14);color:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .wkb.dcal,html[data-oscuro="1"] .calh .wka{color:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .dstrip .dsel{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-sage="1"]:not([data-oscuro="1"]) .calday.sel{background:#285958;border-color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .calday.hoy{border-color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .dhoy{background:rgba(40,89,88,.09);color:#285958}
+
+/* sin título: las pestañas de Hoy quedan arriba del todo */
+html.hoyrowm #view.v-diario>.strip{margin-top:52px!important}
+html.hoyrow #view.v-diario>.strip{margin-top:56px!important}
+html.hoyrowm #view.v-diario>.seg.ctabs,html.hoyrow #view.v-diario>.seg.ctabs{margin-top:14px!important}
+html.hoyotra.hoyrowm #view{padding-top:66px!important}
+html.hoyotra.hoyrow #view{padding-top:70px!important}
+html.nosub.hoyrowm #view.v-movimiento>.axdash,html.nosub.hoyrow #view.v-movimiento>.axdash{margin-top:4px!important}
+
+/* el título y las flechas antiguas siguen en la rejilla (fila 1) pero sin verse ni ocupar alto */
+#view.v-diario>.hero,#view.v-diario>.datenav,#view.v-movimiento>.hero,#view.v-movimiento>.datenav{display:block!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;pointer-events:none}
+
+@media(max-width:359px){#view .cfases{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+#view.v-diario>.strip{min-width:0;max-width:100%;overflow:hidden}
+#view.v-diario>.strip>small{min-width:0}
+
+html.hoyrowm #view.v-diario>.strip>small{flex:1 1 0!important;max-width:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -7345,14 +7422,15 @@ function cmChat(id,done){
   const pinta=()=>{
     if(S.tab==='pro'){
       const ms=(COM.miembros[id]||[]).map(x=>({...x,pr:cmProg(r,x.user_id)})).filter(x=>x.pr).sort((a,b)=>b.pr.hechos-a.pr.hechos||b.pr.racha-a.pr.racha),yo=cmProg(r,SBUID);
-      const ws=weekStart(today()),dias=[0,1,2,3,4,5,6].map(i=>addDays(ws,i)),L=['L','M','X','J','V','S','D'],ck=COM.checks[id]||[];
+      const ws=S.ws||weekStart(today()),dias=[0,1,2,3,4,5,6].map(i=>addDays(ws,i)),L=dias.map(f=>WK_L[parse(f).getDay()]),ck=COM.checks[id]||[],esta=ws===weekStart(today());
       const cel=(uid,f,x)=>{const c=ck.find(y=>y.user_id===uid&&y.fecha===f),ok=c&&c.hecho,fuera=f<x.pr.unido||f>addDays(x.pr.unido,r.dias-1);return `<i class="cmwd ${ok?'ok':c&&c.valor===-1?'pz':f===today()?'hoy':''} ${f>today()||fuera?'fut':''}"></i>`};
       B.innerHTML=(yo?`<div class="cmdcs cmst3"><div class="cmdc"><b>${yo.fin?r.dias:yo.dia}/${r.dias}</b><small>Tu día</small></div><div class="cmdc"><b>${yo.hechos}</b><small>Cumplidos</small></div><div class="cmdc"><b>🔥 ${yo.racha}</b><small>Racha</small></div></div>`:'')
-        +`<p class="eyebrow" style="margin:16px 2px 8px">Esta semana</p><div class="cmwk"><div class="cmwr cmwh"><span></span>${L.map((l,i)=>`<em class="${dias[i]===today()?'on':''}">${l}</em>`).join('')}</div>`
+        +`<div class="cmwnav"><button type="button" class="wka" data-cwk="-1" aria-label="Semana anterior">‹</button><p class="eyebrow">${esta?'Esta semana':mpxRange(ws)}</p><button type="button" class="wka" data-cwk="1" aria-label="Semana siguiente" ${esta?'disabled':''}>›</button></div><div class="cmwk"><div class="cmwr cmwh"><span></span>${L.map((l,i)=>`<em class="${dias[i]===today()?'on':''}">${l}</em>`).join('')}</div>`
         +ms.map(x=>`<div class="cmwr"><span class="cmwn">${cirAv(x.user_id,'','sm')}<b>${x.user_id===SBUID?'Tú':cmNom(x.user_id)}</b></span>${dias.map(f=>cel(x.user_id,f,x)).join('')}</div>`).join('')+`</div>`
         +`<p class="eyebrow" style="margin:18px 2px 8px">Clasificación del equipo</p>`
         +ms.map((x,i)=>`<div class="lb"><span class="pts" style="width:22px">${i+1}</span><span class="av" style="background:${cmCol(x.user_id)};color:#fefdfc">${esc((COM.nombres[x.user_id]||'?')[0].toUpperCase())}</span>
         <div style="flex:1;min-width:0"><b style="font-size:13px">${cmNom(x.user_id)}${x.user_id===SBUID?' (tú)':''}</b><div class="tiny muted">Día ${x.pr.dia} de ${r.dias} · ${x.pr.racha} de racha${x.pr.hoy?' · hoy ✓':''}</div><div class="bar"><i style="width:${Math.min(x.pr.hechos/r.dias*100,100)}%"></i></div></div><span class="pts">${x.pr.hechos}</span></div>`).join('');
+      B.querySelectorAll('[data-cwk]').forEach(b=>b.onclick=()=>{let n=addDays(ws,7*+b.dataset.cwk);if(n>weekStart(today()))n=weekStart(today());S.ws=n;pinta()});
       return}
     if(S.tab==='act'){
       const ev=(COM.checks[id]||[]).filter(c=>c.hecho&&!COM.bloq.has(c.user_id)).sort((a,b)=>b.fecha<a.fecha?-1:b.fecha>a.fecha?1:0).slice(0,40);
@@ -7715,6 +7793,10 @@ function cicloRegTips(r){const o=[];
   if(r.dl>=3)o.push('Un dolor fuerte que no te deja hacer vida normal no hay que aguantarlo: coméntalo con tu ginecóloga o tu médica.');
   else if(r.dl===2)o.push('Con dolor moderado: calor, descanso y movimiento muy suave suelen ayudar.');
   (r.s||[]).forEach(s=>{if(CR_TIP[s]&&o.length<4)o.push(CR_TIP[s])});return o.slice(0,4)}
+function cicloRegResumen(r,d){
+  const has=r&&(r.fl!=null||r.dl!=null||(r.s||[]).length||(r.n||'').trim());
+  const fl=r&&r.fl!=null?(CR_FL.find(x=>x[1]===r.fl)||[])[0]:null,dl=r&&r.dl!=null?CR_DL[r.dl]:null;
+  return `<div class="card crres"><p class="cj">Lo que apuntaste · ${esc(dateShort(d))}</p>${has?`<div class="crresl">${fl!=null?`<p><span>Flujo</span><b>${esc(fl)}</b></p>`:''}${dl!=null?`<p><span>Dolor</span><b>${esc(dl)}</b></p>`:''}${(r.s||[]).length?`<p><span>Síntomas</span><b>${r.s.map(esc).join(', ')}</b></p>`:''}${(r.n||'').trim()?`<p><span>Nota</span><b>${esc(r.n)}</b></p>`:''}</div>`:`<p class="small muted" style="margin-top:6px">No apuntaste nada este día.</p>`}</div>`}
 function cicloRegHTML(u,c,cd){
   const menst=cd.f==='menstrual'&&!cd.tarde;
   return `<div class="card cregc" id="creg"><div class="cregh"><p class="cj" id="crt"></p><span class="cregs" id="cregs"></span></div>
@@ -7748,9 +7830,13 @@ function cicloRegBind(root,u,c,cd){
 function vCiclo(){
   if(etapaDe(me())==='post')return vEtapa();
   if(etapaDe(me())==='embarazo')return vEmbarazo();
-  const u=me(),c=u.profile.ciclo,cd=cicloDia(u,today());
-  const H=heroHTML('Ciclo','Tu ritmo,','tu cuerpo.');
-  if(!c||!c.activo||!cd){
+  const u=me(),c=u.profile.ciclo,cdT=cicloDia(u,today());
+  let D=UI.date>addDays(today(),180)?today():UI.date;const isT=D===today();
+  const CO={sel:D,fut:true,has:d=>{if((c.regs||{})[d]&&Object.keys(c.regs[d]).length)return true;const x=cicloDia(u,d);return x&&!c.anti?faseCol(x.f):''},legend:'Cada punto es la fase de ese día (los días futuros son una estimación).',pick:d=>{UI.date=d;vCiclo();scrollTo(0,0)}};
+  const cd=cicloDia(u,D);
+  const H=heroHTML('Ciclo','Tu ritmo,','tu cuerpo.')+(c&&c.activo&&cdT&&!c.anti?dayStripHTML(CO):'');
+  if(c&&c.activo&&cdT&&!c.anti&&!cd){$('#view').innerHTML=H+`<div class="card"><p class="cj">${esc(dateTitle(D))}</p><p class="small" style="margin-top:6px">Aún no tenías tu ciclo registrado ese día, así que no hay fase que mostrar.</p></div>`;dayStripBind($('#view'),CO);return}
+  if(!c||!c.activo||!cdT){
     $('#view').innerHTML=H+`<div class="card cset"><div class="cinvrow"><span class="cic">${ico('corazon','mi')}</span><div style="flex:1"><p class="cj">Tu ciclo</p><h2 class="ct">Entiende tu energía según tu ciclo</h2><p class="small muted" style="margin-top:6px">Indica cuándo empezó tu última regla y te diremos en qué fase estás, cómo puede estar tu energía y tu ánimo, qué entrenos te van mejor y qué alimentos te pueden sentar bien. Te avisaremos antes de que te baje.</p></div></div><button class="btn block" id="cset2" style="margin-top:16px">Sincronizar mi ciclo</button></div>`;
     $('#cset2').onclick=()=>openCicloAjustes(()=>{u.profile.ciclo&&(u.profile.ciclo.ultFase=null);save();vCiclo()});return;
   }
@@ -7762,13 +7848,13 @@ function vCiclo(){
     <div class="ctopw">${cicloRueda(cd,190)}</div>
     <div class="ctopt"><p class="cj" style="color:#6a2e67">Fase ${F.n.toLowerCase()}${cd.pre?' · premenstrual':''}</p><h2 class="h2">${esc(cd.tarde?'Tu regla podría llegar ya':F.lema)}</h2>
       <p class="small muted" style="margin-top:6px">${cd.tarde?`Esperábamos tu regla el ${fmtD(cd.prox)}.`:cd.faltan===0?'Tu regla podría llegar hoy':`Próxima regla en <b>${cd.faltan} día${cd.faltan>1?'s':''}</b>, hacia el ${fmtD(cd.prox)}`} · ciclo de ${cd.dur} días${cd.f==='lutea'&&c.ajusta&&!cd.tarde?' · <b style="color:#285958">+100 kcal hoy</b>':''}</p>
-      ${menst?'':`<div class="row" style="gap:8px;margin-top:14px;justify-content:center"><button class="btn" id="cbaja2">${ico('corazon','mi')} Me ha bajado hoy</button></div>`}</div>
+      ${menst||!isT?'':`<div class="row" style="gap:8px;margin-top:14px;justify-content:center"><button class="btn" id="cbaja2">${ico('corazon','mi')} Me ha bajado hoy</button></div>`}</div>
     <div class="ctopb"><button id="cshare" aria-label="Compartir con alguien" title="Compartir con alguien">${SHARE_ICO}</button><button id="cadj2b" aria-label="Ajustar mi ciclo" title="Ajustar mi ciclo">${GEAR_ICO}</button></div>
   </div>
-  ${menst||cd.pre?cicloRegHTML(u,c,cd):''}
+  ${isT?(menst||cd.pre?cicloRegHTML(u,c,cd):''):cicloRegResumen((c.regs||{})[D],D)}
   ${cicloHighlights(cd)}
   ${c.etapa==='peri'?`<div class="card etperi">${ico('aviso','mi')}<p><b>Perimenopausia.</b> Tus ciclos pueden alargarse, acortarse o saltarse, así que las fases y la fecha de tu próxima regla son orientativas. Cada vez que marques «Me ha bajado hoy» afinamos.</p></div>${etSintHTML(u)}${etPatronesHTML(u)}${etObjetivosHTML(u)}${etAvisoHTML()}`:''}
-  ${cd.faltan>=0&&cd.faltan<=3&&!cd.tarde?`<div class="card cwarn"><span class="cic">${ico('aviso','mi')}</span><div style="flex:1"><b>${cd.faltan===0?'Tu regla podría llegar hoy':`Tu regla podría llegar en ${cd.faltan} día${cd.faltan>1?'s':''}`}</b><p class="small muted">Lleva lo que necesites en el bolso, bebe agua y prioriza alimentos ricos en hierro y magnesio.</p></div></div>`:''}
+  ${isT&&cd.faltan>=0&&cd.faltan<=3&&!cd.tarde?`<div class="card cwarn"><span class="cic">${ico('aviso','mi')}</span><div style="flex:1"><b>${cd.faltan===0?'Tu regla podría llegar hoy':`Tu regla podría llegar en ${cd.faltan} día${cd.faltan>1?'s':''}`}</b><p class="small muted">Lleva lo que necesites en el bolso, bebe agua y prioriza alimentos ricos en hierro y magnesio.</p></div></div>`:''}
   <div class="cgrid2">
     <div class="card"><div class="csec0"><h3>${ico('consejo','mi')} Tus hormonas</h3><p>${F.hor}</p><div class="hlist">${HORM.map(([k,n,col,t])=>`<div><i style="background:${col}"></i><p><b>${n}.</b> ${t}</p></div>`).join('')}</div></div><div class="csec"><h3>${ico('act-alta','mi')} Tu energía</h3><p>${F.energia}</p></div><div class="csec"><h3>${ico('animo-muy-bien','mi')} Tu ánimo</h3><p>${F.animo}</p></div><div class="csec"><h3>${ico('corazon','mi')} Tu cuerpo</h3><p>${F.cuerpo}</p></div></div>
     <div class="card"><div class="csec0"><h3>${ico('comida-almuerzo','mi')} Alimentos que te favorecen ahora</h3><div class="cchips">${F.come.map(chip).join('')}</div><p style="margin-top:8px">${F.porque}</p>
@@ -7779,7 +7865,7 @@ function vCiclo(){
   <div class="card"><p class="cj">Tus fases</p><div class="cfases">${fases.map(k=>`<div class="${k===cd.f?'on':''}" style="--c:${faseCol(k)}"><i></i><b>${CICLO_FASES[k].n}</b><small>${k==='menstrual'?'Días 1–'+cd.reg:k==='folicular'?'Días '+(cd.reg+1)+'–'+(cd.ov-2):k==='ovulatoria'?'Días '+(cd.ov-1)+'–'+(cd.ov+1):'Días '+(cd.ov+2)+'–'+cd.dur}</small></div>`).join('')}</div></div>
   <div class="card"><p class="cj">Avisos</p><p class="small" style="margin-top:6px">Al abrir Vuelve te avisamos 3 días antes de tu regla y cuando empiezas una fase nueva. Para que te llegue aunque no abras la app, añade los avisos a tu calendario (próximos 6 ciclos, con alerta 3 días antes).</p><button class="btn soft" id="cics" style="margin-top:12px">${ico('plan-fecha','mi')} Añadir avisos a mi calendario</button></div>
   <p class="tiny muted" style="margin-top:14px">Las fases son una estimación a partir de tus fechas: cada cuerpo y cada ciclo es distinto. Son consejos orientativos, no médicos. Si tienes dolor intenso, ciclos muy irregulares o síntomas que te preocupan, consulta con tu ginecóloga. Vuelve no es un método anticonceptivo.</p>`;
-  $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);
+  $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);dayStripBind($('#view'),CO);
   $('#cshare').onclick=()=>cicloShare(cd);
   if($('#cbaja2'))$('#cbaja2').onclick=()=>{const t=today();if(!(c.inicios||[]).includes(t))c.inicios=[...(c.inicios||[]),t].sort().slice(-24);const med=cicloMedia(c.inicios);if(med)c.dur=Math.min(40,Math.max(21,med));c.ultFase=t+'|menstrual';save();toast('Anotado ✓ · Día 1 de tu ciclo'+(med?' · media '+c.dur+' días':''));vCiclo()};
   if($('#creg'))cicloRegBind($('#creg'),u,c,cd);
@@ -8488,14 +8574,43 @@ const WK_L=['D','L','M','X','J','V','S'];
 function weekStripHTML(u){
   const ws=weekStart(UI.date),days=[...Array(7)].map((_,i)=>addDays(ws,i)),r=rachaReg(u),nf=days.reduce((a,d)=>a+(((u.logs[d]||{}).fotos||[]).length),0);
   const has=d=>((u.logs[d]||{}).foods||[]).length>0;
-  return `<div class="wkc"><div class="wkh"><button class="wks" id="wkstk" aria-label="Tu racha">${FLAME}<b>${r.n}</b><span>${r.n===1?'día seguido':'días seguidos'}</span></button><button class="wkb" id="wkgal">${CAM_ICO}<span>Diario de fotos</span></button></div>
+  return `<div class="wkc"><div class="wkh"><button class="wks" id="wkstk" aria-label="Tu racha">${FLAME}<b>${r.n}</b><span>${r.n===1?'día seguido':'días seguidos'}</span></button><span class="dsa"><button class="wkb" id="wkgal">${CAM_ICO}<span>Diario de fotos</span></button><button type="button" class="wkb dcal ico1" id="wkcal" aria-label="Ver calendario completo">${CAL_ICO}</button></span></div>
   <div class="wkr"><button class="wka" id="wkp" aria-label="Semana anterior">‹</button><div class="wkd">${days.map(d=>{const fut=d>today(),dt=parse(d);return `<button class="wkday ${d===UI.date?'sel':''} ${d===today()?'hoy':''} ${has(d)?'reg':''} ${fut?'fut':''}" data-wd="${d}" ${fut?'disabled':''}><small>${WK_L[dt.getDay()]}</small><b>${dt.getDate()}</b><i></i></button>`}).join('')}</div><button class="wka" id="wkn" aria-label="Semana siguiente" ${addDays(ws,7)>today()?'disabled':''}>›</button></div></div>`}
+const CAL_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" class="calico"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>';
+/* Tira semanal común (mismo aspecto que la de Comidas) + calendario del mes.
+   o={sel, fut:bool, ws:fn(fecha)->inicio de semana, has:fn(fecha)->true|color|'' , pick:fn(fecha), label} */
+function dayStripHTML(o){
+  const WS=o.ws||weekStart,ws=WS(o.sel),days=[...Array(7)].map((_,i)=>addDays(ws,i)),t=today();
+  const dot=d=>{const h=o.has?o.has(d):'';return h?`<i${typeof h==='string'?` style="background:${h}"`:''}></i>`:'<i></i>'};
+  return `<div class="wkc dstrip"><div class="wkh"><b class="dsel">${o.label?o.label(o.sel):o.sel===today()?dateTitle(o.sel):dateShort(o.sel)}</b><span class="dsa">${o.sel!==t?'<button type="button" class="dhoy" data-dhoy>Ir a hoy</button>':''}<button type="button" class="wkb dcal" data-dcal aria-label="Ver calendario completo">${CAL_ICO}<span>Calendario</span></button></span></div>
+  <div class="wkr"><button type="button" class="wka" data-dwk="-1" aria-label="Semana anterior">‹</button><div class="wkd">${days.map(d=>{const fut=!o.fut&&d>t,dt=parse(d),h=o.has&&o.has(d);return `<button type="button" class="wkday ${d===o.sel?'sel':''} ${d===t?'hoy':''} ${h?'reg':''} ${fut?'fut':''}" data-dd="${d}" ${fut?'disabled':''} aria-pressed="${d===o.sel}"><small>${WK_L[dt.getDay()]}</small><b>${dt.getDate()}</b>${dot(d)}</button>`}).join('')}</div><button type="button" class="wka" data-dwk="1" aria-label="Semana siguiente" ${!o.fut&&addDays(ws,7)>t?'disabled':''}>›</button></div></div>`}
+function dayStripBind(root,o){if(!root)return;const t=today();
+  root.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>o.pick(b.dataset.dd));
+  root.querySelectorAll('[data-dwk]').forEach(b=>b.onclick=()=>{let d=addDays(o.sel,7*+b.dataset.dwk);if(!o.fut&&d>t)d=t;o.pick(d)});
+  root.querySelectorAll('[data-dhoy]').forEach(b=>b.onclick=()=>o.pick(t));
+  root.querySelectorAll('[data-dcal]').forEach(b=>b.onclick=()=>calSheet(o));}
+function calSheet(o){const t=today();let mo=o.sel.slice(0,7);
+  const m=modal(`<div class="top"><b>${CAL_ICO} Calendario</b><button class="close" aria-label="Cerrar">✕</button></div><div id="calb"></div>`,'calsheet');
+  const draw=()=>{const [y,mm]=mo.split('-').map(Number),first=new Date(y,mm-1,1),WS=o.ws||weekStart,g0=WS(iso(first)),nd=new Date(y,mm,0).getDate();
+    const last=iso(new Date(y,mm-1,nd)),cells=[];let d=g0;while(d<=last||cells.length%7){cells.push(d);d=addDays(d,1)}
+    const hd=[...Array(7)].map((_,i)=>WK_L[parse(addDays(g0,i)).getDay()]);
+    const nextOk=o.fut||iso(new Date(y,mm,1))<=t;
+    m.querySelector('#calb').innerHTML=`<div class="calh"><button type="button" class="wka" data-cm="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[mm-1])} ${y}</b><button type="button" class="wka" data-cm="1" aria-label="Mes siguiente" ${nextOk?'':'disabled'}>›</button></div>
+      <div class="calg">${hd.map(x=>`<span>${x}</span>`).join('')}${cells.map(c=>{const out=c.slice(0,7)!==mo,fut=!o.fut&&c>t,h=o.has&&o.has(c);
+        return `<button type="button" class="calday ${out?'out':''} ${c===o.sel?'sel':''} ${c===t?'hoy':''} ${h?'reg':''}" data-cd="${c}" ${fut?'disabled':''}><b>${parse(c).getDate()}</b><i${typeof h==='string'?` style="background:${h}"`:''}></i></button>`}).join('')}</div>
+      ${o.legend?`<p class="callg">${o.legend}</p>`:''}
+      ${o.sel!==t?'<button type="button" class="btn soft block" data-chy style="margin-top:14px">Ir a hoy</button>':''}`;
+    m.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const [y2,m2]=mo.split('-').map(Number),n=new Date(y2,m2-1+(+b.dataset.cm),1);mo=iso(n).slice(0,7);draw()});
+    m.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{m.remove();o.pick(b.dataset.cd)});
+    const hy=m.querySelector('[data-chy]');if(hy)hy.onclick=()=>{m.remove();o.pick(t)}};
+  draw();}
 function weekStripBind(u){
   $$('[data-wd]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.wd;vDiario()});
   if($('#wkp'))$('#wkp').onclick=()=>{UI.date=addDays(UI.date,-7);vDiario()};
   if($('#wkn'))$('#wkn').onclick=()=>{const d=addDays(UI.date,7);UI.date=d>today()?today():d;vDiario()};
   if($('#wkstk'))$('#wkstk').onclick=()=>rachaInfo(u);
   if($('#wkgal'))$('#wkgal').onclick=()=>fotosComidaDiario();
+  if($('#wkcal'))$('#wkcal').onclick=()=>calSheet({sel:UI.date,fut:false,has:d=>((u.logs[d]||{}).foods||[]).length>0,legend:'<i></i> Días con comidas apuntadas',pick:d=>{UI.date=d;vDiario();scrollTo(0,0)}});
 }
 async function fdUrls(paths){const falta=[...new Set(paths)].filter(p=>p&&!FP.urls[p]);
   if(falta.length&&SB){try{for(let i=0;i<falta.length;i+=80){const {data}=await SB.storage.from('fotos').createSignedUrls(falta.slice(i,i+80),60*60*6);(data||[]).forEach(x=>{if(x.signedUrl&&x.path)FP.urls[x.path]=x.signedUrl})}}catch(e){console.warn(e)}}}
@@ -8871,7 +8986,7 @@ function tick(){
 /* ---------- Modal ---------- */
 function stickySync(){const h=document.querySelector('header.app');const hh=h?h.offsetHeight:84;document.documentElement.style.setProperty('--hh',hh+'px');
   const nv=document.querySelector('nav.tabs'),side=nv&&innerWidth>=1100?nv.getBoundingClientRect().right:0,vr=document.documentElement.clientWidth;
-  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario,#view.v-movimiento'),mv=!!document.querySelector('#view.v-movimiento'),dv=(dvd&&(!!sn||mv))||(!!document.querySelector('#view.v-ciclo,#view.v-menu')&&!!sn),on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);document.documentElement.classList.toggle('nosub',dv&&!sn);if(on||onm){let t=hh+(onm?84:64);if(dvd)t=Math.max(...['.hero','.datenav'].concat(onm?['.strip']:[]).map(q=>{const e=document.querySelector('#view>'+q);return e?e.getBoundingClientRect().bottom+scrollY:0}));document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
+  const sn=document.querySelector('.subnav'),snh=sn?sn.offsetHeight:0;document.documentElement.style.setProperty('--snh',snh+'px');{const dvd=!!document.querySelector('#view.v-diario,#view.v-movimiento'),mv=!!document.querySelector('#view.v-movimiento'),dv=(dvd&&(!!sn||mv))||(!!document.querySelector('#view.v-ciclo,#view.v-menu')&&!!sn),on=innerWidth>=1100&&dv,onm=innerWidth<1100&&dv;document.documentElement.classList.toggle('hoyrowm',onm);document.documentElement.classList.toggle('hoyrow',on);document.documentElement.classList.toggle('hoyotra',dv&&!dvd);document.documentElement.classList.toggle('nosub',dv&&!sn);if(on||onm){const vv=document.getElementById('view');let t=vv?vv.getBoundingClientRect().top+scrollY+(onm?4:6):hh+20;document.documentElement.style.setProperty('--sny',t+'px');const nvh=document.querySelector('nav.tabs [data-v="diario"]');if(nvh)document.documentElement.style.setProperty('--hoyt',JSON.stringify(nvh.textContent.trim()))}}const vw=document.getElementById('view');if(vw){const vr=vw.getBoundingClientRect();document.documentElement.style.setProperty('--snl',vr.left+'px');document.documentElement.style.setProperty('--snw',vr.width+'px')}
   document.querySelectorAll('#view>.seg').forEach(e=>{const r=e.getBoundingClientRect();e.classList.toggle('stuck',r.top<=hh+snh+13);
     if(side){e.style.setProperty('--bl',Math.max(0,r.left-side)+'px');e.style.setProperty('--br',Math.max(0,vr-r.right)+'px')}else{e.style.removeProperty('--bl');e.style.removeProperty('--br')}})}
 addEventListener('scroll',stickySync,{passive:true});addEventListener('resize',stickySync);
@@ -11389,7 +11504,8 @@ function vMov(){
   const gm={fuerza:0,cardio:0,otro:0};log.mov.forEach(m=>gm[grp(m)]+=(+m.min||0));
   const wsd=weekStart(UI.date),wdone=[...Array(7)].filter((_,i)=>(u.logs[addDays(wsd,i)]?.mov||[]).length).length,ngoal=(u.profile.dias||[]).length;
   const rto=retosOf(u).filter(r=>(r.tipo==='mov'||r.tipo==='ambos')&&today()>=r.inicio&&today()<=retoFin(r))[0];
-  const topH=heroHTML('Tu actividad','Ejercicio','mueve.')+`<div class="datenav"><button class="ar" id="dp" aria-label="Día anterior">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>`;
+  const MVO={sel:UI.date,fut:false,has:d=>((u.logs[d]||{}).mov||[]).length>0,legend:'<i></i> Días con actividad',pick:d=>{UI.date=d;vMov();scrollTo(0,0)}};
+  const topH=heroHTML('Tu actividad','Ejercicio','mueve.')+dayStripHTML(MVO)+`<div class="datenav"><button class="ar" id="dp" aria-label="Día anterior">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn" aria-label="Día siguiente">→</button></div>`;
   const nom=x=>x.tipo==='fuerza'?(x.n||'Fuerza'):x.t,det=x=>{const p=movDetail(x).split(' · ').slice(1);if(x.tipo==='fuerza'||(x.ej||[]).length){p.unshift('Gimnasio');if((x.ej||[]).length)p.push(x.ej.length+(x.ej.length===1?' ejercicio':' ejercicios'))}return p.join(' · ')};
   const brk=[['fuerza','act-fuerza','Fuerza'],['cardio','corazon','Cardio'],['otro','act-tiempo','Otro']].filter(([k])=>gm[k]||k!=='otro');
   const draft=sesDraft(),P=u.profile.plan,D=P&&planDef(P.id),g=D&&planSig(P,D);
@@ -11448,7 +11564,7 @@ function vMov(){
   </div>
   <p class="foot axfoot">Calorías estimadas con fórmulas del ACSM y valores MET, según tu peso (${fmt1(+u.profile.peso)} kg). Si tu máquina marca calorías, puedes usar las suyas.</p>`;
   if($('#psg'))$('#psg').onclick=()=>planSes(g.w,g.s);
-  bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vMov);
+  bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vMov);dayStripBind($('#view'),MVO);
   if($('#hoy2'))$('#hoy2').onclick=()=>{UI.date=today();vMov()};
   $('#madd').onclick=()=>{const q=mxSheet('Añadir actividad',[
       {ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',t:'Registro rápido',fn:()=>openActividad(null,{tab:'cardio'})},
@@ -12975,18 +13091,17 @@ function vMenuSemana(){
   else{const prev=[u.mealprep,...Object.values((u.mealprep&&u.mealprep.arch)||{})].filter(x=>x&&x.week&&x.week<w&&x.plan).sort((a,b)=>a.week<b.week?1:-1)[0];
     body=`<div class="mpxempty"><b>No hay menú para esta semana</b><p>Crea tu menú de ${mpxRange(w)} con tus preferencias.</p><button class="btn" id="mpnew">Crear mi menú</button>${prev?`<button class="sxlink" id="mprep" data-from="${prev.week}">Repetir el menú de la semana del ${mpxRange(prev.week)}</button>`:''}</div>`}
   const fase=menuFaseHTML();
+  const MNO={sel:date,fut:true,ws:weekStartLunes,has:x=>{const m2=mpFor(u,weekStartLunes(x)),p2=m2&&m2.plan,s2=p2&&p2.semana[(parse(x).getDay()+6)%7];return !!(s2&&Object.values(s2.comidas||{}).some(Boolean))},legend:'<i></i> Días con menú planificado',pick:x=>{MP.week=weekStartLunes(x);MP.day=(parse(x).getDay()+6)%7;vMenuSemana();scrollTo(0,0)}};
   $('#view').innerHTML=menuTabsHTML()+`<div class="mpx">
     <div class="mpxh"><h1>Menú semanal</h1><button type="button" class="mpxiw big" id="mppref" aria-label="Preferencias del menú semanal">${mpxIco.gear}</button></div>
-    ${mpxWeekNav('mpxrg')}
+    ${dayStripHTML(MNO)}
     <div class="mpxa"><button type="button" id="shop" ${plan?'':'disabled'}>${mpxIco.basket}<span>Lista de la compra</span></button><button type="button" id="cook" ${plan?'':'disabled'}>${mpxIco.pot}<span>Plan de cocina</span></button></div>
-    <div class="mpxd" role="tablist" aria-label="Días de la semana">${MPX_DI.map((n,i)=>{const dt=addDays(w,i);return `<button type="button" role="tab" data-day="${i}" aria-selected="${i===d}" class="${i===d?'on':''}${dt===today()?' hoy':''}"><small>${n}</small><b>${parse(dt).getDate()}</b></button>`}).join('')}</div>
     ${body}
     ${fase?`<details class="mpxfase"><summary>Tu ciclo y tu menú</summary>${fase}</details>`:''}
     ${plan?`<p class="foot">${plan.fuente==='biblioteca'?'Menú creado con recetas de Vuelve, con cantidades ajustadas a tus calorías.':'Menú generado con IA a partir de tus preferencias.'} Revisa ingredientes si tienes alergias.</p>`:''}
   </div>`;
-  bindMenuTabs();mpxBindWeek();
+  bindMenuTabs();mpxBindWeek();dayStripBind($('.mpx'),MNO);
   if(fase)bindMenuFase();
-  $$('.mpxd [data-day]').forEach(b=>b.onclick=()=>{MP.day=+b.dataset.day;vMenuSemana()});
   $('#mppref').onclick=()=>{MP.genWeek=w;MP.prefs=pr?JSON.parse(JSON.stringify(pr)):mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
   if($('#mpnew'))$('#mpnew').onclick=()=>{MP.genWeek=w;MP.prefs=u.mealprep?JSON.parse(JSON.stringify(u.mealprep.prefs)):mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)};
   if($('#mprep'))$('#mprep').onclick=()=>{const src=mpFor(u,$('#mprep').dataset.from);if(!src)return;mpSet(u,src.prefs,JSON.parse(JSON.stringify(src.plan)),w);toast('Menú repetido para '+mpxRange(w)+' ✓');vMenu()};
