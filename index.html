@@ -4276,6 +4276,117 @@ html.nosub.hoyrowm #view.v-movimiento>.axdash,html.nosub.hoyrow #view.v-movimien
 #view.v-diario>.strip>small{min-width:0}
 
 html.hoyrowm #view.v-diario>.strip>small{flex:1 1 0!important;max-width:none!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ===== Ejercicio · Mis movimientos / Entrenamientos ===== */
+html.hoyrowm:not(.nosub) #view.v-movimiento>.dstrip,html.hoyrowm:not(.nosub) #view.v-movimiento>.exfirst{margin-top:52px!important}
+html.hoyrow:not(.nosub) #view.v-movimiento>.dstrip,html.hoyrow:not(.nosub) #view.v-movimiento>.exfirst{margin-top:56px!important}
+html.nosub #view.v-movimiento>.exfirst{margin-top:4px}
+#view.v-movimiento>.exent{grid-column:1/-1;width:100%;max-width:760px;margin-left:auto;margin-right:auto}
+.exent{display:flex;flex-direction:column;gap:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.exsec{display:flex;flex-direction:column;gap:10px}
+.exh{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:-.01em;margin:0}
+.exhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exsearch{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 8px 0 16px;border-radius:99px;border:1px solid rgba(58,53,56,.12);background:rgba(254,253,252,.85);box-shadow:0 1px 2px rgba(55,35,51,.04),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.exsearch:focus-within{border-color:rgba(113,25,68,.45);box-shadow:0 0 0 3px rgba(113,25,68,.1)}
+.exsi svg{width:20px;height:20px;fill:none;stroke:#4f474a;stroke-width:1.75;stroke-linecap:round;display:block}
+.exsearch input{flex:1;min-width:0;border:0;background:transparent;font:500 16px Montserrat,sans-serif;color:var(--ink);outline:none;padding:12px 0}
+.exsearch input::placeholder{color:#6d6468}
+.exsearch input::-webkit-search-cancel-button{display:none}
+.exqx{width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:#4f474a;font-size:16px;cursor:pointer}
+.explan{display:flex;flex-direction:column;gap:10px;padding:14px!important}
+.explm{display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%}
+.explan .au-btn{align-self:flex-start;margin-left:58px}
+.exnx{color:#711944!important;font-weight:600}
+.exrow{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px!important;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:64px;border-radius:20px!important}
+.exrow:active{transform:scale(.99)}
+.exrt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.exrt b{font-size:15px;font-weight:700;color:var(--ink);line-height:1.25}
+.exrt small{font-size:12.5px;color:#5a5155;display:flex;align-items:center;gap:5px;line-height:1.3;flex-wrap:wrap}
+.exclk{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;flex:none}
+.exth{flex:none;width:64px;height:64px;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.exth.exthp{background:#fbf7f4;box-shadow:inset 0 0 0 1px rgba(58,53,56,.06)}
+.exth.exthp img{width:100%;height:100%;object-fit:cover}
+.exth.exthi{background:rgba(113,25,68,.07);color:#711944}
+.exth.exthi svg,.exth.exthi .mi{width:26px;height:26px}
+.exchips{display:flex;flex-wrap:wrap;gap:5px}
+.exchips em{font-style:normal;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:rgba(40,89,88,.09);color:#285958;display:inline-flex;align-items:center;gap:4px}
+.exchips em+em{background:rgba(58,53,56,.06);color:#4f474a}
+.exchips.big em{font-size:12.5px;padding:5px 11px}
+.exlist{display:flex;flex-direction:column;gap:8px}
+.exseg{display:flex;gap:6px}
+.exseg button{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid rgba(58,53,56,.1);background:rgba(254,253,252,.7);font:600 13.5px Montserrat,sans-serif;color:#4f474a;cursor:pointer}
+.exseg button.on{background:rgba(113,25,68,.1);border-color:rgba(113,25,68,.25);color:#711944}
+.exempty{font-size:13.5px;color:#5a5155;margin:2px}
+.excg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:700px){.excg{grid-template-columns:repeat(4,minmax(0,1fr))}#view.v-movimiento .exent .excg.all{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.excat{display:flex;flex-direction:column;border:0;padding:0;background:rgba(254,253,252,.9);border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;font:inherit;box-shadow:0 1px 2px rgba(55,35,51,.05),0 10px 24px -18px rgba(55,35,51,.35),inset 0 0 0 1px rgba(58,53,56,.06)}
+.excat:active{transform:scale(.985)}
+.excimg{display:block;aspect-ratio:4/3;overflow:hidden;background:#f3ece7}
+.excimg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.excimg.ilu img{object-fit:contain;padding:8px}
+.excat b{padding:10px 12px 12px;font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.2}
+.exback{align-self:flex-start;min-height:44px;border:0;background:transparent;color:#711944;font:600 14.5px Montserrat,sans-serif;padding:0 4px;cursor:pointer;margin-bottom:-6px}
+.exct{font-size:26px;font-weight:700;color:var(--ink);letter-spacing:-.02em;margin:0;line-height:1.15}
+.exhero{border-radius:22px;overflow:hidden;aspect-ratio:16/8;background:#f3ece7;box-shadow:0 12px 28px -20px rgba(55,35,51,.45)}
+.exhero img{width:100%;height:100%;object-fit:cover;display:block}
+.exhero.ilu img{object-fit:contain}
+.excts{display:flex;border-bottom:1px solid rgba(58,53,56,.12)}
+.excts button{flex:1;min-height:46px;border:0;background:transparent;font:600 15px Montserrat,sans-serif;color:#5a5155;cursor:pointer;position:relative}
+.excts button.on{color:#711944}
+.excts button.on::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;background:#711944}
+.exfl{display:flex;flex-wrap:wrap;gap:8px}
+.exfb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 12px 0 14px;border-radius:99px;border:1px solid rgba(58,53,56,.14);background:rgba(254,253,252,.85);font:500 13.5px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.exfb.on{border-color:rgba(113,25,68,.4);background:rgba(113,25,68,.08);color:#711944;font-weight:600}
+.exfb .exdd{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.exfclr{min-height:42px;border:0;background:transparent;color:#711944;font:600 13px Montserrat,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:0 6px}
+.exrc{font-size:12.5px;color:#5a5155;margin:0 2px}
+.extag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(113,25,68,.09);color:#711944}
+.extag.e{background:rgba(40,89,88,.1);color:#285958}
+.extag.a{background:rgba(194,112,46,.13);color:#8a4b17}
+.exnone{padding:18px!important;text-align:center}
+.exnone b{display:block;font-size:15px}
+.exnone p{font-size:13.5px;color:#5a5155;margin-top:4px}
+.exdraft .axpm small{color:#711944}
+/* fichas */
+.exfh h3{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:12px 0 2px}
+.exfh p{font-size:13.5px;color:#5a5155;margin-bottom:10px}
+.exfmap{margin-top:14px}
+.exfl2{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a5155;margin:16px 2px 8px}
+.exflist{display:flex;flex-direction:column;gap:6px}
+.exfe{display:flex;align-items:center;gap:12px;border:0;border-radius:16px;background:rgba(58,53,56,.035);padding:8px 10px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:56px}
+.exfe .exth{width:52px;height:52px;border-radius:12px}
+.exfgo{position:sticky;bottom:-20px;margin:14px -20px -20px;padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(254,253,252,0),rgba(254,253,252,.95) 25%)}
+.exfsel .mxsr{min-height:50px}
+/* oscuro */
+html[data-oscuro="1"] .exsearch,html[data-oscuro="1"] .exfb,html[data-oscuro="1"] .exseg button{background:hsl(0 0% 100% / .05);border-color:hsl(0 0% 100% / .13);color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .exsearch input{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .exsearch input::placeholder,html[data-oscuro="1"] .exsi svg{color:var(--d-mut);stroke:var(--d-mut,hsl(320 10% 72%))}
+html[data-oscuro="1"] .exh,html[data-oscuro="1"] .exrt b,html[data-oscuro="1"] .excat b,html[data-oscuro="1"] .exct,html[data-oscuro="1"] .exfh h3,html[data-oscuro="1"] .exnone b{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .exrt small,html[data-oscuro="1"] .exempty,html[data-oscuro="1"] .exrc,html[data-oscuro="1"] .exfh p,html[data-oscuro="1"] .exnone p,html[data-oscuro="1"] .exfl2,html[data-oscuro="1"] .excts button,html[data-oscuro="1"] .exqx{color:var(--d-mut,hsl(320 10% 72%))}
+html[data-oscuro="1"] .excat{background:hsl(316 10% 15% / .92);box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] .exseg button.on,html[data-oscuro="1"] .exfb.on{background:hsl(334 40% 77% / .14);border-color:hsl(334 40% 77% / .4);color:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .excts{border-color:hsl(0 0% 100% / .12)}
+html[data-oscuro="1"] .excts button.on,html[data-oscuro="1"] .exback,html[data-oscuro="1"] .exfclr,html[data-oscuro="1"] .exnx{color:var(--d-wine,hsl(334 40% 77%))!important}
+html[data-oscuro="1"] .excts button.on::after{background:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .exchips em{background:hsl(172 35% 62% / .14);color:var(--d-pet,hsl(172 35% 70%))}
+html[data-oscuro="1"] .exchips em+em{background:hsl(0 0% 100% / .07);color:var(--d-mut,hsl(320 10% 76%))}
+html[data-oscuro="1"] .extag{background:hsl(334 40% 77% / .15);color:var(--d-wine,hsl(334 40% 80%))}
+html[data-oscuro="1"] .extag.e{background:hsl(172 35% 62% / .15);color:var(--d-pet,hsl(172 35% 70%))}
+html[data-oscuro="1"] .extag.a{background:hsl(30 70% 66% / .15);color:hsl(30 70% 72%)}
+html[data-oscuro="1"] .exfe{background:hsl(0 0% 100% / .05)}
+html[data-oscuro="1"] .exfgo{background:linear-gradient(to bottom,hsl(312 12% 10% / 0),hsl(312 12% 10% / .95) 25%)}
+html[data-oscuro="1"] .exth.exthi{background:hsl(334 40% 77% / .12);color:var(--d-wine,hsl(334 40% 77%))}
+html[data-sage="1"]:not([data-oscuro="1"]) .excts button.on{color:#285958}
+html[data-sage="1"]:not([data-oscuro="1"]) .excts button.on::after{background:#285958}
+
+html.hoyrowm:not(.nosub) #view.v-movimiento>.axdash,html.hoyrow:not(.nosub) #view.v-movimiento>.axdash{margin-top:0!important}
+.exchips em.m{background:rgba(113,25,68,.07);color:#711944}
+html[data-oscuro="1"] .exchips em.m{background:hsl(334 40% 77% / .13);color:var(--d-wine,hsl(334 40% 80%))}
+.exhero{aspect-ratio:16/7}
+
+.exrow .axchev,.explm .axchev{color:#6d6468!important;opacity:1!important;font-size:22px}
+html[data-oscuro="1"] .exrow .axchev,html[data-oscuro="1"] .explm .axchev{color:hsl(320 8% 70%)!important}
+html[data-oscuro="1"][data-sage="1"] .subnav button:not(.on){color:hsl(160 10% 78%)!important}
 </style>
 </head>
 <body>
@@ -8092,12 +8203,13 @@ function renderApp(){
       <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" aria-label="Mi cuenta" aria-haspopup="menu" aria-expanded="false" style="${avStyle(u)}${UI.view==='perfil'?';box-shadow:0 0 0 3px #eadee9':''}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
   ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['menu',ico('nav-menu','mi'),'Menú'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
+  ${UI.view==='movimiento'&&!EXS.cat?`<div class="subnav exsub"><div class="snb" role="tablist">${[['mov','Mis movimientos'],['ent','Entrenamientos']].map(([k,t])=>`<button role="tab" data-v="movimiento" data-xt="${k}" class="${EXS.tab===k?'on':''}" aria-selected="${EXS.tab===k}"><span>${t}</span></button>`).join('')}</div></div>`:''}
   ${SB_V.includes(UI.view)?cfgSidebar():''}
   <main class="wrap v-${UI.view}${SB_V.includes(UI.view)?' sb':''}" id="view"></main>
   ${SB_V.includes(UI.view)?'':`<nav class="tabs"><div class="in2">
     ${[['diario',ico('nav-diario',''),'Hoy'],['movimiento',ico('nav-movimiento',''),'Ejercicio'],['progreso',ico('nav-progreso',''),'Progreso'],['retos',ico('compartido',''),'Retos']].map(([k,i,t])=>{const on=k==='diario'?HOY_V.includes(UI.view):UI.view===k,dot=k==='diario'?HOY_V.some(navDot):navDot(k);return `<button data-v="${k}" class="${on?'on':''}"><span class="nic">${i}${dot?'<i class="ndot"></i>':''}</span>${t}</button>`}).join('')}
   </div></nav>`}`;
-  $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
+  $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{if(b.dataset.xt){EXS.y[EXS.tab]=scrollY;EXS.tab=b.dataset.xt;EXS.cat=null;UI.view='movimiento';renderApp();scrollTo(0,EXS.y[EXS.tab]||0);return}if(UI.view==='movimiento')EXS.y[EXS.cat||EXS.tab]=scrollY;if(b.closest('nav.tabs')&&b.dataset.v==='movimiento'&&UI.view==='movimiento'&&EXS.cat){EXS.cat=null;EXS.from=null}if(b.dataset.v==='movimiento'&&UI.view!=='movimiento'){UI.view='movimiento';renderApp();scrollTo(0,EXS.y[EXS.cat||EXS.tab]||0);return}UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
   $('#av').onclick=e=>{e.stopPropagation();toggleDD()};
   $('#bell').onclick=e=>{e.stopPropagation();abrirNotificaciones(e.currentTarget)};$('#cog').onclick=e=>{e.stopPropagation();if(UI.view==='config')cfgVolver();else abrirConfig()};if(SB_V.includes(UI.view))cfgSidebarBind();notBell();notIniciar();
   if($('#stk'))$('#stk').onclick=()=>rachaInfo(u);
@@ -11497,7 +11609,139 @@ function caminoB(forzar){
 /* Resumen: músculos de los últimos días */
 function musCardHTML(u,ref){const R=musRecencia(u,ref),hoy=MUS_ORD.filter(k=>R[k]===0),ayer=MUS_ORD.filter(k=>R[k]>=1&&R[k]<=2),desc=MUS_ORD.filter(k=>R[k]>2);
   return `<div class="card mmus"><div class="row between"><h2 class="ct">Tus músculos</h2></div><div class="fzmap" style="margin-top:8px">${musMap(hoy,ayer)}<div class="mml"><p><i class="dp"></i><b>Trabajados hoy</b><br><span>${hoy.length?esc(musNames(hoy)):'Aún ninguno'}</span></p><p><i class="dp s"></i><b>Hace 1-2 días</b><br><span>${ayer.length?esc(musNames(ayer)):'—'}</span></p><p><i class="dp g"></i><b>Descansados</b><br><span>${desc.length===14?'Todos':esc(musNames(desc))||'—'}</span></p></div></div></div>`}
+/* ===================== Ejercicio · Mis movimientos / Entrenamientos (dic 2026) ===================== */
+const EXS={tab:'mov',cat:null,ct:{},f:{},q:'',ret:'rec',y:{}};
+const EXCAT=[
+ {id:'fuerza',t:'Fuerza',img:'img/motivacion/curl-mancuerna.webp'},
+ {id:'cardio',t:'Cardio',img:'img/motivacion/trote-pinos.webp'},
+ {id:'movilidad',t:'Movilidad y pilates',img:'img/motivacion/estiramiento-hombro.webp'},
+ {id:'aire',t:'Deportes y aire libre',img:'img/motivacion/pedaleo-olivos.webp'},
+ {id:'sentado',t:'Entreno sentado',img:'img/act/sentado.webp',ilu:1}];
+const EX_MAT={calistenia:'Sin material',gomas:'Gomas',mancuernas:'Mancuernas',fuerza:'Máquinas y barra',sentado:'Silla',barre:'Sin material'};
+const EX_AIMG=new Set(['agua','baloncesto','bici','brazos','caminar','cinta','correr','eliptica','escaladora','futbol','hiit','natacion','padel','remo','senderismo','spinning']);
+const EX_AIRE=['senderismo','ciclismo','futbol','baloncesto','padel','natacion','baile','boxeo','voleibol','patinaje','artes','escalada','clase'];
+const exNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const exRutMin=ej=>Math.max(10,Math.round((ej.reduce((a,x)=>a+(+x.s||3),0)*1.8+4)/5)*5);
+const exLugar=ej=>{const ts=new Set(ej.map(x=>x.t));return ts.has('fuerza')?['Gimnasio']:ts.has('mancuernas')?['En casa','Gimnasio']:['En casa']};
+const exMats=ej=>[...new Set(ej.map(x=>EX_MAT[x.t]||'Sin material'))];
+function exRutinas(u){const L=[];
+  PLANES.forEach(P=>P.ses.forEach((S,i)=>{const ej=S.ej.map(([n,se,r])=>({n,t:exTipo(n),s:se,r}));L.push({id:P.id+'-'+i,n:S.n,plan:P.t,niv:P.niv,ej,min:exRutMin(ej)})}));
+  RUT(u).forEach(r=>{const ej=(r.ej||[]).map(x=>({n:x.n,t:x.t||exTipo(x.n),s:x.s||3,r:x.r||'10-12'}));if(ej.length)L.push({id:'u'+r.id,n:r.n,plan:'Mi rutina guardada',niv:null,ej,min:exRutMin(ej),rut:r.id})});
+  return L}
+function exActs(ids){return ids.filter(k=>ACTS[k]&&!ACTS[k].hid).map(k=>({k,n:ACTS[k].t}))}
+function exCatData(id,u){
+  if(id==='fuerza')return {rut:exRutinas(u),ej:ALLEX().filter(x=>['calistenia','gomas','mancuernas','fuerza'].includes(x.t))};
+  if(id==='cardio')return {act:exActs(L_CARDIO.filter(k=>k!=='otro_c'))};
+  if(id==='movilidad')return {ej:ALLEX().filter(x=>x.t==='barre'),act:exActs(['yoga','estirar'])};
+  if(id==='aire')return {act:exActs(EX_AIRE)};
+  if(id==='sentado')return {ej:ALLEX().filter(x=>x.t==='sentado')};
+  return {}}
+/* historial de sesiones con ejercicios: recientes y frecuentes */
+function exHist(u){const M=new Map(),t=today(),lim=addDays(t,-30);
+  Object.keys(u.logs||{}).sort().forEach(d=>{(u.logs[d].mov||[]).forEach(e=>{if(!(e.ej||[]).length)return;const n=e.n||'Entreno libre',k=exNorm(n)+'|'+e.ej.map(x=>x.n).join(',').slice(0,60);
+    const o=M.get(k)||{n,last:'',c30:0,tot:0,ej:e.ej,min:e.min};o.tot++;if(d>=lim)o.c30++;if(d>=o.last){o.last=d;o.ej=e.ej;o.min=e.min}M.set(k,o)})});
+  const A=[...M.values()];return {rec:[...A].sort((a,b)=>b.last.localeCompare(a.last)).slice(0,4),fre:A.filter(x=>x.c30>0).sort((a,b)=>b.c30-a.c30||b.last.localeCompare(a.last)).slice(0,4)}}
+const exHace=d=>{const n=Math.round((parse(today())-parse(d))/864e5);return n<=0?'Hoy':n===1?'Ayer':`Hace ${n} días`};
+const exThumbOf=ej=>{const x=(ej||[])[0];return x?`<span class="exth ${exThumbCls('row')}">${ejVis(x.n,x.t||exTipo(x.n))}</span>`:`<span class="exth exthi">${ico('act-fuerza','mi')}</span>`};
+const exActImg=k=>EX_AIMG.has(k)?`<span class="exth exthp"><img src="img/act/${k}.webp" alt="" loading="lazy"></span>`:`<span class="exth exthi">${ACTS[k].ic}</span>`;
+const EX_CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true" class="exclk"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+const EX_SEARCH='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+const exRutRow=(r,i,attr)=>`<button class="au-card exrow" ${attr}="${i}">${exThumbOf(r.ej)}<span class="exrt"><b>${esc(r.n)}</b><span class="exchips">${exLugar(r.ej).map(l=>`<em>${l}</em>`).join('')}${exMats(r.ej).filter(x=>x!=='Sin material'&&x!=='Máquinas y barra').map(l=>`<em class="m">${l}</em>`).join('')}</span><small>${EX_CLOCK}${r.min} min${r.niv?' · '+r.niv:''}</small></span><i class="axchev" aria-hidden="true">›</i></button>`;
+const exEjRow=(x,i,attr)=>{const mu=musNames(ejTipoMus(x.t,x.n).p)||x.g||'';return `<button class="au-card exrow exrowe" ${attr}="${i}"><span class="exth ${exThumbCls('row')}">${ejVis(x.n,x.t)}</span><span class="exrt"><b>${esc(x.n)}</b><small>${esc([mu,EX_MAT[x.t]].filter(Boolean).join(' · '))}</small></span><i class="axchev" aria-hidden="true">›</i></button>`};
+const exActRow=(a,i,attr)=>`<button class="au-card exrow exrowe" ${attr}="${i}">${exActImg(a.k)}<span class="exrt"><b>${esc(a.n)}</b><small>Registrar actividad</small></span><i class="axchev" aria-hidden="true">›</i></button>`;
+/* ficha de rutina */
+function exRutFicha(r){const mu=musUnion(r.ej.map(x=>x.n));
+  const m=modal(`<div class="top"><b>Rutina</b><button class="close" aria-label="Cerrar">✕</button></div>
+    <div class="exfh"><h3>${esc(r.n)}</h3><p>${esc(r.plan||'')}</p>
+      <div class="exchips big"><em>${EX_CLOCK}${r.min} min</em>${r.niv?`<em>${r.niv}</em>`:''}${exLugar(r.ej).map(l=>`<em>${l}</em>`).join('')}${exMats(r.ej).map(l=>`<em>${l}</em>`).join('')}</div></div>
+    ${mu.p.length?`<div class="tbmap exfmap">${musMap(mu.p,mu.s)}<p><b>Trabajas</b>${esc(musNames(mu.p))}${mu.s.length?`<span>Ayudan: ${esc(musNames(mu.s))}</span>`:''}</p></div>`:''}
+    <p class="exfl2">${r.ej.length} ejercicios</p>
+    <div class="exflist">${r.ej.map((x,i)=>`<button class="exfe" data-fe="${i}"><span class="exth ${exThumbCls('row')}">${ejVis(x.n,x.t)}</span><span class="exrt"><b>${esc(x.n)}</b><small>${x.s} × ${esc(String(x.r))}${musNames(ejMus(x.n).p)?' · '+esc(musNames(ejMus(x.n).p)):''}</small></span></button>`).join('')}</div>
+    <div class="exfgo"><button class="btn block" id="exgo">Empezar rutina</button></div>`,'exfsheet');
+  m.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{const x=r.ej[+b.dataset.fe];ejInfo(x.n,x.t)});
+  m.querySelector('#exgo').onclick=()=>{m.remove();sesion({n:r.n,ej:r.ej.map(x=>({n:x.n,t:x.t,def:{s:+x.s||3,r:planHi(x.r)}})),rut:r.rut||null})}}
+function exHistFicha(h){exRutFicha({n:h.n,plan:`Última vez: ${exHace(h.last).toLowerCase()}${h.c30?` · ${h.c30} ${h.c30===1?'sesión':'sesiones'} en 30 días`:''}`,niv:null,ej:h.ej.map(x=>({n:x.n,t:x.t||exTipo(x.n),s:x.s||(x.sets||[]).length||3,r:x.r||12})),min:h.min||exRutMin(h.ej)})}
+/* cabecera común: sesión en curso */
+function exDraftCard(){const dr=sesDraft();if(!dr)return '';const n=dr.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0);
+  return `<section class="au-card axprog exdraft"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>${esc(dr.nom)}</b><small>Sesión en curso · ${n} ${n===1?'serie hecha':'series hechas'}</small></div><div class="axpa"><button class="au-btn sm" data-sescont>Continuar sesión</button></div></section>`}
+function exBindCommon(root){root.querySelectorAll('[data-sescont]').forEach(b=>b.onclick=()=>sesion({resume:true}))}
+/* ---------- Entrenamientos ---------- */
+function vEnt(){const u=me(),V=$('#view'),H=exHist(u),P=u.profile.plan,D=P&&planDef(P.id),g=D&&planSig(P,D);
+  const when=g?(g.f===today()?'Hoy':g.f<today()?'Pendiente':cap(DOWL[parse(g.f).getDay()]).slice(0,3)+' '+parse(g.f).getDate()+' '+MON[parse(g.f).getMonth()]):'';
+  const plan=D?`<section class="au-card explan"><button class="explm" id="exph" aria-label="Ver mi plan"><span class="axpi">${ico('act-fuerza','mi')}</span><span class="exrt"><b>Mi plan</b><small>${esc(D.t)}</small>${g?`<small class="exnx">Próxima: ${esc(D.ses[g.s].n)} · ${when}</small>`:'<small class="exnx">¡Plan completado!</small>'}</span><i class="axchev" aria-hidden="true">›</i></button>${g?`<button class="au-btn soft sm" id="exps">Ver próxima sesión</button>`:''}</section>`
+    :`<button class="au-card explan exrow" id="exph"><span class="axpi">${ico('act-fuerza','mi')}</span><span class="exrt"><b>Mi plan</b><small>Elige un plan de 4 semanas con calendario</small></span><i class="axchev" aria-hidden="true">›</i></button>`;
+  const L=EXS.ret==='fre'?H.fre:H.rec;
+  const ret=H.rec.length?`<section class="exsec"><h2 class="exh">Volver a entrenar</h2><div class="exseg" role="tablist"><button role="tab" data-ret="rec" class="${EXS.ret==='rec'?'on':''}" aria-selected="${EXS.ret==='rec'}">Recientes</button><button role="tab" data-ret="fre" class="${EXS.ret==='fre'?'on':''}" aria-selected="${EXS.ret==='fre'}">Frecuentes</button></div>
+    ${L.length?`<div class="exlist">${L.map((h,i)=>`<button class="au-card exrow" data-hi="${i}">${exThumbOf(h.ej)}<span class="exrt"><b>${esc(h.n)}</b><small>${EXS.ret==='fre'?`${h.c30} ${h.c30===1?'sesión':'sesiones'} en 30 días`:exHace(h.last)}${h.min?` · ${h.min} min`:''}</small></span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`:'<p class="exempty">Aún no has repetido ningún entreno en los últimos 30 días.</p>'}</section>`:'';
+  const cats=esSilla(u.profile)?['fuerza','cardio','movilidad','sentado']:['fuerza','cardio','movilidad','aire'];
+  V.innerHTML=`<div class="exent exfirst">
+    <label class="exsearch"><span class="exsi">${EX_SEARCH}</span><input id="exq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar entrenamientos o ejercicios" value="${esc(EXS.q)}" aria-label="Buscar entrenamientos o ejercicios">${EXS.q?'<button class="exqx" id="exqx" aria-label="Borrar búsqueda">✕</button>':''}</label>
+    <div id="exres"></div>
+    <div id="exmain" ${EXS.q?'hidden':''}>
+      ${exDraftCard()}
+      ${plan}
+      ${ret}
+      <section class="exsec"><div class="exhd"><h2 class="exh">Explorar por tipo</h2><button class="axlink" id="exall">Ver todas ›</button></div>
+        <div class="excg">${cats.map(id=>exCatTile(EXCAT.find(c=>c.id===id))).join('')}</div></section>
+    </div></div>`;
+  exBindCommon(V);
+  const q=$('#exq'),res=()=>{EXS.q=q.value;exSearch(u);$('#exmain').hidden=!!EXS.q.trim()};q.oninput=res;if(EXS.q)exSearch(u);
+  if($('#exqx'))$('#exqx').onclick=()=>{EXS.q='';vEnt()};
+  $('#exph').onclick=planHome;if($('#exps'))$('#exps').onclick=()=>planSes(g.w,g.s);
+  V.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>{EXS.ret=b.dataset.ret;const y=scrollY;vEnt();scrollTo(0,y)});
+  V.querySelectorAll('[data-hi]').forEach(b=>b.onclick=()=>exHistFicha(L[+b.dataset.hi]));
+  V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>exOpenCat(b.dataset.cat));
+  $('#exall').onclick=()=>exOpenCat('__all');
+}
+const exCatTile=c=>`<button class="excat" data-cat="${c.id}"><span class="excimg ${c.ilu?'ilu':''}"><img src="${c.img}" alt="" loading="lazy"></span><b>${esc(c.t)}</b></button>`;
+function exSearch(u){const R=$('#exres');if(!R)return;const q=exNorm(EXS.q).trim();if(!q){R.innerHTML='';return}
+  const w=q.split(/\s+/),ok=s=>w.every(x=>exNorm(s).includes(x));
+  const rut=exRutinas(u).filter(r=>ok(r.n+' '+r.plan+' '+exMats(r.ej).join(' ')+' '+exLugar(r.ej).join(' ')));
+  const ej=ALLEX().filter(x=>ok(x.n+' '+(x.g||'')+' '+(EX_MAT[x.t]||'')+' '+musNames(ejTipoMus(x.t,x.n).p)));
+  const act=Object.keys(ACTS).filter(k=>!ACTS[k].hid&&k!=='fuerza'&&!L_FUERZA.includes(k)&&ok(ACTS[k].t)).map(k=>({k,n:ACTS[k].t}));
+  const all=[...rut.map(r=>({k:'r',r})),...ej.map(x=>({k:'e',x})),...act.map(a=>({k:'a',a}))].slice(0,40);
+  R.innerHTML=all.length?`<p class="exrc">${all.length} resultado${all.length===1?'':'s'}</p><div class="exlist">${all.map((o,i)=>{
+      const tag=o.k==='r'?'Rutina':o.k==='e'?'Ejercicio':'Actividad';
+      const row=o.k==='r'?exRutRow(o.r,i,'data-sr'):o.k==='e'?exEjRow(o.x,i,'data-sr'):exActRow(o.a,i,'data-sr');
+      return row.replace('<span class="exrt">',`<span class="exrt"><span class="extag ${o.k}">${tag}</span>`)}).join('')}</div>`
+    :`<div class="au-card exnone"><b>Sin resultados</b><p>Prueba con otra palabra, como «sentadilla», «gomas» o «cardio».</p></div>`;
+  R.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{const o=all[+b.dataset.sr];if(o.k==='r')exRutFicha(o.r);else if(o.k==='e')ejInfo(o.x.n,o.x.t);else openActividad(null,o.a.k)})}
+/* ---------- Categoría ---------- */
+function exOpenCat(id){EXS.y[EXS.cat||'ent']=scrollY;EXS.cat=id;renderApp();scrollTo(0,EXS.y[id]||0)}
+function exBack(){EXS.y[EXS.cat]=scrollY;EXS.cat=EXS.cat!=='__all'&&EXS.from==='__all'?'__all':null;EXS.from=null;renderApp();scrollTo(0,EXS.y[EXS.cat||'ent']||0)}
+function vExCat(){const u=me(),V=$('#view'),id=EXS.cat;
+  if(id==='__all'){V.innerHTML=`<div class="exent exfirst"><button class="exback" id="exbk">‹ Entrenamientos</button><h1 class="exct">Todos los tipos</h1><div class="excg">${EXCAT.map(exCatTile).join('')}</div></div>`;
+    $('#exbk').onclick=exBack;V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{EXS.y.__all=scrollY;EXS.from='__all';EXS.cat=b.dataset.cat;renderApp();scrollTo(0,EXS.y[b.dataset.cat]||0)});return}
+  const C=EXCAT.find(c=>c.id===id),Dt=exCatData(id,u),tabs=[['rut','Rutinas'],['ej','Ejercicios'],['act','Actividades']].filter(([k])=>(Dt[k]||[]).length);
+  let ct=EXS.ct[id];if(!tabs.some(([k])=>k===ct))ct=EXS.ct[id]=tabs[0][0];
+  const fk=id+'.'+ct,F=EXS.f[fk]=EXS.f[fk]||{};
+  let L=Dt[ct];const FD=[];
+  if(ct==='rut'){FD.push(['dur','Duración',[['30','Hasta 30 min'],['45','De 31 a 45 min'],['99','Más de 45 min']]]);
+    const nv=[...new Set(L.map(r=>r.niv).filter(Boolean))];if(nv.length>1)FD.push(['niv','Nivel',nv.map(n=>[n,n])]);
+    FD.push(['mat','Material',[...new Set(L.flatMap(r=>exMats(r.ej)))].map(n=>[n,n])]);
+    L=L.filter(r=>(!F.dur||(F.dur==='30'?r.min<=30:F.dur==='45'?r.min>30&&r.min<=45:r.min>45))&&(!F.niv||r.niv===F.niv)&&(!F.mat||exMats(r.ej).includes(F.mat)))}
+  if(ct==='ej'){const ms=[...new Set(L.map(x=>EX_MAT[x.t]))];if(ms.length>1)FD.push(['mat','Material',ms.map(n=>[n,n])]);
+    const gs=MUS.filter(gr=>L.some(x=>x.g===gr));if(gs.length>1)FD.push(['gru','Músculo',gs.map(n=>[n,n])]);
+    L=L.filter(x=>(!F.mat||EX_MAT[x.t]===F.mat)&&(!F.gru||x.g===F.gru))}
+  const nF=Object.values(F).filter(Boolean).length;
+  V.innerHTML=`<div class="exent exfirst"><button class="exback" id="exbk">‹ ${EXS.from==='__all'?'Todos los tipos':'Entrenamientos'}</button>
+    <h1 class="exct">${esc(C.t)}</h1>
+    <div class="exhero ${C.ilu?'ilu':''}"><img src="${C.img}" alt=""></div>
+    ${tabs.length>1?`<div class="excts" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-ct="${k}" class="${k===ct?'on':''}" aria-selected="${k===ct}">${l}</button>`).join('')}</div>`:''}
+    ${FD.length?`<div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog">${k==='dur'?EX_CLOCK:''}<span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Quitar filtros</button>':''}</div>`:''}
+    <p class="exrc">${L.length} ${ct==='rut'?(L.length===1?'rutina':'rutinas'):ct==='ej'?(L.length===1?'ejercicio':'ejercicios'):(L.length===1?'actividad':'actividades')}</p>
+    ${L.length?`<div class="exlist">${L.map((o,i)=>ct==='rut'?exRutRow(o,i,'data-ci'):ct==='ej'?exEjRow(o,i,'data-ci'):exActRow(o,i,'data-ci')).join('')}</div>`:`<div class="au-card exnone"><b>Nada con estos filtros</b><p>Prueba a quitar alguno.</p></div>`}
+  </div>`;
+  $('#exbk').onclick=exBack;
+  V.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{EXS.ct[id]=b.dataset.ct;const y=scrollY;vExCat();scrollTo(0,Math.min(y,($('.excts')||V).getBoundingClientRect().top+scrollY-120))});
+  V.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const [k,l,O]=FD.find(x=>x[0]===b.dataset.fk);
+    const q=mxSheet(l,[{ic:'',t:'Todos',fn:()=>{delete F[k];const y=scrollY;vExCat();scrollTo(0,y)}},...O.map(([v,t])=>({ic:'',t:(F[k]===v?'✓ ':'')+t,fn:()=>{F[k]=v;const y=scrollY;vExCat();scrollTo(0,y)}}))]);q.classList.add('exfsel')});
+  if($('#exfclr'))$('#exfclr').onclick=()=>{EXS.f[fk]={};const y=scrollY;vExCat();scrollTo(0,y)};
+  V.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.ci];if(ct==='rut')exRutFicha(o);else if(ct==='ej')ejInfo(o.n,o.t);else openActividad(null,o.k)})}
+
 function vMov(){
+  if(EXS.cat){vExCat();return}
+  if(EXS.tab==='ent'){vEnt();return}
   const u=me(),log=peekLog(u,UI.date);
   const tot=log.mov.reduce((a,m)=>a+exKcalM(u,m),0)+pasosKcal(u,log),mins=log.mov.reduce((a,m)=>a+(+m.min||0),0),pasos=log.pasos,objP=+u.profile.objPasos||8000,objM=+u.profile.objMin||30;
   const grp=m=>{const A=ACTS[m.tipo];return !A?'otro':A.k==='fuerza'?'fuerza':CARDIO.includes(m.tipo)?'cardio':'otro'};
@@ -11546,18 +11790,18 @@ function vMov(){
         ${(draft||(g&&g.f<=today()))?`<button class="axlink" id="pP">Ver mi programa ›</button>`:''}</div></section>`
     :draft?`<section class="au-card axprog"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>${esc(draft.nom)}</b><small>Sesión en curso · ${draft.ej.reduce((a,x)=>a+x.sets.filter(s=>s.done).length,0)} series hechas</small></div><div class="axpa"><button class="au-btn sm" id="sescont">Continuar sesión</button></div></section>`
     :`<button class="au-card axprog axrowb" id="pP"><span class="axpi">${ico('act-fuerza','mi')}</span><div class="axpm"><b>Planes de entrenamiento</b><small>4 semanas con calendario</small></div><i class="axchev" aria-hidden="true">›</i></button>`;
-  const actC=`<section class="au-card axact"><div class="axhd"><h2>Actividad ${UI.date===today()?'de hoy':'del día'}</h2><button class="axlink" id="mver">Historial ›</button></div>
+  const actC=`<section class="au-card axact"><div class="axhd"><h2>Actividad del día</h2><button class="axlink" id="mver">Historial ›</button></div>
     ${log.mov.length?`<div class="axlist">${log.mov.map((x,i)=>{const A=ACTS[x.tipo];return `<button class="axrow" data-edm="${i}"><span class="axic">${A?A.ic:ico('act-ligera','mi')}</span><span class="axrt"><b>${esc(nom(x))}</b>${det(x)?`<small>${esc(det(x))}</small>`:''}</span><em>${fmt(x.min||0)} min</em><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</div>`
-      :`<p class="axempty">${UI.date===today()?'Aún no has registrado nada hoy. ¡Hasta un paseo cuenta!':'No registraste actividad este día.'}</p>`}</section>`;
+      :`<p class="axempty">Aún no hay actividad registrada</p>`}</section>`;
   const musC=`<section class="au-card axmus"><div class="axhd"><h2>Músculos trabajados</h2><button class="axlink" id="musdet">Ver detalle ›</button></div>
     <div class="axmw">${musMap(hoyM,recM)}<div class="axml">
       <p><i class="dp"></i><span>${UI.date===today()?'Hoy':'Este día'}</span></p><p class="axmt">${hoyM.length?esc(musNames(hoyM)):'Sin entrenos con músculos registrados'}</p>
       ${recM.length?`<p><i class="dp s"></i><span>1–2 días antes</span></p><p class="axmt">${esc(musNames(recM))}</p>`:''}</div></div></section>`;
   const retoC=rto?`<button class="au-card axreto axrowb" id="mreto"><span class="axpi">${ico('menu-retos','mi')}</span><div class="axpm"><b>${esc(rto.nombre)}</b><small>Reto en curso · ver en Retos</small></div><i class="axchev" aria-hidden="true">›</i></button>`:'';
   $('#view').innerHTML=topH+`<div class="axdash">
+    ${exDraftCard()}
     ${sum}
     <div class="axpair ${silla?'one':''}">${pasosC}${week}</div>
-    ${progC}
     ${actC}
     ${musC}
     ${retoC}
@@ -11572,7 +11816,7 @@ function vMov(){
       {ic:ico('act-tiempo','mi'),t:'Buscar un entrenamiento',fn:()=>caminoB()}]);
     const subs=['Registrar una actividad realizada','Registrar peso, resistencia y repeticiones','Encontrar una rutina adaptada a tus preferencias'];q.querySelectorAll('.mxsr span').forEach((s,i)=>{s.innerHTML=`<b>${s.textContent}</b><small>${subs[i]}</small>`});q.classList.add('mvxpick','aqcenter')};
   if($('#pP'))$('#pP').onclick=planHome;
-  if($('#sescont'))$('#sescont').onclick=()=>sesion({resume:true});
+  if($('#sescont'))$('#sescont').onclick=()=>sesion({resume:true});exBindCommon($('#view'));
   if($('#mreto'))$('#mreto').onclick=()=>{UI.view='retos';renderApp()};
   $('#mstrip').onclick=()=>objSemanaSheet(u);
   $('#mver').onclick=()=>actHist(u);
