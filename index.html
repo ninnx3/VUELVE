@@ -4516,6 +4516,49 @@ html[data-oscuro="1"] .exppimg .exth,html[data-oscuro="1"] .expl .exth{backgroun
 
 html body .exppimg .exth{position:relative!important;display:block!important;padding:0!important;overflow:hidden}
 html body .exppimg .exth img.ejfoto,html body .exppimg .exth>img{position:absolute!important;inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;object-fit:contain!important}
+
+/* ===== Planes con foto (mockup) ===== */
+.plph{display:block;overflow:hidden;background:#f3ece7;flex:none}
+.plph img{width:100%;height:100%;object-fit:cover;display:block}
+.plph.ilu{background:#fbf7f4;display:grid;place-items:center}
+.plph.ilu img,.plph.ilu .ejfoto{object-fit:contain!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:6px}
+.plph.plst{width:40%;max-width:168px;min-height:128px;align-self:stretch;border-radius:16px}
+.plph.sm{width:64px;height:64px;border-radius:16px}
+.plph.pbig{width:100%;aspect-ratio:16/7.4;border-radius:22px;box-shadow:0 14px 30px -22px rgba(55,35,51,.5)}
+@media(min-width:700px){.plph.pbig{aspect-ratio:16/6;max-height:320px}}
+.expl{padding:7px!important;gap:16px;min-height:142px}
+.expl .exrt{gap:5px;padding:8px 0}
+.expl .exrt b{font-size:17px;letter-spacing:-.01em}
+.expl .expd2{font-size:14px!important}
+.expl .exmeta{font-size:14px!important;color:#4f474a!important}
+.exrc.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.exfi{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.exsub .exfb{gap:7px;font-size:13px;padding:0 11px 0 12px}
+.exfind{min-height:214px;background:linear-gradient(90deg,rgba(254,253,252,.98) 38%,rgba(254,253,252,.2))!important;position:relative}
+.exfindt{position:relative;z-index:1;padding:26px 0 24px 24px;gap:10px}
+.exfindt b{font-size:26px}
+.exfindt p{font-size:15px;margin:0 0 6px}
+.exfindi{position:absolute;inset:0 0 0 30%;width:auto;max-width:none}
+.exfindi img{object-position:60% 25%;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%);mask-image:linear-gradient(to right,transparent,#000 35%)}
+.expph{display:flex;flex-direction:column;gap:6px;margin-top:-2px}
+.expph .exct{font-size:27px}
+.expp .exmeta.big{margin:0;color:#4f474a!important;font-size:15px!important}
+.expp .exgo{position:sticky}
+.expp .expd{margin-top:4px}
+html[data-oscuro="1"] .exfind{background:linear-gradient(90deg,hsl(316 10% 14% / .98) 38%,hsl(316 10% 14% / .2))!important}
+html[data-oscuro="1"] .expl .exmeta,html[data-oscuro="1"] .expp .exmeta.big{color:var(--d-mut,hsl(320 10% 74%))!important}
+html[data-oscuro="1"] .plph.ilu{background:hsl(30 30% 94%)}
+
+.plph img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;padding:0!important;border:0!important;border-radius:0!important}
+.plph.ilu img,.plph.ilu .ejfoto{object-fit:contain!important;padding:6px!important}
+.plph.plst{padding:0!important}
+.expl .exmeta{white-space:normal!important;overflow:visible!important}
+.exsub .exfl{gap:6px}
+.exsub .exfb{gap:5px;font-size:12.5px;padding:0 9px 0 10px;min-height:40px}
+.exsub .exfb .exdd{width:13px;height:13px}
+.exsub .exfi{width:16px;height:16px}
+
+@media(max-width:430px){.exsub .exfl{gap:5px}.exsub .exfb{gap:4px;font-size:12.5px;padding:0 7px 0 9px;min-height:40px}.exsub .exfi{width:15px;height:15px}.exsub .exfb .exdd{width:12px;height:12px}}
 </style>
 </head>
 <body>
@@ -11888,31 +11931,40 @@ const plnMat=D=>{const sb=exNorm(D.sub+' '+(D.desc||'')),m=[];
   if(/silla/.test(sb)||plnEj(D).some(x=>x.t==='sentado'))m.push('Silla');if(/pelota/.test(sb))m.push('Pelota');
   if(!m.length)m.push('Sin material');return [...new Set(m)]};
 const plnFreq=D=>`${D.dd.length} días/sem.`;
+/* fotos de los planes (se irán añadiendo): [archivo, encuadre en lista, encuadre en cabecera] */
+const PLN_IMG={casa:['img/planes/casa.webp','52% 22%','50% 30%'],cali4:['img/planes/cali4.webp','62% 55%','55% 58%'],sent:['img/planes/sent.webp','42% 24%','45% 28%'],
+  cali3:['img/planes/cali3.webp','35% 35%','45% 40%'],gym4:['img/planes/gym4.webp','42% 30%','50% 30%'],gymglu:['img/planes/gymglu.webp','38% 40%','45% 45%'],
+  gomas:['img/planes/gomas.webp','50% 45%','50% 40%'],mancu3:['img/planes/mancu3.webp','52% 35%','50% 38%'],mancu4:['img/planes/mancu4.webp','45% 30%','50% 35%']};
+/* foto provisional mientras no haya una propia */
+const PLN_IMG_TMP={barre3:['img/motivacion/estiramiento-hombro.webp','50% 30%','50% 30%'],barreglu:['img/motivacion/estiramiento-hombro.webp','40% 30%','50% 30%'],bailarina:['img/motivacion/estiramiento-hombro.webp','60% 30%','50% 30%'],cali5:['img/planes/cali3.webp','30% 35%','45% 40%']};
+const plnPhoto=(D,cls)=>{const f=PLN_IMG[D.id]||PLN_IMG_TMP[D.id];if(f)return `<span class="plph ${cls}"><img src="${f[0]}" alt="" loading="lazy" style="object-position:${cls==='pbig'?f[2]:f[1]}"></span>`;
+  const n=D.hero||D.ses[0].ej[0][0];return `<span class="plph ${cls} ilu">${ejVis(n,exTipo(n))}</span>`};
 const plnThumb=(D,sz)=>{const n=D.hero||D.ses[0].ej[0][0];return `<span class="exth ${exThumbCls(sz||'row')}">${ejVis(n,exTipo(n))}</span>`};
 const plnText=D=>[D.t,D.t0,D.desc,D.sub,D.niv,plnFreq(D),...plnMat(D),D.d||''].join(' ');
 EXS.pf=EXS.pf||{};
 /* tarjeta de Entrenamientos */
 function exPlanCard(u){const P=u.profile.plan,D=P&&planDef(P.id),dr=sesDraft();
-  if(!D)return `<section class="au-card exfind"><div class="exfindt"><b>Encuentra<br>tu plan</b><p>4 semanas de entreno que encajan con tus días y tu material.</p><button class="exwine" id="exvp">Ver planes</button></div><span class="exfindi"><img src="img/motivacion/cordones-flores.webp" alt="" loading="lazy"></span></section>`;
+  if(!D)return `<section class="au-card exfind"><div class="exfindt"><b>Encuentra<br>tu plan</b><p>4 semanas a tu ritmo</p><button class="exwine" id="exvp">Ver planes</button></div><span class="exfindi"><img src="img/planes/casa.webp" alt="" loading="lazy"></span></section>`;
   const g=planSig(P,D),when=g?(g.f===today()?'hoy':g.f<today()?'pendiente':cap(DOWL[parse(g.f).getDay()]).slice(0,3).toLowerCase()+' '+parse(g.f).getDate()):'';
-  return `<section class="au-card explan"><button class="explm" id="exph" aria-label="Abrir Mi plan">${plnThumb(D)}<span class="exrt"><small class="exey">Mi plan</small><b>${esc(D.t)}</b><small class="exnx">${g?`Próxima: ${esc(D.ses[g.s].n)} · ${when}`:'¡Plan completado!'}</small></span><i class="axchev" aria-hidden="true">›</i></button>
+  return `<section class="au-card explan"><button class="explm" id="exph" aria-label="Abrir Mi plan">${PLN_IMG[D.id]?plnPhoto(D,'sm'):plnThumb(D)}<span class="exrt"><small class="exey">Mi plan</small><b>${esc(D.t)}</b><small class="exnx">${g?`Próxima: ${esc(D.ses[g.s].n)} · ${when}`:'¡Plan completado!'}</small></span><i class="axchev" aria-hidden="true">›</i></button>
     ${dr?`<button class="exwine sm" data-sescont>Continuar sesión</button>`:g?`<button class="au-btn soft sm" id="exps">Ver próxima sesión</button>`:''}</section>`}
 function exPlanCardBind(u){const P=u.profile.plan,D=P&&planDef(P.id);
   if($('#exvp'))$('#exvp').onclick=()=>exGo({p:'planes'});
   if($('#exph'))$('#exph').onclick=()=>exGo({p:'plan'});
   if($('#exps'))$('#exps').onclick=()=>{const g=planSig(P,D);exGo({p:'rut',id:D.id+'-'+g.s})}}
 /* ---------- Página: Explorar planes ---------- */
+const PLF_ICO={mat:'<svg class="exfi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12"/></svg>',dd:'<svg class="exfi" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',niv:'<svg class="exfi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6.5 20v-5M11 20v-9M15.5 20V8M20 20V4.5"/></svg>'};
 function vExPlanes(){const u=me(),V=$('#view'),F=EXS.pf;
   const FD=[['mat','Material',[...new Set(PLANES.flatMap(plnMat))].map(x=>[x,x])],
     ['dd','Días por semana',[...new Set(PLANES.map(p=>p.dd.length))].sort().map(n=>[String(n),`${n} días/sem.`])],
     ['niv','Nivel',['Principiante','Intermedio','Avanzado','Todos los niveles'].filter(n=>PLANES.some(p=>p.niv===n)).map(n=>[n,n])]];
-  const L=PLANES.filter(p=>(!F.mat||plnMat(p).includes(F.mat))&&(!F.dd||String(p.dd.length)===F.dd)&&(!F.niv||p.niv===F.niv||(p.niv==='Todos los niveles'&&F.niv!=='Todos los niveles')));
+  const ORD=['casa','cali4','sent','gomas','mancu3','mancu4','cali3','gym4','gymglu'],rk=p=>{const i=ORD.indexOf(p.id);return i>=0?i:100+PLANES.indexOf(p)};
+  const L=[...PLANES].sort((a,b)=>rk(a)-rk(b)).filter(p=>(!F.mat||plnMat(p).includes(F.mat))&&(!F.dd||String(p.dd.length)===F.dd)&&(!F.niv||p.niv===F.niv||(p.niv==='Todos los niveles'&&F.niv!=='Todos los niveles')));
   const nF=Object.values(F).filter(Boolean).length,act=u.profile.plan&&u.profile.plan.id;
   V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Explorar planes')}
-    <p class="exsubt">Cada plan dura 4 semanas: tres de progresión y una de descarga.</p>
-    <div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog"><span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Limpiar filtros</button>':''}</div>
-    <p class="exrc">${L.length} ${L.length===1?'plan':'planes'}</p>
-    ${L.length?`<div class="exlist">${L.map(p=>`<button class="au-card exrow expl" data-pp="${p.id}">${plnThumb(p,'card')}<span class="exrt"><b>${esc(p.t)}</b><small class="expd2">${esc(p.desc||p.sub)}</small><small class="exmeta">${plnFreq(p)} · ${esc(p.niv)}</small><span class="exchips">${plnMat(p).map(m=>`<em class="m">${esc(m)}</em>`).join('')}</span>${act===p.id?'<span class="exst on">Tu plan actual</span>':''}</span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`
+    <div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog">${PLF_ICO[k]}<span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Limpiar filtros</button>':''}</div>
+    <p class="exrc vh">${L.length} ${L.length===1?'plan':'planes'}</p>
+    ${L.length?`<div class="exlist">${L.map(p=>`<button class="au-card exrow expl" data-pp="${p.id}">${plnPhoto(p,'plst')}<span class="exrt"><b>${esc(p.t)}</b><small class="expd2">${esc(p.desc||p.sub)}</small><small class="exmeta">${plnFreq(p)} · ${esc(p.niv)}</small>${act===p.id?'<span class="exst on">Tu plan actual</span>':''}</span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`
       :`<div class="au-card exnone"><b>No hay planes con estos filtros</b><button class="btn soft" id="exfclr2" style="margin-top:12px">Limpiar filtros</button></div>`}</div>`;
   exHeadBind();
   const re=()=>{const y=scrollY;vExPlanes();scrollTo(0,y)};
@@ -11924,15 +11976,16 @@ function vExPlanes(){const u=me(),V=$('#view'),F=EXS.pf;
 function vExPP(){const u=me(),V=$('#view'),D=planDef(EXS.pg.id);
   if(!D){EXS.pg={p:'planes'};try{history.replaceState({vx:1,ex:EXS.pg,tab:'ent'},'',exUrl(EXS.pg))}catch(e){}renderApp();return}
   const act=u.profile.plan&&u.profile.plan.id,dd=new Map(D.dd.map((d,i)=>[d,i]));
-  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,D.t)}
-    <div class="exppimg">${plnThumb(D,'hero')}</div>
-    <p class="exmeta big">4 semanas · ${plnFreq(D)}<br>${esc(D.desc||D.sub)} · ${esc(D.niv)}</p>
-    <p class="expd">${esc(D.d||'')}</p>
+  V.innerHTML=`<div class="exent exfirst exsub expp">${exHead(u,D.t,1)}
+    ${plnPhoto(D,'pbig')}
+    <div class="expph"><h1 class="exct">${esc(D.t)}</h1><p class="exmeta big">4 semanas · ${plnFreq(D)}<br>${esc(D.desc||D.sub)} · ${esc(D.niv)}</p></div>
     <section class="exsec"><h2 class="exh">Vista del plan</h2><div class="exwks">${PLN_SEM.map((w,i)=>`<details class="exwk"><summary><span class="exwki">${CAL_ICO}</span><b>Semana ${i+1}</b><em>${i<3?'Progresión':'Descarga'}</em><svg class="exwkc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></summary><div><b>${esc(w.t)}</b><p>${esc(w.tx)}</p></div></details>`).join('')}</div><p class="exrc">Tres semanas de progresión y una cuarta de descarga para recuperarte antes del siguiente ciclo.</p></section>
+    <div class="exgo"><button class="btn block" id="exstart">${act===D.id?'Ver mi plan':'Empezar plan'}</button></div>
+    ${D.d?`<p class="expd">${esc(D.d)}</p>`:''}
     <section class="exsec"><h2 class="exh">Tu semana</h2><div class="exweek">${[1,2,3,4,5,6,0].map(d=>{const i=dd.get(d);return `<div class="${i!=null?'on':''}"><small>${PLN_DC[d]}</small><b>${i!=null?esc(D.ses[i].n):'Descanso'}</b></div>`}).join('')}</div><p class="exrc">Podrás elegir tus días al empezar.</p></section>
     <section class="exsec"><h2 class="exh">Material necesario</h2><div class="exchips big">${plnMat(D).map(m=>`<em class="m">${esc(m)}</em>`).join('')}</div></section>
     <section class="exsec"><h2 class="exh">Sesiones de ejemplo</h2><div class="exlist">${D.ses.map((S,i)=>{const r=exRutById(u,D.id+'-'+i);return `<button class="au-card exrow" data-pr="${i}">${exThumbOf(r.ej)}<span class="exrt"><b>${esc(S.n)}</b><small>${EX_CLOCK}${r.min} min · ${S.ej.length} ejercicios · ${esc(musNames(musUnion(S.ej.map(x=>x[0])).p))}</small></span><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</div></section>
-    <div class="exgo"><button class="btn block" id="exstart">${act===D.id?'Ver mi plan':'Empezar plan'}</button></div></div>`;
+    </div>`;
   exHeadBind();
   V.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>exGo({p:'rut',id:D.id+'-'+b.dataset.pr}));
   $('#exstart').onclick=()=>{if(act===D.id){exGo({p:'plan'});return}
@@ -11990,10 +12043,10 @@ addEventListener('popstate',e=>{const st=e.state;
     UI.view='movimiento';renderApp();const y=st.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));return}
   if(UI.view==='movimiento'&&EXS.pg&&!(st&&(st.fam||st.ob))){EXS.pg=null;EXS.depth=0;EXS.stk=[];renderApp();scrollTo(0,EXS.y.ent||0)}});
 /* cabecera de subpágina: botón con nombre (móvil) + migas (escritorio) */
-function exHead(u,title){const tr=exTrail(u,EXS.pg),prev=EXS.depth>0?EXS.stk[EXS.depth-1]:tr[tr.length-2].d,prevTab=EXS.depth>0?'ent':tr[tr.length-2].tab;
+function exHead(u,title,noH1){const tr=exTrail(u,EXS.pg),prev=EXS.depth>0?EXS.stk[EXS.depth-1]:tr[tr.length-2].d,prevTab=EXS.depth>0?'ent':tr[tr.length-2].tab;
   return `<button class="exback" id="exbk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>${esc(exLabel(u,prev,prevTab))}</button>
     <nav class="excrumb" aria-label="Ruta"><ol>${tr.map((it,i)=>i<tr.length-1?`<li><a href="${exUrl(it.d).replace(/&ex=$/,'')}" data-crumb="${i}">${esc(it.t)}</a></li>`:`<li><span aria-current="page">${esc(it.t)}</span></li>`).join('')}</ol></nav>
-    <h1 class="exct">${esc(title)}</h1>`}
+    ${noH1?'':`<h1 class="exct">${esc(title)}</h1>`}`}
 function exHeadBind(){const V=$('#view');{const nv=document.querySelector('nav.tabs');if(nv&&innerWidth<1100)document.documentElement.style.setProperty('--tabsh',nv.offsetHeight+'px')}if($('#exbk'))$('#exbk').onclick=exBack;
   V.querySelectorAll('[data-crumb]').forEach(a=>a.onclick=e=>{e.preventDefault();exCrumb(+a.dataset.crumb)})}
 /* ---------- Página: Mi plan ---------- */
