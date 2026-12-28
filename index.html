@@ -11999,7 +11999,7 @@ const plnFreq=D=>`${D.dd.length} días/sem.`;
 const PLN_IMG={casa:['img/planes/casa.webp','52% 22%','50% 30%'],cali4:['img/planes/cali4.webp','62% 55%','55% 58%'],sent:['img/planes/sent.webp','42% 24%','45% 28%'],
   cali3:['img/planes/cali3.webp','35% 35%','45% 40%'],gym4:['img/planes/gym4.webp','42% 30%','50% 30%'],gymglu:['img/planes/gymglu.webp','38% 40%','45% 45%'],
   gomas:['img/planes/gomas.webp','50% 45%','50% 40%'],mancu3:['img/planes/mancu3.webp','52% 35%','50% 38%'],mancu4:['img/planes/mancu4.webp','45% 30%','50% 35%'],
-  barre3:['img/planes/barre3.webp','40% 30%','50% 32%'],barreglu:['img/planes/barreglu.webp','40% 35%','50% 40%'],bailarina:['img/planes/bailarina.webp','55% 30%','50% 12%']};
+  barre3:['img/planes/barre3.webp','40% 30%','50% 32%'],barreglu:['img/planes/barreglu.webp','40% 35%','50% 40%'],bailarina:['img/planes/bailarina.webp','55% 30%','50% 12%'],cali5:['img/planes/cali5.webp','50% 8%','50% 0%']};
 /* foto provisional mientras no haya una propia */
 const PLN_IMG_TMP={cali5:['img/planes/cali3.webp','30% 35%','45% 40%']};
 const plnPhoto=(D,cls)=>{const f=PLN_IMG[D.id]||PLN_IMG_TMP[D.id];if(f)return `<span class="plph ${cls}"><img src="${f[0]}" alt="" loading="lazy" style="object-position:${cls==='pbig'?f[2]:f[1]}"></span>`;
@@ -12023,7 +12023,7 @@ function vExPlanes(){const u=me(),V=$('#view'),F=EXS.pf;
   const FD=[['mat','Material',[...new Set(PLANES.flatMap(plnMat))].map(x=>[x,x])],
     ['dd','Días por semana',[...new Set(PLANES.map(p=>p.dd.length))].sort().map(n=>[String(n),`${n} días/sem.`])],
     ['niv','Nivel',['Principiante','Intermedio','Avanzado','Todos los niveles'].filter(n=>PLANES.some(p=>p.niv===n)).map(n=>[n,n])]];
-  const ORD=['casa','cali4','sent','gomas','mancu3','mancu4','cali3','gym4','gymglu','barre3','barreglu','bailarina'],rk=p=>{const i=ORD.indexOf(p.id);return i>=0?i:100+PLANES.indexOf(p)};
+  const ORD=['casa','cali4','sent','gomas','mancu3','mancu4','cali3','gym4','gymglu','barre3','barreglu','bailarina','cali5'],rk=p=>{const i=ORD.indexOf(p.id);return i>=0?i:100+PLANES.indexOf(p)};
   const L=[...PLANES].sort((a,b)=>rk(a)-rk(b)).filter(p=>(!F.mat||plnMat(p).includes(F.mat))&&(!F.dd||String(p.dd.length)===F.dd)&&(!F.niv||p.niv===F.niv||(p.niv==='Todos los niveles'&&F.niv!=='Todos los niveles')));
   const nF=Object.values(F).filter(Boolean).length,act=u.profile.plan&&u.profile.plan.id;
   V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Explorar planes')}
