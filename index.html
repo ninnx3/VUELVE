@@ -4624,6 +4624,19 @@ html[data-oscuro="1"] .exrowi{background:hsl(0 0% 100% / .04);border-color:hsl(0
 @media(min-width:1100px){.exrmb .mm{max-height:230px}}
 
 @media(min-width:1100px){.exsub .exback{display:none!important}.exrmb .mm{height:220px;width:auto;max-width:56%;max-height:none;flex:none}}
+
+/* Explorar planes: cuadrícula en tablet y escritorio */
+@media(min-width:700px){
+  #view.v-movimiento>.exent.explanes{max-width:1060px}
+  .explanes .exlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .explanes .expl{flex-direction:column;align-items:stretch;padding:8px!important;gap:0;min-height:0;position:relative}
+  .explanes .expl .plph.plst{width:100%;max-width:none;min-height:0;aspect-ratio:4/3;border-radius:16px}
+  .explanes .expl .exrt{padding:14px 8px 8px;gap:5px;justify-content:flex-start}
+  .explanes .expl .axchev{position:absolute;right:16px;bottom:16px}
+  .explanes .expl .exrt b{font-size:17px;padding-right:18px}
+}
+@media(min-width:1100px){.explanes .exlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media(min-width:1500px){#view.v-movimiento>.exent.explanes{max-width:1320px}.explanes .exlist{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -12026,7 +12039,7 @@ function vExPlanes(){const u=me(),V=$('#view'),F=EXS.pf;
   const ORD=['casa','cali4','sent','gomas','mancu3','mancu4','cali3','gym4','gymglu','barre3','barreglu','bailarina','cali5'],rk=p=>{const i=ORD.indexOf(p.id);return i>=0?i:100+PLANES.indexOf(p)};
   const L=[...PLANES].sort((a,b)=>rk(a)-rk(b)).filter(p=>(!F.mat||plnMat(p).includes(F.mat))&&(!F.dd||String(p.dd.length)===F.dd)&&(!F.niv||p.niv===F.niv||(p.niv==='Todos los niveles'&&F.niv!=='Todos los niveles')));
   const nF=Object.values(F).filter(Boolean).length,act=u.profile.plan&&u.profile.plan.id;
-  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Explorar planes')}
+  V.innerHTML=`<div class="exent exfirst exsub explanes">${exHead(u,'Explorar planes')}
     <div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog">${PLF_ICO[k]}<span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Limpiar filtros</button>':''}</div>
     <p class="exrc vh">${L.length} ${L.length===1?'plan':'planes'}</p>
     ${L.length?`<div class="exlist">${L.map(p=>`<button class="au-card exrow expl" data-pp="${p.id}">${plnPhoto(p,'plst')}<span class="exrt"><b>${esc(p.t)}</b><small class="expd2">${esc(p.desc||p.sub)}</small><small class="exmeta">${plnFreq(p)} · ${esc(p.niv)}</small>${act===p.id?'<span class="exst on">Tu plan actual</span>':''}</span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`
