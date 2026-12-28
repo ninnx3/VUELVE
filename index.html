@@ -4343,6 +4343,7 @@ html.nosub #view.v-movimiento>.exfirst{margin-top:4px}
 .extag{align-self:flex-start;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:rgba(113,25,68,.09);color:#711944}
 .extag.e{background:rgba(40,89,88,.1);color:#285958}
 .extag.a{background:rgba(194,112,46,.13);color:#8a4b17}
+.extag.p{background:rgba(58,53,56,.08);color:#3a3538}
 .exnone{padding:18px!important;text-align:center}
 .exnone b{display:block;font-size:15px}
 .exnone p{font-size:13.5px;color:#5a5155;margin-top:4px}
@@ -4387,6 +4388,134 @@ html[data-oscuro="1"] .exchips em.m{background:hsl(334 40% 77% / .13);color:var(
 .exrow .axchev,.explm .axchev{color:#6d6468!important;opacity:1!important;font-size:22px}
 html[data-oscuro="1"] .exrow .axchev,html[data-oscuro="1"] .explm .axchev{color:hsl(320 8% 70%)!important}
 html[data-oscuro="1"][data-sage="1"] .subnav button:not(.on){color:hsl(160 10% 78%)!important}
+
+/* ===== Ejercicio · subpáginas: volver con nombre (móvil) y migas (escritorio) ===== */
+.excrumb{display:none}
+@media(min-width:1100px){
+  .exsub>.exback{display:none}
+  .excrumb{display:block;margin:0 0 -4px}
+  .excrumb ol{display:flex;flex-wrap:wrap;align-items:center;gap:6px;list-style:none;margin:0;padding:0;font-size:13px;color:#5a5155}
+  .excrumb li{display:inline-flex;align-items:center;gap:6px}
+  .excrumb li+li::before{content:'›';color:#8a8085}
+  .excrumb a{color:#5a5155;text-decoration:none;border-radius:6px;padding:2px 2px}
+  .excrumb a:hover{color:#711944;text-decoration:underline;text-underline-offset:3px}
+  .excrumb [aria-current]{color:var(--ink);font-weight:600}
+}
+html[data-oscuro="1"] .excrumb ol,html[data-oscuro="1"] .excrumb a{color:var(--d-mut,hsl(320 10% 72%))}
+html[data-oscuro="1"] .excrumb [aria-current]{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .excrumb a:hover{color:var(--d-wine,hsl(334 40% 77%))}
+.exsubt{font-size:14px;color:#5a5155;margin:-6px 0 0;line-height:1.4}
+.exst{align-self:flex-start;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:rgba(58,53,56,.07);color:#4f474a;margin-top:2px}
+.exst.on{background:rgba(113,25,68,.09);color:#711944}
+.exey{font-size:11px!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5a5155!important}
+.exwine{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#711944;color:hsl(30 50% 99%);font:600 14.5px Montserrat,sans-serif;cursor:pointer;box-shadow:0 8px 18px -12px rgba(113,25,68,.7)}
+.exwine.sm{align-self:flex-start;margin-left:76px;min-height:42px;padding:0 16px;font-size:13.5px}
+.exwine:active{transform:scale(.98)}
+.exfind{display:flex;align-items:stretch;gap:12px;padding:0!important;overflow:hidden;min-height:132px}
+.exfindt{flex:1;min-width:0;padding:16px 0 16px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.exfindt b{font-size:17px;font-weight:700;color:var(--ink)}
+.exfindt p{font-size:13.5px;color:#5a5155;line-height:1.4;margin:0 0 4px}
+.exfindi{flex:none;width:34%;max-width:160px;position:relative}
+.exfindi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(to right,transparent,#000 22%);mask-image:linear-gradient(to right,transparent,#000 22%)}
+.explan .au-btn{margin-left:76px}
+.explanb{display:flex;gap:12px;align-items:center;padding:12px!important}
+.explanb .axbar{display:block;height:5px;border-radius:99px;background:rgba(58,53,56,.1);overflow:hidden;margin-top:6px}
+.explanb .axbar i{display:block;height:100%;background:#711944;border-radius:inherit}
+.exacts2{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.exgo{position:sticky;bottom:var(--tabsh,80px);z-index:3;margin:4px 0 0;padding:12px 0 6px;background:linear-gradient(to bottom,rgba(250,246,243,0),rgba(250,246,243,.94) 30%)}
+@media(min-width:1100px){.exgo{bottom:0;padding-bottom:16px}}
+.exppt{display:flex;gap:14px;align-items:center}
+.exppt .exth{width:84px;height:84px;border-radius:20px}
+.exppt>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.exppt .exsubt{margin:0}
+.expd{font-size:14.5px;line-height:1.5;color:var(--ink);margin:0}
+.exweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.exweek>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 3px;border-radius:14px;background:rgba(58,53,56,.04);min-height:76px;text-align:center}
+.exweek small{font-size:11.5px;font-weight:700;color:#5a5155}
+.exweek b{font-size:10.5px;font-weight:500;color:#6d6468;line-height:1.2;overflow-wrap:anywhere}
+.exweek>div.on{background:rgba(113,25,68,.08);box-shadow:inset 0 0 0 1px rgba(113,25,68,.18)}
+.exweek>div.on small,.exweek>div.on b{color:#711944;font-weight:600}
+.exprog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.exprog li{padding:12px 14px;border-radius:16px;background:rgba(254,253,252,.8);box-shadow:inset 0 0 0 1px rgba(58,53,56,.07)}
+.exprog li span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#285958}
+.exprog li.dl span{color:#8a4b17}
+.exprog li b{display:block;font-size:15px;margin-top:2px}
+.exprog li p{font-size:13.5px;color:#5a5155;margin-top:3px;line-height:1.45}
+.expl .exrt small{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.exdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.exdays .tag{min-height:46px;padding:0}
+html[data-oscuro="1"] .exsubt,html[data-oscuro="1"] .exfindt p,html[data-oscuro="1"] .exey,html[data-oscuro="1"] .exweek small,html[data-oscuro="1"] .exprog li p{color:var(--d-mut,hsl(320 10% 72%))!important}
+html[data-oscuro="1"] .exfindt b,html[data-oscuro="1"] .expd,html[data-oscuro="1"] .exprog li b{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .exwine{background:var(--d-wine-bg,hsl(334 34% 40%))}
+html[data-oscuro="1"] .exweek>div{background:hsl(0 0% 100% / .05)}
+html[data-oscuro="1"] .exweek b{color:var(--d-mut,hsl(320 10% 70%))}
+html[data-oscuro="1"] .exweek>div.on{background:hsl(334 40% 77% / .13);box-shadow:inset 0 0 0 1px hsl(334 40% 77% / .3)}
+html[data-oscuro="1"] .exweek>div.on small,html[data-oscuro="1"] .exweek>div.on b,html[data-oscuro="1"] .exst.on{color:var(--d-wine,hsl(334 40% 80%))}
+html[data-oscuro="1"] .exst{background:hsl(0 0% 100% / .07);color:var(--d-mut)}
+html[data-oscuro="1"] .exst.on{background:hsl(334 40% 77% / .14)}
+html[data-oscuro="1"] .exprog li{background:hsl(0 0% 100% / .04);box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] .exprog li span{color:var(--d-pet,hsl(172 35% 70%))}
+html[data-oscuro="1"] .exprog li.dl span{color:hsl(30 70% 72%)}
+html[data-oscuro="1"] .exgo{background:linear-gradient(to bottom,hsl(312 12% 9% / 0),hsl(312 12% 9% / .94) 30%)}
+html[data-oscuro="1"] .explanb .axbar{background:hsl(0 0% 100% / .12)}
+html[data-oscuro="1"] .explanb .axbar i{background:var(--d-wine,hsl(334 40% 77%))}
+
+/* mockup: volver en tinta, tarjetas de plan grandes, vista previa con imagen */
+.exback{display:inline-flex;align-items:center;gap:4px;color:var(--ink)!important;font-size:16px!important;font-weight:600!important;margin-left:-6px}
+.exback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html[data-oscuro="1"] .exback{color:var(--d-ink,hsl(330 18% 94%))!important}
+.exfind{min-height:190px;border-radius:24px!important}
+.exfindt{padding:22px 0 20px 22px;gap:8px;justify-content:center}
+.exfindt b{font-size:24px;line-height:1.12;letter-spacing:-.02em}
+.exfindt p{font-size:14px;max-width:24ch}
+.exfindi{width:48%;max-width:260px}
+.exfindi img{-webkit-mask-image:linear-gradient(to right,transparent,#000 30%);mask-image:linear-gradient(to right,transparent,#000 30%)}
+.expl{align-items:stretch;padding:8px!important;gap:14px;border-radius:22px!important}
+.expl .exth{width:112px;height:auto;min-height:112px;border-radius:16px;align-self:stretch}
+.expl .exrt{justify-content:center;padding:6px 0;gap:4px}
+.expl .exrt b{font-size:16.5px;line-height:1.2}
+.expl .expd2{display:block!important;white-space:normal!important;font-size:13.5px!important;color:#4f474a!important}
+.exmeta{display:block!important;font-size:13px!important;color:#5a5155!important}
+.exmeta.big{font-size:14.5px!important;line-height:1.5;margin:-4px 0 0}
+.expl .exchips{margin-top:2px}
+.exppimg .exth{width:100%;height:auto;aspect-ratio:16/8;border-radius:22px;box-shadow:0 14px 30px -22px rgba(55,35,51,.5)}
+.exppimg .exth img,.exppimg .exth svg{max-height:100%}
+.exwks{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:rgba(254,253,252,.85);box-shadow:inset 0 0 0 1px rgba(58,53,56,.08)}
+.exwk+.exwk{border-top:1px solid rgba(58,53,56,.08)}
+.exwk summary{display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px;cursor:pointer;list-style:none}
+.exwk summary::-webkit-details-marker{display:none}
+.exwki{width:32px;height:32px;border-radius:10px;background:rgba(113,25,68,.07);color:#711944;display:grid;place-items:center;flex:none}
+.exwki .calico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.exwk summary b{flex:1;font-size:15px}
+.exwk summary em{font-style:normal;font-size:13px;color:#5a5155}
+.exwkc{width:18px;height:18px;fill:none;stroke:#5a5155;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.exwk[open] .exwkc{transform:rotate(90deg)}
+.exwk>div{padding:0 16px 14px 58px}
+.exwk>div b{font-size:14px}
+.exwk>div p{font-size:13.5px;color:#5a5155;margin-top:3px;line-height:1.45}
+html[data-oscuro="1"] .exwks{background:hsl(0 0% 100% / .04);box-shadow:inset 0 0 0 1px hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] .exwk+.exwk{border-color:hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] .exwk summary em,html[data-oscuro="1"] .exwk>div p,html[data-oscuro="1"] .exmeta,html[data-oscuro="1"] .expl .expd2{color:var(--d-mut,hsl(320 10% 72%))!important}
+html[data-oscuro="1"] .exwk summary b,html[data-oscuro="1"] .exwk>div b{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .exwki{background:hsl(334 40% 77% / .12);color:var(--d-wine,hsl(334 40% 77%))}
+html[data-oscuro="1"] .exwkc{stroke:var(--d-mut,hsl(320 10% 72%))}
+
+.exppimg .exth{width:100%!important;height:auto!important;max-width:none!important;aspect-ratio:16/8!important;border-radius:22px!important;background:#fbf7f4}
+.exppimg .exth img,.exppimg .exth .ejfoto{width:100%!important;height:100%!important;object-fit:contain!important;max-width:none!important;max-height:none!important}
+.expl .exth{width:112px!important;min-height:112px!important;height:auto!important;max-width:none!important;flex:none;background:#fbf7f4}
+.expl .exth img,.expl .exth .ejfoto{width:100%!important;height:100%!important;object-fit:contain!important;max-width:none!important;max-height:none!important}
+html[data-oscuro="1"] .exppimg .exth,html[data-oscuro="1"] .expl .exth{background:hsl(30 30% 94%)}
+.exsub .exfl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+.exsub .exfl::-webkit-scrollbar{display:none}
+.exsub .exfb,.exsub .exfclr{flex:none;white-space:nowrap}
+@media(max-width:400px){.exsub .exfb{padding:0 10px 0 12px;font-size:13px}}
+
+@media(min-width:700px){.exppimg .exth{aspect-ratio:16/6!important;max-height:280px}}
+@media(min-width:1100px){.exsub{padding-top:18px}}
+.exppimg .exth>*{width:100%!important;height:100%!important}
+
+html body .exppimg .exth{position:relative!important;display:block!important;padding:0!important;overflow:hidden}
+html body .exppimg .exth img.ejfoto,html body .exppimg .exth>img{position:absolute!important;inset:8px!important;width:calc(100% - 16px)!important;height:calc(100% - 16px)!important;object-fit:contain!important}
 </style>
 </head>
 <body>
@@ -6980,6 +7109,7 @@ function pushPopup(next){
 }
 function pushAbrirDesdeURL(){
   try{const q=new URLSearchParams(location.search),v=q.get('v'),reto=q.get('reto'),com=q.get('comida');if(!v)return;
+    if(v==='movimiento'&&q.get('ex')){const d=exParse(q.get('ex'));if(d){EXS.tab='ent';EXS.pg=d;EXS.depth=0;EXS.stk=[];try{history.replaceState({vx:1,ex:d,tab:'ent',y:0},'',exUrl(d))}catch(e){}UI.view='movimiento';renderApp();scrollTo(0,0);return}}
     if(v==='diario'&&com&&MEALS.some(m=>m[0]===com))setTimeout(()=>{try{if(me()&&me().profile&&!document.querySelector('.modal'))openAdd(com)}catch(e){}},500);
     history.replaceState(null,'',location.pathname+location.hash);
     if(['retos','progreso','ciclo','diario','movimiento','menu','avisos'].includes(v)){UI.view=v;if(v==='retos')UI.rtab='mis';renderApp();scrollTo(0,0)}
@@ -8203,13 +8333,13 @@ function renderApp(){
       <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" aria-label="Mi cuenta" aria-haspopup="menu" aria-expanded="false" style="${avStyle(u)}${UI.view==='perfil'?';box-shadow:0 0 0 3px #eadee9':''}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
   ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['menu',ico('nav-menu','mi'),'Menú'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
-  ${UI.view==='movimiento'&&!EXS.cat?`<div class="subnav exsub"><div class="snb" role="tablist">${[['mov','Mis movimientos'],['ent','Entrenamientos']].map(([k,t])=>`<button role="tab" data-v="movimiento" data-xt="${k}" class="${EXS.tab===k?'on':''}" aria-selected="${EXS.tab===k}"><span>${t}</span></button>`).join('')}</div></div>`:''}
+  ${UI.view==='movimiento'&&!EXS.pg?`<div class="subnav exsubnav"><div class="snb" role="tablist">${[['mov','Mis movimientos'],['ent','Entrenamientos']].map(([k,t])=>`<button role="tab" data-v="movimiento" data-xt="${k}" class="${EXS.tab===k?'on':''}" aria-selected="${EXS.tab===k}"><span>${t}</span></button>`).join('')}</div></div>`:''}
   ${SB_V.includes(UI.view)?cfgSidebar():''}
   <main class="wrap v-${UI.view}${SB_V.includes(UI.view)?' sb':''}" id="view"></main>
   ${SB_V.includes(UI.view)?'':`<nav class="tabs"><div class="in2">
     ${[['diario',ico('nav-diario',''),'Hoy'],['movimiento',ico('nav-movimiento',''),'Ejercicio'],['progreso',ico('nav-progreso',''),'Progreso'],['retos',ico('compartido',''),'Retos']].map(([k,i,t])=>{const on=k==='diario'?HOY_V.includes(UI.view):UI.view===k,dot=k==='diario'?HOY_V.some(navDot):navDot(k);return `<button data-v="${k}" class="${on?'on':''}"><span class="nic">${i}${dot?'<i class="ndot"></i>':''}</span>${t}</button>`}).join('')}
   </div></nav>`}`;
-  $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{if(b.dataset.xt){EXS.y[EXS.tab]=scrollY;EXS.tab=b.dataset.xt;EXS.cat=null;UI.view='movimiento';renderApp();scrollTo(0,EXS.y[EXS.tab]||0);return}if(UI.view==='movimiento')EXS.y[EXS.cat||EXS.tab]=scrollY;if(b.closest('nav.tabs')&&b.dataset.v==='movimiento'&&UI.view==='movimiento'&&EXS.cat){EXS.cat=null;EXS.from=null}if(b.dataset.v==='movimiento'&&UI.view!=='movimiento'){UI.view='movimiento';renderApp();scrollTo(0,EXS.y[EXS.cat||EXS.tab]||0);return}UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
+  $$('nav.tabs button,.subnav button').forEach(b=>b.onclick=()=>{if(b.dataset.xt){EXS.y[EXS.tab]=scrollY;EXS.tab=b.dataset.xt;try{if(history.state&&history.state.vx)history.replaceState({...history.state,tab:EXS.tab},'',location.href)}catch(e){}UI.view='movimiento';renderApp();scrollTo(0,EXS.y[EXS.tab]||0);return}if(UI.view==='movimiento')EXS.y[exKey(EXS.pg)||EXS.tab]=scrollY;if(b.closest('nav.tabs')&&b.dataset.v==='movimiento'&&UI.view==='movimiento'&&EXS.pg){EXS.pg=null;EXS.depth=0;EXS.stk=[];try{history.replaceState({vx:1,ex:null,tab:EXS.tab},'',exUrl(null))}catch(e){}}if(b.dataset.v==='movimiento'&&UI.view!=='movimiento'){UI.view='movimiento';renderApp();scrollTo(0,EXS.y[exKey(EXS.pg)||EXS.tab]||0);return}UI.view=b.dataset.v;if(b.dataset.v==='menu'&&MP.screen!=='gen')MP.screen='home';renderApp();scrollTo(0,0)});
   $('#av').onclick=e=>{e.stopPropagation();toggleDD()};
   $('#bell').onclick=e=>{e.stopPropagation();abrirNotificaciones(e.currentTarget)};$('#cog').onclick=e=>{e.stopPropagation();if(UI.view==='config')cfgVolver();else abrirConfig()};if(SB_V.includes(UI.view))cfgSidebarBind();notBell();notIniciar();
   if($('#stk'))$('#stk').onclick=()=>rachaInfo(u);
@@ -11668,8 +11798,7 @@ function exBindCommon(root){root.querySelectorAll('[data-sescont]').forEach(b=>b
 /* ---------- Entrenamientos ---------- */
 function vEnt(){const u=me(),V=$('#view'),H=exHist(u),P=u.profile.plan,D=P&&planDef(P.id),g=D&&planSig(P,D);
   const when=g?(g.f===today()?'Hoy':g.f<today()?'Pendiente':cap(DOWL[parse(g.f).getDay()]).slice(0,3)+' '+parse(g.f).getDate()+' '+MON[parse(g.f).getMonth()]):'';
-  const plan=D?`<section class="au-card explan"><button class="explm" id="exph" aria-label="Ver mi plan"><span class="axpi">${ico('act-fuerza','mi')}</span><span class="exrt"><b>Mi plan</b><small>${esc(D.t)}</small>${g?`<small class="exnx">Próxima: ${esc(D.ses[g.s].n)} · ${when}</small>`:'<small class="exnx">¡Plan completado!</small>'}</span><i class="axchev" aria-hidden="true">›</i></button>${g?`<button class="au-btn soft sm" id="exps">Ver próxima sesión</button>`:''}</section>`
-    :`<button class="au-card explan exrow" id="exph"><span class="axpi">${ico('act-fuerza','mi')}</span><span class="exrt"><b>Mi plan</b><small>Elige un plan de 4 semanas con calendario</small></span><i class="axchev" aria-hidden="true">›</i></button>`;
+  const plan=exPlanCard(u);
   const L=EXS.ret==='fre'?H.fre:H.rec;
   const ret=H.rec.length?`<section class="exsec"><h2 class="exh">Volver a entrenar</h2><div class="exseg" role="tablist"><button role="tab" data-ret="rec" class="${EXS.ret==='rec'?'on':''}" aria-selected="${EXS.ret==='rec'}">Recientes</button><button role="tab" data-ret="fre" class="${EXS.ret==='fre'?'on':''}" aria-selected="${EXS.ret==='fre'}">Frecuentes</button></div>
     ${L.length?`<div class="exlist">${L.map((h,i)=>`<button class="au-card exrow" data-hi="${i}">${exThumbOf(h.ej)}<span class="exrt"><b>${esc(h.n)}</b><small>${EXS.ret==='fre'?`${h.c30} ${h.c30===1?'sesión':'sesiones'} en 30 días`:exHace(h.last)}${h.min?` · ${h.min} min`:''}</small></span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`:'<p class="exempty">Aún no has repetido ningún entreno en los últimos 30 días.</p>'}</section>`:'';
@@ -11678,7 +11807,7 @@ function vEnt(){const u=me(),V=$('#view'),H=exHist(u),P=u.profile.plan,D=P&&plan
     <label class="exsearch"><span class="exsi">${EX_SEARCH}</span><input id="exq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Buscar entrenamientos o ejercicios" value="${esc(EXS.q)}" aria-label="Buscar entrenamientos o ejercicios">${EXS.q?'<button class="exqx" id="exqx" aria-label="Borrar búsqueda">✕</button>':''}</label>
     <div id="exres"></div>
     <div id="exmain" ${EXS.q?'hidden':''}>
-      ${exDraftCard()}
+      ${D?'':exDraftCard()}
       ${plan}
       ${ret}
       <section class="exsec"><div class="exhd"><h2 class="exh">Explorar por tipo</h2><button class="axlink" id="exall">Ver todas ›</button></div>
@@ -11687,11 +11816,11 @@ function vEnt(){const u=me(),V=$('#view'),H=exHist(u),P=u.profile.plan,D=P&&plan
   exBindCommon(V);
   const q=$('#exq'),res=()=>{EXS.q=q.value;exSearch(u);$('#exmain').hidden=!!EXS.q.trim()};q.oninput=res;if(EXS.q)exSearch(u);
   if($('#exqx'))$('#exqx').onclick=()=>{EXS.q='';vEnt()};
-  $('#exph').onclick=planHome;if($('#exps'))$('#exps').onclick=()=>planSes(g.w,g.s);
+  exPlanCardBind(u);
   V.querySelectorAll('[data-ret]').forEach(b=>b.onclick=()=>{EXS.ret=b.dataset.ret;const y=scrollY;vEnt();scrollTo(0,y)});
-  V.querySelectorAll('[data-hi]').forEach(b=>b.onclick=()=>exHistFicha(L[+b.dataset.hi]));
-  V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>exOpenCat(b.dataset.cat));
-  $('#exall').onclick=()=>exOpenCat('__all');
+  V.querySelectorAll('[data-hi]').forEach(b=>b.onclick=()=>exGo({p:'rut',id:exHistRut(u,L[+b.dataset.hi]),via:'rec'}));
+  V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>exGo({p:'cat',id:b.dataset.cat}));
+  $('#exall').onclick=()=>exGo({p:'cat',id:'__all'});
 }
 const exCatTile=c=>`<button class="excat" data-cat="${c.id}"><span class="excimg ${c.ilu?'ilu':''}"><img src="${c.img}" alt="" loading="lazy"></span><b>${esc(c.t)}</b></button>`;
 function exSearch(u){const R=$('#exres');if(!R)return;const q=exNorm(EXS.q).trim();if(!q){R.innerHTML='';return}
@@ -11699,19 +11828,18 @@ function exSearch(u){const R=$('#exres');if(!R)return;const q=exNorm(EXS.q).trim
   const rut=exRutinas(u).filter(r=>ok(r.n+' '+r.plan+' '+exMats(r.ej).join(' ')+' '+exLugar(r.ej).join(' ')));
   const ej=ALLEX().filter(x=>ok(x.n+' '+(x.g||'')+' '+(EX_MAT[x.t]||'')+' '+musNames(ejTipoMus(x.t,x.n).p)));
   const act=Object.keys(ACTS).filter(k=>!ACTS[k].hid&&k!=='fuerza'&&!L_FUERZA.includes(k)&&ok(ACTS[k].t)).map(k=>({k,n:ACTS[k].t}));
-  const all=[...rut.map(r=>({k:'r',r})),...ej.map(x=>({k:'e',x})),...act.map(a=>({k:'a',a}))].slice(0,40);
+  const pln=PLANES.filter(p=>ok(plnText(p)));
+  const all=[...pln.map(p=>({k:'p',p})),...rut.map(r=>({k:'r',r})),...ej.map(x=>({k:'e',x})),...act.map(a=>({k:'a',a}))].slice(0,40);
   R.innerHTML=all.length?`<p class="exrc">${all.length} resultado${all.length===1?'':'s'}</p><div class="exlist">${all.map((o,i)=>{
-      const tag=o.k==='r'?'Rutina':o.k==='e'?'Ejercicio':'Actividad';
-      const row=o.k==='r'?exRutRow(o.r,i,'data-sr'):o.k==='e'?exEjRow(o.x,i,'data-sr'):exActRow(o.a,i,'data-sr');
+      const tag=o.k==='p'?'Plan':o.k==='r'?'Rutina':o.k==='e'?'Ejercicio':'Actividad';
+      const row=o.k==='p'?`<button class="au-card exrow" data-sr="${i}">${plnThumb(o.p)}<span class="exrt"><b>${esc(o.p.t)}</b><small>${esc(o.p.desc||o.p.sub)} · ${plnFreq(o.p)} · ${esc(o.p.niv)}</small></span><i class="axchev" aria-hidden="true">›</i></button>`:o.k==='r'?exRutRow(o.r,i,'data-sr'):o.k==='e'?exEjRow(o.x,i,'data-sr'):exActRow(o.a,i,'data-sr');
       return row.replace('<span class="exrt">',`<span class="exrt"><span class="extag ${o.k}">${tag}</span>`)}).join('')}</div>`
     :`<div class="au-card exnone"><b>Sin resultados</b><p>Prueba con otra palabra, como «sentadilla», «gomas» o «cardio».</p></div>`;
-  R.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{const o=all[+b.dataset.sr];if(o.k==='r')exRutFicha(o.r);else if(o.k==='e')ejInfo(o.x.n,o.x.t);else openActividad(null,o.a.k)})}
+  R.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{const o=all[+b.dataset.sr];if(o.k==='p')exGo({p:'pp',id:o.p.id});else if(o.k==='r')exGo({p:'rut',id:o.r.id,via:'search'});else if(o.k==='e')ejInfo(o.x.n,o.x.t);else openActividad(null,o.a.k)})}
 /* ---------- Categoría ---------- */
-function exOpenCat(id){EXS.y[EXS.cat||'ent']=scrollY;EXS.cat=id;renderApp();scrollTo(0,EXS.y[id]||0)}
-function exBack(){EXS.y[EXS.cat]=scrollY;EXS.cat=EXS.cat!=='__all'&&EXS.from==='__all'?'__all':null;EXS.from=null;renderApp();scrollTo(0,EXS.y[EXS.cat||'ent']||0)}
-function vExCat(){const u=me(),V=$('#view'),id=EXS.cat;
-  if(id==='__all'){V.innerHTML=`<div class="exent exfirst"><button class="exback" id="exbk">‹ Entrenamientos</button><h1 class="exct">Todos los tipos</h1><div class="excg">${EXCAT.map(exCatTile).join('')}</div></div>`;
-    $('#exbk').onclick=exBack;V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{EXS.y.__all=scrollY;EXS.from='__all';EXS.cat=b.dataset.cat;renderApp();scrollTo(0,EXS.y[b.dataset.cat]||0)});return}
+function vExCat(){const u=me(),V=$('#view'),id=EXS.pg.id;
+  if(id==='__all'){V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Todos los tipos')}<div class="excg">${EXCAT.map(exCatTile).join('')}</div></div>`;
+    exHeadBind();V.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>exGo({p:'cat',id:b.dataset.cat}));return}
   const C=EXCAT.find(c=>c.id===id),Dt=exCatData(id,u),tabs=[['rut','Rutinas'],['ej','Ejercicios'],['act','Actividades']].filter(([k])=>(Dt[k]||[]).length);
   let ct=EXS.ct[id];if(!tabs.some(([k])=>k===ct))ct=EXS.ct[id]=tabs[0][0];
   const fk=id+'.'+ct,F=EXS.f[fk]=EXS.f[fk]||{};
@@ -11724,23 +11852,186 @@ function vExCat(){const u=me(),V=$('#view'),id=EXS.cat;
     const gs=MUS.filter(gr=>L.some(x=>x.g===gr));if(gs.length>1)FD.push(['gru','Músculo',gs.map(n=>[n,n])]);
     L=L.filter(x=>(!F.mat||EX_MAT[x.t]===F.mat)&&(!F.gru||x.g===F.gru))}
   const nF=Object.values(F).filter(Boolean).length;
-  V.innerHTML=`<div class="exent exfirst"><button class="exback" id="exbk">‹ ${EXS.from==='__all'?'Todos los tipos':'Entrenamientos'}</button>
-    <h1 class="exct">${esc(C.t)}</h1>
+  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,C.t)}
     <div class="exhero ${C.ilu?'ilu':''}"><img src="${C.img}" alt=""></div>
     ${tabs.length>1?`<div class="excts" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-ct="${k}" class="${k===ct?'on':''}" aria-selected="${k===ct}">${l}</button>`).join('')}</div>`:''}
     ${FD.length?`<div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog">${k==='dur'?EX_CLOCK:''}<span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Quitar filtros</button>':''}</div>`:''}
     <p class="exrc">${L.length} ${ct==='rut'?(L.length===1?'rutina':'rutinas'):ct==='ej'?(L.length===1?'ejercicio':'ejercicios'):(L.length===1?'actividad':'actividades')}</p>
     ${L.length?`<div class="exlist">${L.map((o,i)=>ct==='rut'?exRutRow(o,i,'data-ci'):ct==='ej'?exEjRow(o,i,'data-ci'):exActRow(o,i,'data-ci')).join('')}</div>`:`<div class="au-card exnone"><b>Nada con estos filtros</b><p>Prueba a quitar alguno.</p></div>`}
   </div>`;
-  $('#exbk').onclick=exBack;
+  exHeadBind();
   V.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{EXS.ct[id]=b.dataset.ct;const y=scrollY;vExCat();scrollTo(0,Math.min(y,($('.excts')||V).getBoundingClientRect().top+scrollY-120))});
   V.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const [k,l,O]=FD.find(x=>x[0]===b.dataset.fk);
     const q=mxSheet(l,[{ic:'',t:'Todos',fn:()=>{delete F[k];const y=scrollY;vExCat();scrollTo(0,y)}},...O.map(([v,t])=>({ic:'',t:(F[k]===v?'✓ ':'')+t,fn:()=>{F[k]=v;const y=scrollY;vExCat();scrollTo(0,y)}}))]);q.classList.add('exfsel')});
   if($('#exfclr'))$('#exfclr').onclick=()=>{EXS.f[fk]={};const y=scrollY;vExCat();scrollTo(0,y)};
-  V.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.ci];if(ct==='rut')exRutFicha(o);else if(ct==='ej')ejInfo(o.n,o.t);else openActividad(null,o.k)})}
+  V.querySelectorAll('[data-ci]').forEach(b=>b.onclick=()=>{const o=L[+b.dataset.ci];if(ct==='rut')exGo({p:'rut',id:o.id,via:'cat'});else if(ct==='ej')ejInfo(o.n,o.t);else openActividad(null,o.k)})}
+
+/* ---------- Catálogo de planes: nombres visibles (los id, las sesiones y el historial no cambian) ---------- */
+const PLN_NOM={casa:['Fuerza desde casa','Cuerpo completo con peso corporal y gomas','Sentadillas'],
+ gomas:['Piernas en tensión','Glúteos y piernas con gomas','Puente de glúteo con goma'],
+ mancu3:['Dos mancuernas, todo el cuerpo','Cuerpo completo con mancuernas','Sentadilla goblet'],
+ mancu4:['Torso y pierna: el dúo','Torso y pierna con mancuernas','Press de pecho con mancuernas'],
+ gym4:['Tu split de gimnasio','Torso y pierna con máquinas y pesas','Press banca'],
+ gymglu:['Glúteos en foco','Glúteos con máquinas y pesas','Hip thrust'],
+ sent:['Fuerza en silla','Cuerpo completo con mancuernas y gomas','Press de pecho sentado con mancuernas'],
+ cali3:['Empuja, tira, repite','Calistenia de cuerpo completo','Dominadas'],
+ cali4:['25 minutos, cero material','Calistenia exprés con peso corporal','Burpees'],
+ barre3:['Tu primer barre','Barre con peso corporal y silla','Plié en primera posición'],
+ barreglu:['Barre que se siente','Piernas y glúteos con silla y pelota','Puente con pelota entre rodillas'],
+ bailarina:['Fuerza de bailarina','Barre, calistenia y core','Arabesque (pierna atrás)'],
+ cali5:['Domina tu peso','Calistenia avanzada','Flexiones declinadas']};
+PLANES.forEach(p=>{const x=PLN_NOM[p.id];if(x&&!p.t0){p.t0=p.t;p.t=x[0];p.desc=x[1];p.hero=x[2]}});
+const plnEj=D=>D.ses.flatMap(s=>s.ej.map(([n])=>({n,t:exTipo(n)})));
+const plnMat=D=>{const sb=exNorm(D.sub+' '+(D.desc||'')),m=[];
+  if(/mancuerna/.test(sb))m.push('Mancuernas');if(/goma/.test(sb))m.push('Gomas');if(/maquina|pesas/.test(sb))m.push('Máquinas y pesas');
+  exMats(plnEj(D)).forEach(x=>{if(x==='Máquinas y barra'){if(!m.includes('Máquinas y pesas'))m.push('Máquinas y pesas')}else if(x==='Silla'){}else if(!m.includes(x))m.push(x)});
+  if(/silla/.test(sb)||plnEj(D).some(x=>x.t==='sentado'))m.push('Silla');if(/pelota/.test(sb))m.push('Pelota');
+  if(!m.length)m.push('Sin material');return [...new Set(m)]};
+const plnFreq=D=>`${D.dd.length} días/sem.`;
+const plnThumb=(D,sz)=>{const n=D.hero||D.ses[0].ej[0][0];return `<span class="exth ${exThumbCls(sz||'row')}">${ejVis(n,exTipo(n))}</span>`};
+const plnText=D=>[D.t,D.t0,D.desc,D.sub,D.niv,plnFreq(D),...plnMat(D),D.d||''].join(' ');
+EXS.pf=EXS.pf||{};
+/* tarjeta de Entrenamientos */
+function exPlanCard(u){const P=u.profile.plan,D=P&&planDef(P.id),dr=sesDraft();
+  if(!D)return `<section class="au-card exfind"><div class="exfindt"><b>Encuentra<br>tu plan</b><p>4 semanas de entreno que encajan con tus días y tu material.</p><button class="exwine" id="exvp">Ver planes</button></div><span class="exfindi"><img src="img/motivacion/cordones-flores.webp" alt="" loading="lazy"></span></section>`;
+  const g=planSig(P,D),when=g?(g.f===today()?'hoy':g.f<today()?'pendiente':cap(DOWL[parse(g.f).getDay()]).slice(0,3).toLowerCase()+' '+parse(g.f).getDate()):'';
+  return `<section class="au-card explan"><button class="explm" id="exph" aria-label="Abrir Mi plan">${plnThumb(D)}<span class="exrt"><small class="exey">Mi plan</small><b>${esc(D.t)}</b><small class="exnx">${g?`Próxima: ${esc(D.ses[g.s].n)} · ${when}`:'¡Plan completado!'}</small></span><i class="axchev" aria-hidden="true">›</i></button>
+    ${dr?`<button class="exwine sm" data-sescont>Continuar sesión</button>`:g?`<button class="au-btn soft sm" id="exps">Ver próxima sesión</button>`:''}</section>`}
+function exPlanCardBind(u){const P=u.profile.plan,D=P&&planDef(P.id);
+  if($('#exvp'))$('#exvp').onclick=()=>exGo({p:'planes'});
+  if($('#exph'))$('#exph').onclick=()=>exGo({p:'plan'});
+  if($('#exps'))$('#exps').onclick=()=>{const g=planSig(P,D);exGo({p:'rut',id:D.id+'-'+g.s})}}
+/* ---------- Página: Explorar planes ---------- */
+function vExPlanes(){const u=me(),V=$('#view'),F=EXS.pf;
+  const FD=[['mat','Material',[...new Set(PLANES.flatMap(plnMat))].map(x=>[x,x])],
+    ['dd','Días por semana',[...new Set(PLANES.map(p=>p.dd.length))].sort().map(n=>[String(n),`${n} días/sem.`])],
+    ['niv','Nivel',['Principiante','Intermedio','Avanzado','Todos los niveles'].filter(n=>PLANES.some(p=>p.niv===n)).map(n=>[n,n])]];
+  const L=PLANES.filter(p=>(!F.mat||plnMat(p).includes(F.mat))&&(!F.dd||String(p.dd.length)===F.dd)&&(!F.niv||p.niv===F.niv||(p.niv==='Todos los niveles'&&F.niv!=='Todos los niveles')));
+  const nF=Object.values(F).filter(Boolean).length,act=u.profile.plan&&u.profile.plan.id;
+  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Explorar planes')}
+    <p class="exsubt">Cada plan dura 4 semanas: tres de progresión y una de descarga.</p>
+    <div class="exfl">${FD.map(([k,l,O])=>{const v=F[k],lab=v?(O.find(o=>o[0]===v)||[,v])[1]:l;return `<button class="exfb ${v?'on':''}" data-fk="${k}" aria-haspopup="dialog"><span>${esc(lab)}</span><svg viewBox="0 0 24 24" aria-hidden="true" class="exdd"><path d="M6 9.5l6 6 6-6"/></svg></button>`}).join('')}${nF?'<button class="exfclr" id="exfclr">Limpiar filtros</button>':''}</div>
+    <p class="exrc">${L.length} ${L.length===1?'plan':'planes'}</p>
+    ${L.length?`<div class="exlist">${L.map(p=>`<button class="au-card exrow expl" data-pp="${p.id}">${plnThumb(p,'card')}<span class="exrt"><b>${esc(p.t)}</b><small class="expd2">${esc(p.desc||p.sub)}</small><small class="exmeta">${plnFreq(p)} · ${esc(p.niv)}</small><span class="exchips">${plnMat(p).map(m=>`<em class="m">${esc(m)}</em>`).join('')}</span>${act===p.id?'<span class="exst on">Tu plan actual</span>':''}</span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div>`
+      :`<div class="au-card exnone"><b>No hay planes con estos filtros</b><button class="btn soft" id="exfclr2" style="margin-top:12px">Limpiar filtros</button></div>`}</div>`;
+  exHeadBind();
+  const re=()=>{const y=scrollY;vExPlanes();scrollTo(0,y)};
+  V.querySelectorAll('[data-fk]').forEach(b=>b.onclick=()=>{const [k,l,O]=FD.find(x=>x[0]===b.dataset.fk);
+    const q=mxSheet(l,[{ic:'',t:'Todos',fn:()=>{delete F[k];re()}},...O.map(([v,t])=>({ic:'',t:(F[k]===v?'✓ ':'')+t,fn:()=>{F[k]=v;re()}}))]);q.classList.add('exfsel')});
+  [$('#exfclr'),$('#exfclr2')].forEach(b=>b&&(b.onclick=()=>{EXS.pf={};re()}));
+  V.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>exGo({p:'pp',id:b.dataset.pp}))}
+/* ---------- Página: vista previa de un plan ---------- */
+function vExPP(){const u=me(),V=$('#view'),D=planDef(EXS.pg.id);
+  if(!D){EXS.pg={p:'planes'};try{history.replaceState({vx:1,ex:EXS.pg,tab:'ent'},'',exUrl(EXS.pg))}catch(e){}renderApp();return}
+  const act=u.profile.plan&&u.profile.plan.id,dd=new Map(D.dd.map((d,i)=>[d,i]));
+  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,D.t)}
+    <div class="exppimg">${plnThumb(D,'hero')}</div>
+    <p class="exmeta big">4 semanas · ${plnFreq(D)}<br>${esc(D.desc||D.sub)} · ${esc(D.niv)}</p>
+    <p class="expd">${esc(D.d||'')}</p>
+    <section class="exsec"><h2 class="exh">Vista del plan</h2><div class="exwks">${PLN_SEM.map((w,i)=>`<details class="exwk"><summary><span class="exwki">${CAL_ICO}</span><b>Semana ${i+1}</b><em>${i<3?'Progresión':'Descarga'}</em><svg class="exwkc" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5L16 12l-6.5 6.5"/></svg></summary><div><b>${esc(w.t)}</b><p>${esc(w.tx)}</p></div></details>`).join('')}</div><p class="exrc">Tres semanas de progresión y una cuarta de descarga para recuperarte antes del siguiente ciclo.</p></section>
+    <section class="exsec"><h2 class="exh">Tu semana</h2><div class="exweek">${[1,2,3,4,5,6,0].map(d=>{const i=dd.get(d);return `<div class="${i!=null?'on':''}"><small>${PLN_DC[d]}</small><b>${i!=null?esc(D.ses[i].n):'Descanso'}</b></div>`}).join('')}</div><p class="exrc">Podrás elegir tus días al empezar.</p></section>
+    <section class="exsec"><h2 class="exh">Material necesario</h2><div class="exchips big">${plnMat(D).map(m=>`<em class="m">${esc(m)}</em>`).join('')}</div></section>
+    <section class="exsec"><h2 class="exh">Sesiones de ejemplo</h2><div class="exlist">${D.ses.map((S,i)=>{const r=exRutById(u,D.id+'-'+i);return `<button class="au-card exrow" data-pr="${i}">${exThumbOf(r.ej)}<span class="exrt"><b>${esc(S.n)}</b><small>${EX_CLOCK}${r.min} min · ${S.ej.length} ejercicios · ${esc(musNames(musUnion(S.ej.map(x=>x[0])).p))}</small></span><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</div></section>
+    <div class="exgo"><button class="btn block" id="exstart">${act===D.id?'Ver mi plan':'Empezar plan'}</button></div></div>`;
+  exHeadBind();
+  V.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>exGo({p:'rut',id:D.id+'-'+b.dataset.pr}));
+  $('#exstart').onclick=()=>{if(act===D.id){exGo({p:'plan'});return}
+    if(act&&!confirmar('Ya tienes un plan en curso. ¿Cambiarlo por «'+D.t+'»? Tu historial de entrenos se conserva.'))return;
+    plnDias(D,days=>{planIniciar(D.id,days);EXS.pg=null;EXS.depth=0;EXS.stk=[];EXS.tab='ent';try{history.replaceState({vx:1,ex:null,tab:'ent',y:0},'',exUrl(null))}catch(e){}exGo({p:'plan'});toast('Plan empezado ✓')})}}
+function plnDias(D,ok){const n=D.ses.length,sel=new Set(D.dd);
+  const m=modal(`<div class="top"><b>¿Qué días vas a entrenar?</b><button class="close" aria-label="Cerrar">✕</button></div>
+    <p class="small muted" style="margin:8px 0 12px">${esc(D.t)} tiene ${n} sesiones por semana. Elige ${n} días.</p>
+    <div class="exdays" id="pld">${[1,2,3,4,5,6,0].map(d=>`<button class="tag ${sel.has(d)?'on':''}" data-pd="${d}" aria-pressed="${sel.has(d)}">${PLN_DC[d]}</button>`).join('')}</div>
+    <p class="tiny muted" id="plc" style="margin-top:8px"></p>
+    <button class="btn block" id="plgo" style="margin-top:14px">Empezar plan</button>`,'exdsheet');
+  const upd=()=>{m.querySelector('#plc').textContent=sel.size===n?'':`Elige exactamente ${n} días (llevas ${sel.size}).`};upd();
+  m.querySelectorAll('[data-pd]').forEach(b=>b.onclick=()=>{const d=+b.dataset.pd;sel.has(d)?sel.delete(d):sel.add(d);b.classList.toggle('on',sel.has(d));b.setAttribute('aria-pressed',sel.has(d));upd()});
+  m.querySelector('#plgo').onclick=()=>{if(sel.size!==n){toast(`Elige ${n} días`);return}m.remove();ok([...sel])}}
+
+/* ---------- Navegación de subpáginas de Ejercicio: pila + historial del navegador ---------- */
+EXS.pg=null;EXS.stk=[];EXS.depth=0;
+const exKey=d=>!d?'':d.p==='plan'?'plan':d.p==='planes'?'planes':d.p==='cat'?'cat.'+d.id:d.p==='pp'?'pp.'+d.id:'rut.'+d.id;
+const exParse=k=>{if(!k)return null;if(k==='plan')return {p:'plan'};if(k==='planes')return {p:'planes'};const [a,...b]=k.split('.'),id=b.join('.');if(a==='cat'&&(id==='__all'||EXCAT.some(c=>c.id===id)))return {p:'cat',id};if(a==='rut'&&id)return {p:'rut',id};if(a==='pp'&&planDef(id))return {p:'pp',id};return null};
+const exUrl=d=>location.pathname+'?v=movimiento'+(d?'&ex='+encodeURIComponent(exKey(d)):'')+location.hash;
+const exSame=(a,b)=>exKey(a)===exKey(b);
+function exRutById(u,id){if(!id)return null;if(id.startsWith('h:'))return (EXS.hc||{})[id]||null;return exRutinas(u).find(r=>r.id===id)||null}
+const exPlanOf=(u,r)=>{const P=u.profile.plan;return !!(P&&planDef(P.id)&&r&&r.id&&r.id.startsWith(P.id+'-'))};
+/* jerarquía real de cada página (para las migas y como padre de reserva) */
+function exTrail(u,d){const top=[{t:'Ejercicio',d:null,tab:'mov'},{t:'Entrenamientos',d:null,tab:'ent'}];
+  if(!d)return top;
+  if(d.p==='plan')return [...top,{t:'Mi plan',d}];
+  if(d.p==='planes')return [...top,{t:'Explorar planes',d}];
+  if(d.p==='pp')return [...top,{t:'Explorar planes',d:{p:'planes'}},{t:(planDef(d.id)||{}).t||'Plan',d}];
+  if(d.p==='cat')return [...top,{t:d.id==='__all'?'Todos los tipos':(EXCAT.find(c=>c.id===d.id)||{}).t,d}];
+  const r=exRutById(u,d.id);return [...top,...(exPlanOf(u,r)?[{t:'Mi plan',d:{p:'plan'}}]:[]),{t:r?r.n:'Rutina',d}]}
+function exLabel(u,d,tab){if(!d)return tab==='mov'?'Mis movimientos':'Entrenamientos';if(d.p==='plan')return 'Mi plan';if(d.p==='planes')return 'Explorar planes';if(d.p==='pp')return (planDef(d.id)||{}).t||'Plan';if(d.p==='cat')return d.id==='__all'?'Todos los tipos':(EXCAT.find(c=>c.id===d.id)||{}).t;const r=exRutById(u,d.id);return r?r.n:'Rutina'}
+/* ir a una subpágina (nueva entrada de historial) */
+function exGo(d){const st=history.state||{};
+  try{history.replaceState({...st,vx:1,ex:EXS.pg,tab:EXS.tab,y:scrollY},'',location.href)}catch(e){}
+  EXS.stk[EXS.depth]=EXS.pg;EXS.depth++;EXS.stk.length=EXS.depth;EXS.pg=d;EXS.tab='ent';
+  try{history.pushState({vx:1,ex:d,tab:'ent',y:0},'',exUrl(d))}catch(e){}
+  UI.view='movimiento';renderApp();scrollTo(0,0)}
+/* volver: por el historial solo si la entrada anterior es de este flujo; si no, al padre real */
+function exBack(){const u=me();
+  if(EXS.depth>0&&history.state&&history.state.vx){history.back();return}
+  const tr=exTrail(u,EXS.pg),par=tr[tr.length-2];EXS.pg=par.d;if(!par.d)EXS.tab=par.tab||'ent';
+  try{history.replaceState({vx:1,ex:EXS.pg,tab:EXS.tab,y:0},'',exUrl(EXS.pg))}catch(e){}
+  renderApp();scrollTo(0,0)}
+/* miga: si el antepasado está en la pila, volver hasta él; si no, sustituir la página actual */
+function exCrumb(i){const u=me(),it=exTrail(u,EXS.pg)[i];
+  for(let k=EXS.depth-1;k>=0;k--){if(exSame(EXS.stk[k],it.d)&&(it.d||EXS.tab===it.tab||it.tab==='ent')){if(!it.d)EXS.tab=it.tab;history.go(k-EXS.depth);return}}
+  EXS.pg=it.d;if(!it.d)EXS.tab=it.tab;EXS.depth=0;EXS.stk=[];try{history.replaceState({vx:1,ex:EXS.pg,tab:EXS.tab,y:0},'',exUrl(EXS.pg))}catch(e){}renderApp();scrollTo(0,0)}
+addEventListener('popstate',e=>{const st=e.state;
+  if(st&&st.vx){EXS.depth=Math.max(0,EXS.depth-1);if(exSame(EXS.stk[EXS.depth],st.ex)||!st.ex){}EXS.pg=st.ex||null;if(st.tab)EXS.tab=st.tab;
+    // si se vuelve varias entradas de golpe (migas), recolocar la profundidad
+    const k=EXS.stk.findIndex((x,i)=>i<EXS.depth+1&&exSame(x,st.ex));if(k>=0)EXS.depth=k;EXS.stk.length=EXS.depth;
+    if(document.querySelector('.ses'))return;
+    document.querySelectorAll('body>.modal').forEach(m=>m.remove());
+    UI.view='movimiento';renderApp();const y=st.y||0;scrollTo(0,y);requestAnimationFrame(()=>scrollTo(0,y));return}
+  if(UI.view==='movimiento'&&EXS.pg&&!(st&&(st.fam||st.ob))){EXS.pg=null;EXS.depth=0;EXS.stk=[];renderApp();scrollTo(0,EXS.y.ent||0)}});
+/* cabecera de subpágina: botón con nombre (móvil) + migas (escritorio) */
+function exHead(u,title){const tr=exTrail(u,EXS.pg),prev=EXS.depth>0?EXS.stk[EXS.depth-1]:tr[tr.length-2].d,prevTab=EXS.depth>0?'ent':tr[tr.length-2].tab;
+  return `<button class="exback" id="exbk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>${esc(exLabel(u,prev,prevTab))}</button>
+    <nav class="excrumb" aria-label="Ruta"><ol>${tr.map((it,i)=>i<tr.length-1?`<li><a href="${exUrl(it.d).replace(/&ex=$/,'')}" data-crumb="${i}">${esc(it.t)}</a></li>`:`<li><span aria-current="page">${esc(it.t)}</span></li>`).join('')}</ol></nav>
+    <h1 class="exct">${esc(title)}</h1>`}
+function exHeadBind(){const V=$('#view');{const nv=document.querySelector('nav.tabs');if(nv&&innerWidth<1100)document.documentElement.style.setProperty('--tabsh',nv.offsetHeight+'px')}if($('#exbk'))$('#exbk').onclick=exBack;
+  V.querySelectorAll('[data-crumb]').forEach(a=>a.onclick=e=>{e.preventDefault();exCrumb(+a.dataset.crumb)})}
+/* ---------- Página: Mi plan ---------- */
+function vExPlan(){const u=me(),V=$('#view'),P=u.profile.plan,D=P&&planDef(P.id);
+  if(!D){V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Mi plan')}<div class="au-card exnone"><b>Aún no tienes un plan</b><p>4 semanas de entreno que encajan con tus días y tu material.</p><button class="exwine" id="expick" style="margin-top:12px">Ver planes</button></div></div>`;exHeadBind();$('#expick').onclick=()=>exGo({p:'planes'});return}
+  const g=planSig(P,D),pr=planProg(P,D),wk=planSemAct(P);
+  const est=s=>{const k=wk+'-'+s;return P.hecho[k]?'Hecha esta semana':P.salt[k]?'Saltada esta semana':g&&g.s===s?(g.f===today()?'Toca hoy':g.f<today()?'Pendiente':'Próxima'):''};
+  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,'Mi plan')}
+    <section class="au-card explanb">${plnThumb(D)}<div class="exrt"><b>${esc(D.t)}</b><small>${esc(D.desc||D.sub)}</small><small>${plnFreq(D)} · ${esc(D.niv)} · semana ${wk+1} de 4 · ${pr.h} de ${pr.n} sesiones</small><span class="axbar"><i style="width:${Math.round(pr.h/pr.n*100)}%"></i></span></div></section>
+    <section class="exsec"><h2 class="exh">Sesiones</h2><div class="exlist">${D.ses.map((S,i)=>{const r=exRutById(u,D.id+'-'+i),e=est(i);return `<button class="au-card exrow" data-ps="${i}">${exThumbOf(r.ej)}<span class="exrt"><b>${esc(S.n)}</b><small>${EX_CLOCK}${r.min} min · ${S.ej.length} ejercicios</small>${e?`<span class="exst ${/Toca|Pendiente|Próxima/.test(e)?'on':''}">${e}</span>`:''}</span><i class="axchev" aria-hidden="true">›</i></button>`}).join('')}</div></section>
+    <div class="exacts2"><button class="au-btn soft" id="excal">Ver calendario del plan</button><button class="axlink" id="exchg">Cambiar de plan ›</button></div></div>`;
+  exHeadBind();
+  V.querySelectorAll('[data-ps]').forEach(b=>b.onclick=()=>exGo({p:'rut',id:D.id+'-'+b.dataset.ps}));
+  $('#excal').onclick=()=>planVer(wk);$('#exchg').onclick=()=>exGo({p:'planes'})}
+/* ---------- Página: rutina ---------- */
+function vExRut(){const u=me(),V=$('#view'),r=exRutById(u,EXS.pg.id);
+  if(!r){const tr=exTrail(u,null);EXS.pg=null;EXS.tab='ent';try{history.replaceState({vx:1,ex:null,tab:'ent'},'',exUrl(null))}catch(e){}toast('Esa rutina ya no está disponible');renderApp();return}
+  const mu=musUnion(r.ej.map(x=>x.n)),inPlan=exPlanOf(u,r),P=u.profile.plan;
+  let pk=null,ej=r.ej;
+  if(inPlan){const s=+r.id.split('-').pop();let w=0;while(w<3&&(P.hecho[w+'-'+s]||P.salt[w+'-'+s]))w++;pk={w,s};ej=r.ej.map((x,i)=>{const n=(P.sw&&P.sw[x.n])||x.n;return {...x,n,t:exTipo(n),s:planSeries(w,i,x.s)}})}
+  V.innerHTML=`<div class="exent exfirst exsub">${exHead(u,r.n)}
+    <p class="exsubt">${esc(r.plan||'')}${pk?` · semana ${pk.w+1}`:''}</p>
+    <div class="exchips big"><em>${EX_CLOCK}${r.min} min</em>${r.niv?`<em>${r.niv}</em>`:''}${exLugar(r.ej).map(l=>`<em>${l}</em>`).join('')}${exMats(r.ej).map(l=>`<em>${l}</em>`).join('')}</div>
+    ${mu.p.length?`<div class="au-card tbmap exfmap">${musMap(mu.p,mu.s)}<p><b>Trabajas</b>${esc(musNames(mu.p))}${mu.s.length?`<span>Ayudan: ${esc(musNames(mu.s))}</span>`:''}</p></div>`:''}
+    <section class="exsec"><h2 class="exh">${ej.length} ejercicios</h2><div class="exlist">${ej.map((x,i)=>`<button class="au-card exrow exrowe" data-fe="${i}"><span class="exth ${exThumbCls('row')}">${ejVis(x.n,x.t)}</span><span class="exrt"><b>${esc(x.n)}</b><small>${x.s} × ${esc(String(x.r))}${musNames(ejMus(x.n).p)?' · '+esc(musNames(ejMus(x.n).p)):''}</small></span><i class="axchev" aria-hidden="true">›</i></button>`).join('')}</div></section>
+    <div class="exgo"><button class="btn block" id="exgo">Empezar rutina</button></div></div>`;
+  exHeadBind();
+  V.querySelectorAll('[data-fe]').forEach(b=>b.onclick=()=>{const x=ej[+b.dataset.fe];ejInfo(x.n,x.t)});
+  $('#exgo').onclick=()=>sesion({n:r.n,ej:ej.map(x=>({n:x.n,t:x.t,def:{s:+x.s||3,r:planHi(x.r)}})),rut:r.rut||null,...(pk?{planK:pk.w+'-'+pk.s}:{})})}
+/* rutina desde el historial: la misma página que la del catálogo si coincide */
+function exHistRut(u,h){const L=exRutinas(u),P=u.profile.plan,names=h.ej.map(x=>x.n),nn=exNorm(h.n);
+  const cand=L.filter(r=>exNorm(r.n)===nn&&names.every(n=>r.ej.some(x=>x.n===n)));
+  const r=cand.find(r=>P&&r.id.startsWith(P.id+'-'))||cand[0];if(r)return r.id;
+  const id='h:'+nn+':'+names.join('|').slice(0,80);EXS.hc=EXS.hc||{};
+  EXS.hc[id]={id,n:h.n,plan:'Tu última sesión: '+exHace(h.last).toLowerCase(),niv:null,ej:h.ej.map(x=>({n:x.n,t:x.t||exTipo(x.n),s:x.s||(x.sets||[]).length||3,r:x.r||12})),min:h.min||exRutMin(h.ej)};return id}
 
 function vMov(){
-  if(EXS.cat){vExCat();return}
+  if(EXS.pg){const p=EXS.pg.p;if(p==='cat')vExCat();else if(p==='plan')vExPlan();else if(p==='rut')vExRut();else if(p==='planes')vExPlanes();else if(p==='pp')vExPP();return}
   if(EXS.tab==='ent'){vEnt();return}
   const u=me(),log=peekLog(u,UI.date);
   const tot=log.mov.reduce((a,m)=>a+exKcalM(u,m),0)+pasosKcal(u,log),mins=log.mov.reduce((a,m)=>a+(+m.min||0),0),pasos=log.pasos,objP=+u.profile.objPasos||8000,objM=+u.profile.objMin||30;
