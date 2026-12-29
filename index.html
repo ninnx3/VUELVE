@@ -3018,6 +3018,12 @@ button.au-card{cursor:pointer}
 .axbrk{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
 .axbrk li{display:flex;align-items:center;gap:6px;font-size:13px;color:#8a7f84}.axbrk li .mi{width:16px;height:16px;opacity:.7}
 .axbrk li b{font-weight:500;color:#8a7f84}.axbrk li.on span{color:var(--ink)}.axbrk li.on b{color:var(--ink)}
+.axbrk li .mi{color:hsl(330 25% 72%);opacity:1;transition:color .2s}
+.axbrk li.on .mi{color:hsl(330 62% 30%);stroke-width:2.1}
+.axbrk li.ax-cardio.on .mi{color:hsl(352 72% 46%)}
+html[data-oscuro="1"] .axbrk li .mi{color:hsl(330 12% 45%)}
+html[data-oscuro="1"] .axbrk li.on .mi{color:hsl(334 50% 76%)}
+html[data-oscuro="1"] .axbrk li.ax-cardio.on .mi{color:hsl(352 80% 68%)}
 .axgoal{margin-top:6px;padding:4px 0;min-height:28px;border:0;background:none;color:#8a7f84;font:500 11.5px Montserrat,sans-serif;text-decoration:underline;text-decoration-color:rgba(138,127,132,.35);text-underline-offset:3px;cursor:pointer}
 .axkc{grid-area:kc;align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center;padding-left:14px;border-left:1px solid rgba(113,25,67,.08);text-align:center}
 .axkc b{font-size:24px;font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1}.axkc small{margin-top:4px;font-size:11px;line-height:1.25;color:#8a7f84}
@@ -12565,7 +12571,7 @@ function vMov(){
   const sum=`<section class="au-card axsum" aria-label="Resumen de actividad">
     ${ring}
     <div class="axsm"><p class="axbig"><b>${fmt(mins)}</b> min activos</p>
-      <ul class="axbrk">${brk.map(([k,ic,l])=>`<li class="${gm[k]?'on':''}">${ico(ic,'mi')}<span>${l}</span> <b>${fmt(gm[k])} min</b></li>`).join('')}</ul>
+      <ul class="axbrk">${brk.map(([k,ic,l])=>`<li class="ax-${k} ${gm[k]?'on':''}">${ico(ic,'mi')}<span>${l}</span> <b>${fmt(gm[k])} min</b></li>`).join('')}</ul>
       <button class="axgoal" id="mobj">Objetivo diario: ${objM} min</button></div>
     <div class="axkc"><b>${fmt(tot)}</b><small>kcal<br>estimadas</small></div>
     <button class="au-btn axadd" id="madd"><span aria-hidden="true">+</span> Añadir actividad</button></section>`;
