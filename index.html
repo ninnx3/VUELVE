@@ -10222,6 +10222,12 @@ function openAdd(meal0,opts){
     if(hit.filter(f=>kind(f)==='bas').length<3&&q0.length>=3){const ids=new Set(hit.map(f=>f.id));const fz=all.filter(f=>!ids.has(f.id)&&!f.nodata&&fuzzy(f)).slice(0,12);hit=[...hit,...fz]}
     rank(hit).forEach(f=>B[kind(f)].push(f));B.bas=dedupe(B.bas);B.com=dedupe(B.com);
     const seen=new Set(all.map(f=>f.id));(offRes||[]).forEach(f=>{if(!seen.has(f.id)){seen.add(f.id);B.com.push(f)}});
+    /* Un mismo producto puede venir de la lista de Vuelve, de Open Food Facts y de lo que ya registraste:
+       se muestra una sola vez si coincide nombre y marca y las kcal difieren menos de un 8 % (o falta el dato). */
+    {const kept=[];B.com.forEach(f=>{const key=norm(f.n).replace(/[^a-z0-9]+/g,' ').trim();
+      const dup=kept.find(g=>g._k===key&&(g.f.nodata||f.nodata||Math.abs((g.f.k||0)-(f.k||0))<=0.08*Math.max(g.f.k||0,f.k||0,1)));
+      if(dup){if(dup.f.nodata&&!f.nodata&&!u.favs.includes(dup.f.id))dup.f=f;else if(u.favs.includes(f.id)&&!u.favs.includes(dup.f.id))dup.f=f;return}
+      kept.push({_k:key,f})});B.com=kept.map(x=>x.f)}
     B.com=[...B.com.filter(f=>!f.nodata),...B.com.filter(f=>f.nodata)];
     return {groups:[['bas','Alimentos básicos',B.bas],['com','Productos comerciales',B.com],['lib','Recetas de Vuelve',B.lib],['mis','Mis recetas',B.mis]].filter(x=>x[2].length),RF};
   };
