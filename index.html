@@ -4678,24 +4678,28 @@ html[data-sage="1"] #view.v-ciclo{--cy-folicular:hsl(180 40% 27%);--cy-ovulatori
 html[data-oscuro="1"][data-gris="1"] #view.v-ciclo{--cy-folicular:hsl(214 40% 62%);--cy-ovulatoria:hsl(43 70% 64%)}
 html[data-oscuro="1"][data-sage="1"] #view.v-ciclo{--cy-folicular:hsl(178 36% 48%);--cy-ovulatoria:hsl(47 70% 66%)}
 html[data-oscuro="1"] #view.v-ciclo{--cy-menstrual:hsl(334 55% 58%);--cy-folicular:hsl(305 38% 58%);--cy-ovulatoria:hsl(310 35% 72%);--cy-lutea:hsl(300 14% 34%);--cy-reg:hsl(4 52% 38%);--cy-regt:hsl(10 80% 92%);--cy-sel:hsl(334 60% 78%);--cy-hoy:hsl(300 16% 24%);--cy-halo:hsla(290,55%,55%,.26);--cy-ink:hsl(330 18% 94%);--cy-mut:hsl(320 10% 74%);--cy-line:hsl(0 0% 100% / .1)}
+#view.v-ciclo,.cymsheet{--cy-estb:hsl(4 66% 64%)}
+html[data-oscuro="1"] #view.v-ciclo,html[data-oscuro="1"] .cymsheet{--cy-estb:hsl(4 70% 66%)}
 #view.v-ciclo{overflow-x:clip}
 .cyw{display:flex;flex-direction:column;gap:6px}
 .cysum{padding:12px 14px 4px!important;border-radius:22px!important}
-.cyhd{display:flex;align-items:center;justify-content:space-between;min-height:40px;gap:8px}
-.cymon{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;font:inherit;color:var(--cy-ink);padding:6px 2px;cursor:pointer;min-height:40px}
-.cymon .calico{width:22px;height:22px;fill:none;stroke:#711944;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.cymon b{font-size:17px;font-weight:700}
-.cyhoy{border:0;background:transparent;color:#711944;font:600 14px Montserrat,sans-serif;min-height:40px;padding:0 4px;cursor:pointer}
-.cystrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:2px -4px 0}
+#view .cysum{margin:4px 0 6px;padding:12px 12px 4px!important}
+.cysum .wkr{min-width:0}
+.cystrip{flex:1;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .cystrip::-webkit-scrollbar{display:none}
-.cywk{flex:0 0 100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));scroll-snap-align:start;padding:2px 4px}
-.cyday{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;font:inherit;color:var(--cy-ink);cursor:pointer;padding:4px 0 6px;min-height:72px}
-.cyday small{font-size:12.5px;color:var(--cy-mut);font-weight:500}
-.cyday b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:17px;font-weight:500;border:2px solid transparent;box-sizing:border-box}
-.cyday.hoy b{background:var(--cy-hoy);color:#711944;font-weight:700}
-.cyday.reg b{background:var(--cy-reg);color:var(--cy-regt);font-weight:700}
-.cyday.est b{border:2px dashed var(--cy-menstrual);opacity:.85}
-.cyday.sel b{border:2.5px solid var(--cy-sel)}
+.cywk{flex:0 0 100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;scroll-snap-align:start;box-sizing:border-box}
+.cysum .wkday{min-height:52px}
+.cyday.wkday.reg,.calday.cyday.reg{background:var(--cy-reg);color:var(--cy-regt)}
+.cyday.wkday.reg small{color:var(--cy-regt);opacity:.8}
+.cyday.reg i{background:var(--cy-menstrual)}
+.cyday.est{border:1.5px dashed var(--cy-estb);background:transparent}
+.cyday.est i{background:var(--cy-estb)}
+.cyday.wkday.hoy,.calday.cyday.hoy{border:1.5px dashed var(--plum,#711944);background:#fefdfc}
+.cyday.reg.hoy{background:var(--cy-reg)}
+.cyday.wkday.sel,.calday.cyday.sel{background:var(--plum,#711944);border:1.5px solid var(--plum,#711944);color:hsl(30 50% 99%)}
+.cyday.wkday.sel small{color:hsl(30 50% 99% / .8);opacity:1}
+.cyday.sel.reg i{background:var(--cy-reg)!important;opacity:1}
+html[data-oscuro="1"] .cyday.wkday.hoy,html[data-oscuro="1"] .calday.cyday.hoy{background:transparent}
 .cylast{display:flex;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--cy-line);background:transparent;font:inherit;color:var(--cy-ink);text-align:left;padding:12px 2px;margin-top:4px;cursor:pointer;min-height:54px}
 .cylast:disabled{cursor:default}
 .cyli{color:#711944;flex:none;display:grid}
@@ -4730,20 +4734,12 @@ html[data-oscuro="1"] .cyd2{fill:var(--cy-sel)}
 .cyhorm .cytiny{text-align:center}
 .cyhorm .hgraph{max-width:460px;margin:0 auto}
 /* mes */
-.cymh{display:flex;align-items:center;justify-content:space-between;margin:10px 0 8px}
-.cymh b{font-size:17px;font-weight:700;color:var(--cy-ink)}
-.cymh .wka{width:44px;height:44px;font-size:24px}
-.cymg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
-.cymg>span{text-align:center;font-size:12px;font-weight:600;color:var(--cy-mut);padding:4px 0}
-.cymg .cyday{min-height:46px;padding:2px 0}
-.cymg .cyday b{width:38px;height:38px;font-size:15px}
-.cymg .cyday.out{opacity:.4}
 .cyleg{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--cy-mut)}
 .cyleg span{display:inline-flex;align-items:center;gap:6px}
 .cyleg i{width:14px;height:14px;border-radius:50%;display:inline-block;box-sizing:border-box}
 .cyleg i.reg{background:var(--cy-reg)}
-.cyleg i.est{border:2px dashed var(--cy-menstrual)}
-.cyleg i.sel{border:2.5px solid var(--cy-sel)}
+.cyleg i.est{border:2px dashed var(--cy-estb)}
+.cyleg i.hoy{border:1.5px dashed #711944}
 .cyhist{margin-top:16px;border-top:1px solid var(--cy-line);padding-top:12px}
 .cyhr{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;font:inherit;color:var(--cy-ink);padding:8px 2px;min-height:44px;cursor:pointer;text-align:left}
 .cyhr b{flex:1;font-weight:600;font-size:14.5px}
@@ -8452,13 +8448,14 @@ function cyStripHTML(u,cdT,sel){const t=today(),RD=cyRegDays(u),ED=cyEstDays(u,c
   for(let w=w0;w<=wN;w=addDays(w,7))W.push(w);
   const lab=d=>{const x=parse(d);return `${x.getDate()} de ${MONL[x.getMonth()]}${d===t?', hoy':''}${RD.has(d)?', regla registrada':ED.has(d)?', regla estimada':''}${d===sel?', seleccionado':''}`};
   return `<div class="cystrip" id="cystrip" role="listbox" aria-label="Fechas">${W.map(w=>`<div class="cywk" data-ws="${w}">${[0,1,2,3,4,5,6].map(i=>{const d=addDays(w,i),x=parse(d);
-    return `<button type="button" class="cyday ${RD.has(d)?'reg':''} ${ED.has(d)?'est':''} ${d===t?'hoy':''} ${d===sel?'sel':''}" data-cy="${d}" role="option" aria-selected="${d===sel}" aria-label="${lab(d)}"><small>${WK_L[x.getDay()]}</small><b>${x.getDate()}</b></button>`}).join('')}</div>`).join('')}</div>`}
+    return `<button type="button" class="wkday cyday ${RD.has(d)?'reg':''} ${ED.has(d)?'est':''} ${d===t?'hoy':''} ${d===sel?'sel':''}" data-cy="${d}" role="option" aria-selected="${d===sel}" aria-label="${lab(d)}"><small>${WK_L[x.getDay()]}</small><b>${x.getDate()}</b><i></i></button>`}).join('')}</div>`).join('')}</div>`}
+const cyLbl=d=>d===today()?dateTitle(d):dateShort(d);
 function cyLast(u){const R=cicloReglas(u);return R.length?R[0]:null}
 function cySummaryCard(u,cdT,sel){const L=cyLast(u),RD=cyRegDays(u),ED=cyEstDays(u,cdT),t=today();
   const hace=L?(L.hace===0?'Hoy':L.hace===1?'Hace 1 día':`Hace ${L.hace} días`):'';
-  return `<section class="card cysum" id="cysum">
-    <div class="cyhd"><button type="button" class="cymon" id="cymon" aria-label="Abrir calendario del mes">${CAL_ICO}<b id="cymt">${cap(MONL[parse(sel).getMonth()])} ${parse(sel).getFullYear()}</b></button><button type="button" class="cyhoy" id="cyhoy" ${sel===t?'hidden':''}>Volver a hoy</button></div>
-    ${cyStripHTML(u,cdT,sel)}
+  return `<section class="wkc dstrip cysum" id="cysum">
+    <div class="wkh"><b class="dsel" id="cymt">${cyLbl(sel)}</b><span class="dsa"><button type="button" class="dhoy" id="cyhoy" ${sel===t?'hidden':''}>Ir a hoy</button><button type="button" class="wkb dcal" id="cymon" aria-label="Ver calendario completo">${CAL_ICO}<span>Calendario</span></button></span></div>
+    <div class="wkr"><button type="button" class="wka" data-cyw="-1" aria-label="Semana anterior">‹</button>${cyStripHTML(u,cdT,sel)}<button type="button" class="wka" data-cyw="1" aria-label="Semana siguiente">›</button></div>
     <button type="button" class="cylast" id="cylast" ${L?'':'disabled'}><span class="cyli">${CREG_ICO}</span><span class="cylt"><b>${L?`Última regla · ${hace}`:'Aún no has registrado tu regla'}</b><small id="cysel">${sel!==t||CY.showSel?`${cyDM(sel)} · ${cyDayInfo(u,sel,RD,ED)}`:''}</small></span>${L?'<i class="cychev" aria-hidden="true">›</i>':''}</button>
   </section>`}
 function cyMain(u,c,cdT){const cd=cdT,F=cd.F,t=today();
@@ -8472,11 +8469,11 @@ function cyMain(u,c,cdT){const cd=cdT,F=cd.F,t=today();
 /* vista mensual (hoja en móvil, en línea en escritorio) */
 function cyMonthHTML(u,cdT,mo,sel){const t=today(),RD=cyRegDays(u),ED=cyEstDays(u,cdT),[y,m]=mo.split('-').map(Number),first=iso(new Date(y,m-1,1)),nd=new Date(y,m,0).getDate(),last=iso(new Date(y,m-1,nd)),g0=weekStart(first),cells=[];
   let d=g0;while(d<=last||cells.length%7){cells.push(d);d=addDays(d,1)}
-  return `<div class="cymh"><button type="button" class="wka" data-cym="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[m-1])} ${y}</b><button type="button" class="wka" data-cym="1" aria-label="Mes siguiente">›</button></div>
-    <div class="cymg">${[...Array(7)].map((_,i)=>`<span>${WK_L[parse(addDays(g0,i)).getDay()]}</span>`).join('')}${cells.map(c=>{const x=parse(c);return `<button type="button" class="cyday ${c.slice(0,7)!==mo?'out':''} ${RD.has(c)?'reg':''} ${ED.has(c)?'est':''} ${c===t?'hoy':''} ${c===sel?'sel':''}" data-cy="${c}" aria-label="${x.getDate()} de ${MONL[x.getMonth()]}${RD.has(c)?', regla registrada':ED.has(c)?', regla estimada':''}"><b>${x.getDate()}</b></button>`}).join('')}</div>
-    <div class="cyleg"><span><i class="reg"></i>Regla registrada</span><span><i class="est"></i>Estimada</span><span><i class="sel"></i>Seleccionado</span></div>`}
+  return `<div class="calh cymh"><button type="button" class="wka" data-cym="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[m-1])} ${y}</b><button type="button" class="wka" data-cym="1" aria-label="Mes siguiente">›</button></div>
+    <div class="calg cymg">${[...Array(7)].map((_,i)=>`<span>${WK_L[parse(addDays(g0,i)).getDay()]}</span>`).join('')}${cells.map(c=>{const x=parse(c);return `<button type="button" class="calday cyday ${c.slice(0,7)!==mo?'out':''} ${RD.has(c)?'reg':''} ${ED.has(c)?'est':''} ${c===t?'hoy':''} ${c===sel?'sel':''}" data-cy="${c}" aria-label="${x.getDate()} de ${MONL[x.getMonth()]}${RD.has(c)?', regla registrada':ED.has(c)?', regla estimada':''}"><b>${x.getDate()}</b><i></i></button>`}).join('')}</div>
+    <div class="cyleg"><span><i class="reg"></i>Regla registrada</span><span><i class="est"></i>Regla estimada</span><span><i class="hoy"></i>Hoy</span></div>`}
 function cyHistHTML(u){const R=cicloReglas(u);if(!R.length)return '';return `<div class="cyhist"><p class="cj">Historial</p>${R.slice(0,8).map(r=>`<button type="button" class="cyhr" data-cy="${r.d}"><span class="cyli">${CREG_ICO}</span><b>${cyDM(r.d)} ${parse(r.d).getFullYear()!==parse(today()).getFullYear()?parse(r.d).getFullYear():''}</b><small>${r.real?'Duró':'Unos'} ${r.dias} días</small></button>`).join('')}</div>`}
-function cyMonthSheet(u,cdT,pick){let mo=(CY.sel||today()).slice(0,7);const m=modal(`<div class="top"><b>Calendario</b><button class="close" aria-label="Cerrar">✕</button></div><div id="cymb"></div>`,'cymsheet');
+function cyMonthSheet(u,cdT,pick){let mo=(CY.sel||today()).slice(0,7);const m=modal(`<div class="top"><b>${CAL_ICO} Calendario</b><button class="close" aria-label="Cerrar">✕</button></div><div id="cymb"></div>`,'cymsheet calsheet');
   const draw=()=>{m.querySelector('#cymb').innerHTML=cyMonthHTML(u,cdT,mo,CY.sel)+cyHistHTML(u);
     m.querySelectorAll('[data-cym]').forEach(b=>b.onclick=()=>{const [y,mm]=mo.split('-').map(Number);mo=iso(new Date(y,mm-1+(+b.dataset.cym),1)).slice(0,7);draw()});
     m.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{m.remove();pick(b.dataset.cy,true)})};draw()}
@@ -8580,7 +8577,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   const wkOf=d=>S.querySelector(`.cywk[data-ws="${weekStart(d)}"]`);
   const goWeek=(d,smooth)=>{const w=wkOf(d);if(w)S.scrollTo({left:w.offsetLeft-S.offsetLeft,behavior:smooth?'smooth':'auto'})};
   let lastWs=weekStart(CY.sel);const visWs=()=>{const i=Math.round(S.scrollLeft/S.clientWidth),w=S.children[i];return w?w.dataset.ws:weekStart(t)};
-  const hdr=()=>{if(!S.isConnected||!$('#cymt'))return;const ws=visWs();lastWs=ws;const mid=addDays(ws,3),x=parse(mid);$('#cymt').textContent=cap(MONL[x.getMonth()])+' '+x.getFullYear();$('#cyhoy').hidden=(ws===weekStart(t)&&CY.sel===t)};
+  const hdr=()=>{if(!S.isConnected||!$('#cymt'))return;const ws=visWs();lastWs=ws;$('#cymt').textContent=cyLbl(CY.sel);$('#cyhoy').hidden=(ws===weekStart(t)&&CY.sel===t)};
   const select=(d,scroll)=>{CY.sel=d;UI.date=d;S.querySelectorAll('.cyday.sel').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-selected','false');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(', seleccionado',''))});
     const b=S.querySelector(`[data-cy="${d}"]`);if(b){b.classList.add('sel');b.setAttribute('aria-selected','true');b.setAttribute('aria-label',b.getAttribute('aria-label')+', seleccionado')}
     $('#cysel').textContent=`${cyDM(d)} · ${cyDayInfo(u,d,RD,ED)}`;if(scroll)goWeek(d,true);setTimeout(hdr,scroll?450:0);
@@ -8589,6 +8586,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   let tm;S.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(hdr,80)},{passive:true});
   requestAnimationFrame(()=>{goWeek(CY.sel,false);hdr()});
   if(window.ResizeObserver){let pw=S.clientWidth;const ro=new ResizeObserver(()=>{if(!S.isConnected){ro.disconnect();return}if(S.clientWidth!==pw){pw=S.clientWidth;const w=lastWs;goWeek(w,false)}});ro.observe(S)}
+  V.querySelectorAll('[data-cyw]').forEach(b=>b.onclick=()=>goWeek(addDays(visWs(),7*+b.dataset.cyw),true));
   $('#cyhoy').onclick=()=>{select(t,true);$('#cysel').textContent='';CY.showSel=false};
   const L=cyLast(u);if(L)$('#cylast').onclick=()=>{CY.showSel=true;select(L.d,true)};
   $('#cymon').onclick=()=>cyMonthSheet(u,cdT,(d)=>{CY.showSel=true;select(d,true)});
