@@ -4637,6 +4637,33 @@ html[data-oscuro="1"] .exrowi{background:hsl(0 0% 100% / .04);border-color:hsl(0
 }
 @media(min-width:1100px){.explanes .exlist{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
 @media(min-width:1500px){#view.v-movimiento>.exent.explanes{max-width:1320px}.explanes .exlist{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Ciclo: acceso rápido a la última regla */
+.creg{padding:14px 16px!important;display:flex;flex-direction:column;gap:12px}
+.cregh{display:flex;align-items:center;gap:12px}
+.cregic{width:42px;height:42px;border-radius:14px;background:rgba(113,25,68,.09);color:#711944;display:grid;place-items:center;flex:none}
+.cregi{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round}
+.cregic .cregi{fill:rgba(113,25,68,.14)}
+.cregt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cregt .cj{margin:0}
+.cregt b{font-size:16px;font-weight:700;color:var(--ink)}
+.cregt small{font-size:13px;color:#5a5155}
+.creg .btn.sm{min-height:42px;padding:0 14px;font-size:13.5px;flex:none}
+.cregon{font-size:12px;font-weight:600;color:#711944;background:rgba(113,25,68,.08);padding:5px 10px;border-radius:99px;flex:none}
+.cregp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid rgba(58,53,56,.08);padding-top:10px}
+.cregp>span{font-size:12px;font-weight:600;color:#5a5155;margin-right:2px}
+.cregc{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid rgba(58,53,56,.12);background:rgba(254,253,252,.8);font:500 13px Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.cregc.on{border-color:rgba(113,25,68,.35);background:rgba(113,25,68,.08);color:#711944;font-weight:600}
+.calq{display:flex;gap:8px;margin-top:12px}
+.calqb{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 14px;border-radius:99px;border:1px solid rgba(113,25,68,.25);background:rgba(113,25,68,.07);color:#711944;font:600 13.5px Montserrat,sans-serif;cursor:pointer}
+.calqb .cregi{width:18px;height:18px;fill:rgba(113,25,68,.15)}
+html[data-oscuro="1"] .cregic,html[data-oscuro="1"] .cregon,html[data-oscuro="1"] .calqb{background:hsl(334 40% 77% / .13);color:var(--d-wine,hsl(334 40% 80%))}
+html[data-oscuro="1"] .calqb{border-color:hsl(334 40% 77% / .35)}
+html[data-oscuro="1"] .cregt b{color:var(--d-ink,hsl(330 18% 94%))}
+html[data-oscuro="1"] .cregt small,html[data-oscuro="1"] .cregp>span{color:var(--d-mut,hsl(320 10% 72%))}
+html[data-oscuro="1"] .cregp{border-color:hsl(0 0% 100% / .08)}
+html[data-oscuro="1"] .cregc{background:hsl(0 0% 100% / .05);border-color:hsl(0 0% 100% / .13);color:var(--d-ink)}
+html[data-oscuro="1"] .cregc.on{background:hsl(334 40% 77% / .14);border-color:hsl(334 40% 77% / .4);color:var(--d-wine,hsl(334 40% 80%))}
 </style>
 </head>
 <body>
@@ -6131,6 +6158,15 @@ function cicloDia(u,date){
   const tarde=dia>dur,prox=addDays(L,dur),faltan=Math.round((parse(prox)-parse(date))/864e5);
   return {c,L,dur,reg,ov,dia,f,F:CICLO_FASES[f],tarde,prox,faltan,pre:f==='lutea'&&faltan<=5&&faltan>=0};
 }
+/* reglas registradas: inicio, días que duró (según lo apuntado) y hace cuánto */
+function cicloReglas(u){const c=u.profile.ciclo;if(!c||!(c.inicios||[]).length)return [];const t=today(),R=c.regs||{},def=Math.min(8,Math.max(2,+c.reg||5));
+  return [...new Set(c.inicios)].filter(d=>d<=t).sort().reverse().map(d=>{let n=0;while(n<10&&R[addDays(d,n)]&&+R[addDays(d,n)].fl>0)n++;return {d,dias:n||def,real:n>0,hace:Math.round((parse(t)-parse(d))/864e5)}})}
+const CREG_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" class="cregi"><path d="M12 3.5c3.2 4 5.5 7.3 5.5 10.2A5.5 5.5 0 0 1 12 19.2a5.5 5.5 0 0 1-5.5-5.5C6.5 10.8 8.8 7.5 12 3.5z"/></svg>';
+function cicloReglaCard(u,D){const L=cicloReglas(u);if(!L.length)return '';const r=L[0],ant=L.slice(1,5);
+  const hace=r.hace===0?'hoy':r.hace===1?'ayer':`hace ${r.hace} días`,on=D>=r.d&&D<addDays(r.d,r.dias);
+  return `<section class="card creg"><div class="cregh"><span class="cregic">${CREG_ICO}</span><div class="cregt"><p class="cj">Tu última regla</p><b>${esc(cap(dateShort(r.d)))}</b><small>Empezó ${hace} · ${r.real?'duró':'unos'} ${r.dias} días</small></div>
+    ${on?'<span class="cregon">Viéndola</span>':`<button class="btn soft sm" data-creg="${r.d}">Ver ese día</button>`}</div>
+    ${ant.length?`<div class="cregp"><span>Anteriores</span>${ant.map(x=>`<button class="cregc ${D>=x.d&&D<addDays(x.d,x.dias)?'on':''}" data-creg="${x.d}">${esc(dateShort(x.d))}</button>`).join('')}</div>`:''}</section>`}
 function cicloMedia(inicios){const s=[...new Set(inicios)].sort(),d=[];for(let i=1;i<s.length;i++){const x=Math.round((parse(s[i])-parse(s[i-1]))/864e5);if(x>=18&&x<=45)d.push(x)}const last=d.slice(-6);return last.length?Math.round(last.reduce((a,b)=>a+b,0)/last.length):null}
 function cicloRueda(cd,size=120){
   const R0=size/2-3,sw=Math.max(4,size*0.0533),r=R0-sw/2,C=2*Math.PI*r,gp=Math.max(2,size/45),seg=(a,b,col)=>{const len=(b-a+1)/cd.dur*C;return `<circle r="${r.toFixed(2)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(2)}" stroke-dasharray="${Math.max(0,len-gp).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-(a-1)/cd.dur*C).toFixed(1)}"/>`};
@@ -8195,9 +8231,10 @@ function vCiclo(){
   const u=me(),c=u.profile.ciclo,cdT=cicloDia(u,today());
   let D=UI.date>addDays(today(),180)?today():UI.date;const isT=D===today();
   const CO={sel:D,fut:true,has:d=>{if((c.regs||{})[d]&&Object.keys(c.regs[d]).length)return true;const x=cicloDia(u,d);return x&&!c.anti?faseCol(x.f):''},legend:'Cada punto es la fase de ese día (los días futuros son una estimación).',pick:d=>{UI.date=d;vCiclo();scrollTo(0,0)}};
+  {const RL=c&&cicloReglas(u);if(RL&&RL.length)CO.quick=[{t:'Ir a mi última regla',d:RL[0].d,ic:CREG_ICO}]}
   const cd=cicloDia(u,D);
-  const H=heroHTML('Ciclo','Tu ritmo,','tu cuerpo.')+(c&&c.activo&&cdT&&!c.anti?dayStripHTML(CO):'');
-  if(c&&c.activo&&cdT&&!c.anti&&!cd){$('#view').innerHTML=H+`<div class="card"><p class="cj">${esc(dateTitle(D))}</p><p class="small" style="margin-top:6px">Aún no tenías tu ciclo registrado ese día, así que no hay fase que mostrar.</p></div>`;dayStripBind($('#view'),CO);return}
+  const H=heroHTML('Ciclo','Tu ritmo,','tu cuerpo.')+(c&&c.activo&&cdT&&!c.anti?dayStripHTML(CO)+cicloReglaCard(u,D):'');
+  if(c&&c.activo&&cdT&&!c.anti&&!cd){$('#view').innerHTML=H+`<div class="card"><p class="cj">${esc(dateTitle(D))}</p><p class="small" style="margin-top:6px">Aún no tenías tu ciclo registrado ese día, así que no hay fase que mostrar.</p></div>`;dayStripBind($('#view'),CO);$$('#view [data-creg]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.creg;vCiclo();scrollTo(0,0)});return}
   if(!c||!c.activo||!cdT){
     $('#view').innerHTML=H+`<div class="card cset"><div class="cinvrow"><span class="cic">${ico('corazon','mi')}</span><div style="flex:1"><p class="cj">Tu ciclo</p><h2 class="ct">Entiende tu energía según tu ciclo</h2><p class="small muted" style="margin-top:6px">Indica cuándo empezó tu última regla y te diremos en qué fase estás, cómo puede estar tu energía y tu ánimo, qué entrenos te van mejor y qué alimentos te pueden sentar bien. Te avisaremos antes de que te baje.</p></div></div><button class="btn block" id="cset2" style="margin-top:16px">Sincronizar mi ciclo</button></div>`;
     $('#cset2').onclick=()=>openCicloAjustes(()=>{u.profile.ciclo&&(u.profile.ciclo.ultFase=null);save();vCiclo()});return;
@@ -8227,7 +8264,7 @@ function vCiclo(){
   <div class="card"><p class="cj">Tus fases</p><div class="cfases">${fases.map(k=>`<div class="${k===cd.f?'on':''}" style="--c:${faseCol(k)}"><i></i><b>${CICLO_FASES[k].n}</b><small>${k==='menstrual'?'Días 1–'+cd.reg:k==='folicular'?'Días '+(cd.reg+1)+'–'+(cd.ov-2):k==='ovulatoria'?'Días '+(cd.ov-1)+'–'+(cd.ov+1):'Días '+(cd.ov+2)+'–'+cd.dur}</small></div>`).join('')}</div></div>
   <div class="card"><p class="cj">Avisos</p><p class="small" style="margin-top:6px">Al abrir Vuelve te avisamos 3 días antes de tu regla y cuando empiezas una fase nueva. Para que te llegue aunque no abras la app, añade los avisos a tu calendario (próximos 6 ciclos, con alerta 3 días antes).</p><button class="btn soft" id="cics" style="margin-top:12px">${ico('plan-fecha','mi')} Añadir avisos a mi calendario</button></div>
   <p class="tiny muted" style="margin-top:14px">Las fases son una estimación a partir de tus fechas: cada cuerpo y cada ciclo es distinto. Son consejos orientativos, no médicos. Si tienes dolor intenso, ciclos muy irregulares o síntomas que te preocupan, consulta con tu ginecóloga. Vuelve no es un método anticonceptivo.</p>`;
-  $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);dayStripBind($('#view'),CO);
+  $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);dayStripBind($('#view'),CO);$$('#view [data-creg]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.creg;vCiclo();scrollTo(0,0)});
   $('#cshare').onclick=()=>cicloShare(cd);
   if($('#cbaja2'))$('#cbaja2').onclick=()=>{const t=today();if(!(c.inicios||[]).includes(t))c.inicios=[...(c.inicios||[]),t].sort().slice(-24);const med=cicloMedia(c.inicios);if(med)c.dur=Math.min(40,Math.max(21,med));c.ultFase=t+'|menstrual';save();toast('Anotado ✓ · Día 1 de tu ciclo'+(med?' · media '+c.dur+' días':''));vCiclo()};
   if($('#creg'))cicloRegBind($('#creg'),u,c,cd);
@@ -8958,13 +8995,14 @@ function calSheet(o){const t=today();let mo=o.sel.slice(0,7);
     const last=iso(new Date(y,mm-1,nd)),cells=[];let d=g0;while(d<=last||cells.length%7){cells.push(d);d=addDays(d,1)}
     const hd=[...Array(7)].map((_,i)=>WK_L[parse(addDays(g0,i)).getDay()]);
     const nextOk=o.fut||iso(new Date(y,mm,1))<=t;
-    m.querySelector('#calb').innerHTML=`<div class="calh"><button type="button" class="wka" data-cm="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[mm-1])} ${y}</b><button type="button" class="wka" data-cm="1" aria-label="Mes siguiente" ${nextOk?'':'disabled'}>›</button></div>
+    m.querySelector('#calb').innerHTML=`${(o.quick||[]).length?`<div class="calq">${o.quick.map((q,i)=>`<button type="button" class="calqb" data-cq="${i}">${q.ic||''}${esc(q.t)}</button>`).join('')}</div>`:''}<div class="calh"><button type="button" class="wka" data-cm="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[mm-1])} ${y}</b><button type="button" class="wka" data-cm="1" aria-label="Mes siguiente" ${nextOk?'':'disabled'}>›</button></div>
       <div class="calg">${hd.map(x=>`<span>${x}</span>`).join('')}${cells.map(c=>{const out=c.slice(0,7)!==mo,fut=!o.fut&&c>t,h=o.has&&o.has(c);
         return `<button type="button" class="calday ${out?'out':''} ${c===o.sel?'sel':''} ${c===t?'hoy':''} ${h?'reg':''}" data-cd="${c}" ${fut?'disabled':''}><b>${parse(c).getDate()}</b><i${typeof h==='string'?` style="background:${h}"`:''}></i></button>`}).join('')}</div>
       ${o.legend?`<p class="callg">${o.legend}</p>`:''}
       ${o.sel!==t?'<button type="button" class="btn soft block" data-chy style="margin-top:14px">Ir a hoy</button>':''}`;
     m.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{const [y2,m2]=mo.split('-').map(Number),n=new Date(y2,m2-1+(+b.dataset.cm),1);mo=iso(n).slice(0,7);draw()});
     m.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{m.remove();o.pick(b.dataset.cd)});
+    m.querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{m.remove();o.pick(o.quick[+b.dataset.cq].d)});
     const hy=m.querySelector('[data-chy]');if(hy)hy.onclick=()=>{m.remove();o.pick(t)}};
   draw();}
 function weekStripBind(u){
