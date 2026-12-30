@@ -5386,7 +5386,13 @@ async function semanaShare(ws){
 function rachaOk(u,d){let n=0;while(dayStatus(u,d)==='ok'){n++;d=addDays(d,-1)}return n}
 function celebrarDia(u,d,ayer){
   const n=rachaOk(u,d);
-  celebrate('celebrar-trofeo',ayer?'¡Ayer cerraste dentro de tus calorías!':'¡Día cumplido!',n>1?`${n} días en objetivo esta racha. Cada día suma, también los demás.`:'Has comido dentro de tus calorías. Así se hace.',{n:180,ms:4500});
+  const l=u.logs[d],t=Math.round(totals((l&&l.foods)||[]).k),tg=Math.round(targetFor(u,d).kcal),dif=t-tg;
+  const racha=n>1?` ${n} días seguidos en objetivo.`:'';
+  if(dif>0){
+    celebrate('celebrar-trofeo',ayer?'Ayer quedaste muy cerca de tu objetivo':'Muy cerca de tu objetivo',`Te pasaste ${dif} kcal, dentro del margen del 10 %, así que el día cuenta.${racha}`,{n:90,ms:4500});
+  }else{
+    celebrate('celebrar-trofeo',ayer?'¡Ayer cerraste dentro de tus calorías!':'¡Día cumplido!',(n>1?`${n} días en objetivo esta racha. Cada día suma, también los demás.`:'Has comido dentro de tus calorías. Así se hace.'),{n:180,ms:4500});
+  }
 }
 // Al abrir la app: celebra el día anterior si se cumplió y no se cerró a mano
 function maybeCelebrarAyer(){
