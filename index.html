@@ -1371,6 +1371,14 @@ html body .intro .introc>.iimg{grid-column:2;grid-row:2/9;align-self:center;just
 .wkc+.strip{margin-bottom:22px}
 
 .dsumt{display:none}
+.balm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;margin:0 0 14px;background:hsl(160 30% 93%);color:hsl(176 40% 20%)}
+.balm.mid{background:hsl(32 70% 94%);color:hsl(20 35% 24%)}
+.balic{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:hsl(176 32% 34%);color:hsl(0 0% 100%);margin-top:1px}
+.balm.mid .balic{background:hsl(24 60% 52%)}
+.balm p{margin:0;font-size:13.5px;line-height:1.45}
+.balm p b{display:block;font-size:14px;font-weight:700;margin-bottom:1px}
+html[data-oscuro="1"] .balm{background:hsl(170 22% 18%);color:hsl(160 30% 88%)}
+html[data-oscuro="1"] .balm.mid{background:hsl(28 28% 18%);color:hsl(32 50% 88%)}
 @media(min-width:1100px){
 html nav.tabs button.on,html[data-tema] nav.tabs button.on{background:#f3e6ee!important;color:var(--plum)!important;box-shadow:none}
 html nav.tabs button.on svg,html nav.tabs button.on svg path{color:var(--plum);fill:var(--plum)!important}
@@ -8760,6 +8768,40 @@ function targetFor(u,date){
   return b;
 }
 function macDots(t,f,c){return `<span class="${c}"><i class="mp">P ${f(t.p)} g</i><i class="mc">C ${f(t.c)} g</i><i class="mg">G ${f(t.g)} g</i></span>`}
+/* Mensaje de ánimo encima del aro: compara lo comido con el objetivo y con lo que gastas (mantenimiento + actividad) */
+function balMsg(u,d,comido,obj,man,ex){
+  if(!comido||d>today())return '';
+  const k=Math.round(comido),o=Math.round(obj),gasto=Math.round(man+ex),dif=k-o,bal=gasto-k,pct=dif/o,F=fmt;
+  const act=ex>20?L2(`, contando ${F(Math.round(ex))} kcal de actividad`,`, including ${F(Math.round(ex))} kcal of activity`):'';
+  const tipo=o<man-50?'def':o>man+50?'sup':'man';
+  let t='',m='',tono='ok';
+  if(tipo==='def'){
+    if(dif<=0){t=bal>0?L2(`Llevas un déficit de ${F(bal)} kcal`,`You're in a ${F(bal)} kcal deficit`):L2('Vas dentro de tu objetivo','You’re within your target');
+      m=L2(`Hoy gastas unas ${F(gasto)} kcal${act} y has comido ${F(k)}.`,`Today you burn about ${F(gasto)} kcal${act} and you've eaten ${F(k)}.`)+(dif<0?L2(` Aún te quedan ${F(-dif)} kcal si tienes hambre.`,` You still have ${F(-dif)} kcal left if you're hungry.`):'')}
+    else if(bal>0&&pct<=.1){t=L2(`Sigues en déficit: ${F(bal)} kcal`,`Still in a deficit: ${F(bal)} kcal`);
+      m=L2(`Te has pasado ${F(dif)} kcal de tu objetivo, pero sigues comiendo menos de lo que gastas (unas ${F(gasto)} kcal${act}). Tu día suma igual.`,`You went ${F(dif)} kcal over your target, but you're still eating less than you burn (about ${F(gasto)} kcal${act}). Your day still counts.`)}
+    else if(bal>0){t=L2(`Déficit más pequeño hoy: ${F(bal)} kcal`,`Smaller deficit today: ${F(bal)} kcal`);tono='mid';
+      m=L2(`Te has pasado ${F(dif)} kcal de tu objetivo, aunque sigues por debajo de lo que gastas (unas ${F(gasto)} kcal${act}). Avanzas algo más despacio, nada más. Mañana retomas tu plan con calma.`,`You went ${F(dif)} kcal over your target, but you're still below what you burn (about ${F(gasto)} kcal${act}). Progress is just a bit slower. Tomorrow, back to your plan, calmly.`)}
+    else{t=L2('Hoy no ha habido déficit','No deficit today');tono='mid';
+      m=L2(`Has comido unas ${F(-bal)} kcal por encima de lo que gastas (${F(gasto)} kcal${act}). Un día así no borra tu progreso: lo que cuenta es la media de la semana. Mañana, vuelve a tu plan.`,`You ate about ${F(-bal)} kcal more than you burn (${F(gasto)} kcal${act}). One day like this doesn't erase your progress: the weekly average is what counts. Tomorrow, back to your plan.`)}
+  }else if(tipo==='sup'){
+    const sup=k-gasto;
+    if(dif<0&&-pct>.1){t=L2(`Te faltan ${F(-dif)} kcal para tu objetivo`,`${F(-dif)} kcal to go`);tono='mid';
+      m=L2('Para ganar músculo conviene llegar a tus calorías. Un tentempié con proteína (yogur, frutos secos, un batido) te acerca.','To build muscle it helps to reach your calories. A protein snack (yogurt, nuts, a shake) gets you closer.')}
+    else if(pct<=.1){t=sup>0?L2(`Superávit de ${F(sup)} kcal`,`${F(sup)} kcal surplus`):L2('Cerca de tu objetivo','Close to your target');
+      m=L2(`Gastas unas ${F(gasto)} kcal${act} y has comido ${F(k)}. Justo el margen que buscas para construir músculo.`,`You burn about ${F(gasto)} kcal${act} and you've eaten ${F(k)}. Just the margin you want to build muscle.`)}
+    else{t=L2(`Te has pasado ${F(dif)} kcal`,`${F(dif)} kcal over`);tono='mid';
+      m=L2('Un superávit muy grande suma más grasa que músculo. No pasa nada por un día: mañana vuelve a tu objetivo.','A very large surplus adds more fat than muscle. One day is fine: tomorrow, back to your target.')}
+  }else{
+    if(Math.abs(pct)<=.1){t=L2('En tu mantenimiento','At maintenance');
+      m=L2(`Gastas unas ${F(gasto)} kcal${act} y has comido ${F(k)}. Así se sostiene tu peso.`,`You burn about ${F(gasto)} kcal${act} and you've eaten ${F(k)}. That's how your weight holds steady.`)}
+    else if(dif>0){t=L2(`Por encima de tu mantenimiento: ${F(dif)} kcal`,`${F(dif)} kcal above maintenance`);tono='mid';
+      m=L2('Un día así no cambia tu peso. Lo que cuenta es la media de la semana; mañana, vuelve a tu ritmo.','One day like this won’t change your weight. The weekly average is what counts; tomorrow, back to your rhythm.')}
+    else{t=L2(`Te faltan ${F(-dif)} kcal`,`${F(-dif)} kcal to go`);tono='mid';
+      m=L2('Para mantener tu peso y tu energía conviene llegar a tus calorías de hoy.','To keep your weight and energy steady, try to reach today’s calories.')}
+  }
+  return `<div class="balm ${tono}" role="status"><span class="balic" aria-hidden="true">${tono==='ok'?'✓':'↺'}</span><p><b>${t}</b>${m}</p></div>`;
+}
 function totals(foods){return (foods||[]).reduce((a,f)=>({k:a.k+f.k,p:a.p+f.p,c:a.c+f.c,g:a.g+f.g}),{k:0,p:0,c:0,g:0})}
 const MET={Suave:3.5,Media:5.5,Alta:8};
 function exKcal(u,mov){return (mov||[]).reduce((a,m)=>a+exKcalM(u,m),0)}
@@ -9543,6 +9585,7 @@ function vDiario(){
   const DAYC=`
   <div class="daycard"><div class="dcols"><div class="dcol dl">
     <div class="card dsum"><h2 class="dsumt">Resumen de hoy</h2>
+    ${balMsg(u,UI.date,tt.k,tg.kcal,r.get,ex)}
     <div class="sum">
       <div class="ring">${ring(tt.k,tg.kcal)}<div class="ctr"><div><b>${fmt(tt.k)}</b><small>/ ${fmt(tg.kcal)} kcal</small></div></div></div>
       <div class="dside"><div class="remtile"><b style="${disp<0?'color:var(--warn)':'color:#285958'}">${fmt(Math.abs(disp))}<small> kcal</small></b><div class="l">${disp>=0?'Te quedan':'Te has pasado'}</div>${mb(tt.k,tg.kcal,disp<0?'var(--warn)':'#5e867d')}</div>
