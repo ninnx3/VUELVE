@@ -5284,6 +5284,92 @@ html:not(#z1):not(#z2) body .modal .bmed .cibox{border-radius:var(--r)!important
 html:not(#z1):not(#z2):not(#z3) body .modal .bmed .cibox:focus-within{border-color:var(--aura-petrol)!important;box-shadow:0 0 0 2px hsl(173 34% 29% / .18)!important}
 html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .bmed .cibox{background:hsl(0 0% 100% / .04)!important;border-color:hsl(0 0% 100% / .14)!important}
 html:not(#z1):not(#z2):not(#z3) body .modal .bmed .cibox input.in:focus-visible{outline:none!important}
+
+/* ---------- Pop-up de nueva fase (AURA Editorial) ---------- */
+html:not(#z1):not(#z2) body .modal .sheet.cyfpop{background:linear-gradient(170deg,#FEFDFC 0%,#FBF8F3 45%,#F6F0F7 100%)!important;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;padding:0 22px 22px!important;max-width:560px}
+html:not(#z1):not(#z2) body .modal .sheet.cyfpop::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.02;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .sheet.cyfpop{background:linear-gradient(170deg,hsl(312 11% 12%) 0%,hsl(300 12% 14%) 100%)!important}
+.cyfph{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:16px 0 10px;background:inherit;background:linear-gradient(#FEFDFC 80%,rgba(254,253,252,0))}
+html[data-oscuro="1"] .cyfph{background:linear-gradient(hsl(312 11% 12%) 80%,transparent)}
+.cyfpill{padding:6px 14px;border-radius:999px;background:#F5E3E6;color:#711844;font:500 15px var(--f-ui)}
+html[data-oscuro="1"] .cyfpill{background:hsl(334 28% 28% / .7);color:hsl(334 70% 88%)}
+.cyfpd{flex:1;text-align:right;font:400 14.5px var(--f-ui);color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .cyfph .cyfx{position:static!important;width:44px;height:44px;border:0!important;background:transparent!important;color:#711844!important;font-size:22px;display:grid;place-items:center;box-shadow:none!important}
+html:not(#z1):not(#z2) body .modal .sheet h2.cyfpt{font-family:var(--f-display)!important;font-weight:400!important;font-size:38px!important;line-height:1.08!important;color:#711844!important;margin:8px 0 6px!important;letter-spacing:-.015em}
+html[data-oscuro="1"] .cyfpt{color:hsl(334 70% 86%)!important}
+.cyfps{font-size:15.5px;color:var(--aura-ink);margin:0 0 14px;line-height:1.45}
+.cyh3{font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--aura-ink);margin:0;letter-spacing:-.01em}
+html[data-oscuro="1"] .cyh3,html[data-oscuro="1"] .cyfps{color:hsl(330 18% 94%)}
+.cyfpg{border-top:1px solid var(--aura-divider);padding-top:16px}
+.cyfpg .cytiny{margin:2px 0 8px;text-align:left}
+.hleg{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center;margin-top:8px}
+.hleg .hlk{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;font:500 15px var(--f-ui);color:var(--aura-ink);padding:6px 4px;min-height:36px;cursor:pointer;border-radius:6px}
+.hleg .hlk:hover{background:rgba(113,24,68,.06)}
+.hleg .hlk i{width:12px;height:12px;border-radius:50%;display:inline-block}
+html[data-oscuro="1"] .hleg .hlk{color:hsl(330 18% 94%)}
+.cyhacc{border-top:1px solid var(--aura-divider)!important;border-bottom:1px solid var(--aura-divider);margin-top:10px}
+.cyhacc .cyah span,.cyreg+.cyacc .cyah span,.cyfpop .cyacc .cyah span{font-family:var(--f-display);font-weight:400;font-size:21px}
+.hinfo{display:flex;flex-direction:column;gap:14px;margin:12px 0}
+.hitem{display:flex;gap:12px;align-items:flex-start;border-radius:8px;transition:background .4s;padding:4px}
+.hitem.flash{background:rgba(197,157,196,.2)}
+.hitem>i{width:12px;height:12px;border-radius:50%;flex:none;margin-top:5px}
+.hitem b{font-size:15.5px;font-weight:600;color:var(--aura-ink)}
+.hitem p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--aura-muted)}
+.hitem p span{color:var(--aura-ink);font-weight:500}
+html[data-oscuro="1"] .hitem b,html[data-oscuro="1"] .hitem p span{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .hitem p{color:hsl(320 10% 74%)}
+/* Tu registro de hoy */
+.cyreg{padding-top:18px}
+.rgg{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+.rg{display:flex;flex-direction:column;gap:8px;padding:12px 0 14px 18px;min-height:112px;box-sizing:border-box}
+.rg:nth-child(odd){padding-left:0;border-right:1px solid var(--aura-divider);padding-right:12px}
+.rg:nth-child(-n+2){border-bottom:1px solid var(--aura-divider)}
+.rgt{font:500 15px var(--f-ui);color:var(--aura-petrol)}
+.rgv{font:500 15px var(--f-ui);color:var(--aura-ink)}
+.rgv em{font-style:normal;font-weight:400;color:var(--aura-muted)}
+.rgd{font-size:30px!important;color:var(--aura-petrol)}
+.rgan{display:flex;gap:6px;font-size:26px;line-height:1;min-height:30px;align-items:center}
+.rgan0{color:var(--aura-muted)}
+.rgnote{font-size:13.5px;color:var(--aura-muted);margin:12px 0 4px}
+.rgori{font-size:14px;color:var(--aura-ink);margin:0 0 10px;line-height:1.45}
+.rgori b{font-weight:600}
+html[data-oscuro="1"] .rgv,html[data-oscuro="1"] .rgori{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .rgt,html[data-oscuro="1"] .rgd{color:hsl(165 40% 70%)!important}
+/* Barra de 5 segmentos: componente único */
+.sgb{display:inline-flex;gap:6px;align-items:center;height:30px}
+.sgb i,.sgpick button{width:26px;height:30px;border-radius:6px;display:block;background:#E8E4DF;flex:none}
+.sgb.en i.on{background:hsl(173 34% 29%)}
+.sgb.it i.on{background:hsl(330 65% 27%)}
+.sgb.en i:not(.on){background:#DFE5DC}
+.sgb.it i:not(.on){background:hsl(318 35% 90%)}
+html[data-gris="1"] .sgb.en i:not(.on){background:#DDE6E5}
+html[data-sage="1"] .sgb.en i:not(.on){background:#DCE5D8}
+html[data-oscuro="1"] .sgb.en i:not(.on),html[data-oscuro="1"] .sgb.it i:not(.on){background:hsl(0 0% 100% / .12)}
+html[data-oscuro="1"] .sgb.en i.on{background:hsl(165 40% 58%)}
+html[data-oscuro="1"] .sgb.it i.on{background:hsl(334 55% 70%)}
+.sgpick{display:flex;gap:6px;align-items:center}
+.sgpick button{border:0;padding:0;cursor:pointer;background:hsl(318 35% 90%);min-height:0}
+.sgpick button.on{background:hsl(330 65% 27%)}
+.sgpick .sgpl{margin-left:10px;font-size:14.5px;color:var(--aura-ink)}
+html[data-oscuro="1"] .sgpick button{background:hsl(0 0% 100% / .12)}
+html[data-oscuro="1"] .sgpick button.on{background:hsl(334 55% 70%)}
+.cyds{display:flex;gap:14px}
+.cyds label{display:flex;align-items:center;gap:8px;font-size:15px}
+.cyds input,.cyds select{width:76px;min-height:44px;border:1px solid var(--aura-divider);border-radius:8px;padding:0 10px;font:16px var(--f-ui);background:var(--aura-canvas);color:var(--aura-ink)}
+html[data-oscuro="1"] .cyds input,html[data-oscuro="1"] .cyds select{background:hsl(0 0% 100% / .04);color:hsl(330 18% 94%);border-color:hsl(0 0% 100% / .14)}
+/* Cuidados */
+.cudl{margin:8px 0 6px;display:flex;flex-direction:column;gap:10px}
+.cudl dt{font-weight:600;font-size:15px;color:var(--aura-ink)}
+.cudl dd{margin:2px 0 0;font-size:14px;color:var(--aura-muted);line-height:1.45}
+html[data-oscuro="1"] .cudl dt{color:hsl(330 18% 94%)}
+.cyfpop .cyacc{border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider)}
+.cyfpa{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:20px}
+.cyfpa .btn{width:100%}
+.cyprof{margin-top:12px;font-size:14px;color:var(--aura-ink)}
+.cyprof summary{cursor:pointer;font-weight:500;color:var(--aura-wine,#711844);min-height:40px;display:flex;align-items:center}
+.cyprof p{margin:4px 0 0;color:var(--aura-muted);line-height:1.45}
+.cyfpn{text-align:center;font-size:12.5px;color:var(--aura-muted);margin:10px 0 0}
+html[data-oscuro="1"] .cyprof summary{color:hsl(334 60% 80%)}
 </style>
 </head>
 <body>
@@ -8708,10 +8794,10 @@ const CICLO_EXTRA={
   ovulatoria:{caras:['muy_bien'],entreno:['Marcas de fuerza','HIIT','Clases en grupo'],mov:'Máxima',movT:'Tu mejor momento'},
   lutea:{caras:['regular','mal'],entreno:['Fuerza moderada','Pilates','Caminar'],mov:'Moderada',movT:'Sin culpa si bajas'}
 };
-const HORM=[['e','Estrógeno','#8d3d89','Da energía, mejora el ánimo y la piel y ayuda a construir músculo.'],['p','Progesterona','#711943','Calma y prepara el cuerpo; sube la temperatura, el hambre y la retención de líquidos.'],['lh','LH','#527f7e','Su pico dispara la ovulación.'],['fsh','FSH','#f2a15d','Hace madurar los folículos al inicio del ciclo.']];
+const HORM=[['e','Estrógeno','#9B5FA0','Da energía, mejora el ánimo y la piel y ayuda a construir músculo.'],['p','Progesterona','#711943','Calma y prepara el cuerpo; sube la temperatura, el hambre y la retención de líquidos.'],['lh','LH','#527f7e','Su pico dispara la ovulación.'],['fsh','FSH','#f2a15d','Hace madurar los folículos al inicio del ciclo.']];
 const FASE_D={menstrual:'rgb(214,92,146)',folicular:'rgb(236,194,92)',ovulatoria:'rgb(48,196,146)',lutea:'rgb(190,135,196)'};
 const faseCol=k=>themeDark()?FASE_D[k]:CICLO_FASES[k].col;
-const HORM_O=HORM.map(h=>h[2]),HORM_D={e:'rgb(236,194,92)',p:'rgb(190,135,196)',lh:'rgb(48,196,146)',fsh:'rgb(214,92,146)'};
+const HORM_O=HORM.map(h=>h[2]),HORM_D={e:'rgb(196,150,210)',p:'rgb(214,110,160)',lh:'rgb(96,190,170)',fsh:'rgb(242,170,100)'};
 function hormSet(){const d=themeDark();HORM.forEach((h,i)=>{h[2]=d&&HORM_D[h[0]]?HORM_D[h[0]]:HORM_O[i]})}
 hormSet();
 function hormNivel(k,d,dur,reg){const ov=dur-14,g=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
@@ -8737,7 +8823,7 @@ function hormGraph(cd){
   return `<svg class="hgraph" viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs>${defs}</defs>${grid}${curves}
     <line x1="${cx}" x2="${cx}" y1="${top-4}" y2="${H-bot}" stroke="#3a3538" stroke-opacity=".45" stroke-width=".4" stroke-dasharray="2 3" stroke-linecap="round"/>${dots}
     <g transform="translate(${Math.min(Math.max(cx,26),W-26)} ${top-4})"><rect x="-24" y="-9" width="48" height="16" rx="8" fill="#3a3538"/><text y="3" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="9" font-weight="700" fill="#fefdfc">Día ${day}</text></g>${ax}</svg>
-    <div class="hleg">${HORM.map(([k,n,col])=>`<span><i style="background:${col}"></i>${n} <em>${lvl(hormNivel(k,day,dur,cd.reg))}</em></span>`).join('')}</div>`;
+    <div class="hleg">${HORM.map(([k,n,col])=>`<button type="button" class="hlk" data-hk="${k}" aria-label="Qué es ${n}"><i style="background:${col}"></i>${n}</button>`).join('')}</div>`;
 }
 const cicloFuerza=n=>`<span class="cfuer" aria-label="Intensidad ${n} de 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}" style="height:${8+i*5}px"></i>`).join('')}</span>`;
 function cicloHighlights(cd){
@@ -8941,20 +9027,26 @@ function cyRegistrarRegla(u,c,done){const t=today(),RD=cyRegDays(u),enRegla=RD.h
 const CY_AN=[['bien','😊','Bien'],['calma','😌','En calma'],['sensible','🥺','Sensible'],['triste','😢','Triste'],['irritable','😠','Irritable'],['ansiedad','😰','Con ansiedad']];
 const CY_EN=[['baja','Baja'],['media','Media'],['alta','Alta']];
 const cyAnTxt=a=>(a||[]).map(k=>(CY_AN.find(x=>x[0]===k)||[])[2]).filter(Boolean).join(', ').toLowerCase().replace(/^./,x=>x.toUpperCase());
-function cySentir(u,date,done){const L=peekLog(u,date),sel=new Set(L.sent||[]);let en=L.energia||null,nota=L.sentNota||'';
+const CY_MOON='<svg viewBox="0 0 24 24" aria-hidden="true" class="cyic"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg>';
+function cySentir(u,date,done){const L=peekLog(u,date),sel=new Set(L.sent||[]);let en=L.energia||null,nota=L.sentNota||'',it=+L.intens||0;const ds=+L.descanso||0;
   const m=modal(`<div class="top"><span></span><button class="close" aria-label="Cerrar">✕</button></div>
     <h2 class="cyst">¿Cómo te sientes ${date===today()?'hoy':'ese día'}?</h2><p class="small muted">${cyDL(date)}</p>
     <h3 class="cysh">${CY_SM}Ánimo</h3><div class="cyan">${CY_AN.map(([k,e,t])=>`<button type="button" class="${sel.has(k)?'on':''}" data-an="${k}" aria-pressed="${sel.has(k)}"><span class="cye">${e}</span><b>${t}</b><i aria-hidden="true">✓</i></button>`).join('')}</div>
     <h3 class="cysh">${CY_BOLT}Energía</h3><div class="cyen" role="radiogroup">${CY_EN.map(([k,t])=>`<button type="button" role="radio" class="${en===k?'on':''}" data-en="${k}" aria-checked="${en===k}">${t}</button>`).join('')}</div>
+    <h3 class="cysh">${CY_SHOE}Intensidad de entreno que te apetece</h3><div class="sgpick" role="radiogroup" aria-label="Intensidad">${INTENS.map((t,i)=>`<button type="button" role="radio" data-it="${i+1}" aria-checked="${it===i+1}" aria-label="${t}" class="${it&&i+1<=it?'on':''}"></button>`).join('')}<span class="sgpl" id="sgpl">${it?INTENS[it-1]:'Sin elegir'}</span></div>
+    <h3 class="cysh">${CY_MOON}Descanso de anoche</h3><div class="cyds"><label><input type="number" id="dsh" min="0" max="16" inputmode="numeric" value="${ds?Math.floor(ds/60):''}" placeholder="—" aria-label="Horas"><span>h</span></label><label><select id="dsm" aria-label="Minutos">${[0,15,30,45].map(v=>`<option value="${v}" ${ds%60===v?'selected':''}>${v}</option>`).join('')}</select><span>min</span></label></div>
     <div class="cynota">${nota?`<textarea id="cynt" rows="3" maxlength="500" placeholder="Escribe lo que quieras recordar">${esc(nota)}</textarea>`:`<button type="button" class="cyaddn" id="cyaddn">+ Añadir nota</button>`}</div>
     <p class="err" id="cyerr"></p>
     <button class="btn block" id="cysave">Guardar registro</button>`,'cysheet');
   m.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{const k=b.dataset.an;sel.has(k)?sel.delete(k):sel.add(k);b.classList.toggle('on',sel.has(k));b.setAttribute('aria-pressed',sel.has(k))});
   m.querySelectorAll('[data-en]').forEach(b=>b.onclick=()=>{en=en===b.dataset.en?null:b.dataset.en;m.querySelectorAll('[data-en]').forEach(x=>{x.classList.toggle('on',x.dataset.en===en);x.setAttribute('aria-checked',x.dataset.en===en)})});
+  m.querySelectorAll('[data-it]').forEach(b=>b.onclick=()=>{const v=+b.dataset.it;it=it===v?0:v;m.querySelectorAll('[data-it]').forEach(x=>{x.classList.toggle('on',it&&+x.dataset.it<=it);x.setAttribute('aria-checked',+x.dataset.it===it)});m.querySelector('#sgpl').textContent=it?INTENS[it-1]:'Sin elegir'});
   const an=m.querySelector('#cyaddn');if(an)an.onclick=()=>{an.outerHTML='<textarea id="cynt" rows="3" maxlength="500" placeholder="Escribe lo que quieras recordar"></textarea>';m.querySelector('#cynt').focus()};
   m.querySelector('#cysave').onclick=()=>{const nt=(m.querySelector('#cynt')||{}).value||'';
-    if(!sel.size&&!en&&!nt.trim()){m.querySelector('#cyerr').textContent='Elige tu ánimo, tu energía o escribe una nota.';return}
-    const l=dayLog(u,date);if(sel.size)l.sent=[...sel];else delete l.sent;if(en)l.energia=en;else delete l.energia;if(nt.trim())l.sentNota=nt.trim();else delete l.sentNota;
+    const hS=m.querySelector('#dsh').value.trim(),dm=hS===''?0:Math.round(+hS*60)+(+m.querySelector('#dsm').value||0);
+    if(hS!==''&&!(+hS>=0&&+hS<=16)){m.querySelector('#cyerr').textContent='Revisa las horas de descanso (0–16).';return}
+    if(!sel.size&&!en&&!nt.trim()&&!it&&!dm){m.querySelector('#cyerr').textContent='Elige tu ánimo, tu energía o escribe una nota.';return}
+    const l=dayLog(u,date);if(it)l.intens=it;else delete l.intens;if(dm)l.descanso=dm;else delete l.descanso;if(sel.size)l.sent=[...sel];else delete l.sent;if(en)l.energia=en;else delete l.energia;if(nt.trim())l.sentNota=nt.trim();else delete l.sentNota;
     /* mantiene el ánimo general del día (lo usan retos y patrones) si no lo eligió en otro sitio */
     if(!l.animo||l.animoCy){const neg=['triste','irritable','ansiedad'].some(k=>sel.has(k)),pos=['bien','calma'].some(k=>sel.has(k));const a=neg&&!pos?'mal':neg?'regular':sel.has('sensible')?'regular':pos?'muy_bien':null;if(a){l.animo=a;l.animoCy=1}else if(l.animoCy){delete l.animo;delete l.animoCy}}
     save();m.remove();toast('Registro guardado ✓');done()}}
@@ -9003,7 +9095,7 @@ function cyFaseHTML(u,c,cd){const F=cd.F,X=CICLO_EXTRA[cd.f],L=peekLog(u,today()
       <p class="cytxt cy1">Elige el ritmo que te apetezca hoy.</p>
       <div class="cymv">${X.entreno.map(n=>{const [k,e,bg]=mvIdea(n);return `<button type="button" class="cymvt" data-mv="${k}" style="--fb:${bg}"><span aria-hidden="true">${e}</span><b>${esc(short(n))}</b></button>`}).join('')}</div>
       <p class="cytxt">${esc(F.mueve)}</p></section>
-    ${acc('pt',CY_LAYERS,'Mis patrones',pt.pocos?`<p class="cytxt cy1">Verás tus patrones cuando hayas registrado más días.</p>`:`<p class="cytxt cy1">Según tus registros</p><div class="cypt">${pt.items.map(([k,t,x])=>`<div class="cypi ${k}"><span>${k==='en'?CY_BOLT:k==='an'?CY_SM:CY_SHOE}</span><p><b>${t}</b>${esc(x)}</p></div>`).join('')}${(pt.extra||[]).map(x=>`<div class="cypi fo"><span>${CY_FORK}</span><p><b>Alimentación</b>${x}</p></div>`).join('')}</div>`)}
+    ${acc('pt',CY_LAYERS,'Mis patrones',pt.pocos?`<p class="cytxt cy1">Verás tus patrones cuando hayas registrado más días.</p>`:`<p class="cytxt cy1">Observado en tus propios registros. Son patrones tuyos, no una interpretación hormonal.</p><div class="cypt">${pt.items.map(([k,t,x])=>`<div class="cypi ${k}"><span>${k==='en'?CY_BOLT:k==='an'?CY_SM:CY_SHOE}</span><p><b>${t}</b>${esc(x)}</p></div>`).join('')}${(pt.extra||[]).map(x=>`<div class="cypi fo"><span>${CY_FORK}</span><p><b>Alimentación</b>${x}</p></div>`).join('')}</div>`)}
     ${c.etapa==='peri'?`<div class="card etperi">${ico('aviso','mi')}<p><b>Perimenopausia.</b> Tus ciclos pueden alargarse, acortarse o saltarse, así que las fases y la fecha de tu próxima regla son orientativas.</p></div>${etSintHTML(u)}${etPatronesHTML(u)}${etObjetivosHTML(u)}${etAvisoHTML()}`:''}
     <section class="cyav"><h2>Avisos del ciclo</h2><p>Un recordatorio 3 días antes</p><button type="button" class="cyavb" id="cics">Añadir a mi calendario</button></section>
     <p class="cyfoot">Las fases son estimaciones. No es un consejo médico ni un método anticonceptivo.</p>
@@ -9042,7 +9134,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);$('#cshare').onclick=()=>cicloShare(cdT);
   const dk=$('#cydesk');if(dk){let mo=CY.sel.slice(0,7);const dr=()=>{dk.innerHTML=cyMonthHTML(u,cdT,mo,CY.sel)+cyHistHTML(u);dk.querySelectorAll('[data-cym]').forEach(b=>b.onclick=()=>{const [y,mm]=mo.split('-').map(Number);mo=iso(new Date(y,mm-1+(+b.dataset.cym),1)).slice(0,7);dr()});dk.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{CY.showSel=true;select(b.dataset.cy,true)})};dr()}}
 
-function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Nivel hormonal de hoy"><div class="cyhh"><h2>Tus hormonas hoy</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Curvas orientativas según tu ciclo medio, no una medición.</p>${(()=>{const F=cd.F,op=!!(CY.open&&CY.open.hc);return `<section class="cyacc cyhacc ${op?'open':''}" data-acc="hc"><button type="button" class="cyah" id="cyhcb" aria-expanded="${op}" aria-controls="cyab-hc">${CY_WAVE}<span>Hormonas y tu cuerpo</span>${CY_CHEV}</button><div class="cyab" id="cyab-hc" ${op?'':'hidden'}><p class="cytxt cy1">${esc(F.hor)}</p><div class="hlist">${HORM.map(([k,n,col,t])=>`<div><i style="background:${col}"></i><p><b>${n}.</b> ${t}</p></div>`).join('')}</div><p class="cytxt"><b>Tu cuerpo.</b> ${esc(F.cuerpo)}</p><p class="cytiny">Información orientativa, no médica.</p></div></section>`})()}</section>`}
+function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Evolución hormonal orientativa"><div class="cyhh"><h2>Evolución hormonal orientativa</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Modelo de un ciclo típico según tus fechas, no una medición.</p>${hormAccHTML(cd,'cy',!!(CY.open&&CY.open.hc))}</section>`}
 function vCiclo(){
   if(etapaDe(me())==='post')return vEtapa();
   if(etapaDe(me())==='embarazo')return vEmbarazo();
@@ -9057,20 +9149,84 @@ function vCiclo(){
   if(CY.pg==='fase'){V.innerHTML=cyFaseHTML(u,c,cdT);cyFaseBind(u,c,cdT);return}
   V.innerHTML=`${edHead(L2('Tu ciclo','Your cycle'),u)}<div class="cyw">${cySummaryCard(u,cdT,CY.sel)}${cyMain(u,c,cdT)}${cyHormCard(cdT)}<section class="card cydesk" id="cydesk" aria-label="Calendario del mes"></section></div>`;
   cyBind(u,c,cdT);
-  {const hb=$('#cyhcb');if(hb)hb.onclick=()=>{CY.open=CY.open||{};CY.open.hc=!CY.open.hc;const sec=hb.parentElement,op=CY.open.hc;sec.classList.toggle('open',op);hb.setAttribute('aria-expanded',op);sec.querySelector('.cyab').hidden=!op}}
+  hormAccBind($('#view .cyhorm'));
 }
+/* ---------- Hormonas: explicación completa (pop-up de fase y página de Ciclo) ---------- */
+const HORM_INFO={
+ e:{full:'Estrógeno (estradiol)',fn:'Hace crecer el endometrio y participa en la energía, el ánimo, la piel, los huesos y la construcción de músculo.',ev:'Está bajo con la regla, sube durante la fase folicular hasta un pico antes de la ovulación y tiene una segunda subida más suave en la fase lútea.'},
+ p:{full:'Progesterona',fn:'Prepara el endometrio y tiene un efecto calmante. Sube un poco la temperatura y puede aumentar el hambre y la retención de líquidos.',ev:'Se mantiene baja hasta la ovulación, sube durante la fase lútea y baja antes de la regla si no hay embarazo.'},
+ lh:{full:'Hormona luteinizante (LH)',fn:'La produce la hipófisis. Su pico desencadena la ovulación.',ev:'Se mantiene estable casi todo el ciclo, con un pico breve de uno o dos días a mitad del ciclo.'},
+ fsh:{full:'Hormona foliculoestimulante (FSH)',fn:'También la produce la hipófisis. Estimula que maduren los folículos del ovario.',ev:'Sube al final del ciclo y al principio de la fase folicular, tiene un pequeño pico con la ovulación y luego baja.'}};
+const HORM_FASE={
+ menstrual:{e:'Está en su punto más bajo mientras el cuerpo empieza un ciclo nuevo.',p:'Ha bajado; esa bajada es la que desencadena la regla.',lh:'Se mantiene baja y estable.',fsh:'Empieza a subir para preparar los folículos del siguiente ciclo.'},
+ folicular:{e:'Va subiendo poco a poco a medida que madura el folículo.',p:'Sigue baja.',lh:'Estable, a la espera de su pico.',fsh:'Sostiene la maduración de los folículos y después baja.'},
+ ovulatoria:{e:'Está cerca de su punto más alto.',p:'Empieza a subir después de la ovulación.',lh:'Es el momento de su pico estimado según tu calendario. Sin pruebas no se puede confirmar la ovulación.',fsh:'Tiene un pequeño pico junto a la LH.'},
+ lutea:{e:'Tiene una segunda subida más suave y baja al final de la fase.',p:'Es la hormona protagonista: alcanza su máximo a mitad de la fase.',lh:'Vuelve a niveles bajos.',fsh:'Se mantiene baja hasta el final del ciclo.'}};
+function hormAccHTML(cd,idp,open){const F=cd.F,k0=cd.f;
+  return `<section class="cyacc cyhacc ${open?'open':''}" data-acc="hc"><button type="button" class="cyah" data-hacc aria-expanded="${!!open}" aria-controls="${idp}-hb">${CY_WAVE}<span>Hormonas y tu cuerpo</span>${CY_CHEV}</button>
+  <div class="cyab" id="${idp}-hb" ${open?'':'hidden'}><p class="cytxt cy1">${esc(F.hor)}</p>
+  <div class="hinfo">${HORM.map(([k,n,col])=>{const I=HORM_INFO[k];return `<div class="hitem" id="${idp}-h-${k}"><i style="background:${col}"></i><div><b>${I.full}</b><p><span>Qué hace.</span> ${I.fn}</p><p><span>A lo largo del ciclo.</span> ${I.ev}</p><p><span>En tu fase ${esc(F.n.toLowerCase())}.</span> ${HORM_FASE[k0][k]}</p></div></div>`}).join('')}</div>
+  <p class="cytxt"><b>Tu cuerpo.</b> ${esc(F.cuerpo)}</p><p class="cytiny">Curvas de un ciclo típico según tus fechas. No son mediciones de tus hormonas.</p></div></section>`}
+function hormAccBind(root){if(!root)return;
+  const sec=root.querySelector('.cyhacc'),hb=sec&&sec.querySelector('[data-hacc]');if(!hb)return;
+  const set=op=>{CY.open=CY.open||{};CY.open.hc=op;sec.classList.toggle('open',op);hb.setAttribute('aria-expanded',op);sec.querySelector('.cyab').hidden=!op};
+  hb.onclick=()=>set(!sec.classList.contains('open'));
+  root.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{set(true);const it=sec.querySelector(`[id$="-h-${b.dataset.hk}"]`);if(it){it.classList.add('flash');it.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>it.classList.remove('flash'),1400)}});
+}
+/* ---------- Barras de 5 segmentos (mismo componente para energía e intensidad) ---------- */
+const segBar=(n,tipo,lab)=>`<span class="sgb ${tipo}" role="img" aria-label="${lab}">${[1,2,3,4,5].map(i=>`<i class="${n&&i<=n?'on':''}"></i>`).join('')}</span>`;
+const INTENS=['Muy suave','Suave','Moderada','Intensa','Muy intensa'];
+const EN_LV={baja:1,media:3,alta:5};
+/* ---------- Cuidados para hoy (orientaciones generales, nunca restricciones) ---------- */
+const CY_CUID={
+ menstrual:[['Alimentación','Comidas completas con alimentos ricos en hierro (legumbres, carne, pescado, verduras de hoja) y vitamina C para absorberlo mejor.'],['Hidratación','Agua e infusiones calientes a lo largo del día.'],['Movimiento','Lo que te apetezca: desde descansar o pasear hasta entrenar como siempre.'],['Descanso','Si notas más cansancio, un rato extra de sueño puede venirte bien.'],['Digestión','Algunas personas notan cambios intestinales estos días; comidas sencillas y fibra pueden ayudar.'],['Molestias','El calor local, moverte suave y los analgésicos que tomes habitualmente suelen aliviar los dolores leves.'],['Bienestar emocional','Date permiso para ir a tu ritmo.']],
+ folicular:[['Alimentación','Buen momento para comidas variadas con proteína, verduras y cereales integrales.'],['Hidratación','Mantén tu rutina de agua, sobre todo si entrenas.'],['Movimiento','Si te apetece, puedes probar entrenos nuevos o subir un poco la intensidad.'],['Descanso','Mantén horarios regulares de sueño.'],['Digestión','Fibra de frutas, verduras y legumbres para un tránsito cómodo.'],['Molestias','Suelen ser menos frecuentes en esta fase.'],['Bienestar emocional','Aprovecha si te sientes con ganas de planificar o empezar cosas.']],
+ ovulatoria:[['Alimentación','Comidas equilibradas con proteína, grasas saludables y fruta.'],['Hidratación','Más agua si hace calor o entrenas más.'],['Movimiento','Calienta bien antes de entrenos intensos.'],['Descanso','Cuida tus horas de sueño aunque tengas más energía.'],['Digestión','Algunas personas notan algo de hinchazón; escucha a tu cuerpo.'],['Molestias','Un dolor leve a un lado del abdomen puede aparecer en algunas personas.'],['Bienestar emocional','Momento para lo social si te apetece.']],
+ lutea:[['Alimentación','Si notas más hambre, prioriza comidas saciantes con proteína, fibra y carbohidratos complejos.'],['Hidratación','Agua suficiente y menos sal si notas retención de líquidos.'],['Movimiento','Ajusta la intensidad a cómo te sientas cada día.'],['Descanso','La temperatura sube un poco: un dormitorio fresco puede ayudarte a dormir.'],['Digestión','Comidas regulares y fibra si notas el tránsito más lento.'],['Molestias','Sensibilidad en el pecho o hinchazón son frecuentes al final de la fase.'],['Bienestar emocional','Si notas más sensibilidad, es normal; trátate con amabilidad.']]};
+const CY_POP={menstrual:['Un momento para ti.','Tu cuerpo está iniciando un nuevo ciclo. Escucha cómo te sientes hoy.'],
+ folicular:['Un nuevo comienzo.','Los estrógenos empiezan a subir. Cada cuerpo lo vive a su manera.'],
+ ovulatoria:['Tu ventana fértil estimada.','Calculada con tu calendario: es una estimación, no una ovulación confirmada.'],
+ lutea:['Escucha tu ritmo.','La progesterona es la protagonista de esta fase. Observa qué te pide tu cuerpo.']};
+const CY_PROF='<details class="cyprof"><summary>Cuándo consultar a una profesional</summary><p>Si el dolor no te deja hacer vida normal, si el sangrado es muy abundante (empapas una compresa o un tampón cada hora), si sangras entre reglas o tras las relaciones, si la regla falta más de 3 meses sin embarazo o si los cambios de ánimo afectan tu día a día. Vuelve no sustituye la consulta médica.</p></details>';
+/* Tu registro de hoy: solo lo que la usuaria ha registrado */
+function cyRegHoyHTML(u,F){const L=peekLog(u,today()),an=(L.sent||[]).map(k=>CY_AN.find(a=>a[0]===k)).filter(Boolean);
+  const en=EN_LV[L.energia]||0,it=+L.intens||0,ds=+L.descanso||0,hay=en||it||an.length||ds;
+  const cell=(t,vis,val,cls='')=>`<div class="rg ${cls}"><span class="rgt">${t}</span>${vis}<b class="rgv">${val}</b></div>`;
+  const sr='<em>Sin registrar</em>';
+  return `<section class="cyreg"><h3 class="cyh3">Tu registro de hoy</h3><div class="rgg">
+   ${cell('Energía',segBar(en,'en',en?'Energía '+L.energia:'Energía sin registrar'),en?cap(L.energia):sr)}
+   ${cell('Ánimo',`<span class="rgan">${an.length?an.slice(0,3).map(a=>`<span aria-hidden="true">${a[1]}</span>`).join(''):'<span class="rgan0" aria-hidden="true">·</span>'}</span>`,an.length?an.map(a=>a[2]).join(', '):sr)}
+   ${cell('Intensidad preferida',segBar(it,'it',it?'Intensidad '+INTENS[it-1]:'Intensidad sin registrar'),it?INTENS[it-1]:sr)}
+   ${cell('Descanso','',ds?`<span class="ed-num rgd">${Math.floor(ds/60)} h${ds%60?` ${ds%60} min`:''}</span>`:sr,'rgdesc')}
+  </div><p class="rgnote">${hay?'Son los datos que has registrado hoy.':'Aún no has registrado cómo te sientes hoy.'}</p>
+  <p class="rgori"><b>Orientación general de la fase:</b> ${esc(F.energia)}</p></section>`}
+function cuidHTML(cd,open){return `<section class="cyacc ${open?'open':''}" data-acc="cu"><button type="button" class="cyah" data-cuacc aria-expanded="${!!open}">${CY_HEART}<span>Cuidados para hoy</span>${CY_CHEV}</button><div class="cyab" ${open?'':'hidden'}><dl class="cudl">${CY_CUID[cd.f].map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p class="cytiny">Orientaciones generales. Ninguna fase te obliga a comer o entrenar de una forma concreta.</p></div></section>`}
+const CY_HEART='<svg viewBox="0 0 24 24" aria-hidden="true" class="cyic"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg>';
+/* Pop-up de nueva fase */
+function openFasePop(cd){const u=me();hormSet();
+  const m=modal('<div class="cyfp-in"></div>','cyfpop');const box=m.querySelector('.cyfp-in');
+  const draw=()=>{const F=cd.F,[t,s]=CY_POP[cd.f]||[F.n,''],day=Math.min(cd.dia,cd.dur);
+   box.innerHTML=`<div class="cyfph"><span class="cyfpill">Fase ${esc(F.n.toLowerCase())}</span><span class="cyfpd">Día ${day} del ciclo</span><button class="close cyfx" aria-label="Cerrar">✕</button></div>
+    <h2 class="cyfpt">${t}</h2><p class="cyfps">${s}</p>
+    <section class="cyfpg"><h3 class="cyh3">Evolución hormonal orientativa</h3><p class="cytiny">Modelo de un ciclo típico según tus fechas, no una medición.</p>${hormGraph(cd)}</section>
+    ${hormAccHTML(cd,'fp',!!(CY.open&&CY.open.hc))}
+    ${cyRegHoyHTML(u,F)}
+    ${cuidHTML(cd,false)}
+    <div class="cyfpa"><button class="btn block" id="fpreg">Registrar cómo me siento</button><button class="cylink" id="fpver">Ver mi ciclo →</button></div>
+    ${CY_PROF}<p class="cyfpn">Las fases son estimaciones, no mediciones hormonales. Tus datos del ciclo son privados: solo los ves tú.</p>`;
+   box.querySelector('.cyfx').onclick=()=>m.remove();
+   hormAccBind(box);
+   const cu=box.querySelector('[data-cuacc]');cu.onclick=()=>{const sec=cu.parentElement,op=!sec.classList.contains('open');sec.classList.toggle('open',op);cu.setAttribute('aria-expanded',op);sec.querySelector('.cyab').hidden=!op};
+   box.querySelector('#fpreg').onclick=()=>cySentir(u,today(),()=>{draw();if(UI.view==='ciclo')renderApp()});
+   box.querySelector('#fpver').onclick=()=>{m.remove();UI.view='ciclo';CY.pg=null;renderApp();scrollTo(0,0)}};
+  draw();return m}
 function maybeCicloAvisos(){
   const u=me();if(!u||!u.profile||u.profile.sexo!=='Mujer')return;const c=u.profile.ciclo;if(!c||!c.activo||c.anti)return;
   const cd=cicloDia(u,today());if(!cd)return;
   const go=(k=0)=>{if(document.querySelector('.modal')&&k<120)return setTimeout(()=>go(k+1),800);
     const key=cd.L+'|'+cd.f;
     if(c.ultFase!==key&&!cd.tarde){c.ultFase=key;save();
-      const m=modal(`<div class="top"><b>${ico('corazon','mi')} Tu ciclo</b><button class="close">✕</button></div>
-        <p class="cj" style="margin-top:14px;color:#6a2e67">Nueva fase</p><h2 class="h2" style="margin-top:4px">Ahora estás en tu <span>fase ${cd.F.n.toLowerCase()}</span></h2>
-        <p class="muted" style="margin-top:6px">${esc(cd.F.lema)}. ${cd.F.energia}</p>
-        ${cicloHighlights(cd)}
-        <button class="btn block" id="cver" style="margin-top:16px">Ver mi ciclo →</button>`,'wide');
-      m.querySelector('#cver').onclick=()=>{m.remove();UI.view='ciclo';renderApp();scrollTo(0,0)};
+      openFasePop(cd);
       return setTimeout(()=>go(),400)}
     if(cd.faltan>=0&&cd.faltan<=3&&!cd.tarde&&c.avisoDia!==today()){c.avisoDia=today();save();
       const m=modal(`<div class="top"><b>${ico('aviso','mi')} Aviso de tu ciclo</b><button class="close">✕</button></div>
