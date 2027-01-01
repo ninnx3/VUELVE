@@ -5241,6 +5241,49 @@ html:not(#z1):not(#z2) body #view .dwk .wkday,html:not(#z1):not(#z2) body #view 
 @media(min-width:700px){html:not(#z1):not(#z2) body #view .wkc.dstrip:not(.cysum){max-width:560px}}
 html:not(#z1):not(#z2) body .v-ciclo .cyhacc{margin-top:14px;border-top:1px solid var(--aura-divider);text-align:left}
 html:not(#z1):not(#z2) body .v-ciclo .cyhacc .cyab{padding:0 0 6px}
+
+/* ---------- Silueta AURA Editorial: tokens por tema y silueta ---------- */
+.bmed,.bfig{--silhouette-fill-top:hsl(31 46.9% 90.4%);--silhouette-fill-middle:hsl(358 50.0% 86.7%);--silhouette-fill-bottom:hsl(302 25.6% 69.4%);--silhouette-outline:hsl(330 65.0% 26.9%);--silhouette-detail:hsl(330 65.0% 26.9% / .55);--silhouette-grain-opacity:.07;--silhouette-ring:hsl(330 65.0% 26.9%);--silhouette-lead:hsl(330 65.0% 26.9% / .45)}
+.bmed.m,.bmed.m .bfig{--silhouette-fill-top:hsl(31 46.9% 90.4%);--silhouette-fill-middle:hsl(88 19.5% 82.9%);--silhouette-fill-bottom:hsl(89 14.1% 59.8%);--silhouette-outline:hsl(173 34.2% 29.2%);--silhouette-detail:hsl(173 34.2% 29.2% / .55)}
+html[data-gris="1"] .bmed.f,html[data-gris="1"] .bmed.f .bfig{--silhouette-fill-top:hsl(285 25.0% 96.9%);--silhouette-fill-middle:hsl(287 22.6% 87.8%);--silhouette-fill-bottom:hsl(291 20.3% 74.9%)}
+html[data-gris="1"] .bmed.m,html[data-gris="1"] .bmed.m .bfig{--silhouette-fill-top:hsl(60 13.0% 95.5%);--silhouette-fill-middle:hsl(169 18.6% 88.4%);--silhouette-fill-bottom:hsl(171 17.1% 70.2%)}
+html[data-sage="1"] .bmed.f,html[data-sage="1"] .bmed.f .bfig{--silhouette-fill-top:hsl(31 46.9% 90.4%);--silhouette-fill-middle:hsl(75 25.8% 87.8%);--silhouette-fill-bottom:hsl(88 21.6% 71.0%)}
+html[data-sage="1"] .bmed.m,html[data-sage="1"] .bmed.m .bfig{--silhouette-fill-top:hsl(31 46.9% 90.4%);--silhouette-fill-middle:hsl(104 19.0% 84.5%);--silhouette-fill-bottom:hsl(115 13.5% 66.5%)}
+html[data-oscuro="1"] .bmed.f,html[data-oscuro="1"] .bmed.f .bfig{--silhouette-fill-top:hsl(25 14% 30%);--silhouette-fill-middle:hsl(350 16% 30%);--silhouette-fill-bottom:hsl(305 16% 32%);--silhouette-outline:hsl(334 45% 74%);--silhouette-detail:hsl(334 40% 74% / .55);--silhouette-grain-opacity:.1;--silhouette-ring:hsl(334 55% 78%);--silhouette-lead:hsl(334 40% 78% / .5)}
+html[data-oscuro="1"] .bmed.m,html[data-oscuro="1"] .bmed.m .bfig{--silhouette-fill-top:hsl(25 10% 30%);--silhouette-fill-middle:hsl(110 10% 29%);--silhouette-fill-bottom:hsl(100 12% 32%);--silhouette-outline:hsl(170 30% 66%);--silhouette-detail:hsl(170 30% 66% / .55);--silhouette-grain-opacity:.1;--silhouette-ring:hsl(334 55% 78%);--silhouette-lead:hsl(334 40% 78% / .5)}
+/* Figura y filas */
+html:not(#z1):not(#z2) body .bmed .cifig svg.bfig{width:100%;height:auto;max-height:460px;display:block;overflow:visible}
+html:not(#z1):not(#z2) body .bmed .bfr .bfe{fill:none;stroke:var(--silhouette-ring);stroke-width:2.4;stroke-dasharray:7 6;opacity:.85;vector-effect:non-scaling-stroke}
+html:not(#z1):not(#z2) body .bmed .bfr .bfe{stroke-width:1.3}
+html:not(#z1):not(#z2) body .bmed .bfr .bfp{fill:var(--silhouette-ring)}
+html:not(#z1):not(#z2) body .bmed .bfr .bfh{fill:transparent;stroke:none}
+html:not(#z1):not(#z2) body .bmed .bfr.hot{cursor:pointer;outline:none}
+html:not(#z1):not(#z2) body .bmed .bfr.hot:focus-visible .bfh,html:not(#z1):not(#z2) body .bmed .bfr.on .bfh{fill:hsl(330 65.0% 26.9% / .07);stroke:var(--silhouette-ring);stroke-width:1;vector-effect:non-scaling-stroke}
+html:not(#z1):not(#z2) body .bmed .bfr.on .bfe{opacity:1;stroke-dasharray:none}
+html:not(#z1):not(#z2) body .bmed .cilead path{stroke:var(--silhouette-lead)!important;stroke-dasharray:3 3;stroke-width:1!important}
+html:not(#z1):not(#z2) body .bmed .cilead circle{display:none}
+html:not(#z1):not(#z2) body .bmed .cil{font-family:var(--f-ui);font-weight:500!important;font-size:14px!important;text-transform:none!important;letter-spacing:0!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2) body .bmed.bmview{display:grid;grid-template-columns:42% 1fr;column-gap:12px;position:relative;align-items:center}
+html:not(#z1):not(#z2) body .bmed.bmview .cifields{display:flex;flex-direction:column;gap:6px}
+html:not(#z1):not(#z2) body .bmed.bmview .cilead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr .cibox{display:flex;flex-direction:column;align-items:flex-start;padding:8px 0 8px 14px;border-left:1px solid var(--aura-divider);min-height:54px;justify-content:center;transition:border-color .2s}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr.on .cibox{border-left-color:var(--aura-wine)}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr small{font-size:13.5px;color:var(--aura-ink);font-weight:400}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr b{font-family:var(--f-ui);font-weight:550;font-size:24px;color:var(--aura-petrol);font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr b i{font-style:normal;font-weight:400;font-size:15px;color:var(--aura-ink);letter-spacing:0}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr em{font-style:normal;font-size:13px;color:var(--aura-muted);font-variant-numeric:tabular-nums}
+html:not(#z1):not(#z2) body .bmed.bmview .bmr.vacio b{color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .silwrap{max-width:520px!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .bmed.bmview .bmr b{color:hsl(165 40% 70%)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .bmed.bmview .bmr small,html[data-oscuro="1"]:not(#z1):not(#z2) body .bmed.bmview .bmr b i,html[data-oscuro="1"]:not(#z1):not(#z2) body .bmed .cil{color:hsl(330 18% 94%)!important}
+/* cambios de medidas sin juicio de bueno/malo */
+html:not(#z1):not(#z2) body :is(.cmhi,.mpill,.edmr) em:is(.dn,.up){color:var(--aura-petrol)!important;background:transparent!important}
+html:not(#z1):not(#z2) body .bmed.bmview .cif{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important;margin:0!important}
+html:not(#z1):not(#z2):not(#z3) body .modal .bmed .cibox input.in{border:0!important;background:transparent!important;box-shadow:none!important;outline:none}
+html:not(#z1):not(#z2) body .modal .bmed .cibox{border-radius:var(--r)!important;border:1px solid var(--aura-divider)!important;background:var(--aura-canvas)!important;box-shadow:none!important}
+html:not(#z1):not(#z2):not(#z3) body .modal .bmed .cibox:focus-within{border-color:var(--aura-petrol)!important;box-shadow:0 0 0 2px hsl(173 34% 29% / .18)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .bmed .cibox{background:hsl(0 0% 100% / .04)!important;border-color:hsl(0 0% 100% / .14)!important}
+html:not(#z1):not(#z2):not(#z3) body .modal .bmed .cibox input.in:focus-visible{outline:none!important}
 </style>
 </head>
 <body>
@@ -13505,6 +13548,7 @@ function vProgreso(){
   [['pevpeso','peso'],['pevmed','medidas'],['pevcomp','comp'],['pevfot','fotos']].forEach(([id,k])=>{if($('#'+id))$('#'+id).onclick=()=>gp(k)});
   if($('#pevb'))$('#pevb').onclick=()=>gp(null);}
   if($('#pmed'))$('#pmed').onclick=()=>{UI.view='medallas';renderApp();scrollTo(0,0)};
+  $$('#view .bmed').forEach(b=>bodyBind(b,id=>{checkin(false);setTimeout(()=>{const i=document.querySelector(`.modal [data-med="${id}"]`);if(i){i.scrollIntoView({block:'center'});i.focus()}},350)}));
   $$('[data-p2]').forEach(b=>b.onclick=()=>{UI.pn2=b.dataset.p2;vProgreso();scrollTo(0,0)});
   $$('[data-p3]').forEach(b=>b.onclick=()=>{UI.pn3=b.dataset.p3;vProgreso();scrollTo(0,0)});
   $$('[data-pr]').forEach(b=>b.onclick=()=>{UI.pwr=b.dataset.pr;vProgreso()});
@@ -13577,15 +13621,55 @@ function silFig(sx,rows,H=380){
 }
 const CI_SIL={"Mujer":{"d":"M105.5,56.4 C105.8,54.3 106.4,62.3 107.5,66.0 C108.6,69.7 109.2,71.8 112.0,74.0 C114.8,76.2 120.0,77.3 124.0,79.0 C128.0,80.7 132.8,81.7 136.0,84.0 C139.2,86.3 141.3,89.3 143.0,93.0 C144.7,96.7 145.2,100.5 146.0,106.0 C146.8,111.5 147.2,118.7 148.0,126.0 C148.8,133.3 150.0,142.0 151.0,150.0 C152.0,158.0 152.8,166.0 154.0,174.0 C155.2,182.0 156.7,190.0 158.0,198.0 C159.3,206.0 160.8,215.0 162.0,222.0 C163.2,229.0 164.0,235.0 165.0,240.0 C166.0,245.0 167.3,248.2 168.0,252.0 C168.7,255.8 169.3,260.0 169.0,263.0 C168.7,266.0 166.5,268.8 166.0,270.0 C165.3,269.3 163.0,268.3 162.0,266.0 C161.0,263.7 160.7,259.5 160.0,256.0 C159.3,252.5 159.0,250.0 158.0,245.0 C157.0,240.0 155.5,232.8 154.0,226.0 C152.5,219.2 150.7,211.3 149.0,204.0 C147.3,196.7 145.5,189.3 144.0,182.0 C142.5,174.7 141.2,167.0 140.0,160.0 C138.8,153.0 138.0,146.0 137.0,140.0 C136.0,134.0 134.5,126.7 134.0,124.0 C133.8,126.0 133.2,132.0 133.0,136.0 C132.8,140.0 133.5,143.7 133.0,148.0 C132.5,152.3 131.0,157.3 130.0,162.0 C129.0,166.7 127.7,171.3 127.0,176.0 C126.3,180.7 125.7,184.7 126.0,190.0 C126.3,195.3 127.5,202.0 129.0,208.0 C130.5,214.0 133.5,220.0 135.0,226.0 C136.5,232.0 137.7,237.3 138.0,244.0 C138.3,250.7 137.7,258.3 137.0,266.0 C136.3,273.7 135.2,282.0 134.0,290.0 C132.8,298.0 131.2,306.0 130.0,314.0 C128.8,322.0 127.3,330.3 127.0,338.0 C126.7,345.7 128.0,352.3 128.0,360.0 C128.0,367.7 128.0,376.7 127.0,384.0 C126.0,391.3 123.3,398.3 122.0,404.0 C120.7,409.7 119.0,414.0 119.0,418.0 C119.0,422.0 122.5,425.5 122.0,428.0 C121.5,430.5 118.5,432.2 116.0,433.0 C113.5,433.8 108.5,433.0 107.0,433.0 C106.8,431.2 106.0,426.5 106.0,422.0 C106.0,417.5 107.0,412.3 107.0,406.0 C107.0,399.7 106.3,391.7 106.0,384.0 C105.7,376.3 105.2,367.3 105.0,360.0 C104.8,352.7 105.2,347.0 105.0,340.0 C104.8,333.0 104.3,325.0 104.0,318.0 C103.7,311.0 103.7,303.7 103.0,298.0 C102.3,292.3 100.5,286.3 100.0,284.0 C99.5,286.3 97.7,292.3 97.0,298.0 C96.3,303.7 96.3,311.0 96.0,318.0 C95.7,325.0 95.2,333.0 95.0,340.0 C94.8,347.0 95.2,352.7 95.0,360.0 C94.8,367.3 94.3,376.3 94.0,384.0 C93.7,391.7 93.0,399.7 93.0,406.0 C93.0,412.3 94.0,417.5 94.0,422.0 C94.0,426.5 93.2,431.2 93.0,433.0 C91.5,433.0 86.5,433.8 84.0,433.0 C81.5,432.2 78.5,430.5 78.0,428.0 C77.5,425.5 81.0,422.0 81.0,418.0 C81.0,414.0 79.3,409.7 78.0,404.0 C76.7,398.3 74.0,391.3 73.0,384.0 C72.0,376.7 72.0,367.7 72.0,360.0 C72.0,352.3 73.3,345.7 73.0,338.0 C72.7,330.3 71.2,322.0 70.0,314.0 C68.8,306.0 67.2,298.0 66.0,290.0 C64.8,282.0 63.7,273.7 63.0,266.0 C62.3,258.3 61.7,250.7 62.0,244.0 C62.3,237.3 63.5,232.0 65.0,226.0 C66.5,220.0 69.5,214.0 71.0,208.0 C72.5,202.0 73.7,195.3 74.0,190.0 C74.3,184.7 73.7,180.7 73.0,176.0 C72.3,171.3 71.0,166.7 70.0,162.0 C69.0,157.3 67.5,152.3 67.0,148.0 C66.5,143.7 67.2,140.0 67.0,136.0 C66.8,132.0 66.2,126.0 66.0,124.0 C65.5,126.7 64.0,134.0 63.0,140.0 C62.0,146.0 61.2,153.0 60.0,160.0 C58.8,167.0 57.5,174.7 56.0,182.0 C54.5,189.3 52.7,196.7 51.0,204.0 C49.3,211.3 47.5,219.2 46.0,226.0 C44.5,232.8 43.0,240.0 42.0,245.0 C41.0,250.0 40.7,252.5 40.0,256.0 C39.3,259.5 39.0,263.7 38.0,266.0 C37.0,268.3 34.7,269.3 34.0,270.0 C33.5,268.8 31.3,266.0 31.0,263.0 C30.7,260.0 31.3,255.8 32.0,252.0 C32.7,248.2 34.0,245.0 35.0,240.0 C36.0,235.0 36.8,229.0 38.0,222.0 C39.2,215.0 40.7,206.0 42.0,198.0 C43.3,190.0 44.8,182.0 46.0,174.0 C47.2,166.0 48.0,158.0 49.0,150.0 C50.0,142.0 51.2,133.3 52.0,126.0 C52.8,118.7 53.2,111.5 54.0,106.0 C54.8,100.5 55.3,96.7 57.0,93.0 C58.7,89.3 60.8,86.3 64.0,84.0 C67.2,81.7 72.0,80.7 76.0,79.0 C80.0,77.3 85.2,76.2 88.0,74.0 C90.8,71.8 91.4,69.7 92.5,66.0 C93.6,62.3 94.2,54.3 94.5,56.4 A17.5,21.5 0 0 0 105.5,56.4 Z","head":[100,36,17.5,21.5],"m":{"pecho":[146,100,33.1],"brazo":[150,144.8,6.3],"cintura":[190,100,26.0],"cadera":[246,100,38.1],"muslo":[300,117.8,14.5]}},"Hombre":{"d":"M107,56.8 C107.5,56.3 108.2,64.3 110.0,68.0 C111.8,71.7 114.3,73.8 118.0,76.0 C121.7,78.2 127.5,79.2 132.0,81.0 C136.5,82.8 141.7,84.2 145.0,87.0 C148.3,89.8 150.3,93.5 152.0,98.0 C153.7,102.5 154.2,107.3 155.0,114.0 C155.8,120.7 156.2,130.0 157.0,138.0 C157.8,146.0 159.0,154.0 160.0,162.0 C161.0,170.0 161.8,178.0 163.0,186.0 C164.2,194.0 165.8,202.3 167.0,210.0 C168.2,217.7 169.2,226.0 170.0,232.0 C170.8,238.0 171.3,241.8 172.0,246.0 C172.7,250.2 173.8,253.3 174.0,257.0 C174.2,260.7 173.8,265.2 173.0,268.0 C172.2,270.8 169.7,273.0 169.0,274.0 C168.3,273.2 166.0,271.7 165.0,269.0 C164.0,266.3 163.7,261.8 163.0,258.0 C162.3,254.2 161.8,251.0 161.0,246.0 C160.2,241.0 159.2,234.7 158.0,228.0 C156.8,221.3 155.5,213.7 154.0,206.0 C152.5,198.3 150.5,189.7 149.0,182.0 C147.5,174.3 146.2,166.7 145.0,160.0 C143.8,153.3 143.0,147.3 142.0,142.0 C141.0,136.7 139.5,130.3 139.0,128.0 C138.8,130.3 138.3,137.0 138.0,142.0 C137.7,147.0 137.7,152.3 137.0,158.0 C136.3,163.7 134.8,170.0 134.0,176.0 C133.2,182.0 132.2,187.7 132.0,194.0 C131.8,200.3 132.5,207.7 133.0,214.0 C133.5,220.3 134.5,226.0 135.0,232.0 C135.5,238.0 136.0,243.3 136.0,250.0 C136.0,256.7 135.5,264.3 135.0,272.0 C134.5,279.7 133.8,288.3 133.0,296.0 C132.2,303.7 130.8,310.7 130.0,318.0 C129.2,325.3 128.2,332.7 128.0,340.0 C127.8,347.3 129.0,354.7 129.0,362.0 C129.0,369.3 128.8,377.0 128.0,384.0 C127.2,391.0 125.2,398.3 124.0,404.0 C122.8,409.7 121.0,414.0 121.0,418.0 C121.0,422.0 124.7,425.3 124.0,428.0 C123.3,430.7 119.8,433.0 117.0,434.0 C114.2,435.0 108.7,434.0 107.0,434.0 C106.8,432.0 106.0,426.7 106.0,422.0 C106.0,417.3 107.0,412.3 107.0,406.0 C107.0,399.7 106.3,391.3 106.0,384.0 C105.7,376.7 105.2,369.3 105.0,362.0 C104.8,354.7 105.2,347.3 105.0,340.0 C104.8,332.7 104.3,325.0 104.0,318.0 C103.7,311.0 103.7,303.0 103.0,298.0 C102.3,293.0 100.5,289.7 100.0,288.0 C99.5,289.7 97.7,293.0 97.0,298.0 C96.3,303.0 96.3,311.0 96.0,318.0 C95.7,325.0 95.2,332.7 95.0,340.0 C94.8,347.3 95.2,354.7 95.0,362.0 C94.8,369.3 94.3,376.7 94.0,384.0 C93.7,391.3 93.0,399.7 93.0,406.0 C93.0,412.3 94.0,417.3 94.0,422.0 C94.0,426.7 93.2,432.0 93.0,434.0 C91.3,434.0 85.8,435.0 83.0,434.0 C80.2,433.0 76.7,430.7 76.0,428.0 C75.3,425.3 79.0,422.0 79.0,418.0 C79.0,414.0 77.2,409.7 76.0,404.0 C74.8,398.3 72.8,391.0 72.0,384.0 C71.2,377.0 71.0,369.3 71.0,362.0 C71.0,354.7 72.2,347.3 72.0,340.0 C71.8,332.7 70.8,325.3 70.0,318.0 C69.2,310.7 67.8,303.7 67.0,296.0 C66.2,288.3 65.5,279.7 65.0,272.0 C64.5,264.3 64.0,256.7 64.0,250.0 C64.0,243.3 64.5,238.0 65.0,232.0 C65.5,226.0 66.5,220.3 67.0,214.0 C67.5,207.7 68.2,200.3 68.0,194.0 C67.8,187.7 66.8,182.0 66.0,176.0 C65.2,170.0 63.7,163.7 63.0,158.0 C62.3,152.3 62.3,147.0 62.0,142.0 C61.7,137.0 61.2,130.3 61.0,128.0 C60.5,130.3 59.0,136.7 58.0,142.0 C57.0,147.3 56.2,153.3 55.0,160.0 C53.8,166.7 52.5,174.3 51.0,182.0 C49.5,189.7 47.5,198.3 46.0,206.0 C44.5,213.7 43.2,221.3 42.0,228.0 C40.8,234.7 39.8,241.0 39.0,246.0 C38.2,251.0 37.7,254.2 37.0,258.0 C36.3,261.8 36.0,266.3 35.0,269.0 C34.0,271.7 31.7,273.2 31.0,274.0 C30.3,273.0 27.8,270.8 27.0,268.0 C26.2,265.2 25.8,260.7 26.0,257.0 C26.2,253.3 27.3,250.2 28.0,246.0 C28.7,241.8 29.2,238.0 30.0,232.0 C30.8,226.0 31.8,217.7 33.0,210.0 C34.2,202.3 35.8,194.0 37.0,186.0 C38.2,178.0 39.0,170.0 40.0,162.0 C41.0,154.0 42.2,146.0 43.0,138.0 C43.8,130.0 44.2,120.7 45.0,114.0 C45.8,107.3 46.3,102.5 48.0,98.0 C49.7,93.5 51.7,89.8 55.0,87.0 C58.3,84.2 63.5,82.8 68.0,81.0 C72.5,79.2 78.3,78.2 82.0,76.0 C85.7,73.8 88.2,71.7 90.0,68.0 C91.8,64.3 92.5,56.3 93.0,56.8 A18.5,22.5 0 0 0 107,56.8 Z","head":[100,36,18.5,22.5],"m":{"pecho":[146,100,37.8],"brazo":[150,150.9,7.5],"cintura":[196,100,32.0],"cadera":[246,100,35.9],"muslo":[300,117.9,14.6]}}};
 /* Check-in: silueta + campos en grid (40/60). Las líneas guía se calculan con la posición real de los campos. */
+/* ---------- Silueta AURA Editorial (componente único de medidas) ----------
+   Ilustración original en capas: relleno con degradado, grano, detalles anatómicos y contorno.
+   Cada capa es una máscara PNG y toma su color de variables CSS, así que cambia con el tema. */
+const silSex=u=>{const p=(u&&u.silueta)||'auto';return p==='f'||p==='m'?p:(u&&u.profile&&u.profile.sexo==='Hombre'?'m':'f')};
+const BODY={W:640,H:1383,
+ f:{m:{pecho:[370,318,100,11],brazo:[430,446,27,7],cintura:[480,318,76,10],cadera:[680,317,137,12],muslo:[785,380,58,8]}},
+ m:{m:{pecho:[395,315,112,11],brazo:[440,466,31,7],cintura:[485,315,94,10],cadera:[700,315,124,12],muslo:[800,375,51,8]}}};
+let BODY_N=0;
+function bodyFigSVG(k,hot){
+  const B=BODY[k]||BODY.f,W=BODY.W,H=BODY.H,id='bf'+(++BODY_N),src=n=>`img/sil/${k}-${n}.png`;
+  const mk=n=>`<mask id="${id}${n}" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><image href="${src(n)}" width="${W}" height="${H}"/></mask>`;
+  const lab=Object.fromEntries(MEDIDAS.map(m=>[m[0],m[1]]));
+  const ring=([key,[y,cx,rx,ry]])=>`<g class="bfr${hot?' hot':''}" data-bm="${key}"${hot?` tabindex="0" role="button" aria-label="${L2('Medir','Measure')} ${esc(lab[key]||key)}"`:''}><ellipse class="bfh" cx="${cx}" cy="${y}" rx="${rx+10}" ry="${ry+22}"/><ellipse class="bfe" cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}"/><circle class="bfp" cx="${cx+rx}" cy="${y}" r="6"/></g>`;
+  return `<svg class="bfig" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${k==='m'?L2('Silueta masculina','Male silhouette'):L2('Silueta femenina','Female silhouette')}">
+    <defs><linearGradient id="${id}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--silhouette-fill-top)"/><stop offset=".5" style="stop-color:var(--silhouette-fill-middle)"/><stop offset="1" style="stop-color:var(--silhouette-fill-bottom)"/></linearGradient>
+      ${mk('fill')}${mk('line')}${mk('detail')}
+      <filter id="${id}n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.2 -.35"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#${id}g)" mask="url(#${id}fill)"/>
+    <g mask="url(#${id}fill)"><rect width="${W}" height="${H}" filter="url(#${id}n)" style="opacity:var(--silhouette-grain-opacity)"/></g>
+    <rect width="${W}" height="${H}" style="fill:var(--silhouette-detail)" mask="url(#${id}detail)"/>
+    <rect width="${W}" height="${H}" style="fill:var(--silhouette-outline)" mask="url(#${id}line)"/>
+    <g class="bfrs">${Object.entries(B.m).map(ring).join('')}</g></svg>`;
+}
+/* Figura + filas con líneas guía calculadas sobre la posición real de cada fila (data-anc) */
+function bodyMedHTML(u,rows,cls=''){
+  const k=silSex(u);
+  return `<div class="cimed bmed ${k} ${cls}" data-sil="${k}"><div class="cifig">${bodyFigSVG(k,true)}</div><div class="cifields">${rows.join('')}</div><svg class="cilead" aria-hidden="true"></svg></div>`}
+function bodyLeads(box){
+  if(!box||!box.isConnected)return;const k=box.dataset.sil||'f',B=BODY[k]||BODY.f;
+  const W=box.clientWidth;box.classList.toggle('stack',W<250);
+  const L=box.querySelector('.cilead'),fig=box.querySelector('.cifig svg');
+  if(!L||!fig)return;if(box.classList.contains('stack')){L.innerHTML='';return}
+  const Bx=box.getBoundingClientRect(),M=fig.getScreenCTM();if(!M)return;
+  const pt=fig.createSVGPoint();let out='';
+  box.querySelectorAll('[data-anc]').forEach(a=>{const g=B.m[a.dataset.anc];if(!g)return;const [y,cx,rx]=g;pt.x=cx+rx;pt.y=y;const p=pt.matrixTransform(M),ax=p.x-Bx.left,ay=p.y-Bx.top;
+    const t=(a.querySelector('.cibox')||a).getBoundingClientRect(),fx=t.left-Bx.left,fy=t.top+t.height/2-Bx.top;
+    out+=`<path d="M${ax.toFixed(1)},${ay.toFixed(1)} L${(ax+5).toFixed(1)},${ay.toFixed(1)} L${(fx-8).toFixed(1)},${fy.toFixed(1)} L${fx.toFixed(1)},${fy.toFixed(1)}"/>`});
+  L.setAttribute('viewBox',`0 0 ${Bx.width} ${Bx.height}`);L.innerHTML=out;
+}
+function bodyBind(box,pick){
+  if(!box)return;const go=()=>bodyLeads(box);
+  requestAnimationFrame(go);setTimeout(go,260);setTimeout(go,900);
+  if(window.ResizeObserver){const ro=new ResizeObserver(go);ro.observe(box);const mo=new MutationObserver(()=>{if(!box.isConnected){ro.disconnect();mo.disconnect()}});mo.observe(document.body,{childList:true,subtree:true})}
+  box.querySelectorAll('.bfr.hot').forEach(g=>{const f=()=>pick&&pick(g.dataset.bm);g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+    const row=box.querySelector(`[data-anc="${g.dataset.bm}"]`);const on=v=>{g.classList.toggle('on',v);if(row)row.classList.toggle('on',v)};
+    g.addEventListener('mouseenter',()=>on(true));g.addEventListener('mouseleave',()=>on(false));g.addEventListener('focus',()=>on(true));g.addEventListener('blur',()=>on(false))});
+}
 function ciMedHTML(prev){
-  const sx=me()?.profile?.sexo==='Hombre'?'Hombre':'Mujer',G=CI_SIL[sx],h=G.head;
-  const ring=k=>{const [y,cx,rx]=G.m[k],thin=k==='brazo'||k==='muslo';return `<ellipse cx="${cx}" cy="${y}" rx="${rx+1.6}" ry="${thin?3:4.2}"/>`};
-  return `<div class="cimed ${sx==='Hombre'?'m':'f'}">
-    <div class="cifig"><svg viewBox="22 8 156 432" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-      <g class="cib"><path d="${G.d}"/><ellipse cx="${h[0]}" cy="${h[1]}" rx="${h[2]}" ry="${h[3]}"/></g>
-      <g class="cir">${MEDIDAS.map(m=>ring(m[0])).join('')}</g></svg></div>
-    <div class="cifields">${MEDIDAS.map(([id,lab])=>`<label class="cif"><span class="cil">${lab}</span><span class="cibox"><input class="in dec" type="text" inputmode="decimal" data-med="${id}" placeholder="${prev&&prev[id]?dec(prev[id]):'—'}" aria-label="${lab} (cm)"><small>cm</small></span></label>`).join('')}</div>
-    <svg class="cilead" aria-hidden="true"></svg></div>`;
+  return bodyMedHTML(me(),MEDIDAS.map(([id,lab])=>`<label class="cif" data-anc="${id}"><span class="cil">${lab}</span><span class="cibox"><input class="in dec" type="text" inputmode="decimal" data-med="${id}" placeholder="${prev&&prev[id]?dec(prev[id]):'—'}" aria-label="${lab} (cm)"><small>cm</small></span></label>`));
 }
 function ciLeads(box){
   if(!box||!box.isConnected)return;const sx=box.classList.contains('m')?'Hombre':'Mujer',G=CI_SIL[sx];
@@ -13600,7 +13684,7 @@ function ciLeads(box){
   L.setAttribute('viewBox',`0 0 ${B.width} ${B.height}`);L.innerHTML=out;
 }
 function ciMedBind(m){
-  const box=m.querySelector('.cimed');if(!box)return;const go=()=>ciLeads(box);
+  const box=m.querySelector('.cimed');if(!box)return;bodyBind(box,id=>{const i=m.querySelector(`[data-med="${id}"]`);if(i)i.focus()});const go=()=>{};
   requestAnimationFrame(go);setTimeout(go,260);
   if(window.ResizeObserver){const ro=new ResizeObserver(go);ro.observe(box);const mo=new MutationObserver(()=>{if(!m.isConnected){ro.disconnect();mo.disconnect()}});mo.observe(document.body,{childList:true})}
   m.querySelectorAll('.sheet input').forEach(i=>i.addEventListener('focus',()=>setTimeout(()=>{try{i.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},280)));
@@ -13657,10 +13741,10 @@ function medidasCard(u){
   if(!M.length)return `<div class="card"><div class="row between"><p class="eyebrow">Medidas</p><button class="btn soft sm" id="ci2">${ico('medidas','mi')} Añadir</button></div><p class="muted small" style="margin-top:10px">Cada viernes te recordaremos pesarte y medirte. Las medidas enseñan cambios que la báscula no ve.</p></div>`;
   const firstOf=id=>M.find(x=>x[id]!=null),lastOf=id=>[...M].reverse().find(x=>x[id]!=null);
   return `<div class="card"><div class="row between" style="align-items:center"><h2 class="ct mtit">${ico('medidas','mi')} Medidas</h2><button class="btn soft sm" id="ci2">${ico('medidas','mi')} Añadir</button></div>
-    <div class="silwrap">${silFig(u.profile?.sexo==='Hombre'?'Hombre':'Mujer',MEDIDAS.map(([id,lab])=>{const a=firstOf(id),b=lastOf(id);
-      if(!b)return `<div class="silv vacio"><small>${lab}</small><b>—</b></div>`;
+    <div class="silwrap">${bodyMedHTML(u,MEDIDAS.map(([id,lab])=>{const a=firstOf(id),b=lastOf(id);
+      if(!b)return `<div class="cif bmr vacio" data-anc="${id}"><span class="cibox"><small>${lab}</small><b>—</b></span></div>`;
       const df=a&&a!==b?Math.round((b[id]-a[id])*10)/10:null;
-      return `<div class="silv"><small>${lab}</small><b>${fmt1(b[id])}<i> cm</i></b>${df?`<em class="${df<0?'dn':'up'}">${df>0?'+':''}${decL(df)} cm</em>`:''}</div>`}))}</div>
+      return `<div class="cif bmr" data-anc="${id}"><span class="cibox"><small>${lab}</small><b>${fmt1(b[id])}<i> cm</i></b>${df?`<em>${df>0?'+':'−'}${decL(Math.abs(df))} cm</em>`:''}</span></div>`}),'bmview')}</div>
     <div class="row between" style="align-items:center;margin-top:20px"><p class="msub">${UI.medOpen||M.length<2?'Historial':'Última medida'}</p>${M.length>1?`<button class="btn ghost sm" id="medtog">${UI.medOpen?'Ocultar historial':'Ver historial ('+M.length+')'}</button>`:''}</div>
     <div class="blist mlist">${M.slice().reverse().slice(0,UI.medOpen?52:1).map((x,i,arr)=>{const d=parse(x.date),prev=M[M.length-2-i];
       return `<div class="bday ${i===0?'hoy':''}"><div class="bd"><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></div>
@@ -13770,7 +13854,7 @@ const CFG_IDX=[
   ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],
   ['notificaciones','avisos','Avisos en este dispositivo','avisos push notificaciones activar desactivar mensajes retos consejos recordatorio fotos prueba'],['notificaciones','comidas','Recordatorios de comidas','recordatorio comidas desayuno media manana comida almuerzo merienda cena hora avisos'],['notificaciones','circnot','Avisos de mi círculo y retos','invitaciones reacciones comentarios animo toques peticiones circulo'],
   ['privacidad','circ','Qué comparto con Mi círculo','compartir actividad registro diario clasificacion ranking privacidad circulo'],['privacidad','privado','Datos siempre privados','privado peso medidas calorias macros comidas'],['privacidad','fotosvis','Visibilidad de las fotos','fotos visibilidad compartir'],['privacidad','perfilsoc','Visibilidad de mi perfil y logros','perfil social logros visibilidad'],
-  ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','temas','Paleta de colores','paleta jardin bruma sage salvia verde colores estilo'],
+  ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','silueta','Silueta de medidas','silueta cuerpo figura medidas mujer hombre ilustracion'],['apariencia','temas','Paleta de colores','paleta jardin bruma sage salvia verde colores estilo'],
   ['personalizacion','fotos','Fotos de motivación','fotos motivacion subir borrar imagenes vuelve biblioteca abrir'],
   ['idioma','idioma','Idioma','idioma espanol ingles english language'],
   ['datos','sync','Sincronización','sincronizacion nube guardado'],['datos','copia','Descargar o importar copia','copia seguridad backup descargar importar exportar'],
@@ -13915,11 +13999,13 @@ CFG_SEC.privacidad={h(){
   $$('[data-aj]').forEach(i=>i.onchange=()=>cirAjuste(i.dataset.aj,i.checked,()=>{toast('Guardado ✓')}));$$('[data-cirgest]').forEach(b=>b.onclick=()=>cirGestionModal());
   $$('[data-goc]').forEach(b=>b.onclick=()=>cfgGo(b.dataset.goc));$('#vperf').onclick=abrirPerfil}};
 CFG_SEC.apariencia={h(){return cfgCard('Modo',`<div class="seg" id="modoseg" role="group" aria-label="Modo">${[['claro','Claro'],['oscuro','Oscuro'],['auto','Automático']].map(([v,t])=>`<button data-modo="${v}" class="${(localStorage.getItem('vuelve_modo')||'claro')===v?'on':''}" aria-pressed="${(localStorage.getItem('vuelve_modo')||'claro')===v}">${t}</button>`).join('')}</div><p class="small muted" style="margin-top:10px">Automático sigue el modo de tu dispositivo. Se guarda en este dispositivo.</p>`,'modo')
+  +cfgCard('Silueta de medidas',`<div class="seg" id="silseg" role="group" aria-label="Silueta de medidas">${[['auto','Automática'],['f','Femenina'],['m','Masculina']].map(([v,t])=>`<button data-sil="${v}" class="${((me()||{}).silueta||'auto')===v?'on':''}" aria-pressed="${((me()||{}).silueta||'auto')===v}">${t}</button>`).join('')}</div><p class="small muted" style="margin-top:8px">La ilustración que ves al medirte. Automática usa tu perfil. No cambia tus cálculos ni tus datos.</p>`,'silueta')
   +cfgCard('Paleta de colores',`<div class="grid2 temas">
       <button class="tema ${themeOn()&&!themeGris()&&!themeSage()?'on':''}" data-tema="ciruela"><span class="tsw"><i style="background:#711943"></i><i style="background:#8d3d89"></i><i style="background:#285958"></i><i style="background:#edd4a9"></i></span><b>Jardín</b><small>Vino, lila y verde azulado</small></button>
       ${GRAFITO_VISIBLE?`<button class="tema ${themeGris()?'on':''}" data-tema="bruma"><span class="tsw"><i style="background:#711943"></i><i style="background:#bdb8b4"></i><i style="background:#285958"></i><i style="background:#edc488"></i></span><b>Bruma</b><small>Grises suaves, ciruela y verde</small></button>`:''}
       <button class="tema ${themeSage()?'on':''}" data-tema="sage"><span class="tsw"><i style="background:#711943"></i><i style="background:#285958"></i><i style="background:#70AE94"></i><i style="background:#6496CB"></i><i style="background:#E7B45C"></i></span><b>Sage</b><small>Verde salvia, petróleo y tonos suaves.</small></button></div>`,'temas')},
  b(){$$('[data-modo]').forEach(b=>b.onclick=()=>setModo(b.dataset.modo));
+  $$('#silseg [data-sil]').forEach(b=>b.onclick=()=>{const u=me();u.silueta=b.dataset.sil;save();toast('Silueta actualizada ✓');vConfig()});
   $$('button.tema[data-tema]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.tema);toast(b.dataset.tema==='ciruela'?'Estilo jardín ✓':b.dataset.tema==='bruma'?'Estilo bruma ✓':'Estilo sage ✓')})}};
 CFG_SEC.personalizacion={h(){return (fotosCardHTML()?`<div data-set="fotos">${fotosCardHTML()}</div>`:cfgCard('Fotos de motivación','<p class="small muted">Necesitas tu cuenta online de Vuelve para subir y gestionar tus fotos.</p>','fotos'))},
  b(){bindFotosCard();if(SERVER&&!FOTOS.loaded&&!FOTOS.loading)fotosLoad().then(()=>{if(UI.view==='config'&&UI.cfg==='personalizacion')vConfig()}).catch(()=>{})}};
