@@ -5155,6 +5155,100 @@ html:not(#z1):not(#z2) body #meals .mtx b,html:not(#z1):not(#z2) body #meals .mt
 @media(max-width:380px){html:not(#z1):not(#z2) body .subnav .snb button{padding:12px 11px!important;font-size:15px!important}}
 html:not(#z1):not(#z2) body .subnav .snb{overflow-x:auto;scrollbar-width:none}
 html:not(#z1):not(#z2) body .subnav .snb::-webkit-scrollbar{display:none}
+
+/* ---------- Progreso editorial ---------- */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+html:not(#z1):not(#z2) body #view .seg.edptabs{display:flex!important;grid-template-columns:none!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;background:transparent!important;margin:6px 0 0!important;overflow:visible;gap:0!important}
+html:not(#z1):not(#z2) body #view .seg.edptabs button{flex:0 0 auto;font-family:var(--f-display)!important;font-size:21px!important;font-weight:400!important;color:var(--aura-muted)!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;margin-bottom:-1px;padding:10px 16px 12px!important;min-height:48px;border-radius:0!important;position:relative}
+html:not(#z1):not(#z2) body #view .seg.edptabs button:first-child{padding-left:2px!important}
+html:not(#z1):not(#z2) body #view .seg.edptabs button+button{border-left:0!important}
+html:not(#z1):not(#z2) body #view .seg.edptabs button+button::before{content:'';position:absolute;left:0;top:14px;bottom:16px;border-left:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body #view .seg.edptabs button.on{color:var(--aura-ink)!important;border-bottom-color:var(--aura-wine)!important;background:transparent!important}
+html:not(#z1):not(#z2) body .v-progreso .edh{align-items:center!important;flex-wrap:wrap}
+html:not(#z1):not(#z2) body .v-progreso .edsel select{appearance:none;-webkit-appearance:none;font:400 15px var(--f-ui);color:var(--aura-ink);background:var(--aura-canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23373536' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--aura-divider)!important;border-radius:var(--r)!important;padding:10px 40px 10px 14px!important;min-height:44px;cursor:pointer}
+html:not(#z1):not(#z2) body .v-progreso .edsec{margin:0;padding:0}
+html:not(#z1):not(#z2) body .v-progreso .edms{display:grid;grid-template-columns:1fr 1fr}
+html:not(#z1):not(#z2) body .v-progreso .edm{display:flex;flex-direction:column;gap:2px;padding:16px 0 16px 18px;min-width:0}
+html:not(#z1):not(#z2) body .v-progreso .edms .edm:nth-child(odd){padding-left:0;border-right:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body .v-progreso .edms .edm:nth-child(-n+2){border-bottom:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body .v-progreso .edm b{font-size:34px!important;line-height:1.1}
+html:not(#z1):not(#z2) body .v-progreso .edm b small{font-size:20px;font-weight:400;color:var(--aura-ink);letter-spacing:0}
+html:not(#z1):not(#z2) body .v-progreso .edm span{font-size:15px;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-progreso .edm em{font-style:normal;font-size:13px;color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .v-progreso .edck{display:flex;align-items:center;gap:12px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider);padding:10px 0;margin-top:4px}
+html:not(#z1):not(#z2) body .v-progreso .edck .edcki{width:24px;height:24px;flex:none;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-progreso .edck .edcki svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5}
+html:not(#z1):not(#z2) body .v-progreso .edckt{flex:1;min-width:0;font-size:15px}
+html:not(#z1):not(#z2) body .v-progreso .edck .btn{min-height:42px;padding:8px 16px!important}
+html:not(#z1):not(#z2) body .v-progreso .edgrid{display:block}
+html:not(#z1):not(#z2) body .v-progreso .edtrend,html:not(#z1):not(#z2) body .v-progreso .edmed{padding-top:30px}
+html:not(#z1):not(#z2) body .v-progreso .edsh{display:flex;flex-direction:column;gap:14px;margin-bottom:10px}
+html:not(#z1):not(#z2) body .v-progreso .edsh h2{margin:0!important}
+html:not(#z1):not(#z2) body .v-progreso .edsh p{margin:4px 0 0;font-size:15px;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-progreso .edtr{margin:0!important}
+html:not(#z1):not(#z2) body .v-progreso .edtrw{display:flex;flex-direction:column}
+html:not(#z1):not(#z2) body .v-progreso .edlast{order:-1}
+html:not(#z1):not(#z2) body .v-progreso .edlast .edm{padding:6px 0 4px}
+html:not(#z1):not(#z2) body .v-progreso .edchart{margin:0 -6px}
+html:not(#z1):not(#z2) body .v-progreso .edsvg{width:100%;height:auto;display:block}
+html:not(#z1):not(#z2) body .v-progreso .edempty{font-size:15px;color:var(--aura-muted);margin:8px 0}
+html:not(#z1):not(#z2) body .v-progreso .edlink{border:0;background:transparent;color:var(--aura-wine);font:500 15px var(--f-ui);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:0;min-height:44px;cursor:pointer}
+html:not(#z1):not(#z2) body .v-progreso .edmt{background:var(--aura-blush-soft);border-radius:var(--r-l);padding:4px 18px}
+html:not(#z1):not(#z2) body .v-progreso .edmr{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:baseline;padding:12px 0;font-size:16px}
+html:not(#z1):not(#z2) body .v-progreso .edmr+.edmr{border-top:1px solid rgba(113,24,68,.1)}
+html:not(#z1):not(#z2) body .v-progreso .edmr b{font-weight:500;color:var(--aura-petrol);font-variant-numeric:tabular-nums}
+html:not(#z1):not(#z2) body .v-progreso .edmr b small{font-size:.85em;color:var(--aura-ink);font-weight:400}
+html:not(#z1):not(#z2) body .v-progreso .edmr em{font-style:normal;font-weight:600;color:var(--aura-petrol);font-variant-numeric:tabular-nums;min-width:62px;text-align:right}
+html:not(#z1):not(#z2) body .v-progreso .edrows{display:grid;margin-top:28px;border-top:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body .v-progreso .edrow{display:flex;align-items:center;gap:16px;width:100%;border:0;border-bottom:1px solid var(--aura-divider);background:transparent;padding:16px 0;min-height:72px;text-align:left;cursor:pointer;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-progreso .edri{width:40px;height:40px;display:grid;place-items:center;flex:none;border-right:1px solid var(--aura-divider);padding-right:14px;box-sizing:content-box}
+html:not(#z1):not(#z2) body .v-progreso .edri svg{width:24px;height:24px}
+html:not(#z1):not(#z2) body .v-progreso .edrt{flex:1;display:flex;flex-direction:column;min-width:0}
+html:not(#z1):not(#z2) body .v-progreso .edrt b{font-family:var(--f-display);font-weight:400;font-size:23px;letter-spacing:-.01em}
+html:not(#z1):not(#z2) body .v-progreso .edrt small{font-size:13.5px;color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .v-progreso .edrow>i{font-style:normal;font-size:22px;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-progreso .edback{border:0;background:transparent;color:var(--aura-wine);font:500 15px var(--f-ui);padding:0;min-height:44px;margin-top:14px;cursor:pointer}
+html:not(#z1):not(#z2) body .v-progreso h1.edsub{margin:2px 0 8px!important}
+html:not(#z1):not(#z2) body .v-progreso .edpts{margin-top:28px}
+html:not(#z1):not(#z2) body .v-progreso .progh{display:none!important}
+html:not(#z1):not(#z2) body .v-progreso .ptsubs{display:flex;gap:8px;margin:4px 0 6px;border:0!important;background:transparent!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body .v-progreso .ptsubs button{border-radius:999px!important;border:1px solid var(--aura-divider)!important;background:transparent!important;color:var(--aura-ink)!important;font-weight:400!important;font-size:14px!important;padding:8px 16px!important;min-height:40px;box-shadow:none!important}
+html:not(#z1):not(#z2) body .v-progreso .ptsubs button.on{background:var(--aura-blush-soft)!important;border-color:transparent!important;color:var(--aura-wine)!important;font-weight:500!important}
+html:not(#z1):not(#z2) body .v-progreso .grid3 .stat{background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;padding:14px 0 14px 16px!important;border-radius:0!important}
+html:not(#z1):not(#z2) body .v-progreso .grid3{gap:0!important;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body .v-progreso .grid3 .stat:first-child{padding-left:0!important}
+html:not(#z1):not(#z2) body .v-progreso .grid3 .stat+.stat{border-left:1px solid var(--aura-divider)!important}
+html:not(#z1):not(#z2) body .v-progreso .grid3 .stat b{font-size:30px!important}
+html:not(#z1):not(#z2) body .v-progreso .grid3 .stat small{text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:400!important;color:var(--aura-muted)!important}
+@media(min-width:1100px){
+  html:not(#z1):not(#z2) body .v-progreso .edms{grid-template-columns:repeat(4,1fr)}
+  html:not(#z1):not(#z2) body .v-progreso .edms .edm{border-bottom:0!important;border-right:1px solid var(--aura-divider);padding:12px 24px}
+  html:not(#z1):not(#z2) body .v-progreso .edms .edm:first-child{padding-left:0}
+  html:not(#z1):not(#z2) body .v-progreso .edms .edm:last-child{border-right:0}
+  html:not(#z1):not(#z2) body .v-progreso .edm b{font-size:40px!important}
+  html:not(#z1):not(#z2) body .v-progreso .edgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 40px}
+  html:not(#z1):not(#z2) body .v-progreso .edmed{border-left:1px solid var(--aura-divider);padding-left:40px}
+  html:not(#z1):not(#z2) body .v-progreso .edtrend .edsh{flex-direction:row;justify-content:space-between;align-items:flex-start}
+  html:not(#z1):not(#z2) body .v-progreso .edtr{min-width:320px}
+  html:not(#z1):not(#z2) body .v-progreso .edtrw{flex-direction:row;align-items:center;gap:24px}
+  html:not(#z1):not(#z2) body .v-progreso .edchart{flex:1;min-width:0}
+  html:not(#z1):not(#z2) body .v-progreso .edlast{order:2;border-left:1px solid var(--aura-divider);padding-left:24px;min-width:150px}
+  html:not(#z1):not(#z2) body .v-progreso .edrows{grid-template-columns:1fr 1fr;gap:0 40px}
+  html:not(#z1):not(#z2) body .v-progreso .seg.edptabs button{font-size:22px!important}
+}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edmt{background:hsl(334 22% 22% / .55)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edmr b,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edmr em,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edm b{color:hsl(165 40% 70%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edm b small,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edm span,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edrow,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edsh p,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .seg.edptabs button.on,html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edrow>i{color:hsl(330 18% 94%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edsel select{background-color:hsl(312 11% 14%);color:hsl(330 18% 94%)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso [class^="ed"],html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edms .edm{border-color:hsl(0 0% 100% / .12)!important}
+html:not([data-oscuro="1"]):not(#z1):not(#z2) body .v-progreso .wbig{color:var(--aura-petrol)!important}
+html:not(#z1):not(#z2) body .v-progreso .wbig{font-size:60px!important}
+html:not(#z1):not(#z2) body .v-progreso .edchart .edsvg{width:100%;height:auto}
+html:not(#z1):not(#z2) body #view .bald b,html:not(#z1):not(#z2) body #view .balrow b,html:not(#z1):not(#z2) body #view [class*="bal"] .dn{text-transform:none!important;letter-spacing:0!important}
+/* Sin mayúsculas generalizadas ni negritas excesivas en etiquetas */
+html:not(#z1):not(#z2) body :is(#view,.modal,header.app) :is(.stat small,.cj,.msub,.mpill small,.hbox small,.ay-lbl,.wkn b,.wklbl,.mdc small,.avsec,.sxg,.npg,.cfgg,.ntmh,.pflvn,.ddh,.prgl,.prgt,.mxdh,.rcxsec,.mpxtx small,.mpxnr small,.cprow small,.mrow label span,.slot,.cmmac .l,.gtm small,.sch small,.ejpasos li b,.eyebrow,.lbl,.cmof,.cmpriv,.fptag,.silv small,.seo-k,.lvph small){text-transform:none!important;letter-spacing:.01em!important;font-weight:600!important}
+html:not(#z1):not(#z2) body :is(#view,.modal) :is(.stat small,.cj,.msub,.hbox small,.ay-lbl,.wkn b,.wklbl,.mdc small,.avsec,.sxg,.npg,.cfgg,.ntmh,.ddh,.prgl,.prgt,.mxdh,.rcxsec,.eyebrow,.lbl,.slot)::first-letter{text-transform:uppercase}
+html:not(#z1):not(#z2) body :is(#view,.modal) :is(.wkn b,.eyebrow,.cj,.wklbl,.stat small){display:block}
 </style>
 </head>
 <body>
@@ -13252,13 +13346,18 @@ function openActividad(editIdx,pre){
 /* ---------- Progreso ---------- */
 function ptNorm(){
   const m={masa:['cuerpo','peso'],medidas:['cuerpo','medidas'],fotos:['cuerpo','fotos'],semana:['habitos',null,'semana'],mes:['habitos',null,'mes']};
-  if(UI.ptab&&m[UI.ptab]){const x=m[UI.ptab];UI.pn1=x[0];if(x[1])UI.pn2=x[1];if(x[2])UI.pn3=x[2]}UI.ptab=null;
-  if(!['evo','cuerpo','habitos'].includes(UI.pn1))UI.pn1='evo';
+  if(UI.ptab&&m[UI.ptab]){const x=m[UI.ptab];UI.pn1=x[0];if(x[1]){UI.pn2=x[1];UI.pev=x[1]}if(x[2])UI.pn3=x[2]}UI.ptab=null;
+  if(UI.pn1==='cuerpo'){UI.pn1='evo';UI.pev=UI.pev||UI.pn2||null}
+  if(UI.pn1==='habitos')UI.pn1='cons';
+  if(!['evo','cons'].includes(UI.pn1))UI.pn1='evo';
+  if(!['peso','medidas','comp','fotos',null,undefined].includes(UI.pev))UI.pev=null;
+  if(!['peso','medidas','fuerza'].includes(UI.ptr))UI.ptr='peso';
   if(!['peso','medidas','comp','fotos'].includes(UI.pn2))UI.pn2='peso';
   if(!['semana','mes','3m'].includes(UI.pn3))UI.pn3='semana';
 }
 function ptChartHTML(W,MOB){
   if(!W.length)return '<p class="muted small" style="margin-top:10px">Registra tu peso para ver la evolución.</p>';
+  if(typeof edChart==='function')return `<div class="edchart">${edChart(W.map(x=>({date:x.date,v:x.kg})),'kg')}</div>`;
   const F1=MOB?20:11,w=600,h=200,px=40,py=20,vals=W.map(x=>x.kg),mn=Math.min(...vals)-1,mx=Math.max(...vals)+1;
   const X=i=>W.length===1?w/2:px+i*(w-px*2)/(W.length-1),Y=v=>py+(mx-v)/(mx-mn)*(h-py*2);
   const pts=W.map((x,i)=>`${X(i)},${Y(x.kg)}`).join(' ');
@@ -13269,6 +13368,26 @@ function ptChartHTML(W,MOB){
       ${W.length>1?[0,W.length-1].map(i=>`<text x="${X(i)}" y="${h+14}" font-size="${F1}" fill="#7d6c7a" font-family="Inter Tight" text-anchor="${i?'end':'start'}">${parse(W[i].date).getDate()} ${MON[parse(W[i].date).getMonth()]}</text>`).join(''):''}
     </svg>`;
 }
+/* Gráfica editorial: línea petróleo, relleno suave lila→sage, etiquetas en cada punto */
+function edChart(P,un){
+  if(!P.length)return '';
+  const w=innerWidth<1100?Math.round(Math.min(Math.max(innerWidth-44,280),600)):520,h=Math.round(w*.42)+40,pl=44,pr=22,pt=30,pb=34,vs=P.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs),pad=Math.max((hi-lo)*.25,1),mn=Math.floor(lo-pad),mx=Math.ceil(hi+pad);
+  const X=i=>P.length===1?(pl+w-pr)/2:pl+i*(w-pl-pr)/(P.length-1),Y=v=>pt+(mx-v)/(mx-mn)*(h-pt-pb);
+  const d=P.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(' ');
+  const steps=4,tick=[...Array(steps+1)].map((_,i)=>mx-(mx-mn)*i/steps);
+  const lab=P.length<=(w<460?4:6)?P.map((_,i)=>i):[0,Math.round((P.length-1)/3),Math.round(2*(P.length-1)/3),P.length-1];
+  const showV=P.length<=8;
+  const dk=themeDark(),ln=dk?'hsl(165 40% 62%)':'#31645E',gr=dk?'hsl(0 0% 100% / .08)':'#EEE9EB',tx=dk?'hsl(320 10% 74%)':'#656064';
+  const id='edg'+Math.random().toString(36).slice(2,7);
+  return `<svg class="edsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${L2('Gráfica','Chart')}: ${P.map(p=>`${parse(p.date).getDate()} ${MON[parse(p.date).getMonth()]} ${decL(p.v)} ${un}`).join(', ')}">
+    <defs><linearGradient id="${id}" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C59DC4" stop-opacity="${dk?.16:.3}"/><stop offset="1" stop-color="#99A78A" stop-opacity="${dk?.14:.24}"/></linearGradient><linearGradient id="${id}v" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="${id}m"><rect x="0" y="0" width="${w}" height="${h}" fill="url(#${id}v)"/></mask></defs>
+    ${tick.map(v=>`<line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="${gr}" stroke-dasharray="3 4"/><text x="${pl-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="${tx}" font-family="Inter Tight,Arial,sans-serif">${decL(Math.round(v*10)/10)}</text>`).join('')}
+    <text x="${pl-10}" y="${h-pb+22}" text-anchor="end" font-size="12" fill="${tx}" font-family="Inter Tight,Arial,sans-serif">${un}</text>
+    <path d="${d} L${X(P.length-1)},${h-pb} L${X(0)},${h-pb} Z" fill="url(#${id})" mask="url(#${id}m)"/>
+    <path d="${d}" fill="none" stroke="${ln}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${P.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4" fill="${ln}"/>${showV?`<text x="${X(i)}" y="${Y(p.v)-11}" text-anchor="middle" font-size="12.5" font-weight="600" fill="${ln}" font-family="Inter Tight,Arial,sans-serif">${decL(p.v)}</text>`:''}`).join('')}
+    ${lab.map(i=>`<text x="${X(i)}" y="${h-pb+22}" text-anchor="${P.length>1&&i===0?'start':P.length>1&&i===P.length-1?'end':'middle'}" font-size="12" fill="${tx}" font-family="Inter Tight,Arial,sans-serif">${parse(P[i].date).getDate()} ${MON[parse(P[i].date).getMonth()]}.</text>`).join('')}
+  </svg>`}
 function ptBarsHTML(u,n,MOB){
   const F1=MOB?20:11,F2=MOB?(n>8?14:17):(n>8?9:10),pf=u.profile,ws0=weekStart(today()),weeks=[...Array(n)].map((_,i)=>addDays(ws0,-7*(n-1-i)));
   const data=weeks.map(ws=>{let ok=0,gym=0;for(let i=0;i<7;i++){const d=addDays(ws,i);if(d>today())break;if(dayStatus(u,d)==='ok')ok++;if((u.logs[d]?.mov||[]).length)gym++}return{ws,ok,gym}});
@@ -13277,8 +13396,8 @@ function ptBarsHTML(u,n,MOB){
     ${[0,7].map(v=>`<line x1="24" x2="${bw}" y1="${bh-v/7*(bh-10)}" y2="${bh-v/7*(bh-10)}" stroke="#efe9ee"/><text x="0" y="${bh-v/7*(bh-10)+4}" font-size="${F1}" fill="#7d6c7a" font-family="Inter Tight">${v}</text>`).join('')}
     <line x1="24" x2="${bw}" y1="${bh-goal/7*(bh-10)}" y2="${bh-goal/7*(bh-10)}" stroke="${themeDark()?'rgb(150,147,143)':'#a99bd0'}" stroke-dasharray="4 4"/>
     ${data.map((d,i)=>{const x=30+i*slot;return `
-      <rect x="${x+slot*0.14}" y="${bh-d.ok/7*(bh-10)}" width="${bwid}" height="${d.ok/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(124,198,214)':'#285958'}"><title>${d.ok} días cumplidos</title></rect>
-      <rect x="${x+slot*0.14+bwid+3}" y="${bh-d.gym/7*(bh-10)}" width="${bwid}" height="${d.gym/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(243,226,169)':'#a99bd0'}"><title>${d.gym} días de movimiento</title></rect>
+      <rect x="${x+slot*0.14}" y="${bh-d.ok/7*(bh-10)}" width="${bwid}" height="${d.ok/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(124,198,214)':'#31645E'}"><title>${d.ok} días cumplidos</title></rect>
+      <rect x="${x+slot*0.14+bwid+3}" y="${bh-d.gym/7*(bh-10)}" width="${bwid}" height="${d.gym/7*(bh-10)}" rx="4" fill="${themeDark()?'rgb(243,226,169)':'#99A78A'}"><title>${d.gym} días de movimiento</title></rect>
       <text x="${x+slot*0.45}" y="${bh+16}" font-size="${F2}" fill="#7d6c7a" font-family="Inter Tight" text-anchor="middle">${i===n-1?(MOB||n>8?'hoy':'en curso'):parse(d.ws).getDate()+((MOB||n>8)?'':' '+MON[parse(d.ws).getMonth()])}</text>`}).join('')}
   </svg>`};
 }
@@ -13316,38 +13435,80 @@ function vProgreso(){
     <button class="btn block" style="margin-top:18px" id="ci3">${ico('checkin','mi')} Check-in de peso y medidas</button></div></div>`;
   const evoCard=(w,pl)=>`<div class="card"><div class="row between ptcardh"><p class="eyebrow">Evolución del peso</p>${pl||'<button class="btn sm" id="ci">+ Check-in</button>'}</div>${metaTxt}${w.length?ptChartHTML(w,MOB):`<p class="muted small" style="margin-top:10px">${W.length?'No hay registros en este periodo.':'Registra tu peso para ver la evolución.'}</p>`}</div>`;
   let body='';
-  if(P1==='evo')body=`${stats}${PRG.d?prgPerfilHTML():''}<div style="margin-top:16px">${evoCard(W)}</div>`;
-  if(P1==='cuerpo'){
-    if(P2==='peso')body=`${pesoHero}<div class="pgrid">${evoCard(Wr,pills)}${histCard}</div>`;
-    if(P2==='medidas')body=`${cmHeroHTML(u)}${medidasCard(u)}`;
-    if(P2==='comp')body=ptCompHTML(u,lw);
-    if(P2==='fotos')body=`<div id="fpcard"></div>`;
+  const PEV=UI.pev,rngTxt={todo:L2('Desde el inicio','Since the start'),'3m':L2('Últimos 3 meses','Last 3 months'),'1m':L2('Último mes','Last month')};
+  const inR=d=>d>=cut&&d<=today();
+  const Mr=(u.medidas||[]).filter(x=>inR(x.date));
+  const chg=(arr,k)=>{const a=arr.filter(x=>x[k]!=null);return a.length>1?Math.round((a[a.length-1][k]-a[0][k])*10)/10:null};
+  const sg=v=>v==null?'—':(v>0?'+':v<0?'−':'')+decL(Math.abs(v));
+  const logsR=Object.entries(u.logs).filter(([d])=>inR(d));
+  const movR=logsR.filter(([,l])=>(l.mov||[]).length).length,regR=logsR.filter(([,l])=>(l.foods||[]).length).length;
+  const kg=chg(Wr.map(w=>({v:w.kg})),'v'),cin=chg(Mr,'cintura');
+  const met=(v,un,l,sub)=>`<div class="edm"><b class="ed-num">${v}${un&&v!=='—'?`<small> ${un}</small>`:''}</b><span>${l}</span>${sub?`<em>${sub}</em>`:''}</div>`;
+  const ultCk=[...W.map(w=>w.date),...(u.medidas||[]).map(x=>x.date)].sort().pop();
+  const selR=`<label class="edsel"><span class="sr-only">${L2('Periodo','Period')}</span><select id="prsel">${['todo','3m','1m'].map(k=>`<option value="${k}" ${rng===k?'selected':''}>${rngTxt[k]}</option>`).join('')}</select></label>`;
+  const backEvo=t=>`<button class="edback" id="pevb">‹ ${L2('Mi evolución','My progress')}</button><h1 class="edsub">${t}</h1>`;
+  /* serie de fuerza: ejercicio con más sesiones con peso; 1RM estimado (Epley) */
+  const fz=(()=>{const by={};Object.entries(u.logs).forEach(([d,l])=>{if(!inR(d))return;(l.mov||[]).forEach(m=>(m.ej||[]).forEach(e=>{const best=Math.max(0,...(e.sets||[]).map(st=>{const k=+String(st.kg).replace(',','.'),r=+st.r;return k>0&&r>0?k*(1+r/30):0}));if(best>0){(by[e.n]=by[e.n]||{})[d]=Math.max(by[e.n][d]||0,best)}}))});
+    const n=Object.keys(by).sort((a,b)=>Object.keys(by[b]).length-Object.keys(by[a]).length)[0];if(!n||Object.keys(by[n]).length<2)return null;
+    return {n,pts:Object.keys(by[n]).sort().map(d=>({date:d,v:Math.round(by[n][d]*10)/10}))}})();
+  const medSerie=Mr.filter(x=>x.cintura!=null).map(x=>({date:x.date,v:+x.cintura}));
+  if(!['peso','medidas','fuerza'].includes(UI.ptr)||(UI.ptr==='fuerza'&&!fz))UI.ptr='peso';
+  const TR=UI.ptr;
+  const trTabs=`<div class="seg ctabs edtr" role="tablist" aria-label="${L2('Tipo de tendencia','Trend type')}">${[['peso',L2('Peso','Weight')],['medidas',L2('Medidas','Measurements')],...(fz?[['fuerza',L2('Fuerza','Strength')]]:[])].map(([k,t])=>`<button role="tab" aria-selected="${TR===k}" data-ptr="${k}" class="${TR===k?'on':''}">${t}</button>`).join('')}</div>`;
+  const fD=d=>parse(d).getDate()+' '+MON[parse(d).getMonth()];
+  const trBody=TR==='peso'?(Wr.length?`<div class="edtrw"><div class="edchart">${edChart(Wr.map(w=>({date:w.date,v:w.kg})),'kg')}</div><div class="edlast">${met(fmt1(Wr.at(-1).kg),'kg',L2('Último peso registrado','Last weight logged'),fD(Wr.at(-1).date))}</div></div>${metaTxt}${pesoCicloNota(u)}<button class="edlink" id="pevpeso">${L2('Ver historial de peso','See weight history')}</button>`:`<p class="edempty">${L2('Aún no hay pesos en este periodo. Haz un check-in para empezar tu gráfica.','No weights in this period yet. Do a check-in to start your chart.')}</p>${W.length?`<button class="edlink" id="pevpeso">${L2('Ver historial de peso','See weight history')}</button>`:''}`)
+    :TR==='medidas'?(medSerie.length?`<div class="edtrw"><div class="edchart">${edChart(medSerie,'cm')}</div><div class="edlast">${met(fmt1(medSerie.at(-1).v),'cm',L2('Última cintura registrada','Last waist measurement'),fD(medSerie.at(-1).date))}</div></div>`:`<p class="edempty">${L2('Aún no hay medidas de cintura en este periodo.','No waist measurements in this period yet.')}</p>`)
+    :`<div class="edtrw"><div class="edchart">${edChart(fz.pts,'kg')}</div><div class="edlast">${met(fmt1(fz.pts.at(-1).v),'kg',esc(fz.n.split(' · ')[0]),L2('1RM estimado','Estimated 1RM'))}</div></div><p class="tiny muted">${L2('Estimación a partir de tus series (peso × repeticiones). Orientativa.','Estimated from your sets (weight × reps). Approximate.')}</p>`;
+  const MA=(u.medidas||[]).filter(x=>x.cintura!=null||x.cadera!=null);
+  const medRow=k=>{const a=MA.filter(x=>x[k]!=null);if(!a.length)return '';const b=a.at(-1),f=a[0],df=a.length>1?Math.round((b[k]-f[k])*10)/10:null;return `<div class="edmr"><span>${k==='cintura'?L2('Cintura','Waist'):L2('Cadera','Hips')}</span><b>${fmt1(b[k])} <small>cm</small></b><em>${df==null?L2('inicio','start'):sg(df)+' cm'}</em></div>`};
+  const medBox=MA.length?`<div class="edmt">${medRow('cintura')}${medRow('cadera')}</div>`:`<p class="edempty">${L2('Mídete la cintura y la cadera en tu próximo check-in: a veces cambian aunque la báscula no se mueva.','Measure your waist and hips at your next check-in: they sometimes change even when the scale doesn’t.')}</p>`;
+  if(P1==='evo'&&!PEV){
+    body=`${sinNada&&!W.length?stats:''}
+    <section class="edsec edkpi" aria-label="${L2('Resumen','Summary')}"><div class="edms">${met(sg(kg),'kg',L2('Cambio de peso','Weight change'),Wr.length<2?L2('Sin datos suficientes','Not enough data'):'')}${met(sg(cin),'cm',L2('Cintura','Waist'),cin==null?L2('Sin datos suficientes','Not enough data'):'')}${met(movR,L2('días','days'),L2('Movimiento','Movement'))}${met(regR,L2('días','days'),L2('Con registros','Logged'))}</div>
+      <div class="edck"><span class="edcki">${CAL_ICO}</span><span class="edckt">${ultCk?`${L2('Último check-in','Last check-in')} · <b>${fD(ultCk)}</b>`:L2('Aún no has hecho ningún check-in','No check-ins yet')}</span><button class="btn sm" id="ci">+ Check-in</button></div></section>
+    <div class="edgrid">
+      <section class="edsec edtrend"><div class="edsh"><div><h2>${L2('Tu tendencia','Your trend')}</h2><p>${TR==='peso'?L2('Evolución de tu peso','How your weight has moved'):TR==='medidas'?L2('Evolución de tu cintura','How your waist has moved'):L2('Evolución de tu fuerza','How your strength has moved')} · ${rngTxt[rng].toLowerCase()}.</p></div>${trTabs}</div>${trBody}</section>
+      <section class="edsec edmed"><div class="edsh"><div><h2>${L2('Tus medidas','Your measurements')}</h2><p>${L2('Medidas reales · comparativa desde el inicio.','Real measurements · compared with your start.')}</p></div></div>${medBox}<button class="edlink" id="pevmed">${L2('Ver detalle','See details')}</button></section>
+    </div>
+    <div class="edrows"><button class="edrow" id="pevcomp"><span class="edri">${ico('nav-progreso','mi')}</span><span class="edrt"><b>${L2('Composición corporal','Body composition')}</b><small>${L2('IMC y % de grasa · estimación','BMI and body fat · estimate')}</small></span><i aria-hidden="true">→</i></button>
+    <button class="edrow" id="pevfot"><span class="edri">${CAM_ICO}</span><span class="edrt"><b>${L2('Diario visual','Photo diary')}</b><small>${L2('Tus fotos y el comparador · solo las ves tú','Your photos and comparison · only you see them')}</small></span><i aria-hidden="true">→</i></button></div>`;
   }
-  if(P1==='habitos'){
+  if(P1==='evo'&&PEV==='peso')body=`${backEvo(L2('Tu peso','Your weight'))}${pesoHero}<div class="pgrid">${evoCard(Wr,pills)}${histCard}</div>`;
+  if(P1==='evo'&&PEV==='medidas')body=`${backEvo(L2('Tus medidas','Your measurements'))}${cmHeroHTML(u)}${medidasCard(u)}`;
+  if(P1==='evo'&&PEV==='comp')body=`${backEvo(L2('Composición corporal','Body composition'))}${ptCompHTML(u,lw)}`;
+  if(P1==='evo'&&PEV==='fotos')body=`${backEvo(L2('Diario visual','Photo diary'))}<div id="fpcard"></div>`;
+  if(P1==='cons'){
     if(P3==='semana'){const B=ptBarsHTML(u,8,MOB);body=`<div class="card"><p class="eyebrow">Últimas 8 semanas · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${B.svg}
-    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
+    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:${themeDark()?'rgb(243,226,169)':'#99A78A'}"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
     <button class="btn soft block" style="margin-top:14px" id="wkshare">${SHARE_ICO} ${L2('Compartir mi semana','Share my week')}</button></div>
   <div class="card" id="balcard"><p class="eyebrow">${ico('notas','mi')} Tu semana en notas</p><div id="balb"></div></div>`}
     if(P3==='mes')body=mesBody(u);
     if(P3==='3m'){const B=ptBarsHTML(u,13,MOB),d3=addDays(today(),-90);let reg=0,ok=0,mov=0;for(let i=0;i<=90;i++){const d=addDays(d3,i);if(d>today())break;const st=dayStatus(u,d);if(st!=='none')reg++;if(st==='ok')ok++;if((u.logs[d]?.mov||[]).length)mov++}
       body=`<div class="grid3"><div class="stat"><b>${reg}</b><small>días registrados</small></div><div class="stat"><b>${ok}</b><small>días cumplidos</small></div><div class="stat"><b>${mov}</b><small>días de movimiento</small></div></div>
   <div class="card" style="margin-top:16px"><p class="eyebrow">Últimos 3 meses · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${B.svg}
-    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:var(--ex)"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
+    <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:${themeDark()?'rgb(243,226,169)':'#99A78A'}"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
     <p class="tiny muted" style="margin-top:10px">Los días sin registro no cuentan como descanso: simplemente no hay datos.</p></div>`}
+    body=`${P3==='3m'?'':stats}${body}<div class="edrows"><button class="edrow" id="pmed"><span class="edri">${ico('celebrar-trofeo','mi')}</span><span class="edrt"><b>${L2('Hitos y medallas','Milestones and medals')}</b><small>${L2('Lo que has ido consiguiendo','What you’ve achieved so far')}</small></span><i aria-hidden="true">→</i></button></div>${PRG.d?`<section class="edsec edpts"><h2>${L2('Puntos y nivel','Points and level')}</h2>${prgPerfilHTML()}</section>`:''}`;
   }
-  const sub=P1==='cuerpo'?[['peso','Peso'],['medidas','Medidas'],['comp','Composición'],['fotos','Fotos']].map(([k,t])=>`<button data-p2="${k}" class="${P2===k?'on':''}">${t}${k==='fotos'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')
-    :P1==='habitos'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
-  $('#view').innerHTML=`<h1 class="progh">Progreso</h1><div class="seg ptabs" id="ptabs" role="tablist">${[['evo','Mi evolución'],['cuerpo','Mi cuerpo'],['habitos','Mis hábitos']].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}${k==='cuerpo'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')}</div>
-  ${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
-  if(P1==='habitos'&&P3==='mes')mesBind();
-  $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;vProgreso();scrollTo(0,0)});
+  const sub=P1==='cons'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
+  const hd=P1==='evo'&&!PEV?edHead(L2('Tu progreso','Your progress'),u,selR):P1==='cons'?edHead(L2('Tu constancia','Your consistency'),u):'';
+  $('#view').innerHTML=`<div class="seg ptabs edptabs" id="ptabs" role="tablist">${[['evo',L2('Mi evolución','My progress')],['cons',L2('Mi constancia','My consistency')]].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}${k==='evo'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')}</div>
+  ${hd}${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
+  if(P1==='cons'&&P3==='mes')mesBind();
+  $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;UI.pev=null;vProgreso();scrollTo(0,0)});
+  $$('[data-ptr]').forEach(b=>b.onclick=()=>{UI.ptr=b.dataset.ptr;vProgreso()});
+  if($('#prsel'))$('#prsel').onchange=e=>{UI.pwr=e.target.value;vProgreso()};
+  {const gp=k=>{UI.pev=k;vProgreso();scrollTo(0,0)};
+  [['pevpeso','peso'],['pevmed','medidas'],['pevcomp','comp'],['pevfot','fotos']].forEach(([id,k])=>{if($('#'+id))$('#'+id).onclick=()=>gp(k)});
+  if($('#pevb'))$('#pevb').onclick=()=>gp(null);}
+  if($('#pmed'))$('#pmed').onclick=()=>{UI.view='medallas';renderApp();scrollTo(0,0)};
   $$('[data-p2]').forEach(b=>b.onclick=()=>{UI.pn2=b.dataset.p2;vProgreso();scrollTo(0,0)});
   $$('[data-p3]').forEach(b=>b.onclick=()=>{UI.pn3=b.dataset.p3;vProgreso();scrollTo(0,0)});
   $$('[data-pr]').forEach(b=>b.onclick=()=>{UI.pwr=b.dataset.pr;vProgreso()});
   if(!BAL_WS)BAL_WS=weekStart(today());
   const drawBal=()=>{$('#balb').innerHTML=balanceHTML(u,BAL_WS,false);bindBalance($('#balcard'),u,drawBal)};if($('#balb'))drawBal();fpCard($('#fpcard'));
   ['ci','ci2','ci3','cmh1'].forEach(i=>{if($('#'+i))$('#'+i).onclick=()=>checkin(false)});
-  if($('#cmh2'))$('#cmh2').onclick=()=>{UI.pn1='cuerpo';UI.pn2='medidas';vProgreso();scrollTo(0,0)};
+  if($('#cmh2'))$('#cmh2').onclick=()=>{UI.pn1='evo';UI.pev='medidas';vProgreso();scrollTo(0,0)};
   if($('#wkshare'))$('#wkshare').onclick=()=>semanaShare(weekStart(today()));
   if($('#pe1'))$('#pe1').onclick=()=>{UI.view='diario';UI.date=today();renderApp();scrollTo(0,0);setTimeout(()=>openAdd(null),60)};
   if(SERVER&&!PFOTO.loaded)pesoFotoLoad().then(url=>{const w=$('#wfoto');if(PFOTO.loaded&&UI.view==='progreso'&&w&&(url||w.classList.contains('cargando')))vProgreso()});
