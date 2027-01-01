@@ -5239,6 +5239,8 @@ html:not(#z1):not(#z2) body #view.wrap{padding-top:4px!important}
 html:not(#z1):not(#z2) body #view .axdots{grid-template-columns:repeat(7,minmax(0,1fr))!important;max-width:100%;min-width:0}html:not(#z1):not(#z2) body #view .axweek{min-width:0;overflow:hidden}
 html:not(#z1):not(#z2) body #view .dwk .wkday,html:not(#z1):not(#z2) body #view .cywk .wkday{width:100%;max-width:60px;justify-self:center}
 @media(min-width:700px){html:not(#z1):not(#z2) body #view .wkc.dstrip:not(.cysum){max-width:560px}}
+html:not(#z1):not(#z2) body .v-ciclo .cyhacc{margin-top:14px;border-top:1px solid var(--aura-divider);text-align:left}
+html:not(#z1):not(#z2) body .v-ciclo .cyhacc .cyab{padding:0 0 6px}
 </style>
 </head>
 <body>
@@ -8958,7 +8960,6 @@ function cyFaseHTML(u,c,cd){const F=cd.F,X=CICLO_EXTRA[cd.f],L=peekLog(u,today()
       <p class="cytxt cy1">Elige el ritmo que te apetezca hoy.</p>
       <div class="cymv">${X.entreno.map(n=>{const [k,e,bg]=mvIdea(n);return `<button type="button" class="cymvt" data-mv="${k}" style="--fb:${bg}"><span aria-hidden="true">${e}</span><b>${esc(short(n))}</b></button>`}).join('')}</div>
       <p class="cytxt">${esc(F.mueve)}</p></section>
-    ${acc('hc',CY_WAVE,'Hormonas y tu cuerpo',`<p class="cytxt cy1">${esc(F.hor)}</p><div class="hlist">${HORM.map(([k,n,col,t])=>`<div><i style="background:${col}"></i><p><b>${n}.</b> ${t}</p></div>`).join('')}</div><p class="cytxt"><b>Tu cuerpo.</b> ${esc(F.cuerpo)}</p><p class="cytiny">Información orientativa, no médica.</p>`)}
     ${acc('pt',CY_LAYERS,'Mis patrones',pt.pocos?`<p class="cytxt cy1">Verás tus patrones cuando hayas registrado más días.</p>`:`<p class="cytxt cy1">Según tus registros</p><div class="cypt">${pt.items.map(([k,t,x])=>`<div class="cypi ${k}"><span>${k==='en'?CY_BOLT:k==='an'?CY_SM:CY_SHOE}</span><p><b>${t}</b>${esc(x)}</p></div>`).join('')}${(pt.extra||[]).map(x=>`<div class="cypi fo"><span>${CY_FORK}</span><p><b>Alimentación</b>${x}</p></div>`).join('')}</div>`)}
     ${c.etapa==='peri'?`<div class="card etperi">${ico('aviso','mi')}<p><b>Perimenopausia.</b> Tus ciclos pueden alargarse, acortarse o saltarse, así que las fases y la fecha de tu próxima regla son orientativas.</p></div>${etSintHTML(u)}${etPatronesHTML(u)}${etObjetivosHTML(u)}${etAvisoHTML()}`:''}
     <section class="cyav"><h2>Avisos del ciclo</h2><p>Un recordatorio 3 días antes</p><button type="button" class="cyavb" id="cics">Añadir a mi calendario</button></section>
@@ -8998,7 +8999,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);$('#cshare').onclick=()=>cicloShare(cdT);
   const dk=$('#cydesk');if(dk){let mo=CY.sel.slice(0,7);const dr=()=>{dk.innerHTML=cyMonthHTML(u,cdT,mo,CY.sel)+cyHistHTML(u);dk.querySelectorAll('[data-cym]').forEach(b=>b.onclick=()=>{const [y,mm]=mo.split('-').map(Number);mo=iso(new Date(y,mm-1+(+b.dataset.cym),1)).slice(0,7);dr()});dk.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{CY.showSel=true;select(b.dataset.cy,true)})};dr()}}
 
-function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Nivel hormonal de hoy"><div class="cyhh"><h2>Tus hormonas hoy</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Curvas orientativas según tu ciclo medio, no una medición.</p></section>`}
+function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Nivel hormonal de hoy"><div class="cyhh"><h2>Tus hormonas hoy</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Curvas orientativas según tu ciclo medio, no una medición.</p>${(()=>{const F=cd.F,op=!!(CY.open&&CY.open.hc);return `<section class="cyacc cyhacc ${op?'open':''}" data-acc="hc"><button type="button" class="cyah" id="cyhcb" aria-expanded="${op}" aria-controls="cyab-hc">${CY_WAVE}<span>Hormonas y tu cuerpo</span>${CY_CHEV}</button><div class="cyab" id="cyab-hc" ${op?'':'hidden'}><p class="cytxt cy1">${esc(F.hor)}</p><div class="hlist">${HORM.map(([k,n,col,t])=>`<div><i style="background:${col}"></i><p><b>${n}.</b> ${t}</p></div>`).join('')}</div><p class="cytxt"><b>Tu cuerpo.</b> ${esc(F.cuerpo)}</p><p class="cytiny">Información orientativa, no médica.</p></div></section>`})()}</section>`}
 function vCiclo(){
   if(etapaDe(me())==='post')return vEtapa();
   if(etapaDe(me())==='embarazo')return vEmbarazo();
@@ -9013,6 +9014,7 @@ function vCiclo(){
   if(CY.pg==='fase'){V.innerHTML=cyFaseHTML(u,c,cdT);cyFaseBind(u,c,cdT);return}
   V.innerHTML=`${edHead(L2('Tu ciclo','Your cycle'),u)}<div class="cyw">${cySummaryCard(u,cdT,CY.sel)}${cyMain(u,c,cdT)}${cyHormCard(cdT)}<section class="card cydesk" id="cydesk" aria-label="Calendario del mes"></section></div>`;
   cyBind(u,c,cdT);
+  {const hb=$('#cyhcb');if(hb)hb.onclick=()=>{CY.open=CY.open||{};CY.open.hc=!CY.open.hc;const sec=hb.parentElement,op=CY.open.hc;sec.classList.toggle('open',op);hb.setAttribute('aria-expanded',op);sec.querySelector('.cyab').hidden=!op}}
 }
 function maybeCicloAvisos(){
   const u=me();if(!u||!u.profile||u.profile.sexo!=='Mujer')return;const c=u.profile.ciclo;if(!c||!c.activo||c.anti)return;
