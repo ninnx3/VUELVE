@@ -4984,12 +4984,12 @@ html:not(#z1):not(#z2) body #view .wkc{background:transparent!important;border:0
 html:not(#z1):not(#z2) body #view .wkc::before,html:not(#z1):not(#z2) body #view .wkc::after{display:none!important}
 html:not(#z1):not(#z2) body #view .wkc .wkr{gap:2px}
 html:not(#z1):not(#z2) body #view .wkc .wka{color:var(--aura-muted)!important;background:transparent!important;border:0!important;box-shadow:none!important;width:32px;min-width:32px}
-html:not(#z1):not(#z2) body #view .wkday{background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:var(--r)!important;color:var(--aura-ink)!important;gap:4px!important;min-height:64px;padding:6px 0!important}
-html:not(#z1):not(#z2) body #view .wkday small{font-size:13px!important;font-weight:500!important;color:var(--aura-muted)!important;letter-spacing:0!important}
-html:not(#z1):not(#z2) body #view .wkday b{font-family:var(--f-ui)!important;font-size:18px!important;font-weight:400!important;font-variant-numeric:tabular-nums;color:inherit!important;background:transparent!important;border:0!important;width:auto!important;height:auto!important}
-html:not(#z1):not(#z2) body #view .wkday i{width:5px!important;height:5px!important;background:transparent!important}
+html:not(#z1):not(#z2) body #view .wkday:not(.cyday){background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;border-radius:var(--r)!important;color:var(--aura-ink)!important;gap:4px!important;min-height:64px;padding:6px 0!important}
+html:not(#z1):not(#z2) body #view .wkday:not(.cyday) small{font-size:13px!important;font-weight:500!important;color:var(--aura-muted)!important;letter-spacing:0!important}
+html:not(#z1):not(#z2) body #view .wkday:not(.cyday) b{font-family:var(--f-ui)!important;font-size:18px!important;font-weight:400!important;font-variant-numeric:tabular-nums;color:inherit!important;background:transparent!important;border:0!important;width:auto!important;height:auto!important}
+html:not(#z1):not(#z2) body #view .wkday:not(.cyday) i{width:5px!important;height:5px!important;background:transparent!important}
 html:not(#z1):not(#z2) body #view .wkday.reg:not(.cyday) i{background:var(--aura-petrol)!important}
-html:not(#z1):not(#z2) body #view .wkday.fut{opacity:.55}
+html:not(#z1):not(#z2) body #view .wkday:not(.cyday).fut{opacity:.55}
 html:not(#z1):not(#z2) body #view .wkday.hoy:not(.cyday){border:1px dashed var(--aura-divider)!important}
 html:not(#z1):not(#z2) body #view .wkday.sel:not(.cyday){background:var(--aura-blush-soft)!important;border:1px solid transparent!important;color:var(--aura-wine)!important}
 html:not(#z1):not(#z2) body #view .wkday.sel:not(.cyday) b{font-weight:600!important}
@@ -5101,12 +5101,12 @@ html:not(#z1):not(#z2) body .v-diario .denergy>summary b{color:var(--aura-ink)!i
 }
 
 /* ---------- Pestañas superiores en flujo normal (sin solaparse con el título) ---------- */
-html:not(#z1):not(#z2) body .subnav,html.hoyrow:not(#z1):not(#z2) body .subnav,html.hoyrowm:not(#z1):not(#z2) body .subnav{position:sticky!important;top:var(--hh,72px)!important;left:auto!important;width:auto!important;max-width:860px!important;margin:0 auto!important;padding:4px var(--gut) 0!important;background:rgba(254,253,252,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 100vmax rgba(254,253,252,.96)!important;clip-path:inset(0 -100vmax)!important;z-index:13!important}
+html:not(#z1):not(#z2) body .subnav,html.hoyrow:not(#z1):not(#z2) body .subnav,html.hoyrowm:not(#z1):not(#z2) body .subnav{position:sticky!important;top:var(--hh,72px)!important;left:auto!important;width:100%!important;box-sizing:border-box!important;max-width:860px!important;margin:0 auto!important;padding:4px var(--gut) 0!important;background:rgba(254,253,252,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:0 0 0 100vmax rgba(254,253,252,.96)!important;clip-path:inset(0 -100vmax)!important;z-index:13!important}
 html:not(#z1):not(#z2) body #view{padding-left:var(--gut)!important;padding-right:var(--gut)!important}
 html.hoyrowm:not(#z1):not(#z2) body #view.v-diario,html.hoyrowm:not(#z1):not(#z2) body #view.v-movimiento{display:block!important;padding-top:0!important}
 html:not(#z1):not(#z2) body #view .edh{margin-top:26px!important}
 @media(min-width:1100px){
-  html:not(#z1):not(#z2) body .subnav,html.hoyrow:not(#z1):not(#z2) body .subnav{max-width:1280px!important;margin-left:max(272px,calc((100vw - 1280px)/2 + 116px))!important;margin-right:auto!important;padding:10px 40px 0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative!important;top:auto!important}
+  html:not(#z1):not(#z2) body .subnav,html.hoyrow:not(#z1):not(#z2) body .subnav,html.hoyrowm:not(#z1):not(#z2) body .subnav{width:auto!important;max-width:1280px!important;margin-left:max(272px,calc((100vw - 1280px)/2 + 116px))!important;margin-right:auto!important;padding:10px 40px 0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;position:relative!important;top:auto!important;box-shadow:none!important;clip-path:none!important}
   html:not(#z1):not(#z2) body #view{padding-left:40px!important;padding-right:40px!important}
 }
 html:not(#z1):not(#z2) body .subnav{width:100%!important;box-sizing:border-box!important;align-self:stretch!important}
@@ -5249,6 +5249,11 @@ html:not(#z1):not(#z2) body #view .bald b,html:not(#z1):not(#z2) body #view .bal
 html:not(#z1):not(#z2) body :is(#view,.modal,header.app) :is(.stat small,.cj,.msub,.mpill small,.hbox small,.ay-lbl,.wkn b,.wklbl,.mdc small,.avsec,.sxg,.npg,.cfgg,.ntmh,.pflvn,.ddh,.prgl,.prgt,.mxdh,.rcxsec,.mpxtx small,.mpxnr small,.cprow small,.mrow label span,.slot,.cmmac .l,.gtm small,.sch small,.ejpasos li b,.eyebrow,.lbl,.cmof,.cmpriv,.fptag,.silv small,.seo-k,.lvph small){text-transform:none!important;letter-spacing:.01em!important;font-weight:600!important}
 html:not(#z1):not(#z2) body :is(#view,.modal) :is(.stat small,.cj,.msub,.hbox small,.ay-lbl,.wkn b,.wklbl,.mdc small,.avsec,.sxg,.npg,.cfgg,.ntmh,.ddh,.prgl,.prgt,.mxdh,.rcxsec,.eyebrow,.lbl,.slot)::first-letter{text-transform:uppercase}
 html:not(#z1):not(#z2) body :is(#view,.modal) :is(.wkn b,.eyebrow,.cj,.wklbl,.stat small){display:block}
+
+html:not([data-oscuro="1"]):not(#z1):not(#z2) body .v-ciclo .cyd2{fill:var(--aura-petrol)!important}
+html:not(#z1):not(#z2) body #view.wrap{padding-top:4px!important}
+@media(min-width:900px){html:not(#z1):not(#z2) body #view .card.rsolo{max-width:760px}}
+html:not(#z1):not(#z2) body #view .axdots{flex-wrap:wrap;max-width:100%;min-width:0}
 </style>
 </head>
 <body>
@@ -9021,7 +9026,7 @@ function vCiclo(){
   CY.sel=UI.date>addDays(today(),70)||UI.date<addDays(today(),-210)?today():UI.date;
   const V=$('#view');
   if(CY.pg==='fase'){V.innerHTML=cyFaseHTML(u,c,cdT);cyFaseBind(u,c,cdT);return}
-  V.innerHTML=`<div class="cyw">${cySummaryCard(u,cdT,CY.sel)}${cyMain(u,c,cdT)}${cyHormCard(cdT)}<section class="card cydesk" id="cydesk" aria-label="Calendario del mes"></section></div>`;
+  V.innerHTML=`${edHead(L2('Tu ciclo','Your cycle'),u)}<div class="cyw">${cySummaryCard(u,cdT,CY.sel)}${cyMain(u,c,cdT)}${cyHormCard(cdT)}<section class="card cydesk" id="cydesk" aria-label="Calendario del mes"></section></div>`;
   cyBind(u,c,cdT);
 }
 function maybeCicloAvisos(){
