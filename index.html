@@ -6087,17 +6087,17 @@ nav.tabs .navx{display:none}
 
 /* Calendario horizontal a todo el ancho (tablet y escritorio) */
 @media(min-width:768px){
-  html:not(#z1):not(#z2) body #view .dstrip .dwk{gap:8px!important;padding:2px 0!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday{max-width:none!important;width:100%!important;min-width:0!important;height:54px!important;aspect-ratio:auto!important;border-radius:9px!important;border:0!important;background:hsl(30 20% 94%)!important;color:var(--aura-ink)!important;justify-content:center!important;gap:1px!important;padding:0!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday small{font:500 11px var(--f-ui)!important;color:var(--aura-muted)!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday b{font:500 16px var(--f-ui)!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday.hoy{box-shadow:inset 0 0 0 1px #711844!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday.sel{background:#711844!important;color:#fff!important;box-shadow:none!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday.sel small{color:hsl(0 0% 100% / .8)!important}
-  html:not(#z1):not(#z2) body #view .dstrip .dwk .wkday:not(.sel):not(:disabled):hover{background:hsl(330 30% 92%)!important}
-  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip .dwk .wkday{background:hsl(0 0% 100% / .05)!important;color:hsl(330 18% 94%)!important}
-  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip .dwk .wkday.sel{background:hsl(334 60% 72%)!important;color:#2a1020!important}
-  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip .dwk .wkday.hoy{box-shadow:inset 0 0 0 1px hsl(334 60% 72%)!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk){gap:8px!important;padding:2px 0!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday{max-width:none!important;width:100%!important;min-width:0!important;height:54px!important;aspect-ratio:auto!important;border-radius:9px!important;border:0!important;background:hsl(30 20% 94%)!important;color:var(--aura-ink)!important;justify-content:center!important;gap:1px!important;padding:0!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday small{font:500 11px var(--f-ui)!important;color:var(--aura-muted)!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday b{font:500 16px var(--f-ui)!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday.hoy{box-shadow:inset 0 0 0 1px #711844!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday.sel{background:#711844!important;color:#fff!important;box-shadow:none!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday.sel small{color:hsl(0 0% 100% / .8)!important}
+  html:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday:not(.sel):not(:disabled):hover{background:hsl(330 30% 92%)!important}
+  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday{background:hsl(0 0% 100% / .05)!important;color:hsl(330 18% 94%)!important}
+  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday.sel{background:hsl(334 60% 72%)!important;color:#2a1020!important}
+  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .dstrip :is(.dwk,.cywk) .wkday.hoy{box-shadow:inset 0 0 0 1px hsl(334 60% 72%)!important}
   html:not(#z1):not(#z2) body #view .dstrip{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lab lab" "row cal";column-gap:16px;row-gap:10px;align-items:center;width:100%!important;max-width:none!important}
   html:not(#z1):not(#z2) body #view .dstrip .wkh{display:contents!important}
   html:not(#z1):not(#z2) body #view .dstrip .dsel{grid-area:lab}
@@ -6258,7 +6258,7 @@ html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin:2px 0 20px
 html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs)::before,html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs)::after{display:none!important}
 html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important;padding:12px 16px!important;margin:0 0 -1px!important;height:46px!important;min-height:0!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;font:400 16px/1.2 var(--f-ui)!important;letter-spacing:0!important;color:var(--aura-muted)!important;position:relative!important;white-space:nowrap}
 html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button.on{font-weight:600!important;color:var(--aura-ink)!important;border-bottom-color:#711844!important}
-html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button+button::before{content:''!important;display:block!important;position:absolute!important;left:0!important;top:15px!important;height:16px!important;width:0!important;border-left:1px solid var(--aura-divider)!important;background:none!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button+button::before{content:''!important;display:block!important;position:absolute!important;left:0!important;top:15px!important;margin:0!important;height:16px!important;width:0!important;border-left:1px solid var(--aura-divider)!important;background:none!important}
 html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button::after{display:none!important}
 html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button span{font:inherit!important;color:inherit!important}
 html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button.on{color:hsl(330 18% 94%)!important;border-bottom-color:hsl(334 60% 72%)!important}
@@ -6371,6 +6371,43 @@ html:not(#z1):not(#z2):not(#z3) body #view .v-progreso .edrow .edrt b,html:not(#
 html:not(#z1):not(#z2):not(#z3) body .cyst{font-weight:400!important}
 html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view h1:not(.sr-only):not(.edh0){color:hsl(330 18% 94%)!important}
 html:not(#z1):not(#z2):not(#z3) body #view .cyah>span{font:var(--ty-sub)!important}
+
+/* ==========================================================
+   CICLO · mismo calendario que Mi día arriba; debajo anillo (izq.) y hormonas + acordeones (dcha.)
+   ========================================================== */
+html:not(#z1):not(#z2) body #view .cysum{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+html:not(#z1):not(#z2) body #view .cysum .cystrip{display:flex!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;flex:1;min-width:0}
+html:not(#z1):not(#z2) body #view .cysum .cystrip::-webkit-scrollbar{display:none}
+html:not(#z1):not(#z2) body #view .cysum .cywk{flex:0 0 100%;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));box-sizing:border-box}
+html:not(#z1):not(#z2) body #view .cysum .cyday.reg i{background:hsl(330 62% 30%)!important}
+html:not(#z1):not(#z2) body #view .cysum .cyday.est:not(.reg) i{background:transparent!important;box-shadow:inset 0 0 0 1px hsl(330 62% 30%)!important}
+html:not(#z1):not(#z2) body #view .cysum .cyday.sel i{background:hsl(0 0% 100%)!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body #view .cysum .cylast{margin-top:16px!important;padding:12px 0!important;border-top:1px solid var(--aura-divider)!important;border-bottom:1px solid var(--aura-divider)!important;background:transparent!important;border-radius:0!important}
+/* número del anillo = misma cifra que «kcal registradas» */
+html:not(#z1):not(#z2) body .v-ciclo .cyd2{font-family:var(--f-ui)!important;font-weight:550!important;letter-spacing:-.02em!important;font-size:50px!important;fill:hsl(173 34% 29%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-ciclo .cyd2{fill:hsl(168 35% 65%)!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyd1{font-family:var(--f-ui)!important;font-size:15px!important;font-weight:400!important;fill:var(--aura-muted)!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyhalo{width:min(60vw,220px)!important}
+/* hormonas sin tarjeta, acordeones iguales */
+html:not(#z1):not(#z2) body #view .cyhorm{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html:not(#z1):not(#z2) body #view .cyhorm .cyacc+.cyacc{border-top:0!important}
+html:not(#z1):not(#z2) body #view .cyhiacc .cyah svg:first-child{width:22px;height:22px;color:#711844;flex:none}
+html[data-oscuro="1"]:not(#z1):not(#z2) body #view .cyhiacc .cyah svg:first-child{color:hsl(334 60% 80%)}
+html:not(#z1):not(#z2) body #view .cyhiacc .cyhist{padding:4px 0 12px}
+@media(min-width:1100px){
+  html:not(#z1):not(#z2) body #view .cyw{display:grid!important;grid-template-columns:minmax(0,45fr) minmax(0,55fr)!important;grid-template-areas:"sum sum" "ring horm"!important;gap:0!important;max-width:none!important;margin:0!important;align-items:start}
+  html:not(#z1):not(#z2) body #view .cysum{grid-area:sum}
+  html:not(#z1):not(#z2) body #view .cyring{grid-area:ring;margin-top:22px;padding:24px clamp(24px,2.6vw,44px) 0 0!important;border-top:1px solid var(--aura-divider)}
+  html:not(#z1):not(#z2) body #view .cyhorm{grid-area:horm;margin-top:22px!important;padding:24px 0 0 clamp(24px,2.6vw,44px)!important;border-top:1px solid var(--aura-divider)!important;border-left:1px solid var(--aura-divider)!important}
+  html:not(#z1):not(#z2) body #view .cydesk{display:none!important}
+}
+html:not(#z1):not(#z2) body .v-ciclo .cyd2{font-size:74px!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyd1{font-size:20px!important}
+html:not(#z1):not(#z2) body #view .cysum .cylast{width:100%!important;max-width:none!important;box-sizing:border-box}
+/* Ciclo: días idénticos a Mi día también en móvil (la regla solo se marca con el punto) */
+html:not(#z1):not(#z2):not(#z3) body #view .cysum .cyday:is(.reg,.est):not(.sel){background:rgb(246,241,238)!important;color:rgb(58,53,56)!important;border-color:transparent!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view .cysum .cyday:is(.reg,.est):not(.sel){background:rgb(41,39,37)!important;color:rgb(245,244,245)!important}
+@media(min-width:768px){html:not(#z1):not(#z2):not(#z3) body #view .cysum .cyday:is(.reg,.est):not(.sel){background:hsl(30 20% 94%)!important}html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view .cysum .cyday:is(.reg,.est):not(.sel){background:hsl(0 0% 100% / .05)!important}}
 </style>
 </head>
 <body>
@@ -9997,7 +10034,7 @@ function cySummaryCard(u,cdT,sel){const L=cyLast(u),RD=cyRegDays(u),ED=cyEstDays
   </section>`}
 function cyMain(u,c,cdT){const cd=cdT,F=cd.F,t=today();
   const prox=cd.tarde?`Esperábamos tu regla el ${cyDL(cd.prox)}`:cd.faltan===0?'Tu regla podría llegar hoy':`Próxima regla · hacia el ${cyDL(cd.prox)}`;
-  return `<section class="cyring"><div class="cyhalo">${cyAro(cd,260)}</div>
+  return `<section class="cyring"><div class="cyhalo">${cyAro(cd,220)}</div>
     <h2 class="cyfase">Fase ${F.n.toLowerCase()} estimada</h2><p class="cyprox">${prox}</p>
     <button class="btn block cyreg" id="cyregb">Registrar regla</button>
     <button type="button" class="cyent" id="cyent"><span>Entender mi fase</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg></button>
@@ -10120,7 +10157,7 @@ addEventListener('popstate',e=>{if(UI.view!=='ciclo')return;const on=!!(e.state&
 /* ---------- Resumen: comportamiento ---------- */
 function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDays(u),ED=cyEstDays(u,cdT);
   const wkOf=d=>S.querySelector(`.cywk[data-ws="${weekStart(d)}"]`);
-  const goWeek=(d,smooth)=>{const w=wkOf(d);if(w)S.scrollTo({left:w.offsetLeft-S.offsetLeft,behavior:smooth?'smooth':'auto'})};
+  const goWeek=(d,smooth)=>{const w=wkOf(d);if(w){const i=[...S.children].indexOf(w);S.scrollTo({left:i*S.clientWidth,behavior:smooth?'smooth':'auto'})}};if(window.ResizeObserver){let lw=S.clientWidth;new ResizeObserver(()=>{if(!S.isConnected||S.clientWidth===lw)return;lw=S.clientWidth;goWeek(CY.sel,false)}).observe(S)}
   let lastWs=weekStart(CY.sel);const visWs=()=>{const i=Math.round(S.scrollLeft/S.clientWidth),w=S.children[i];return w?w.dataset.ws:weekStart(t)};
   const hdr=()=>{if(!S.isConnected||!$('#cymt'))return;const ws=visWs();lastWs=ws;$('#cymt').textContent=cyLbl(CY.sel);$('#cyhoy').hidden=(ws===weekStart(t)&&CY.sel===t)};
   const select=(d,scroll)=>{CY.sel=d;UI.date=d;S.querySelectorAll('.cyday.sel').forEach(b=>{b.classList.remove('sel');b.setAttribute('aria-selected','false');b.setAttribute('aria-label',b.getAttribute('aria-label').replace(', seleccionado',''))});
@@ -10140,7 +10177,13 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);$('#cshare').onclick=()=>cicloShare(cdT);
   const dk=$('#cydesk');if(dk){let mo=CY.sel.slice(0,7);const dr=()=>{dk.innerHTML=cyMonthHTML(u,cdT,mo,CY.sel)+cyHistHTML(u);dk.querySelectorAll('[data-cym]').forEach(b=>b.onclick=()=>{const [y,mm]=mo.split('-').map(Number);mo=iso(new Date(y,mm-1+(+b.dataset.cym),1)).slice(0,7);dr()});dk.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{CY.showSel=true;select(b.dataset.cy,true)})};dr()}}
 
-function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Evolución hormonal orientativa"><div class="cyhh"><h2>Evolución hormonal orientativa</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Modelo de un ciclo típico según tus fechas, no una medición.</p>${hormAccHTML(cd,'cy',!!(CY.open&&CY.open.hc))}</section>`}
+function cyHormCard(cd){hormSet();return `<section class="card cyhorm" aria-label="Evolución hormonal orientativa"><div class="cyhh"><h2>Evolución hormonal orientativa</h2><span>${esc(cd.F.n)} · día ${Math.min(cd.dia,cd.dur)}</span></div>${hormGraph(cd)}<p class="cytiny">Modelo de un ciclo típico según tus fechas, no una medición.</p>${hormAccHTML(cd,'cy',!!(CY.open&&CY.open.hc))}${cyHistAccHTML(me())}</section>`}
+const CY_HIST_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>';
+function cyHistAccHTML(u){const R=cicloReglas(u),op=!!(CY.open&&CY.open.hist);
+  return `<section class="cyacc cyhiacc ${op?'open':''}" data-acc="hist"><button type="button" class="cyah" data-histacc aria-expanded="${op}">${CY_HIST_ICO}<span>Historial</span>${CY_CHEV}</button><div class="cyab" ${op?'':'hidden'}>${R.length?`<div class="cyhist">${R.slice(0,12).map(r=>`<button type="button" class="cyhr" data-cyh="${r.d}"><span class="cyli">${CREG_ICO}</span><b>${cyDM(r.d)} ${parse(r.d).getFullYear()!==parse(today()).getFullYear()?parse(r.d).getFullYear():''}</b><small>${r.real?'Duró':'Unos'} ${r.dias} días</small></button>`).join('')}</div>`:'<p class="cytiny">Cuando registres tu regla, aquí verás tus ciclos anteriores.</p>'}</div></section>`}
+function cyHistAccBind(root){if(!root)return;const sec=root.querySelector('.cyhiacc'),hb=sec&&sec.querySelector('[data-histacc]');if(!hb)return;
+  hb.onclick=()=>{const op=!sec.classList.contains('open');CY.open=CY.open||{};CY.open.hist=op;sec.classList.toggle('open',op);hb.setAttribute('aria-expanded',op);sec.querySelector('.cyab').hidden=!op};
+  sec.querySelectorAll('[data-cyh]').forEach(b=>b.onclick=()=>{CY.sel=b.dataset.cyh;CY.showSel=true;vCiclo();scrollTo({top:0,behavior:'smooth'})})}
 function vCiclo(){
   if(etapaDe(me())==='post')return vEtapa();
   if(etapaDe(me())==='embarazo')return vEmbarazo();
@@ -10155,7 +10198,7 @@ function vCiclo(){
   if(CY.pg==='fase'){V.innerHTML=cyFaseHTML(u,c,cdT);cyFaseBind(u,c,cdT);return}
   V.innerHTML=`${edHead(L2('Tu ciclo','Your cycle'),u)}<div class="cyw">${cySummaryCard(u,cdT,CY.sel)}${cyMain(u,c,cdT)}${cyHormCard(cdT)}<section class="card cydesk" id="cydesk" aria-label="Calendario del mes"></section></div>`;
   cyBind(u,c,cdT);
-  hormAccBind($('#view .cyhorm'));
+  hormAccBind($('#view .cyhorm'));cyHistAccBind($('#view .cyhorm'));
 }
 /* ---------- Hormonas: explicación completa (pop-up de fase y página de Ciclo) ---------- */
 const HORM_INFO={
