@@ -12107,33 +12107,35 @@ const hbRel=(u,h,d)=>d>=h.ini&&(hbProg(h,d)||!!hbL(u,h,d));
 function hbPrev(u,h,d){for(let i=1;i<=370;i++){const x=addDays(d,-i);if(x<h.ini)return null;if(hbRel(u,h,x))return x}return null}
 const ntOn=(u,h)=>u.nt!==false&&(!h||h.nt!==false);
 /* Vuelta: la hizo justo después de una oportunidad confirmada como no realizada. Un día sin registro no cuenta: no se inventa nada. */
-function hbVuelta(u,h,d){if(!ntOn(u,h)||hbL(u,h,d)!=='h')return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)==='n'}
+/* No hecho = sin registro (es lo mismo). Vuelta: lo haces después de una oportunidad en la que no lo hiciste, si ya lo habías hecho antes alguna vez. */
+const hbAntes=(u,h,d)=>Object.entries((u.habLog||{})[h.id]||{}).some(([x,v])=>v==='h'&&x<d);
+function hbVuelta(u,h,d){if(!ntOn(u,h)||hbL(u,h,d)!=='h')return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)!=='h'&&hbAntes(u,h,p)}
 function hbEst(u,h,d){
   if(d<h.ini)return 'pre';if(d>today())return hbVivo(h,d)&&!hbPaus(h,d)&&!hbProg(h,d)?'dfut':'fut';
-  const L=hbL(u,h,d);if(L==='h')return hbVuelta(u,h,d)?'v':'h';if(L==='n')return 'n';
+  const L=hbL(u,h,d);if(L==='h')return hbVuelta(u,h,d)?'v':'h';
   if(!hbProg(h,d))return hbPaus(h,d)?'p':'d';return d===today()?'hoy':'sr'}
 /* Dos oportunidades seguidas no realizadas (hasta hoy) → ofrecer ajustar, sin alarmas */
-function hbDosNo(u,h){let d=hbL(u,h,today())?today():hbPrev(u,h,today());if(!d||hbL(u,h,d)!=='n')return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)==='n'}
+function hbDosNo(u,h){const t=today(),d=hbL(u,h,t)==='h'?null:hbPrev(u,h,t);if(!d||hbL(u,h,d)==='h'||!hbAntes(u,h,d))return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)!=='h'}
 /* Se puede volver hoy: hoy toca, aún no está registrado y la oportunidad anterior fue «no realizado» */
-function hbVolverHoy(u){const t=today();return hbAct(u).filter(h=>ntOn(u,h)&&hbProg(h,t)&&!hbL(u,h,t)&&(()=>{const p=hbPrev(u,h,t);return p&&hbL(u,h,p)==='n'})())}
+function hbVolverHoy(u){const t=today();return hbAct(u).filter(h=>ntOn(u,h)&&hbProg(h,t)&&!hbL(u,h,t)&&(()=>{const p=hbPrev(u,h,t);return p&&hbL(u,h,p)!=='h'&&hbAntes(u,h,p)})())}
 function hbSet(u,h,d,v){const L=hbLogs(u,h);if(v)L[d]=v;else delete L[d];save();if(v==='h')ntMedCheck(u);
   if(v==='h'&&hbVuelta(u,h,d)){buzz(18);toast('Has vuelto.')}}
 function hbStats(u,a,b,hs){const t=today();if(b>t)b=t;const S={hechos:0,vueltas:0,op:0,opH:0,opN:0,opSr:0,dias:new Set(),lista:[]};if(a>b)return S;
   for(const h of hs||hbAll(u)){for(let d=a;d<=b;d=addDays(d,1)){if(d<h.ini)continue;const L=hbL(u,h,d),op=hbProg(h,d);
     if(L)S.dias.add(d);if(L==='h')S.hechos++;if(hbVuelta(u,h,d)){S.vueltas++;S.lista.push([h,d])}
-    if(op){S.op++;if(L==='h')S.opH++;else if(L==='n')S.opN++;else S.opSr++}}}
+    if(op&&(d<t||L==='h')){S.op++;if(L==='h')S.opH++;else S.opN++}}}
   return S}
 function hbNuevo(o){return {id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:o.n,ic:o.ic||'estrella',cat:o.cat||'inc',prog:[{d:o.ini||today(),dias:o.dias||HB_TODOS.slice()}],ini:o.ini||today(),rec:{on:false,h:'09:00'},nt:true,pausas:[],arch:null,c:today()}}
 const hbProxPaso=hs=>{const ns=hs.map(h=>h.n.charAt(0).toLowerCase()+h.n.slice(1));return ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns.at(-1):ns[0]};
 
 /* ---- componente: círculo de estado (mismo sistema visual en todos los calendarios) ---- */
-const HB_EST_L={h:'Hecho',n:'No hecho',sr:'Sin registro',hoy:'Hoy, pendiente',d:'Descanso',dfut:'Descanso programado',p:'En pausa',v:'Vuelta',fut:'Día futuro',pre:'Antes de empezar'};
+const HB_EST_L={h:'Hecho',n:'No hecho',sr:'No hecho',hoy:'Hoy, pendiente',d:'Descanso',dfut:'Descanso programado',p:'En pausa',v:'Vuelta',fut:'Día futuro',pre:'Antes de empezar'};
 const HB_SVG={h:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5-5.2"/></svg>',n:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg>'};
 HB_SVG.v=HB_SVG.h;
 function hbDot(u,h,d,tag='button'){const e=hbEst(u,h,d),lab=`${h.n}, ${hbFechaL(d)}: ${HB_EST_L[e]}`,dis=e==='fut'||e==='pre'||e==='dfut';
   return tag==='button'?`<button type="button" class="hbd s-${e}" data-hb="${h.id}" data-hd="${d}" aria-label="${esc(lab)}" title="${esc(HB_EST_L[e])}" ${dis?'disabled':''}>${HB_SVG[e]||''}</button>`
     :`<span class="hbd s-${e}" role="img" aria-label="${esc(lab)}">${HB_SVG[e]||''}</span>`}
-const hbLeyenda=()=>`<div class="hbleg" aria-label="Leyenda">${['h','n','sr','d','v'].map(k=>`<span><i class="hbd s-${k}" aria-hidden="true">${HB_SVG[k]||''}</i>${HB_EST_L[k]}</span>`).join('')}</div>`;
+const hbLeyenda=()=>`<div class="hbleg" aria-label="Leyenda">${['h','sr','d','v'].map(k=>`<span><i class="hbd s-${k}" aria-hidden="true">${HB_SVG[k]||''}</i>${HB_EST_L[k]}</span>`).join('')}</div>`;
 function hbWeekHead(ws,sel,pick){return `<div class="hbwh" aria-hidden="${pick?'false':'true'}"><span></span>${[...Array(7)].map((_,i)=>{const d=addDays(ws,i),x=parse(d);
   return `${pick?`<button type="button" data-hpick="${d}"`:'<span'} class="hbwd ${d===sel?'sel':''} ${d===today()?'hoy':''}" ${pick?`aria-label="${hbFechaL(d)}"`:''}><small>${HB_DL[x.getDay()]}</small><b>${x.getDate()}</b>${pick?'</button>':'</span>'}`}).join('')}<span></span></div>`}
 function hbMatrix(u,hs,ws,sel,opt={}){
@@ -12173,8 +12175,7 @@ function hbEstado(u,h,d,redraw){const L=hbL(u,h,d),prog=hbProg(h,d);
     <p class="hbsd">${cap(hbFechaL(d))}${prog?'':` · ${hbPaus(h,d)?'en pausa':'día de descanso'}`}</p>
     <div class="hbopts" role="radiogroup" aria-label="Estado">
       <button role="radio" aria-checked="${L==='h'}" data-hs="h" class="${L==='h'?'on':''}"><i class="hbd s-h" aria-hidden="true">${HB_SVG.h}</i><span><b>${prog?'Hecho':'Lo hice igualmente'}</b></span></button>
-      ${prog?`<button role="radio" aria-checked="${L==='n'}" data-hs="n" class="${L==='n'?'on':''}"><i class="hbd s-n" aria-hidden="true">${HB_SVG.n}</i><span><b>No lo hice</b><small>Sin castigos: tu próxima oportunidad cuenta.</small></span></button>`:''}
-      ${L?`<button role="radio" aria-checked="false" data-hs=""><i class="hbd s-sr" aria-hidden="true"></i><span><b>Quitar registro</b><small>Quedará sin registrar.</small></span></button>`:''}
+      <button role="radio" aria-checked="${L!=='h'}" data-hs="" class="${L!=='h'?'on':''}"><i class="hbd s-sr" aria-hidden="true"></i><span><b>${prog?'No lo hice':'No lo hice (descanso)'}</b><small>${prog?'Sin castigos: tu próxima oportunidad cuenta.':'Es un día de descanso.'}</small></span></button>
     </div>`,'hbsheet');
   m.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{m.remove();hbSet(u,h,d,b.dataset.hs||null);redraw()});
 }
@@ -12241,8 +12242,8 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
 function hbRecSync(u){/* pendiente: envío desde el servidor (push_prefs) */}
 
 /* ---- Introducción Not Twice (onboarding y primera vez) ---- */
-function ntDemo(){const st=['h','h','h','n','v','sr','sr'],dl=['S','D','L','M','X','J','V'];
-  return `<div class="ntdemo" role="img" aria-label="Ejemplo: tres días hechos, un día no hecho y al día siguiente vuelve"><div class="ntdr">${dl.map(x=>`<small>${x}</small>`).join('')}</div><div class="ntdr">${st.map(s=>`<i class="hbd s-${s==='sr'?'fut':s}">${HB_SVG[s]||''}</i>`).join('')}</div><div class="ntdr"><span></span><span></span><span></span><span></span><em>Has vuelto</em><span></span><span></span></div></div>`}
+function ntDemo(){const st=['h','h','h','sr','v','fut','fut'],dl=['S','D','L','M','X','J','V'];
+  return `<div class="ntdemo" role="img" aria-label="Ejemplo: tres días hechos, un día no hecho y al día siguiente vuelve"><div class="ntdr">${dl.map(x=>`<small>${x}</small>`).join('')}</div><div class="ntdr">${st.map(s=>`<i class="hbd s-${s}">${HB_SVG[s]||''}</i>`).join('')}</div><div class="ntdr"><span></span><span></span><span></span><span></span><em>Has vuelto</em><span></span><span></span></div></div>`}
 function ntIntro(u,done){u.ntIntro=today();save();
   const m=modal(`<div class="ntin"><p class="ntey">Not Twice Method</p><h2>Lo importante es volver.</h2>
     <p class="ntl">No necesitas una racha perfecta. Si un día no sale, vuelve en tu próxima oportunidad.</p>${ntDemo()}
@@ -12269,7 +12270,7 @@ const NT_OPC=[['momento','Elegir un momento concreto','plan-fecha'],['sencillo',
 function ntSemanaHTML(u,ws){const hs=hbAll(u);if(!hs.length)return '';const we=addDays(ws,6),S=hbStats(u,ws,we,hs),f=d=>`${parse(d).getDate()} ${MON[parse(d).getMonth()]}`;
   const cab=S.vueltas?`<h2 class="ntbig">Has vuelto a ti.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntnum"><b class="ed-num">${S.vueltas}</b> ${S.vueltas>1?'vueltas':'vuelta'}</p><p class="ntl">${S.vueltas>1?`Retomaste hábitos ${S.vueltas} veces esta semana.`:'Retomaste un hábito esta semana.'}</p>
       <ul class="ntvl">${S.lista.map(([h,d])=>`<li>${hbDot(u,h,d,'span')}<b>${esc(h.n)}</b><span>· ${HB_DN[parse(d).getDay()]} ${parse(d).getDate()}</span></li>`).join('')}</ul>`
-    :S.hechos?`<h2 class="ntbig">Tu semana, tal como fue.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntl">Registraste ${S.hechos} ${S.hechos>1?'hábitos hechos':'hábito hecho'} en ${S.dias.size} ${S.dias.size>1?'días':'día'}.${S.opSr?` ${S.opSr} oportunidades quedaron sin registrar.`:''}</p>`
+    :S.hechos?`<h2 class="ntbig">Tu semana, tal como fue.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntl">Registraste ${S.hechos} ${S.hechos>1?'hábitos hechos':'hábito hecho'} en ${S.dias.size} ${S.dias.size>1?'días':'día'}.</p>`
     :`<h2 class="ntbig">Una semana nueva empieza.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntl">La semana pasada no hubo registros de hábitos. No pasa nada: esta semana puedes volver.</p>`;
   return `<section class="ntsem"><p class="ntey">Tu semana en perspectiva</p>${cab}
     <h3 class="ntq">¿Qué quieres facilitar la próxima semana?</h3><div class="ntopc" role="radiogroup">${NT_OPC.map(([k,t,ic])=>`<button role="radio" aria-checked="false" data-nto="${k}">${ico(ic,'mi')}<span>${t}</span><i aria-hidden="true"></i></button>`).join('')}</div>
@@ -12320,9 +12321,9 @@ function cpHabitos(u,R){const hs=hbAll(u).filter(h=>h.ini<=R.b&&(!h.arch||h.arch
   else{const W=[...Array(13)].map((_,i)=>addDays(R.a,7*i)),meses=[...new Set(cpDays(R.a,R.hasta).map(d=>d.slice(0,7)))];
     body=`<div class="cp3h">${hs.map(h=>{const wk=W.map(ws=>{const s=hbStats(u,ws,addDays(ws,6),[h]);return {s,r:s.opH+s.opN?s.opH/(s.opH+s.opN):null,fut:ws>today()}});
       return `<div class="cp3r"><button class="hbmh" data-hbed="${h.id}">${hbIco(h.ic)}<b>${esc(h.n)}</b><i aria-hidden="true">›</i></button>
-        <div class="cp3w" role="img" aria-label="${esc(h.n)}: evolución semanal">${wk.map(x=>`<span class="${x.r==null?'nd':''}" title="${x.s.opH} de ${x.s.opH+x.s.opN} registradas"><i style="height:${x.r==null?0:Math.max(8,Math.round(x.r*100))}%"></i>${x.s.vueltas?'<em></em>':''}</span>`).join('')}</div>
+        <div class="cp3w" role="img" aria-label="${esc(h.n)}: evolución semanal">${wk.map(x=>`<span class="${x.r==null?'nd':''}" title="${x.s.opH} de ${x.s.opH+x.s.opN} días"><i style="height:${x.r==null?0:Math.max(8,Math.round(x.r*100))}%"></i>${x.s.vueltas?'<em></em>':''}</span>`).join('')}</div>
         <p class="cp3m">${meses.map(mk=>{const [y,mo]=mk.split('-').map(Number),s=hbStats(u,mk+'-01',mk+'-31',[h]);return `<span>${MON[mo-1]} <b class="ed-num">${s.hechos}</b></span>`}).join('')}</p></div>`}).join('')}</div>
-      <div class="hbleg"><span><i class="hb3k r"></i>Hechas sobre oportunidades registradas, por semana</span><span><i class="hb3k v"></i>Semana con vuelta</span></div>`}
+      <div class="hbleg"><span><i class="hb3k r"></i>Días hechos sobre días programados, por semana</span><span><i class="hb3k v"></i>Semana con vuelta</span></div>`}
   return `<section class="edsec hbcons" id="hbcons"><div class="cphd"><h2 class="cph">Mis hábitos</h2><p>Not Twice Method</p></div>${body}${nt}${acts}</section>`}
 
 /* ---- 4. Mis patrones: Lo que vas construyendo ---- */
@@ -12339,9 +12340,9 @@ function cpPatrones(u,R){const D=cpDays(R.a,R.hasta),L=d=>u.logs[d]||{},hs=hbAll
   let body='';
   if(k==='hab'){const it=hs.map(h=>{const s=hbStats(u,R.a,R.hasta,[h]);return [h,s]}).filter(([,s])=>s.opH+s.opN>0).sort((x,y)=>y[1].opH/(y[1].opH+y[1].opN)-x[1].opH/(x[1].opH+x[1].opN));
     const wd=ord.map(i=>D.filter(d=>parse(d).getDay()===i).reduce((a,d)=>a+hs.filter(h=>hbL(u,h,d)==='h').length,0));
-    body=`<p class="cpsub">Hechos sobre las oportunidades que registraste.</p>${rows(it.map(([h,s])=>[esc(h.n),s.opH/(s.opH+s.opN),`${s.opH} de ${s.opH+s.opN}`]))}
+    body=`<p class="cpsub">Días hechos sobre los días programados.</p>${rows(it.map(([h,s])=>[esc(h.n),s.opH/(s.opH+s.opN),`${s.opH} de ${s.opH+s.opN}`]))}
       <p class="cpsub" style="margin-top:18px">Hábitos realizados por día de la semana</p>${bars(wd,ord.map(i=>HB_DL[i]))}`;
-    for(const [h,s] of it){let we=[0,0],wk=[0,0];for(const d of D){if(!hbProg(h,d))continue;const L2_=hbL(u,h,d);if(!L2_)continue;const x=[0,6].includes(parse(d).getDay())?we:wk;x[1]++;if(L2_==='h')x[0]++}
+    for(const [h,s] of it){let we=[0,0],wk=[0,0];for(const d of D){if(!hbProg(h,d)||(d===today()&&hbL(u,h,d)!=='h'))continue;const L2_=hbL(u,h,d)||'n';const x=[0,6].includes(parse(d).getDay())?we:wk;x[1]++;if(L2_==='h')x[0]++}
       if(we[1]>=3&&wk[1]>=3){const a=we[0]/we[1],b=wk[0]/wk[1];if(Math.abs(a-b)>=.3){obs.push(`Has registrado ${esc(h.n.charAt(0).toLowerCase()+h.n.slice(1))} con más frecuencia ${a>b?'los fines de semana':'entre semana'}.`);break}}}
     const top=it.find(([,s])=>s.opH+s.opN>=4&&s.opH/(s.opH+s.opN)>=.75);if(top)obs.push(`${esc(top[0].n)} es el hábito que registras con más regularidad en este período.`);
     const P=hbStats(u,prevA,prevB);if(P.opH+P.opN)obs.push(cmp(S.hechos,P.hechos,'hábitos realizados','hábito realizado'))}
