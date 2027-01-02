@@ -12528,7 +12528,7 @@ function ntMedCheck(u){if(!u||u.guest)return;u.medNT=u.medNT||{};let nuevas=[];
   if(nuevas.length){save();setTimeout(()=>toast(`Nueva medalla: ${NT_MED[nuevas[0]].t}`),500)}}
 /* IDs estables: nt_raices, nt_vuelta, nt_ritmo, nt_conoce, nt_mes, nt_circulo, nt_parte. Cuando haya ilustración,
    se guarda en img/medallas/<id>.png (y sm/) y se añade el id aquí: el logro registrado (u.medNT[id]) no cambia. */
-const NT_MED_PNG=new Set(['nt_vuelta','nt_raices','nt_ritmo','nt_conoce','nt_circulo','nt_parte']);
+const NT_MED_PNG=new Set(['nt_mes','nt_vuelta','nt_raices','nt_ritmo','nt_conoce','nt_circulo','nt_parte']);
 const medNtImg=(k,on,sz)=>{if(NT_MED_PNG.has(k)){const p=(sz>140?'img/medallas/':'img/medallas/sm/')+k+'.png';return `<img class="medi ${on?'on':'off'}" src="${imgBase()+p}?v=1" width="${sz}" height="${sz}" alt="" loading="lazy" decoding="async" draggable="false">`}const c=NT_MED[k],id='ntg'+k;return `<svg class="medi ${on?'on':'off'}" width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c.c[0]}"/><stop offset="1" stop-color="${c.c[1]}"/></linearGradient></defs><circle cx="32" cy="32" r="29" fill="url(#${id})"/><circle cx="32" cy="32" r="25" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1"/><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${c.g}</g></svg>`};
 /* Medallas que solo premian calorías o rachas largas perfectas: se conservan si ya se consiguieron, pero no se proponen como objetivo */
 const MED_RETIRO=new Set(['dia_meta','ok10','ok30','racha30','racha60','racha100']);
