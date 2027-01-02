@@ -6049,6 +6049,21 @@ html[data-oscuro="1"] .cmx2 .cmxph2.noimg{color:hsl(330 15% 60%)}
 .mdf2-dest{display:inline-flex;align-items:center;gap:8px;margin:0;font:500 15px var(--f-ui);color:#711844}
 .mdf2-dest svg{width:18px;height:18px;flex:none}
 html[data-oscuro="1"] .mdf2-dest{color:hsl(334 60% 82%)}
+/* ===== Iconos únicos: cerrar (✕) y añadir (+) en toda la app, como en la ficha de medalla ===== */
+html:not(#z1):not(#z2) body :is(.close:not(.btn):not(.cmdbk),.xclose,.fzx,.exqx){width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:var(--aura-ink)!important;font:400 20px/1 var(--f-ui)!important;display:inline-grid!important;place-items:center!important;text-shadow:none!important}
+html:not(#z1):not(#z2) body :is(.close:not(.btn):not(.cmdbk),.xclose,.fzx,.exqx)::before{display:none!important}
+html:not(#z1):not(#z2) body :is(.close:not(.btn):not(.cmdbk),.xclose,.fzx,.exqx):active{background:hsl(330 20% 50% / .08)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.close:not(.btn):not(.cmdbk),.xclose,.fzx,.exqx){color:hsl(330 18% 94%)!important}
+html:not(#z1):not(#z2) body :is(.mxadd,.addx .axp,.hbadd){width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;color:#711844!important;font:300 28px/1 var(--f-ui)!important;display:inline-grid!important;place-items:center!important}
+html:not(#z1):not(#z2) body .addx .axp::before{display:none!important}
+html:not(#z1):not(#z2) body :is(.mxadd,.addx .axp,.hbadd):active{background:hsl(330 40% 50% / .08)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.mxadd,.addx .axp,.hbadd){color:hsl(334 60% 80%)!important}
+html:not(#z1):not(#z2) body .rcxr>i{font:300 24px/1 var(--f-ui)!important;font-style:normal!important;color:#711844!important;border:0!important;background:transparent!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .rcxr>i{color:hsl(334 60% 80%)!important}
+/* Mi día: columnas de macros sin bordes heredados */
+html:not(#z1):not(#z2) body #view .mdsum .mdmac>div{border-top:0!important;border-right:0!important;border-bottom:0!important;border-radius:0!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body #view .mdsum .mdmac>div::before,html:not(#z1):not(#z2) body #view .mdsum .mdmac>div::after{display:none!important}
+html:not(#z1):not(#z2) body #meals .mxadd{width:40px!important;min-width:40px!important}
 </style>
 </head>
 <body>
@@ -10209,7 +10224,7 @@ const avisosN=u=>((u&&u.inbox)||[]).filter(x=>!x.l&&!x.b).length+invN();
 function vAvisos(){
   const u=me();avisosSync(u);
   const L=(u.inbox||[]).map(x=>({x,a:AVISOS.find(a=>a.id===x.id)})).filter(o=>o.a&&!o.x.b).sort((p,q)=>q.a.d-p.a.d);
-  const H=heroHTML('Notificaciones','Tus','avisos.',`<button class="xclose" id="avx" aria-label="${LANG==='en'?'Close':'Cerrar'}">${auraIcon('ui-close','')}</button>`);
+  const H=heroHTML('Notificaciones','Tus','avisos.',`<button class="xclose" id="avx" aria-label="${LANG==='en'?'Close':'Cerrar'}">✕</button>`);
   if(SERVER&&!COM.loaded&&!UI._avl){UI._avl=1;cmLoad().then(()=>{UI._avl=0;if(UI.view==='avisos')vAvisos();renderNavDot()}).catch(()=>{UI._avl=0})}
   const IV=SERVER&&COM.loaded&&COM.inv?COM.retos.filter(r=>!COM.mios[r.id]&&!r.oculto&&COM.inv[r.id]):[];
   const IVH=IV.map(r=>`<div class="card avi nuevo avinv"><button class="avih" data-ivr="${r.id}"><span class="cmhi">${ico(r.icono,'mi')}</span><div style="flex:1;min-width:0"><b>${esc(cmNom(COM.inv[r.id]))} te invita a «${esc(r.titulo)}»</b><small><em class="avnew">NUEVO</em></small></div><i class="avpm">›</i></button></div>`).join('');
@@ -12458,7 +12473,7 @@ function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
   const card=vol.length?`<section class="ntcard" aria-label="Método Vuelve"><p class="ntey">Método Vuelve</p><h3>Hoy puedes volver.</h3>
     <p>Tu próximo paso: ${esc(hbProxPaso(vol))}, si te viene bien.</p>
     <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
-  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><div class="hbhl"><h2 id="hbh">Mis hábitos</h2><button class="hbinfo" id="hbinfo" aria-label="Qué es el Método Vuelve">Método Vuelve <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
+  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><div class="hbhl"><h2 id="hbh">Mis hábitos</h2><button class="hbinfo" id="hbinfo" aria-label="Qué es el Método Vuelve">Método Vuelve <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">+</button>`:''}</div>
     ${it&&hs.length?`<p class="hbint"><span>Tu intención esta semana</span>${esc(it.t)}</p>`:''}
     ${hs.length?(UI.hbWeek?hbMatrix(u,hs,ws,date,{cls:'hbmx-hoy'})+hbLeyenda():hbDiaLista(u,hs,date)):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
     ${card}
