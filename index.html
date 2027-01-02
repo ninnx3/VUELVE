@@ -6593,6 +6593,11 @@ html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyring .cyent{width:100%!importan
  html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyhorm{margin-top:24px!important}}
 html:not(#z1):not(#z2) body :is(.v-ciclo .cycols,.ntplb) .calico{width:22px;height:22px;fill:none!important;stroke:currentColor!important;stroke-width:1.5;stroke-linecap:round}
 html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .v-ciclo :is(.cyst2l,.cycols .cyci){color:hsl(332 52% 72%)!important}
+/* AuraRing gemelos: Mi alimentación y Mi ciclo con el mismo diámetro; calorías dentro del aro */
+html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:160px}
+@media(min-width:768px){html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:180px}}
+@media(min-width:1100px){html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:210px}}
+html:not(#z1):not(#z2):not(#z3) body #view :is(.mdsum,.mdc1) .mdsr{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:0!important;margin:24px 0 4px!important}
 </style>
 </head>
 <body>
@@ -10254,7 +10259,10 @@ function cyRegistrarRegla(u,c,done){const t=today(),RD=cyRegDays(u),enRegla=RD.h
   m.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{d=b.dataset.rd;m.querySelector('#cyrdi').value=d;mark()});
   m.querySelector('#cyrdi').onchange=e=>{if(e.target.value&&e.target.value<=t){d=e.target.value;mark()}};
   m.querySelector('#cyrok').onclick=()=>{if(!(c.inicios||[]).includes(d))c.inicios=[...(c.inicios||[]),d].sort().slice(-24);const med=cicloMedia(c.inicios);if(med)c.dur=Math.min(40,Math.max(21,med));if(d===t)c.ultFase=t+'|menstrual';save();m.remove();toast(`Anotado ✓ · inicio el ${cyDM(d)}`);done()};
-  const fl=m.querySelector('#cyrfl');if(fl)fl.onclick=()=>{m.remove();const cd=cicloDia(u,t),mm=modal(`<div class="top"><b>Hoy</b><button class="close" aria-label="Cerrar">✕</button></div>${cicloRegHTML(u,c,cd)}`,'cyflsheet');cicloRegBind(mm.querySelector('#creg'),u,c,cd)}}
+  const fl=m.querySelector('#cyrfl');if(fl)fl.onclick=()=>{m.remove();cyRegHoy(u,c,done)}}
+/* Regla en curso → directamente a flujo, dolor y síntomas de hoy */
+function cyRegHoy(u,c,done){const t=today(),cd=cicloDia(u,t),mm=modal(`<div class="top"><b>Hoy</b><button class="close" aria-label="Cerrar">✕</button></div>${cicloRegHTML(u,c,cd)}`,'cyflsheet');cicloRegBind(mm.querySelector('#creg'),u,c,cd);
+  if(done){const ob=new MutationObserver(()=>{if(!mm.isConnected){ob.disconnect();done()}});ob.observe(document.body,{childList:true})}return mm}
 /* ---------- Cómo me siento: ánimo (varios) + energía (uno) + nota ---------- */
 const CY_AN=[['bien','😊','Bien'],['calma','😌','En calma'],['sensible','🥺','Sensible'],['triste','😢','Triste'],['irritable','😠','Irritable'],['ansiedad','😰','Con ansiedad']];
 const CY_EN=[['baja','Baja'],['media','Media'],['alta','Alta']];
@@ -10364,7 +10372,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   $('#cyhoy').onclick=()=>{select(t,true);$('#cysel').textContent='';CY.showSel=false};
   const L=cyLast(u);if(L)$('#cylast').onclick=()=>{CY.showSel=true;select(L.d,true)};
   $('#cymon').onclick=()=>cyMonthSheet(u,cdT,(d)=>{CY.showSel=true;select(d,true)});
-  $('#cyregb').onclick=()=>cyRegistrarRegla(u,c,()=>{vCiclo()});
+  $('#cyregb').onclick=()=>cyRegDays(u).has(today())?cyRegHoy(u,c,()=>{if(UI.view==='ciclo')vCiclo()}):cyRegistrarRegla(u,c,()=>{vCiclo()});
   const cse=$('#cysent');if(cse)cse.onclick=()=>cySentir(u,today(),()=>vCiclo());
   $('#cyent').onclick=()=>{CY.pg='fase';try{history.pushState({cyf:1},'',location.href)}catch(e){}vCiclo();scrollTo(0,0)};
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);$('#cshare').onclick=()=>cicloShare(cdT);
@@ -11444,7 +11452,7 @@ function vDiario(){
   const MACC=`<div id="planm" class="planm"></div>`;
   const HID=!!pf.ocultaCifras,hoyD=UI.date===today();
   const DAYC=HID?'':`<section class="mdsum" aria-label="Resumen nutricional">
-    <div class="mdsr"><div class="mdsk"><b class="ed-num">${fmt(tt.k)}</b><span>kcal registradas</span></div>${mdDonut(tt)}</div>
+    <div class="mdsr">${mdDonut(tt)}</div>
     <div class="mac3 mdmac">
       <div><b style="color:var(--p)">${fmt1(tt.p)}g<small>/${tg.p}g</small></b><div class="l">Proteínas</div>${mb(tt.p,tg.p,'var(--p)')}</div>
       <div><b style="color:var(--c)">${fmt1(tt.c)}g<small>/${tg.c}g</small></b><div class="l">Carbohidratos</div>${mb(tt.c,tg.c,'var(--c)')}</div>
@@ -11523,12 +11531,12 @@ function AuraRing(o){
   const ir=r-sw/2;
   const halo=o.halo===false?'':`<defs><radialGradient id="${uid}h"><stop offset="0" style="stop-color:var(--ar-halo)"/><stop offset=".72" style="stop-color:var(--ar-halo);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ar-halo);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="${(ir-.4).toFixed(2)}" fill="url(#${uid}h)"/>`;
   let mark='';if(o.marker&&!empty){const a=o.marker.frac*2*Math.PI-Math.PI/2;mark=`<circle class="ar-mark" cx="${(50+r*Math.cos(a)).toFixed(2)}" cy="${(50+r*Math.sin(a)).toFixed(2)}" r="${mk.toFixed(2)}" stroke-width="${mkw.toFixed(2)}"/>`}
-  let ctr='';if(o.center){const c=o.center,sb=!!c.sub;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?31:36):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?61:67):62}" text-anchor="middle">${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="76" text-anchor="middle">${c.sub}</text>`:'')}
+  let ctr='';if(o.center){const c=o.center,sb=!!c.sub;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?31:36):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?61:67):62}" text-anchor="middle"${String(c.num).length>2?` style="font-size:${[0,34,34,31,27,24,21][Math.min(6,String(c.num).length)]}px"`:''}>${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="76" text-anchor="middle"${String(c.sub).length>11?` style="font-size:${Math.max(6.4,8.6*11/String(c.sub).length).toFixed(1)}px"`:''}>${c.sub}</text>`:'')}
   return `<svg class="auraring ${o.cls||''}${anim?' ar-anim':''}${empty?' ar-empty':''}" viewBox="0 0 100 100" role="img" aria-label="${o.aria||''}">${halo}${arcs}${mark}${ctr}</svg>`}
 /* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
 function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
-  return AuraRing({id:'mdia',size:112,cls:'ar-macros',segs:[{v:kp,color:'var(--p)'},{v:kc,color:'var(--c)'},{v:kg,color:'var(--g)'}],
-    aria:tot?`Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %`:'Sin registros todavía'})}
+  return AuraRing({id:'mdia',size:170,cls:'ar-macros',center:{label:'Energía',num:fmt(tt.k||0),sub:'kcal registradas'},segs:[{v:kp,color:'var(--p)'},{v:kc,color:'var(--c)'},{v:kg,color:'var(--g)'}],
+    aria:tot?`${fmt(tt.k||0)} kcal registradas. Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %`:`${fmt(tt.k||0)} kcal registradas, sin macros todavía`})}
 /* Detalle nutricional: energía registrada, macros, micros y gasto estimado (información secundaria) */
 function mdDetalle(u,date){const log=peekLog(u,date),tt=totals(log.foods),r=calcular(u.profile),ex=exKcal(u,log.mov)+pasosKcal(u,log),gasto=Math.round(r.get+ex);let tab='res';
   const m=modal('<div class="mdd"></div>','mddsheet');const box=m.querySelector('.mdd');
