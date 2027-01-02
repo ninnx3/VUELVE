@@ -5764,6 +5764,10 @@ html[data-oscuro="1"] .pdnl{color:hsl(330 18% 94%)}
 .ntap{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 8px}
 .ntap span{display:inline-flex;align-items:center;gap:6px;font-size:14px}.ntap .mood-ic{width:22px;height:22px}.ntap b{font-weight:550}
 .dyac .mood-ic,.cpan .mood-ic{width:20px;height:20px}
+/* Páginas sin título visible */
+html:not(#z1):not(#z2) body #view .edh.edh0{margin:14px 0 0!important;min-height:0;display:block}
+html:not(#z1):not(#z2) body #view .edh:not(.edh0){justify-content:flex-end!important;margin:16px 0 10px!important}
+html:not(#z1):not(#z2) body #view .edh h1.sr-only{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;margin:0!important;padding:0!important;border:0!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -10231,7 +10235,8 @@ function photoHero(img,eyebrow,a,b,sub,btn){
 const imgBase=()=>/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)?'':APP_URL;
 /* Encabezado editorial personalizado: «Tus comidas, Nina» */
 function edHead(t,u,right=''){const nm=((u&&(u.nombre||(u.profile&&u.profile.nombre)))||'').trim().split(/\s+/)[0];
-  return `<div class="edh"><h1>${esc(t)}${nm?`, ${esc(nm)}`:''}</h1>${right}</div>`}
+  /* Sin título visible (decisión de diseño): se mantiene solo para lectores de pantalla */
+  return `<div class="edh ${right?'':'edh0'}"><h1 class="sr-only">${esc(t)}${nm?`, ${esc(nm)}`:''}</h1>${right}</div>`}
 function heroHTML(eyebrow,a,b,right=''){
   return `<div class="hero"><div><p class="eyebrow">${eyebrow}</p><h1 class="h1">${a} <span>${b}</span></h1></div>${right}</div>`;
 }
