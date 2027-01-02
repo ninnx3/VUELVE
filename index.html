@@ -5370,6 +5370,48 @@ html[data-oscuro="1"] .cudl dt{color:hsl(330 18% 94%)}
 .cyprof p{margin:4px 0 0;color:var(--aura-muted);line-height:1.45}
 .cyfpn{text-align:center;font-size:12.5px;color:var(--aura-muted);margin:10px 0 0}
 html[data-oscuro="1"] .cyprof summary{color:hsl(334 60% 80%)}
+
+/* ---------- Onboarding (AURA Editorial) ---------- */
+html:not(#z1):not(#z2) body .ob .eyebrow{display:inline-block;background:#F5E3E6!important;color:#711844!important;font:500 13px var(--f-ui)!important;letter-spacing:0!important;text-transform:none!important;padding:5px 12px!important;border-radius:999px!important;box-shadow:none!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ob .eyebrow{background:hsl(334 28% 28% / .7)!important;color:hsl(334 70% 88%)!important}
+html:not(#z1):not(#z2) body .ob h2.h1,html:not(#z1):not(#z2) body .ob h2.h2{font-family:var(--f-display)!important;font-weight:400!important;letter-spacing:-.01em!important;line-height:1.08!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2) body .ob h2.h1{font-size:40px!important}
+html:not(#z1):not(#z2) body .ob h2.h2{font-size:34px!important}
+html:not(#z1):not(#z2) body .ob h2 span{color:#711844!important;font-weight:400!important;font-style:normal}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ob h2.h1,html[data-oscuro="1"]:not(#z1):not(#z2) body .ob h2.h2{color:hsl(330 18% 94%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ob h2 span{color:hsl(334 70% 84%)!important}
+html:not(#z1):not(#z2) body .ob h3.h3{font-family:var(--f-display)!important;font-weight:400!important;font-size:22px!important;letter-spacing:0!important}
+html:not(#z1):not(#z2) body .ob .lead{font-size:15.5px;line-height:1.5}
+/* Opciones: lista abierta con divisores */
+html:not(#z1):not(#z2) body .ob .opts{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--aura-divider);margin-top:18px}
+html:not(#z1):not(#z2) body .ob .opts .opt{background:transparent!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:16px 8px 16px 4px!important;position:relative;transition:background .2s}
+html:not(#z1):not(#z2) body .ob .opts .opt.on{background:rgba(197,157,196,.16)!important}
+html:not(#z1):not(#z2) body .ob .opts .opt.on::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:2px;background:#711844}
+html:not(#z1):not(#z2) body .ob .opts .opt.on{padding-left:14px!important}
+html:not(#z1):not(#z2) body .ob .opts .opt b{font-size:16px;font-weight:500}
+html:not(#z1):not(#z2) body .ob .opts .opt small{font-size:14px}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ob .opts .opt.on::before{background:hsl(334 60% 75%)}
+/* Tarjetas de bienvenida, tiles y resultado: sin contenedores */
+html:not(#z1):not(#z2) body .ob .card,html:not(#z1):not(#z2) body .ob .tile,html:not(#z1):not(#z2) body .ob .plan{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html:not(#z1):not(#z2) body .ob>div>.card,html:not(#z1):not(#z2) body .ob>.card{border-top:1px solid var(--aura-divider)!important;padding:18px 0!important;margin-top:0!important}
+html:not(#z1):not(#z2) body .ob .card+.card{margin-top:0!important}
+html:not(#z1):not(#z2) body .ob .grid2:has(.tile){border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider);gap:0!important}
+html:not(#z1):not(#z2) body .ob .tile{padding:16px 0!important}
+html:not(#z1):not(#z2) body .ob .tile+.tile{border-left:1px solid var(--aura-divider)!important;padding-left:18px!important}
+html:not(#z1):not(#z2) body .ob .tile .big{color:var(--aura-petrol)!important}
+html:not(#z1):not(#z2) body .ob .plan{padding:16px 0!important;border-top:1px solid var(--aura-divider)!important;margin-top:18px!important}
+html:not(#z1):not(#z2) body .ob .plan .mm>div{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+html:not(#z1):not(#z2) body .ob .plan .mm>div+div{border-left:1px solid var(--aura-divider)!important}
+html:not(#z1):not(#z2) body .ob .plan .plato{box-shadow:none!important;background:transparent!important}
+html:not(#z1):not(#z2) body .ob .rplato h2.ct{font-family:var(--f-display)!important;font-weight:400!important;font-size:24px!important;letter-spacing:0!important}
+html:not(#z1):not(#z2) body .ob .rplato .rpi{background:transparent!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body .ob details.rhow{border-bottom:1px solid var(--aura-divider)!important;padding:14px 0!important}
+html:not(#z1):not(#z2) body .ob details.rhow summary{font-family:var(--f-display);font-size:20px;font-weight:400;min-height:32px}
+html:not(#z1):not(#z2) body .ob .chip{box-shadow:none!important}
+/* Barra de navegación del onboarding */
+html:not(#z1):not(#z2) body .ob-nav{background:linear-gradient(rgba(251,248,243,0),#FBF8F3 40%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ob-nav{background:linear-gradient(transparent,hsl(312 11% 12%) 40%)!important}
+html:not(#z1):not(#z2) body .ob h3.h3 .tiny{font:400 14px var(--f-ui)!important;color:var(--aura-muted)!important;display:inline;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -6654,7 +6696,7 @@ function renderOB(){
     body=`<p class="eyebrow">Paso 3 de 9 · Opcional</p><h2 class="h2" style="margin-top:10px">¿Conoces tu <span>% de grasa?</span></h2>
     <p class="lead">Si te has medido con báscula de bioimpedancia, DEXA o pliegues, ponlo aquí. Si no, lo estimamos con tu IMC.</p>
     <label class="f"><span>% de grasa corporal</span><input class="in dec" type="text" inputmode="decimal" min="3" max="70" data-k="grasa" value="${esc(dec(d.grasa))}" placeholder="Déjalo vacío si no lo sabes"></label>
-    <div class="grid2" style="margin-top:14px"><div class="tile"><div class="lbl">Tu IMC</div><div class="big">${fmt1(imc)}</div></div><div class="tile"><div class="lbl">Grasa estimada</div><div class="big">${fmt1(est)}<small> %</small></div></div></div>
+    <div class="grid2" style="margin-top:14px"><div class="tile"><div class="lbl">Tu IMC</div><div class="big">${isFinite(imc)&&imc>0?fmt1(imc):'—'}</div></div><div class="tile"><div class="lbl">Grasa estimada</div><div class="big">${isFinite(est)&&est>0?fmt1(est)+'<small> %</small>':'—'}</div></div></div>
     <p class="small muted" style="margin-top:10px">Estimación de Deurenberg. Una medición real siempre es más precisa.</p>`;
     ok=okGrasa(d);
   }
@@ -9296,7 +9338,7 @@ function renderResult(){
     <div class="logo">${LOGO}<div><b>VUELVE</b><small>A tu ritmo, hacia ti</small></div></div>
     <p class="eyebrow" style="margin-top:34px">Tu plan está listo</p>
     <h2 class="h1" style="margin-top:8px">${e.t.split(' ').slice(0,-1).join(' ')} <span>${e.t.split(' ').slice(-1)}.</span></h2>
-    <p class="muted" style="margin-top:6px">${e.ic} ${e.s}</p>
+    <p class="muted obsub" style="margin-top:6px">${e.ic} ${e.s}</p>
     ${dias?`<div class="rmeta"><b>${dias}</b><div><span>días para</span> <strong>${esc(pf.metaNombre||'tu fecha')}</strong><small>Cada día que registras cuenta para llegar.</small></div></div>`:''}
     ${r.plan.normal?planCard(r.plan.normal):planCard(r.plan.entreno,'Días de entreno · carga de glucógeno')+planCard(r.plan.descanso,'Días de descanso · oxidación de grasas')}
     <div class="card rplato"><h2 class="ct">En tu plato, en cada comida</h2><p class="small muted" style="margin-top:4px">Repartido en 4 comidas, más o menos:</p>
