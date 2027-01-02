@@ -8269,8 +8269,8 @@ async function pushActivar(){
 async function pushDesactivar(){try{if(PUSH.sub){const ep=PUSH.sub.endpoint;await PUSH.sub.unsubscribe().catch(()=>{});await SB.from('push_subs').delete().eq('endpoint',ep)}PUSH.sub=null;toast('Avisos desactivados')}catch(e){toast(sbErr(e))}}
 async function pushPrefsSync(force){
   const u=me();if(!SERVER||!SB||!SBUID||!u||!u.profile)return;
-  const pf=u.profile,row={user_id:SBUID,chat_on:pf.pushChat!==false,foto_on:pf.fotoAvisos!==false,consejos_on:pf.pushConsejos!==false,foto_prox:pf.fotoUlt?fpProx(u):null,comidas:pcActivas(pf),tz:pcTZ(),actualizado:new Date().toISOString()};
-  const k=JSON.stringify([row.chat_on,row.foto_on,row.consejos_on,row.foto_prox,row.comidas,row.tz]);if(!force&&PUSH.ult===k)return;PUSH.ult=k;
+  const pf=u.profile,row={user_id:SBUID,chat_on:pf.pushChat!==false,foto_on:pf.fotoAvisos!==false,consejos_on:pf.pushConsejos!==false,foto_prox:pf.fotoUlt?fpProx(u):null,comidas:pcActivas(pf),habitos:hbRecList(u),tz:pcTZ(),actualizado:new Date().toISOString()};
+  const k=JSON.stringify([row.chat_on,row.foto_on,row.consejos_on,row.foto_prox,row.comidas,row.habitos,row.tz]);if(!force&&PUSH.ult===k)return;PUSH.ult=k;
   try{await SB.from('push_prefs').upsert(row)}catch(e){}
 }
 /* Recordatorios de comidas: 5 momentos con hora propia; se guardan en el perfil y se mandan desde el servidor */
@@ -8295,6 +8295,7 @@ function pushCardHTML(){
       <label class="fpsw" style="margin-top:12px"><input type="checkbox" id="pchat" ${u.profile.pushChat!==false?'checked':''}> Mensajes de mis retos, invitaciones y toques</label>
       <label class="fpsw" style="margin-top:8px"><input type="checkbox" id="pcons" ${u.profile.pushConsejos!==false?'checked':''}> Consejos para sacarle partido a Vuelve</label>
       <label class="fpsw" style="margin-top:8px"><input type="checkbox" id="pfoto" ${u.profile.fotoAvisos!==false?'checked':''}> Recordatorio de mis fotos de progreso</label>
+      <label class="fpsw" style="margin-top:8px"><input type="checkbox" id="phab" ${u.profile.pushHab!==false?'checked':''}> Recordatorios de mis hábitos <small class="muted">(cada hábito tiene su hora; se activan en el hábito)</small></label>
       ${pcHTML(u)}
       <p class="tiny muted" style="margin-top:8px">Puedes silenciar un chat concreto desde el menú ⋯ de ese reto.</p>
       <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn soft sm" id="ptest">Enviarme una prueba</button><button class="btn ghost sm" id="poff">Desactivar avisos</button></div>`,
@@ -8311,6 +8312,7 @@ function bindPushCard(redraw){
   const off=c.querySelector('#poff');if(off)off.onclick=async()=>{await pushDesactivar();redraw()};
   const pcs=c.querySelector('#pcons');if(pcs)pcs.onchange=()=>{u.profile.pushConsejos=pcs.checked;save();pushPrefsSync(true)};
   const pc=c.querySelector('#pchat');if(pc)pc.onchange=()=>{u.profile.pushChat=pc.checked;save();pushPrefsSync(true)};
+  {const ph=c.querySelector('#phab');if(ph)ph.onchange=()=>{u.profile.pushHab=ph.checked;save();pushPrefsSync(true);toast(ph.checked?'Recordatorios de hábitos activados':'Recordatorios de hábitos desactivados')}}
   const pfo=c.querySelector('#pfoto');if(pfo)pfo.onchange=()=>{u.profile.fotoAvisos=pfo.checked;save();pushPrefsSync(true);renderNavDot()};
   bindPC(c,redraw);
   const t=c.querySelector('#ptest');if(t)t.onclick=async()=>{try{await PUSH.reg.showNotification('Vuelve',{body:'¡Así te llegarán los avisos! 💜',icon:'icon-192.png?v=3',tag:'prueba'})}catch(e){toast('No se pudo mostrar la prueba')}};
@@ -12187,7 +12189,7 @@ function hbCrear(u,redraw,cat0){let cat=cat0||'inc';
     <div class="hbcats" role="tablist">${HB_CAT.map(([k,t])=>`<button role="tab" aria-selected="${cat===k}" data-hc="${k}" class="${cat===k?'on':''}">${t}</button>`).join('')}</div>
     <p class="hbcsub">${HB_CAT.find(c=>c[0]===cat)[2]}</p>
     <div class="hblib">${HB_LIB[cat].map(([n,ic,dias],i)=>`<button data-hl="${i}" ${ya.has(n.toLowerCase())?'disabled':''}>${hbIco(ic)}<span>${n}</span>${ya.has(n.toLowerCase())?'<em>Ya lo tienes</em>':`<i aria-hidden="true">+</i>`}</button>`).join('')}</div>
-    <button class="btn soft block" id="hbown" style="margin-top:14px">Crear el mío</button>`;
+    <button class="btn block" id="hbown" style="margin-top:14px">Crear el mío</button>`;
     box.querySelector('.close').onclick=()=>m.remove();
     box.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{cat=b.dataset.hc;draw()});
     box.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{const [n,ic,dias]=HB_LIB[cat][+b.dataset.hl];m.remove();hbEditar(u,null,redraw,{n,ic,cat,dias})});
@@ -12211,7 +12213,7 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
     <label class="hbf"><span>Fecha de inicio</span><input class="in" type="date" id="hbini" value="${f.ini}" ${nuevo?'':'disabled'}></label>
     <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Método Vuelve</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
     ${nuevo?'':`<div class="hbf hbsw"><label><input type="checkbox" id="hbinteg" ${f.integ?'checked':''}> <span><b>Ya forma parte de mi vida</b><small>Márcalo cuando sientas que este hábito ya es tuyo.</small></span></label></div>`}
-    <div class="hbf hbsw"><label><input type="checkbox" id="hbrec" ${f.rec.on?'checked':''}> <span><b>Recordatorio</b><small>Guardamos la hora que elijas. El envío de recordatorios de hábitos llega en la próxima actualización, y solo si tienes los avisos de Vuelve activados.</small></span></label><input type="time" class="in hbrh" id="hbrh" value="${f.rec.h}" ${f.rec.on?'':'disabled'} aria-label="Hora del recordatorio"></div>
+    <div class="hbf hbsw"><label><input type="checkbox" id="hbrec" ${f.rec.on?'checked':''}> <span><b>Recordatorio</b><small>${pe==='on'?(u.profile&&u.profile.pushHab===false?'Tienes los recordatorios de hábitos desactivados en Configuración → Notificaciones.':'Te avisamos a esta hora los días que toca, solo si aún no lo has hecho.'):pe==='ios-instalar'?'Para recibir avisos en iPhone, añade Vuelve a tu pantalla de inicio.':'Te pediremos permiso para enviarte avisos.'}</small></span></label><input type="time" class="in hbrh" id="hbrh" value="${f.rec.h}" ${f.rec.on?'':'disabled'} aria-label="Hora del recordatorio"></div>
     <p class="hberr" id="hberr" role="alert"></p>
     <button class="btn block" id="hbsave">${nuevo?'Añadir hábito':'Guardar cambios'}</button>
     ${nuevo?'':`<div class="hbmore"><button id="hbpause">${paus?'Reanudar':'Pausar'}</button><button id="hbarch">Archivar</button></div><p class="hbtip" style="text-align:center">Pausar o archivar conserva todo tu historial.</p>`}`;
@@ -12222,7 +12224,11 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
     box.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dw;f.dias=f.dias.includes(i)?f.dias.filter(x=>x!==i):[...f.dias,i];rd()});
     box.querySelector('#hbtodos').onclick=()=>{f.dias=f.dias.length===7?[1,3,5]:HB_TODOS.slice();rd()};
     box.querySelector('#hbnt').onchange=e=>{f.nt=e.target.checked};{const ig=box.querySelector('#hbinteg');if(ig)ig.onchange=e=>{f.integ=e.target.checked}}
-    box.querySelector('#hbrec').onchange=e=>{f.rec.on=e.target.checked;box.querySelector('#hbrh').disabled=!f.rec.on};
+    box.querySelector('#hbrec').onchange=async e=>{const cb=e.target;f.rec.on=cb.checked;box.querySelector('#hbrh').disabled=!f.rec.on;
+      if(cb.checked&&typeof pushEstado==='function'&&pushEstado()!=='on'){const st=pushEstado();
+        if(st==='ios-instalar'||st==='no'||st==='off-line'||st==='bloqueado'){toast(st==='bloqueado'?'Tienes los avisos bloqueados en los ajustes del móvil.':st==='ios-instalar'?'Añade Vuelve a tu pantalla de inicio para recibir avisos.':'Este dispositivo no admite avisos.');cb.checked=false;f.rec.on=false;box.querySelector('#hbrh').disabled=true;return}
+        const okp=await pushActivar();if(!okp){cb.checked=false;f.rec.on=false;box.querySelector('#hbrh').disabled=true}}
+      if(cb.checked&&u.profile&&u.profile.pushHab===false){u.profile.pushHab=true;save()}};
     box.querySelector('#hbsave').onclick=()=>{const n=box.querySelector('#hbnm').value.trim(),ini=box.querySelector('#hbini').value||today(),err=box.querySelector('#hberr');
       if(!n){err.textContent='Ponle un nombre a tu hábito.';return}if(!f.dias.length){err.textContent='Elige al menos un día.';return}
       f.rec.h=box.querySelector('#hbrh').value||'09:00';
@@ -12239,7 +12245,10 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
       box.querySelector('#hbarch').onclick=()=>{h.arch=today();save();hbRecSync(u);m.remove();toast('Hábito archivado. Tu historial se conserva.');redraw()}}
   };draw()}
 /* Recordatorios: solo con consentimiento; se guardan en push_prefs si el servidor los admite */
-function hbRecSync(u){/* pendiente: envío desde el servidor (push_prefs) */}
+/* Recordatorios de hábitos: se mandan desde el servidor (push_prefs.habitos) solo si la usuaria los activa */
+function hbRecList(u){if(!u||u.guest||!u.profile||u.profile.pushHab===false)return [];const t=today();
+  return hbAct(u).filter(h=>h.rec&&h.rec.on&&/^\d{2}:\d{2}$/.test(h.rec.h||'')&&!hbPaus(h,t)&&h.ini<=addDays(t,60)).map(h=>({id:h.id,n:h.n.slice(0,60),h:h.rec.h,dias:hbDias(h,t)}))}
+function hbRecSync(u){if(typeof pushPrefsSync==='function')pushPrefsSync(true)}
 
 /* ---- Introducción Not Twice (onboarding y primera vez) ---- */
 function ntDemo(){const st=['h','h','h','sr','v','fut','fut'],dl=['S','D','L','M','X','J','V'];
