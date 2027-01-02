@@ -5741,6 +5741,29 @@ button.hbd:not(:disabled)::before{content:'';position:absolute;inset:-9px}
 .hbch{position:relative}.hbch::before{content:'';position:absolute;inset:0 -8px}
 html:not(#z1):not(#z2) body .modal .sheet .top .close{position:relative}
 html:not(#z1):not(#z2) body .modal .sheet .top .close::after{content:'';position:absolute;inset:-6px}
+
+/* Registro emocional al cerrar el día */
+.pdfecha{font:500 14px var(--f-ui);color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .modal .sheet h2.pdt{font-family:var(--f-display)!important;font-weight:400!important;font-size:32px!important;line-height:1.1!important;letter-spacing:-.01em!important;color:var(--aura-ink)!important;margin:6px 0 16px!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .sheet h2.pdt{color:hsl(330 18% 94%)!important}
+.mood5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider);padding:12px 0}
+.mood5 button{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:12px;padding:10px 2px 8px;font:500 13px var(--f-ui);color:var(--aura-ink);cursor:pointer;min-height:76px;transition:background .15s,border-color .15s}
+.mood5 .mood-ic{width:30px;height:30px;color:var(--aura-muted)}
+.mood5 button.on{background:hsl(357 48% 93%);border-color:hsl(330 65% 27% / .35);color:#711844}
+.mood5 button.on .mood-ic{color:#711844}
+.mood5 button:focus-visible{outline:2px solid #711844;outline-offset:2px}
+html[data-oscuro="1"] .mood5 button{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .mood5 button.on{background:hsl(334 28% 28% / .6);border-color:hsl(334 60% 80% / .4);color:hsl(334 70% 88%)}
+html[data-oscuro="1"] .mood5 button.on .mood-ic{color:hsl(334 70% 88%)}
+.pdnl{display:block;margin:18px 0 8px;font:500 15px var(--f-ui);color:var(--aura-ink)}
+.pdnl span{font-weight:400;font-size:13px;color:var(--aura-muted);margin-left:4px}
+html[data-oscuro="1"] .pdnl{color:hsl(330 18% 94%)}
+.pdnota{width:100%;box-sizing:border-box;font:400 16px/1.5 var(--f-ui)!important;resize:vertical;min-height:84px}
+.pdpriv{font-size:12.5px;color:var(--aura-muted);margin:8px 0 0}
+.ntanim{text-align:left;margin-top:6px}
+.ntap{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 8px}
+.ntap span{display:inline-flex;align-items:center;gap:6px;font-size:14px}.ntap .mood-ic{width:22px;height:22px}.ntap b{font-weight:550}
+.dyac .mood-ic,.cpan .mood-ic{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -10600,7 +10623,6 @@ function vDiario(){
   ${CT==='mac'?'':`<div class="datenav"><button class="ar" id="dp">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'<small>Tu resumen de hoy</small>':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn">→</button></div>`}
   ${CT==='cal'?DAYC:CT==='mac'?MACC:''}
   ${CT==='mic'?microCardHTML(u,log):''}
-  ${CT==='cal'?animoCardHTML(u,UI.date):''}
   ${CT==='cal'?habHoyHTML(u,UI.date):''}
   ${CT==='cal'?ayunoPromoHTML(u):''}
   ${CT==='cal'&&UI.date===today()?ayunoCardHTML(u):''}
@@ -10624,13 +10646,12 @@ function vDiario(){
   if($('#add'))$('#add').onclick=()=>openAdd(null);
   if($('#fl1'))$('#fl1').onclick=()=>openAdd(null);
   mxBind();
-  if($('#aned'))$('#aned').onclick=()=>preguntarDia(UI.date);
-  if($('#cerrar'))$('#cerrar').onclick=()=>{const lg=dayLog(u,UI.date),st=dayStatus(u,UI.date),t=totals(lg.foods).k,tg2=targetFor(u,UI.date).kcal;
+  if($('#cerrar'))$('#cerrar').onclick=()=>{const D0=UI.date;preguntarDia(D0,{cierre:()=>{UI.date=D0;cerrarDia(u)}})};
+  const cerrarDia=u=>{const lg=dayLog(u,UI.date),st=dayStatus(u,UI.date),t=totals(lg.foods).k,tg2=targetFor(u,UI.date).kcal;
     lg.cerrado=true;if(UI.date===addDays(today(),-1))u.celebrado=UI.date;save();vDiario();
     if(st==='ok')celebrarDia(u,UI.date,false);
     else if(t<tg2)celebrate('dia-cerrado','Día cerrado',`Te has quedado ${fmt(tg2-t)} kcal por debajo. Comer muy poco también frena: mañana intenta acercarte a tu objetivo.`,{n:0,ms:4500});
-    else celebrate('corazon','Día cerrado',`Te has pasado ${fmt(t-tg2)} kcal. No pasa nada: un día no define nada. Mañana, vuelve.`,{n:0,ms:4500});
-    preguntarDia(UI.date,{tras:st==='ok'?4700:4600})};
+    else celebrate('corazon','Día cerrado',`Te has pasado ${fmt(t-tg2)} kcal. No pasa nada: un día no define nada. Mañana, vuelve.`,{n:0,ms:4500})};
   $$('[data-meal]').forEach(b=>b.onclick=()=>openAdd(b.dataset.meal));
   weekStripBind(u);fdBind();
   $$('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();dayLog(u,UI.date).foods.splice(+b.dataset.del,1);save();vDiario()});
@@ -11989,31 +12010,31 @@ function abrirPromoFotos(){
 
 
 /* ---------- ¿Qué tal te fue el día? + balance semanal ---------- */
-const ANIMOS=[['muy_bien',ico('animo-muy-bien','mi'),'Muy bien','#dcece6','#3f7a62'],['regular',ico('animo-regular','mi'),'Regular','#f4e8dc','#93703a'],['mal',ico('animo-mal','mi'),'Mal','#f6dddf','#8d4769'],['muy_mal',ico('animo-muy-mal','mi'),'Muy mal','#e3d1d9','#7a3350']];
+const MOOD_SVG=m=>`<svg class="mi mood-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".9" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r=".9" fill="currentColor" stroke="none"/>${m}</svg>`;
+const ANIMOS=[['muy_bien',MOOD_SVG('<path d="M7.8 13.6c1.2 3 7.2 3 8.4 0"/>'),'Muy bien','#dcece6','#3f7a62'],['bien',MOOD_SVG('<path d="M9 14.6c1.6 1.3 4.4 1.3 6 0"/>'),'Bien','#e6efe2','#5b7f4e'],['regular',MOOD_SVG('<path d="M9 15.2h6"/>'),'Regular','#f4e8dc','#93703a'],['mal',MOOD_SVG('<path d="M9 16.2c1.6-1.3 4.4-1.3 6 0"/>'),'Mal','#f6dddf','#8d4769'],['muy_mal',MOOD_SVG('<path d="M8.3 16.8c1.6-2.4 5.8-2.4 7.4 0M7.6 7.6l2.6 1.1M16.4 7.6l-2.6 1.1"/>'),'Muy mal','#e3d1d9','#7a3350']];
 const animoOf=k=>ANIMOS.find(a=>a[0]===k);
 let PD_PEND=false;
-function preguntarDia(date,{tras=0}={}){
+/* Registro emocional: solo en «Cerrar mi día» (y para editar un día desde Mi diario). Todo es opcional. */
+function preguntarDia(date,{tras=0,cierre=null}={}){
   if(PD_PEND||document.querySelector('.pdsheet'))return;
   const u=me(),lg=dayLog(u,date);let sel=lg.animo||null;PD_PEND=true;
   const abrir=()=>{
     if(tras&&document.querySelector('.modal'))return setTimeout(abrir,600);PD_PEND=false;
     if(document.querySelector('.pdsheet'))return;
     const hoy=date===today(),d=parse(date);
-    const m=modal(`<div class="top"><b>${hoy?'Tu día de hoy':cap(DOWL[d.getDay()])+' '+d.getDate()+' '+MON[d.getMonth()]}</b><button class="close">✕</button></div>
-      <h3 class="h2" style="font-size:24px;margin-top:12px">¿Qué tal te fue <span>${hoy?'hoy':'ese día'}?</span></h3>
-      <div class="animos">${ANIMOS.map(([k,e,t,bg,fg])=>`<button data-an="${k}" class="${sel===k?'on':''}" style="--abg:${bg};--afg:${fg}"><span>${e}</span>${t}</button>`).join('')}</div>
-      <label class="f"><span>Notas <span class="muted" style="font-weight:500">(opcional)</span></span>
-        <textarea class="in" id="anota" rows="4" style="font-family:inherit;font-size:16px;line-height:1.5" placeholder="Ej. Cena en el bar con amigos, comí más de lo previsto y con muchas calorías vacías. Dormí poco.">${esc(lg.nota||'')}</textarea></label>
-      <p class="tiny muted" style="margin-top:6px">Al final de la semana verás tus notas juntas para entender qué te ayuda y qué no.</p>
-      <div class="err" id="aerr"></div>
-      <button class="btn block" style="margin-top:12px" id="asv">Guardar</button>
-      <button class="btn ghost block" style="margin-top:6px" id="askip">Ahora no</button>`,'pdsheet');
-    m.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{sel=b.dataset.an;m.querySelectorAll('[data-an]').forEach(x=>x.classList.toggle('on',x===b))});
-    m.querySelector('#askip').onclick=()=>m.remove();
-    m.querySelector('#asv').onclick=()=>{const nota=m.querySelector('#anota').value.trim();
-      if(!sel&&!nota){m.querySelector('#aerr').textContent='Elige cómo te fue o escribe una nota.';return}
-      const l=dayLog(u,date);if(sel)l.animo=sel;else delete l.animo;if(nota)l.nota=nota.slice(0,1500);else delete l.nota;
-      save();m.remove();toast('Guardado en tu diario ✓');if(UI.view==='diario')vDiario();if(UI.view==='progreso')vProgreso()};
+    const m=modal(`<div class="top"><span class="pdfecha">${hoy?'Hoy':cap(DOWL[d.getDay()])+' '+d.getDate()+' de '+MONL[d.getMonth()]}</span><button class="close" aria-label="Cerrar">✕</button></div>
+      <h2 class="pdt">${hoy?'¿Cómo te has sentido hoy?':'¿Cómo te sentiste ese día?'}</h2>
+      <div class="mood5" role="radiogroup" aria-label="Estado de ánimo">${ANIMOS.map(([k,ic,t])=>`<button type="button" role="radio" aria-checked="${sel===k}" data-an="${k}" class="${sel===k?'on':''}">${ic}<span>${t}</span></button>`).join('')}</div>
+      <label class="pdnl" for="anota">${hoy?'¿Hay algo que quieras recordar de hoy?':'¿Hay algo que quieras recordar de ese día?'} <span>Opcional</span></label>
+      <textarea class="in pdnota" id="anota" rows="3" maxlength="1500">${esc(lg.nota||'')}</textarea>
+      <p class="pdpriv">Solo lo ves tú. Lo encontrarás en Mi constancia → Mi diario.</p>
+      <button class="btn block" style="margin-top:14px" id="asv">${cierre?'Cerrar mi día':'Guardar'}</button>`,'pdsheet');
+    m.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.an?null:b.dataset.an;m.querySelectorAll('[data-an]').forEach(x=>{const on=x.dataset.an===sel;x.classList.toggle('on',on);x.setAttribute('aria-checked',on)})});
+    m.querySelector('#asv').onclick=()=>{const nota=m.querySelector('#anota').value.trim(),l=dayLog(u,date);
+      if(sel)l.animo=sel;else delete l.animo;if(nota)l.nota=nota.slice(0,1500);else delete l.nota;
+      save();m.remove();if(typeof ntMedCheck==='function')ntMedCheck(u);
+      if(cierre){cierre();return}
+      toast('Guardado en tu diario');if(UI.view==='diario')vDiario();if(UI.view==='progreso')vProgreso()};
   };
   setTimeout(abrir,tras);
 }
@@ -12067,11 +12088,10 @@ function maybeBalanceSemana(){
     u.balanceVisto=prev;save();
     const m=modal(`<div class="top"><b>${habs?'Tu cierre semanal':`${ico('notas','mi')} Tu semana en notas`}</b><button class="close">✕</button></div>
       ${habs?ntSemanaHTML(u,prev):''}
-      ${notas?`${habs?'<h3 class="ntq" style="margin-top:22px">Tu semana en notas</h3>':''}<p class="muted" style="margin-top:8px">Así te fue la semana pasada. Mira qué tenían en común los días buenos y los difíciles.</p>
-      <div id="balm">${balanceHTML(u,prev,true)}</div>`:''}
+      ${notas?ntAnimoSemHTML(u,prev):''}
       <button class="btn block" style="margin-top:18px" id="bok">${habs?'Empezar mi semana':'A por esta semana'} →</button>`,'wide'+(habs?' ntclose':''));
     const guarda=habs?ntSemanaBind(m,u):()=>{};
-    m.querySelector('#bok').onclick=()=>{guarda();m.remove();if(UI.view==='diario')vDiario()};if(notas)bindBalance(m,u,()=>{})};
+    m.querySelector('#bok').onclick=()=>{guarda();m.remove();if(UI.view==='diario')vDiario()};const vd=m.querySelector('#ntvdia');if(vd)vd.onclick=()=>{guarda();m.remove();UI.view='progreso';UI.pn1='cons';UI.pn3='semana';UI.cpRef=prev;renderApp();setTimeout(()=>{const x=$('#cpdia');if(x)x.scrollIntoView({block:'start'})},80)}};
   setTimeout(go,1200);
 }
 
@@ -12291,6 +12311,11 @@ function ntOnboard(next){const u=me();if(!u||u.guest||u.ntIntro||hbAll(u).length
 
 /* ---- Cierre semanal: Tu semana en perspectiva ---- */
 const NT_OPC=[['momento','Elegir un momento concreto','plan-fecha'],['sencillo','Hacerlo más sencillo','act-ligera'],['rutina','Mantener mi rutina','corazon'],['ajustar','Ajustar un hábito','editar'],['propia','Escribir mi propia intención','notas']];
+function ntAnimoSemHTML(u,ws){const D=[...Array(7)].map((_,i)=>addDays(ws,i)),an=D.filter(d=>u.logs[d]?.animo),nt=D.filter(d=>u.logs[d]?.nota).length;
+  const cnt=ANIMOS.map(a=>[a,an.filter(d=>u.logs[d].animo===a[0]).length]).filter(x=>x[1]);
+  return `<section class="ntanim"><h3 class="ntq">Cómo te has sentido</h3>${an.length>=2?`<div class="ntap">${cnt.map(([a,c])=>`<span style="color:${a[4]}">${a[1]}<b>${c}</b> ${a[2].toLowerCase()}</span>`).join('')}</div>`:''}
+    <p class="ntl">${an.length>=2?`Registraste cómo te sentías ${an.length} ${an.length===1?'día':'días'}`:an.length?'Registraste cómo te sentías un día':'No registraste tu ánimo esta semana'}${nt?` y escribiste ${nt} ${nt===1?'nota':'notas'}`:''}.</p>
+    <button class="cplk" id="ntvdia">Releer en Mi diario →</button></section>`}
 function ntSemanaHTML(u,ws){const hs=hbAll(u);if(!hs.length)return '';const we=addDays(ws,6),S=hbStats(u,ws,we,hs),f=d=>`${parse(d).getDate()} ${MON[parse(d).getMonth()]}`;
   const cab=S.vueltas?`<h2 class="ntbig">Has vuelto a ti.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntnum"><b class="ed-num">${S.vueltas}</b> ${S.vueltas>1?'vueltas':'vuelta'}</p><p class="ntl">${S.vueltas>1?`Retomaste hábitos ${S.vueltas} veces esta semana.`:'Retomaste un hábito esta semana.'}</p>
       <ul class="ntvl">${S.lista.map(([h,d])=>`<li>${hbDot(u,h,d,'span')}<b>${esc(h.n)}</b><span>· ${HB_DN[parse(d).getDay()]} ${parse(d).getDate()}</span></li>`).join('')}</ul>`
