@@ -5422,6 +5422,203 @@ html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .axl{
  html:not(#z1):not(#z2) body .modal.kbon .sheet.addx[data-mode=buscar]:not(.sub) .axhd{top:33px}}
 html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .mealpick{margin-right:46px!important;gap:6px!important}
 html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .mealpick button{min-width:0;padding-left:2px!important;padding-right:2px!important;font-size:13px!important;letter-spacing:-.1px}
+
+/* =====================  NOT TWICE · HÁBITOS  ===================== */
+:root{--hb-done:hsl(91 14% 60%);--hb-done-i:#fff;--hb-miss:hsl(29 82% 88%);--hb-miss-i:hsl(27 55% 42%);--hb-none:hsl(330 5% 76%);--hb-rest:hsl(302 30% 88%);--hb-back:hsl(173 34% 29%);--hb-fut:hsl(330 12% 95%);--hb-ring:hsl(0 0% 100%)}
+html[data-oscuro="1"]{--hb-done:hsl(91 18% 52%);--hb-miss:hsl(29 45% 32%);--hb-miss-i:hsl(29 80% 80%);--hb-none:hsl(330 6% 42%);--hb-rest:hsl(302 18% 30%);--hb-back:hsl(173 40% 45%);--hb-fut:hsl(330 6% 20%);--hb-ring:hsl(312 11% 12%)}
+.hbd{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;border:0;padding:0;margin:0 auto;box-sizing:border-box;cursor:pointer;flex:none;position:relative;font:inherit}
+.hbd svg{width:15px;height:15px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hbd.s-h{background:var(--hb-done)}.hbd.s-h svg{stroke:var(--hb-done-i)}
+.hbd.s-v{background:var(--hb-back);box-shadow:0 0 0 2px var(--hb-ring),0 0 0 3.5px var(--hb-back)}.hbd.s-v svg{stroke:#fff}
+.hbd.s-n{background:var(--hb-miss)}.hbd.s-n svg{stroke:var(--hb-miss-i)}
+.hbd.s-sr{background:transparent;border:1.5px solid var(--hb-none)}
+.hbd.s-d,.hbd.s-p{background:var(--hb-rest);transform:scale(.62)}
+.hbd.s-fut{background:var(--hb-fut);border:1px dashed var(--hb-none);cursor:default;transform:scale(.8)}
+.hbd.s-pre{background:transparent;cursor:default}
+.hbd.s-pre::after{content:'';width:4px;height:4px;border-radius:50%;background:var(--hb-none)}
+.hbd:focus-visible{outline:2px solid #711844;outline-offset:3px}
+button.hbd:not(:disabled):active{transform:scale(.9)}
+/* Sección en Hoy */
+.hbsec{margin:26px 0 8px;padding-top:18px;border-top:1px solid var(--aura-divider)}
+.hbhd{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hbhd h2{font-family:var(--f-display);font-weight:400;font-size:28px;margin:0;color:var(--aura-ink);letter-spacing:-.01em}
+html[data-oscuro="1"] .hbhd h2{color:hsl(330 18% 94%)}
+.hbadd{width:40px;height:40px;border-radius:50%;border:1px solid var(--aura-divider);background:transparent;color:#711844;display:grid;place-items:center;cursor:pointer}
+.hbadd .mi{width:20px;height:20px}
+html[data-oscuro="1"] .hbadd{color:hsl(334 60% 80%);border-color:hsl(0 0% 100% / .15)}
+.hbint{margin:0 0 12px;font-size:14.5px;color:var(--aura-ink);line-height:1.4}
+.hbint span{display:block;font-size:12.5px;color:var(--aura-muted);margin-bottom:2px}
+html[data-oscuro="1"] .hbint{color:hsl(330 18% 94%)}
+.hbmx{display:flex;flex-direction:column}
+.hbwh,.hbrow{display:grid;grid-template-columns:minmax(92px,1fr) repeat(7,30px) 20px;align-items:center;column-gap:1px}
+@media (min-width:600px){.hbwh,.hbrow{grid-template-columns:minmax(120px,1fr) repeat(7,38px) 22px;column-gap:2px}}
+.hbwh{padding-bottom:6px}
+.hbwd{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:5px 0;border-radius:10px;color:var(--aura-muted);font:inherit;cursor:pointer;min-height:44px;justify-content:center}
+span.hbwd{cursor:default}
+.hbwd small{font-size:11.5px;font-weight:500}
+.hbwd b{font:500 14px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--aura-ink)}
+.hbwd.sel{background:hsl(330 40% 93%)}.hbwd.sel b,.hbwd.sel small{color:#711844}
+.hbwd.hoy b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+html[data-oscuro="1"] .hbwd b{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .hbwd.sel{background:hsl(334 28% 28% / .7)}html[data-oscuro="1"] .hbwd.sel b,html[data-oscuro="1"] .hbwd.sel small{color:hsl(334 70% 88%)}
+.hbrow{border-top:1px solid var(--aura-divider);min-height:54px}
+.hbrow:last-child{border-bottom:1px solid var(--aura-divider)}
+.hbn{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:8px 4px 8px 0;text-align:left;font:400 15px var(--f-ui);color:var(--aura-ink);cursor:pointer;min-width:0;min-height:44px}
+.hbn span{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.hbn em{display:block;font-style:normal;font-size:12px;color:var(--aura-muted)}
+.hbic{width:20px;height:20px;flex:none;color:var(--aura-muted)}
+html[data-oscuro="1"] .hbn{color:hsl(330 18% 94%)}
+.hbch{border:0;background:transparent;color:var(--aura-muted);width:22px;height:44px;padding:0;cursor:pointer;display:grid;place-items:center}
+.hbch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hbempty{padding:6px 0 4px}.hbempty p{font-size:15px;line-height:1.5;color:var(--aura-ink);margin:0 0 14px}
+html[data-oscuro="1"] .hbempty p{color:hsl(330 18% 94%)}
+.hbweek,.hblink{border:0;background:transparent;color:#711844;font:500 15px var(--f-ui);padding:14px 0 4px;cursor:pointer;min-height:44px}
+html[data-oscuro="1"] .hbweek,html[data-oscuro="1"] .hblink{color:hsl(334 60% 80%)}
+/* Tarjeta contextual Not Twice */
+.ntcard{margin:16px 0 4px;padding:16px 18px 14px;border-radius:14px;background:hsl(100 16% 93%)}
+html[data-oscuro="1"] .ntcard{background:hsl(100 10% 20%)}
+.ntey{display:inline-block;margin:0 0 8px;padding:4px 10px;border-radius:999px;background:hsl(100 14% 86%);color:hsl(173 30% 24%);font:500 11.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase}
+html[data-oscuro="1"] .ntey{background:hsl(100 12% 28%);color:hsl(100 30% 85%)}
+.ntcard h3{font-family:var(--f-display);font-weight:400;font-size:26px;margin:0 0 4px;color:var(--aura-ink)}
+.ntcard p:not(.ntey){margin:0;font-size:14.5px;color:var(--aura-ink);line-height:1.45}
+html[data-oscuro="1"] .ntcard h3,html[data-oscuro="1"] .ntcard p:not(.ntey){color:hsl(330 18% 94%)}
+.ntacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ntgo{border:0;background:transparent;color:#711844;font:500 15px var(--f-ui);padding:6px 0;cursor:pointer;min-height:40px}
+.ntchip{display:inline-flex;align-items:center;gap:6px;border:1px solid hsl(100 12% 80%);background:hsl(0 0% 100% / .6);border-radius:999px;padding:8px 12px;font:500 14px var(--f-ui);color:var(--aura-ink);cursor:pointer;min-height:40px}
+.ntchip .hbic{width:17px;height:17px}
+html[data-oscuro="1"] .ntgo{color:hsl(334 60% 80%)}html[data-oscuro="1"] .ntchip{background:hsl(0 0% 100% / .06);color:hsl(330 18% 94%);border-color:hsl(0 0% 100% / .15)}
+/* Hojas */
+.hbsheet .top b{display:flex;align-items:center;gap:8px}
+.hbsd{margin:6px 0 12px;color:var(--aura-muted);font-size:14.5px}
+.hbopts{display:flex;flex-direction:column;border-top:1px solid var(--aura-divider)}
+.hbopts button{display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--aura-divider);background:transparent;padding:14px 4px;text-align:left;font:inherit;color:var(--aura-ink);cursor:pointer;min-height:56px}
+.hbopts button.on{background:rgba(197,157,196,.14)}
+.hbopts .hbd{margin:0;cursor:inherit}
+.hbopts b{font-weight:500;font-size:15.5px;display:block}.hbopts small{font-size:13px;color:var(--aura-muted)}
+html[data-oscuro="1"] .hbopts button{color:hsl(330 18% 94%)}
+.hbcats,.hbseg{display:flex;border-bottom:1px solid var(--aura-divider);gap:4px;margin-top:8px}
+.hbcats button,.hbseg button{flex:1;border:0;background:transparent;padding:10px 4px;font:500 14.5px var(--f-ui);color:var(--aura-muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;min-height:44px}
+.hbcats button.on,.hbseg button.on{color:#711844;border-bottom-color:#711844}
+html[data-oscuro="1"] .hbcats button.on,html[data-oscuro="1"] .hbseg button.on{color:hsl(334 60% 80%);border-bottom-color:hsl(334 60% 80%)}
+.hbcsub{font-size:13.5px;color:var(--aura-muted);margin:10px 0 4px}
+.hblib{display:flex;flex-direction:column}
+.hblib button{display:flex;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--aura-divider);background:transparent;padding:13px 2px;font:400 15.5px var(--f-ui);color:var(--aura-ink);cursor:pointer;text-align:left;min-height:52px}
+.hblib button span{flex:1}.hblib button i{font-style:normal;color:#711844;font-size:22px;line-height:1}.hblib button em{font-style:normal;font-size:12.5px;color:var(--aura-muted)}
+.hblib button:disabled{opacity:.6;cursor:default}
+html[data-oscuro="1"] .hblib button{color:hsl(330 18% 94%)}html[data-oscuro="1"] .hblib button i{color:hsl(334 60% 80%)}
+.hbf{display:block;margin-top:16px}.hbf>span{display:block;font:500 13.5px var(--f-ui);color:var(--aura-muted);margin-bottom:6px}
+.hbf .in{width:100%;box-sizing:border-box}
+.hbics{display:flex;flex-wrap:wrap;gap:6px}
+.hbics button{width:42px;height:42px;border-radius:10px;border:1px solid var(--aura-divider);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--aura-muted)}
+.hbics button.on{border-color:#711844;color:#711844;background:hsl(330 40% 96%)}
+html[data-oscuro="1"] .hbics button.on{background:hsl(334 28% 28% / .5);color:hsl(334 60% 80%);border-color:hsl(334 60% 80%)}
+.hbdays{display:flex;gap:6px}
+.hbdays button{flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid var(--aura-divider);background:transparent;font:500 14.5px var(--f-ui);color:var(--aura-ink);cursor:pointer}
+.hbdays button.on{background:#711844;border-color:#711844;color:#fff}
+html[data-oscuro="1"] .hbdays button{color:hsl(330 18% 94%)}html[data-oscuro="1"] .hbdays button.on{background:hsl(334 50% 62%);border-color:transparent;color:hsl(312 11% 12%)}
+.hblink{padding:8px 0;min-height:36px;font-size:14px}
+.hbtip{font-size:13px;color:var(--aura-muted);margin:6px 0 0;line-height:1.4}
+.hbsw{display:flex;align-items:center;gap:12px;border-top:1px solid var(--aura-divider);padding-top:14px}
+.hbsw label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer}
+.hbsw input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:#711844;flex:none}
+.hbsw b{display:block;font-weight:500;font-size:15px}.hbsw small{display:block;font-size:13px;color:var(--aura-muted);line-height:1.35}
+.hbsw .hbrh{width:110px!important;flex:none}
+.hberr{color:#BE504C;font-size:14px;min-height:18px;margin:10px 0 4px}
+.hbmore{display:flex;justify-content:center;gap:24px;margin-top:10px}
+.hbmore button{border:0;background:transparent;color:var(--aura-muted);font:500 14.5px var(--f-ui);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
+.hbadj{background:hsl(29 80% 95%);border-radius:12px;padding:12px 14px;margin-top:10px}
+.hbadj p{margin:0;font-size:14px;line-height:1.45;color:var(--aura-ink)}
+html[data-oscuro="1"] .hbadj{background:hsl(29 30% 20%)}html[data-oscuro="1"] .hbadj p{color:hsl(330 18% 94%)}
+/* Intro y onboarding Not Twice */
+html:not(#z1):not(#z2) body .modal .sheet.ntsheet{background:linear-gradient(170deg,#FEFDFC 0%,#FBF8F3 50%,#F6F0F7 100%)!important;max-width:480px;max-height:94vh;overflow-y:auto;padding:28px 24px 24px!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .sheet.ntsheet{background:linear-gradient(170deg,hsl(312 11% 12%),hsl(300 12% 14%))!important}
+.ntin h2,.ntob h2{font-family:var(--f-display);font-weight:400;font-size:40px;line-height:1.05;margin:6px 0 12px;color:var(--aura-ink);letter-spacing:-.015em}
+.ntl{font-size:15.5px;line-height:1.5;color:var(--aura-ink);margin:0 0 14px}
+html[data-oscuro="1"] .ntin h2,html[data-oscuro="1"] .ntob h2,html[data-oscuro="1"] .ntl{color:hsl(330 18% 94%)}
+.ntdemo{margin:18px 0 8px;display:flex;flex-direction:column;gap:6px}
+.ntdr{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center;align-items:center}
+.ntdr small{font-size:13px;color:var(--aura-muted);font-weight:500}
+.ntdr .hbd{width:32px;height:32px;cursor:default}.ntdr .hbd svg{width:17px;height:17px}
+.ntdr em{font-style:normal;font-size:12.5px;background:hsl(100 16% 90%);color:hsl(173 30% 24%);padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ntpr{list-style:none;padding:14px 0;margin:10px 0 18px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider);display:flex;flex-direction:column;gap:12px}
+.ntpr li{display:flex;gap:14px;align-items:center;font-size:15.5px;color:var(--aura-ink)}
+.ntpr .hbic{width:24px;height:24px;color:hsl(173 34% 29%)}
+html[data-oscuro="1"] .ntpr li{color:hsl(330 18% 94%)}
+.ntno{display:block;margin:8px auto 0;border:0;background:transparent;color:var(--aura-ink);font:500 15px var(--f-ui);min-height:44px;cursor:pointer;padding:0 16px}
+html[data-oscuro="1"] .ntno{color:hsl(330 18% 94%)}
+.ntcat{border-top:1px solid var(--aura-divider);padding:14px 0 4px}
+.ntcat h3{font-family:var(--f-display);font-weight:400;font-size:22px;margin:0;color:var(--aura-ink)}
+.ntcat p{font-size:13.5px;color:var(--aura-muted);margin:2px 0 10px}
+html[data-oscuro="1"] .ntcat h3{color:hsl(330 18% 94%)}
+.ntchips{display:flex;flex-wrap:wrap;gap:8px}
+.ntchips button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--aura-divider);background:transparent;border-radius:999px;padding:8px 12px;font:500 14px var(--f-ui);color:var(--aura-ink);cursor:pointer;min-height:40px}
+.ntchips button .hbic{width:17px;height:17px}
+.ntchips button.on{background:#711844;border-color:#711844;color:#fff}.ntchips button.on .hbic{color:#fff}
+html[data-oscuro="1"] .ntchips button{color:hsl(330 18% 94%)}html[data-oscuro="1"] .ntchips button.on{background:hsl(334 50% 62%);color:hsl(312 11% 12%)}
+/* Mi constancia */
+.hbcons h2{font-family:var(--f-display);font-weight:400}
+.hbch2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.hbch2 h2{margin:0!important}
+.hbnav{display:flex;align-items:center;gap:6px}
+.hbnav b{font:500 14px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--aura-ink);min-width:110px;text-align:center}
+.hbnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--aura-divider);background:transparent;color:var(--aura-ink);font-size:18px;cursor:pointer}
+.hbnav button:disabled{opacity:.35;cursor:default}
+html[data-oscuro="1"] .hbnav b,html[data-oscuro="1"] .hbnav button{color:hsl(330 18% 94%)}
+.hbleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 4px;font-size:12.5px;color:var(--aura-muted)}
+.hbleg span{display:inline-flex;align-items:center;gap:6px}
+.hbleg .hbd{width:18px;height:18px;cursor:default;margin:0}.hbleg .hbd svg{width:11px;height:11px}
+.hbleg .hbd.s-v{box-shadow:0 0 0 1.5px var(--hb-ring),0 0 0 2.5px var(--hb-back)}
+.hbmet{display:grid;grid-template-columns:1fr 1fr;margin:16px 0 6px;border-top:1px solid var(--aura-divider)}
+.hbmet>div{padding:14px 12px 12px 0;display:flex;flex-direction:column;gap:4px}
+.hbmet>div:nth-child(even){border-left:1px solid var(--aura-divider);padding-left:16px}
+.hbmet4>div:nth-child(n+3){border-top:1px solid var(--aura-divider)}
+.hbmet b{font-size:34px!important;color:var(--aura-petrol)!important;line-height:1}
+.hbmet b small{font-size:15px;color:var(--aura-muted);font-weight:400}
+.hbmet span{font-size:13.5px;color:var(--aura-ink);line-height:1.35}
+html[data-oscuro="1"] .hbmet span{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .hbmet b{color:hsl(165 40% 70%)!important}
+.hbnote{display:flex;align-items:center;gap:10px;background:hsl(100 16% 93%);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--aura-ink);margin:12px 0 0}
+.hbnote .hbic{color:hsl(173 34% 29%)}
+html[data-oscuro="1"] .hbnote{background:hsl(100 10% 20%);color:hsl(330 18% 94%)}
+.hbempty2{font-size:14.5px;color:var(--aura-muted)}
+.hbmon{border-top:1px solid var(--aura-divider);padding:14px 0 10px}
+.hbmh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.hbmh b{font-weight:500;font-size:15px;flex:1;color:var(--aura-ink)}.hbmh small{font-size:12.5px;color:var(--aura-muted)}
+html[data-oscuro="1"] .hbmh b{color:hsl(330 18% 94%)}
+.hbmgh,.hbmgd{display:grid;grid-template-columns:repeat(7,1fr);justify-items:center}
+.hbmgh small{font-size:11.5px;color:var(--aura-muted);font-weight:500;padding-bottom:4px}
+.hbmc{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 0}
+.hbmc small{font-size:10.5px;color:var(--aura-muted);font-variant-numeric:tabular-nums}
+.hb3m{display:block;margin-top:8px}
+.hb3b{stroke:var(--aura-divider);stroke-width:1}
+.hb3r{fill:var(--hb-done)}.hb3v{fill:var(--hb-back)}.hb3n{stroke:var(--hb-none);stroke-width:1.5;stroke-dasharray:2 3}
+.hb3t{font:500 11px var(--f-ui);fill:var(--aura-muted)}
+.hb3k{display:inline-block;width:12px;height:12px;border-radius:3px}.hb3k.r{background:var(--hb-done)}.hb3k.v{background:var(--hb-back);border-radius:50%}.hb3k.n{border-top:1.5px dashed var(--hb-none);height:0;border-radius:0}
+/* Cierre semanal */
+.ntsem{text-align:center;padding-top:6px}
+.ntsem .ntey{margin-top:6px}
+.ntbig{font-family:var(--f-display);font-weight:400;font-size:38px;line-height:1.05;margin:8px 0 6px;color:var(--aura-ink)}
+.ntrng{font-size:14.5px;color:var(--aura-muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
+.ntnum{margin:4px 0 2px;font-family:var(--f-display);font-size:36px;color:var(--aura-petrol)}
+.ntnum b{font-size:46px!important;color:var(--aura-petrol)!important}
+.ntvl{list-style:none;padding:0;margin:10px 0 0;text-align:left;border-top:1px solid var(--aura-divider)}
+.ntvl li{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--aura-divider);font-size:15px;color:var(--aura-ink)}
+.ntvl li .hbd{margin:0 4px 0 2px;cursor:default}.ntvl li b{font-weight:500}.ntvl li span:last-child{color:var(--aura-muted)}
+.ntq{font-family:var(--f-display);font-weight:400;font-size:24px;line-height:1.15;margin:24px 0 10px;color:var(--aura-ink);text-align:left}
+.ntopc{display:flex;flex-direction:column;gap:8px;text-align:left}
+.ntopc button{display:flex;align-items:center;gap:12px;border:1px solid var(--aura-divider);background:transparent;border-radius:12px;padding:12px 14px;font:400 15px var(--f-ui);color:var(--aura-ink);cursor:pointer;min-height:50px}
+.ntopc button span{flex:1;text-align:left}.ntopc .mi{width:20px;height:20px;color:var(--aura-muted)}
+.ntopc button i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--hb-none);flex:none}
+.ntopc button.on{border-color:#711844;background:hsl(330 40% 97%)}.ntopc button.on i{border:5px solid #711844}
+.ntown{margin-top:10px;width:100%;box-sizing:border-box}
+html[data-oscuro="1"] .ntbig,html[data-oscuro="1"] .ntq,html[data-oscuro="1"] .ntvl li,html[data-oscuro="1"] .ntopc button{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .ntopc button.on{background:hsl(334 28% 28% / .4);border-color:hsl(334 60% 80%)}html[data-oscuro="1"] .ntopc button.on i{border-color:hsl(334 60% 80%)}
+html[data-oscuro="1"] .ntnum,html[data-oscuro="1"] .ntnum b{color:hsl(165 40% 70%)!important}
+@media (min-width:900px){.hbsec{max-width:620px}}
+.hbcons .hbmx,.hbcons .hbleg{max-width:640px}
+html:not(#z1):not(#z2) body .modal .sheet .ntin h2,html:not(#z1):not(#z2) body .modal .sheet .ntob h2{font-family:var(--f-display)!important;font-weight:400!important;font-size:40px!important;line-height:1.05!important;letter-spacing:-.015em!important;margin:6px 0 12px!important}
+html:not(#z1):not(#z2) body .ntsem h2.ntbig{font-family:var(--f-display)!important;font-weight:400!important;font-size:38px!important;line-height:1.05!important;margin:8px 0 6px!important}
+html:not(#z1):not(#z2) body h3.ntq,html:not(#z1):not(#z2) body .ntcat h3{font-family:var(--f-display)!important;font-weight:400!important}
+html:not(#z1):not(#z2) body h3.ntq{font-size:24px!important}html:not(#z1):not(#z2) body .ntcat h3{font-size:22px!important}
 </style>
 </head>
 <body>
@@ -5619,7 +5816,7 @@ function toDocs(){
     if(notas&&(notas.p||[]).length+Object.keys(notas.del||{}).length)docs['nt~'+ekey(em)]={email:em,json:JSON.stringify(notas)};
     const byM={};
     for(const [date,l] of Object.entries(logs||{})){
-      if(!(l.foods||[]).length&&!(l.mov||[]).length&&!l.tipo&&!l.pasos&&!l.animo&&!l.nota&&!l.ayuno&&!l.sups)continue;
+      if(!(l.foods||[]).length&&!(l.mov||[]).length&&!l.tipo&&!l.pasos&&!l.animo&&!l.nota&&!l.ayuno&&!l.sups&&!(l.sent||[]).length&&!l.energia&&!l.intens&&!l.descanso&&!l.sentNota)continue;
       (byM[date.slice(0,7)]=byM[date.slice(0,7)]||{})[date]=l;
     }
     for(const [m,days] of Object.entries(byM))docs['log~'+ekey(em)+'~'+m]={email:em,month:m,json:JSON.stringify(days)};
@@ -9367,7 +9564,7 @@ function renderResult(){
   if($('#rlog'))$('#rlog').onclick=()=>{SCREEN.busy=false;pendSet(u.profile);GUEST=null;renderAuth('login');scrollTo(0,0)};
   $('#go').onclick=()=>{SCREEN.busy=false;
     if(u.guest){pendSet(u.profile);GUEST=null;renderAuth('registro');scrollTo(0,0);return}
-    UI.view='diario';UI.date=today();UI.range='dia';renderApp();pedirUsuarioInicio(()=>pushPopup(()=>tourInicio()))};
+    UI.view='diario';UI.date=today();UI.range='dia';renderApp();pedirUsuarioInicio(()=>ntOnboard(()=>pushPopup(()=>tourInicio())))};
 }
 
 /* =========================================================
@@ -10277,6 +10474,7 @@ function vDiario(){
   ${CT==='cal'?DAYC:CT==='mac'?MACC:''}
   ${CT==='mic'?microCardHTML(u,log):''}
   ${CT==='cal'?animoCardHTML(u,UI.date):''}
+  ${CT==='cal'?habHoyHTML(u,UI.date):''}
   ${CT==='cal'?ayunoPromoHTML(u):''}
   ${CT==='cal'&&UI.date===today()?ayunoCardHTML(u):''}
   ${CT==='cal'&&UI.date===today()?semanaCardHTML(u):''}
@@ -10292,7 +10490,7 @@ function vDiario(){
     const b=$('#openplan2');if(b)b.onclick=()=>{CM.modo='enfoque';CM.kcal=Math.max(50,left);CM.meal=defaultMeal();CM.res=null;CM.ideas=null;MP.tab='comida';MP.screen='home';UI.view='menu';renderApp();scrollTo(0,0)}}}
   if($('#wkshare'))$('#wkshare').onclick=()=>semanaShare($('#wkshare').dataset.ws);
   {const dx=$('.dex');if(dx)dx.ontoggle=()=>{UI.exOpen=dx.open}}
-  ayBind(u);bindCiclo(u);bindJuntas(u);if(SERVER&&!JT.loaded&&!JT.loading)jLoad().then(()=>{if(UI.view==='diario')vDiario()});
+  ayBind(u);bindCiclo(u);bindJuntas(u);habHoyBind(u);if(SERVER&&!JT.loaded&&!JT.loading)jLoad().then(()=>{if(UI.view==='diario')vDiario()});
   bindRange();
   if($('#dp'))bindArrows(()=>UI.date=addDays(UI.date,-1),()=>UI.date=addDays(UI.date,1),vDiario);
   if(CT==='mac')vPlan($('#planm'));
@@ -11736,16 +11934,270 @@ function maybeBalanceSemana(){
   const u=me();if(!u||!u.profile)return;const prev=addDays(weekStart(today()),-7);
   if(u.balanceVisto&&u.balanceVisto>=prev)return;
   const days=[...Array(7)].map((_,i)=>addDays(prev,i));
-  if(!days.some(d=>u.logs[d]?.animo||u.logs[d]?.nota))return;
+  const notas=days.some(d=>u.logs[d]?.animo||u.logs[d]?.nota),habs=hbAll(u).some(h=>h.ini<=addDays(prev,6)&&(!h.arch||h.arch>prev));
+  if(!notas&&!habs)return;
   const go=(k=0)=>{if(document.querySelector('.modal')&&k<120)return setTimeout(()=>go(k+1),700);
     u.balanceVisto=prev;save();
-    const m=modal(`<div class="top"><b>${ico('notas','mi')} Tu semana en notas</b><button class="close">✕</button></div>
-      <p class="muted" style="margin-top:8px">Así te fue la semana pasada. Mira qué tenían en común los días buenos y los difíciles.</p>
-      <div id="balm">${balanceHTML(u,prev,true)}</div>
-      <button class="btn block" style="margin-top:14px" id="bok">A por esta semana →</button>`,'wide');
-    m.querySelector('#bok').onclick=()=>m.remove();bindBalance(m,u,()=>{})};
+    const m=modal(`<div class="top"><b>${habs?'Tu cierre semanal':`${ico('notas','mi')} Tu semana en notas`}</b><button class="close">✕</button></div>
+      ${habs?ntSemanaHTML(u,prev):''}
+      ${notas?`${habs?'<h3 class="ntq" style="margin-top:22px">Tu semana en notas</h3>':''}<p class="muted" style="margin-top:8px">Así te fue la semana pasada. Mira qué tenían en común los días buenos y los difíciles.</p>
+      <div id="balm">${balanceHTML(u,prev,true)}</div>`:''}
+      <button class="btn block" style="margin-top:18px" id="bok">${habs?'Empezar mi semana':'A por esta semana'} →</button>`,'wide'+(habs?' ntclose':''));
+    const guarda=habs?ntSemanaBind(m,u):()=>{};
+    m.querySelector('#bok').onclick=()=>{guarda();m.remove();if(UI.view==='diario')vDiario()};if(notas)bindBalance(m,u,()=>{})};
   setTimeout(go,1200);
 }
+
+/* =========================================================
+   NOT TWICE METHOD — hábitos (Lo importante es volver)
+   Datos: u.habitos=[{id,n,ic,cat,prog:[{d,dias}],ini,rec,nt,pausas,arch,c}]
+          u.habLog={[id]:{[fecha]:'h'|'n'}}   · u.nt (método on/off) · u.ntInt={[inicioSemana]:{k,t}}
+   ========================================================= */
+const HB_IC={
+ libro:'<path d="M3 5.5c2.5-1 6-1 9 1 3-2 6.5-2 9-1v13c-2.5-1-6-1-9 1-3-2-6.5-2-9-1z"/><path d="M12 6.5v13"/>',
+ pasear:'<circle cx="13" cy="4.2" r="1.7"/><path d="M10 21l2.4-6 2.6 2.6V21"/><path d="M8 12l3-3.6 3 1 2 3 2.5 1"/><path d="M12.4 15l-1.3-6.6"/>',
+ agua:'<path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/>',
+ hoja:'<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>',
+ estirar:'<circle cx="12" cy="4.5" r="1.7"/><path d="M4 10.5c3 1 5 1.5 8 1.5s5-.5 8-1.5"/><path d="M12 12v4l-4 4.5M12 16l4 4.5"/>',
+ luna:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+ manzana:'<path d="M12 7.5c-2-1.5-6-1.5-7 2s1 10 4 10.5c1.2.2 2-.5 3-.5s1.8.7 3 .5c3-.5 5-7 4-10.5s-5-3.5-7-2z"/><path d="M12 7.5c0-2 1-3.5 2.5-4"/>',
+ pluma:'<path d="M4 20l4-1L19 8a2.1 2.1 0 0 0-3-3L5 16z"/><path d="M14 7l3 3"/>',
+ pesa:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/>',
+ corazon:'<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+ taza:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16M9 3.5c-.8 1 .8 2 0 3M12.5 3.5c-.8 1 .8 2 0 3"/>',
+ nofumar:'<path d="M3 14h12v3H3zM18 14v3M20.5 14v3M4 5l16 16"/>',
+ movil:'<rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="M11 17.5h2"/>',
+ copa:'<path d="M7 3h10l-1 6a4 4 0 0 1-8 0z"/><path d="M12 13v7M8.5 20.5h7"/>',
+ vaso:'<path d="M6 4h12l-1.5 16h-9zM6.5 9h11"/>',
+ sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+ estrella:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/>'};
+const hbIco=(k,c='hbic')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${HB_IC[k]||HB_IC.estrella}</svg>`;
+const HB_CAT=[['inc','Incorporar','Hábitos nuevos'],['man','Mantener','Ya forman parte de tu vida'],['dej','Dejar atrás','Lo que quieres cambiar, en positivo']];
+const HB_TODOS=[0,1,2,3,4,5,6];
+const HB_LIB={
+ inc:[['Leer 10 min','libro'],['Pasear','pasear'],['Beber agua','agua'],['Meditar 5 min','hoja'],['Estirar','estirar'],['Acostarme antes de las 23:00','luna'],['Comer fruta','manzana'],['Escribir mi diario','pluma']],
+ man:[['Entrenar','pesa',[1,3,5]],['Tiempo para mí','corazon'],['Desayuno con proteína','taza'],['Caminar 8.000 pasos','pasear']],
+ dej:[['Día sin fumar','nofumar'],['Sin pantallas antes de dormir','movil'],['Día sin alcohol','copa'],['Día sin refrescos','vaso']]};
+const HB_DL=['D','L','M','X','J','V','S'],HB_DN=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const hbFechaL=d=>{const x=parse(d);return `${HB_DN[x.getDay()]} ${x.getDate()} de ${MONL[x.getMonth()]}`};
+
+/* ---- lógica ---- */
+const hbAll=u=>u.habitos||(u.habitos=[]);
+const hbAct=u=>hbAll(u).filter(h=>!h.arch);
+const hbLogs=(u,h)=>{u.habLog=u.habLog||{};return u.habLog[h.id]||(u.habLog[h.id]={})};
+const hbL=(u,h,d)=>((u.habLog||{})[h.id]||{})[d]||null;
+function hbDias(h,d){let p=h.prog[0].dias;for(const x of h.prog)if(x.d<=d)p=x.dias;return p}
+const hbPaus=(h,d)=>(h.pausas||[]).some(p=>d>=p.d&&(!p.h||d<=p.h));
+const hbVivo=(h,d)=>d>=h.ini&&!(h.arch&&d>=h.arch);
+const hbProg=(h,d)=>hbVivo(h,d)&&!hbPaus(h,d)&&hbDias(h,d).includes(parse(d).getDay());
+const hbRel=(u,h,d)=>d>=h.ini&&(hbProg(h,d)||!!hbL(u,h,d));
+function hbPrev(u,h,d){for(let i=1;i<=370;i++){const x=addDays(d,-i);if(x<h.ini)return null;if(hbRel(u,h,x))return x}return null}
+const ntOn=(u,h)=>u.nt!==false&&(!h||h.nt!==false);
+/* Vuelta: la hizo justo después de una oportunidad confirmada como no realizada. Un día sin registro no cuenta: no se inventa nada. */
+function hbVuelta(u,h,d){if(!ntOn(u,h)||hbL(u,h,d)!=='h')return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)==='n'}
+function hbEst(u,h,d){
+  if(d>today())return 'fut';if(d<h.ini)return 'pre';
+  const L=hbL(u,h,d);if(L==='h')return hbVuelta(u,h,d)?'v':'h';if(L==='n')return 'n';
+  if(!hbProg(h,d))return hbPaus(h,d)?'p':'d';return 'sr'}
+/* Dos oportunidades seguidas no realizadas (hasta hoy) → ofrecer ajustar, sin alarmas */
+function hbDosNo(u,h){let d=hbL(u,h,today())?today():hbPrev(u,h,today());if(!d||hbL(u,h,d)!=='n')return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)==='n'}
+/* Se puede volver hoy: hoy toca, aún no está registrado y la oportunidad anterior fue «no realizado» */
+function hbVolverHoy(u){const t=today();return hbAct(u).filter(h=>ntOn(u,h)&&hbProg(h,t)&&!hbL(u,h,t)&&(()=>{const p=hbPrev(u,h,t);return p&&hbL(u,h,p)==='n'})())}
+function hbSet(u,h,d,v){const L=hbLogs(u,h);if(v)L[d]=v;else delete L[d];save();
+  if(v==='h'&&hbVuelta(u,h,d)){buzz(18);toast('Has vuelto.')}}
+function hbStats(u,a,b,hs){const t=today();if(b>t)b=t;const S={hechos:0,vueltas:0,op:0,opH:0,opN:0,opSr:0,dias:new Set(),lista:[]};if(a>b)return S;
+  for(const h of hs||hbAll(u)){for(let d=a;d<=b;d=addDays(d,1)){if(d<h.ini)continue;const L=hbL(u,h,d),op=hbProg(h,d);
+    if(L)S.dias.add(d);if(L==='h')S.hechos++;if(hbVuelta(u,h,d)){S.vueltas++;S.lista.push([h,d])}
+    if(op){S.op++;if(L==='h')S.opH++;else if(L==='n')S.opN++;else S.opSr++}}}
+  return S}
+function hbNuevo(o){return {id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:o.n,ic:o.ic||'estrella',cat:o.cat||'inc',prog:[{d:o.ini||today(),dias:o.dias||HB_TODOS.slice()}],ini:o.ini||today(),rec:{on:false,h:'09:00'},nt:true,pausas:[],arch:null,c:today()}}
+const hbProxPaso=hs=>{const ns=hs.map(h=>h.n.charAt(0).toLowerCase()+h.n.slice(1));return ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns.at(-1):ns[0]};
+
+/* ---- componente: círculo de estado (mismo sistema visual en todos los calendarios) ---- */
+const HB_EST_L={h:'Hecho',n:'No hecho',sr:'Sin registro',d:'Descanso',p:'En pausa',v:'Vuelta',fut:'Día futuro',pre:'Antes de empezar'};
+const HB_SVG={h:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.2 8.3l2.4 2.4 5-5.2"/></svg>',n:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 8h6"/></svg>'};
+HB_SVG.v=HB_SVG.h;
+function hbDot(u,h,d,tag='button'){const e=hbEst(u,h,d),lab=`${h.n}, ${hbFechaL(d)}: ${HB_EST_L[e]}`,dis=e==='fut'||e==='pre';
+  return tag==='button'?`<button type="button" class="hbd s-${e}" data-hb="${h.id}" data-hd="${d}" aria-label="${esc(lab)}" title="${esc(HB_EST_L[e])}" ${dis?'disabled':''}>${HB_SVG[e]||''}</button>`
+    :`<span class="hbd s-${e}" role="img" aria-label="${esc(lab)}">${HB_SVG[e]||''}</span>`}
+const hbLeyenda=()=>`<div class="hbleg" aria-label="Leyenda">${['h','n','sr','d','v'].map(k=>`<span><i class="hbd s-${k}" aria-hidden="true">${HB_SVG[k]||''}</i>${HB_EST_L[k]}</span>`).join('')}</div>`;
+function hbWeekHead(ws,sel,pick){return `<div class="hbwh" aria-hidden="${pick?'false':'true'}"><span></span>${[...Array(7)].map((_,i)=>{const d=addDays(ws,i),x=parse(d);
+  return `${pick?`<button type="button" data-hpick="${d}"`:'<span'} class="hbwd ${d===sel?'sel':''} ${d===today()?'hoy':''}" ${pick?`aria-label="${hbFechaL(d)}"`:''}><small>${HB_DL[x.getDay()]}</small><b>${x.getDate()}</b>${pick?'</button>':'</span>'}`}).join('')}<span></span></div>`}
+function hbMatrix(u,hs,ws,sel,opt={}){
+  return `<div class="hbmx ${opt.cls||''}">${hbWeekHead(ws,sel,opt.pick)}${hs.map(h=>`<div class="hbrow">
+    <button type="button" class="hbn" data-hbed="${h.id}">${hbIco(h.ic)}<span>${esc(h.n)}${h.pausas?.some(p=>!p.h)?'<em>En pausa</em>':''}</span></button>
+    ${[...Array(7)].map((_,i)=>hbDot(u,h,addDays(ws,i))).join('')}
+    <button type="button" class="hbch" data-hbed="${h.id}" aria-label="Editar ${esc(h.n)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button></div>`).join('')}</div>`}
+
+/* ---- Hoy: Mis hábitos ---- */
+function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
+  const vol=date===t?hbVolverHoy(u):[],it=(u.ntInt||{})[weekStart(t)];
+  const card=vol.length?`<section class="ntcard" aria-label="Not Twice"><p class="ntey">Not Twice</p><h3>Hoy puedes volver.</h3>
+    <p>Tu próximo paso: ${esc(hbProxPaso(vol))}, si te viene bien.</p>
+    <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
+  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><h2 id="hbh">Mis hábitos</h2>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
+    ${it&&hs.length?`<p class="hbint"><span>Tu intención esta semana</span>${esc(it.t)}</p>`:''}
+    ${hs.length?hbMatrix(u,hs,ws,date,{pick:true}):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
+    ${card}
+    ${hs.length?`<button class="hbweek" id="hbweek">Ver mi semana <span aria-hidden="true">→</span></button>`:''}</section>`}
+function habHoyBind(u,redraw){const sec=$('#hbsec');if(!sec)return;redraw=redraw||(()=>vDiario());
+  hbBindDots(sec,u,redraw);
+  sec.querySelectorAll('[data-hpick]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.hpick;redraw()});
+  sec.querySelectorAll('[data-hbvol]').forEach(b=>b.onclick=()=>{const h=hbAll(u).find(x=>x.id===b.dataset.hbvol);if(!h)return;hbSet(u,h,today(),'h');redraw()});
+  sec.querySelectorAll('#hbadd').forEach(b=>b.onclick=()=>hbCrear(u,redraw));
+  const w=sec.querySelector('#hbweek');if(w)w.onclick=()=>{UI.view='progreso';UI.pn1='cons';UI.pn3='semana';UI.hbws=weekStart(today());renderApp();setTimeout(()=>{const s=$('#hbcons');if(s)s.scrollIntoView({block:'start'})},60)};
+}
+function hbBindDots(root,u,redraw){
+  root.querySelectorAll('[data-hb][data-hd]').forEach(b=>b.onclick=()=>{const h=hbAll(u).find(x=>x.id===b.dataset.hb),d=b.dataset.hd;if(!h)return;
+    const e=hbEst(u,h,d);if(e==='fut'||e==='pre')return;
+    if(e==='sr'){hbSet(u,h,d,'h');redraw();return}
+    hbEstado(u,h,d,redraw)});
+  root.querySelectorAll('[data-hbed]').forEach(b=>b.onclick=()=>hbEditar(u,hbAll(u).find(x=>x.id===b.dataset.hbed),redraw));
+}
+/* Editar el estado de un día (o deshacer) */
+function hbEstado(u,h,d,redraw){const L=hbL(u,h,d),prog=hbProg(h,d);
+  const m=modal(`<div class="top"><b>${hbIco(h.ic,'mi')} ${esc(h.n)}</b><button class="close">✕</button></div>
+    <p class="hbsd">${cap(hbFechaL(d))}${prog?'':` · ${hbPaus(h,d)?'en pausa':'día de descanso'}`}</p>
+    <div class="hbopts" role="radiogroup" aria-label="Estado">
+      <button role="radio" aria-checked="${L==='h'}" data-hs="h" class="${L==='h'?'on':''}"><i class="hbd s-h" aria-hidden="true">${HB_SVG.h}</i><span><b>${prog?'Hecho':'Lo hice igualmente'}</b></span></button>
+      ${prog?`<button role="radio" aria-checked="${L==='n'}" data-hs="n" class="${L==='n'?'on':''}"><i class="hbd s-n" aria-hidden="true">${HB_SVG.n}</i><span><b>No lo hice</b><small>Sin castigos: tu próxima oportunidad cuenta.</small></span></button>`:''}
+      ${L?`<button role="radio" aria-checked="false" data-hs=""><i class="hbd s-sr" aria-hidden="true"></i><span><b>Quitar registro</b><small>Quedará sin registrar.</small></span></button>`:''}
+    </div>`,'hbsheet');
+  m.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{m.remove();hbSet(u,h,d,b.dataset.hs||null);redraw()});
+}
+/* Crear: biblioteca + personalizado */
+function hbCrear(u,redraw,cat0){let cat=cat0||'inc';
+  const m=modal('<div class="hbcw"></div>','hbsheet');const box=m.querySelector('.hbcw');
+  const draw=()=>{const ya=new Set(hbAct(u).map(h=>h.n.toLowerCase()));
+    box.innerHTML=`<div class="top"><b>Añadir hábito</b><button class="close">✕</button></div>
+    <div class="hbcats" role="tablist">${HB_CAT.map(([k,t])=>`<button role="tab" aria-selected="${cat===k}" data-hc="${k}" class="${cat===k?'on':''}">${t}</button>`).join('')}</div>
+    <p class="hbcsub">${HB_CAT.find(c=>c[0]===cat)[2]}</p>
+    <div class="hblib">${HB_LIB[cat].map(([n,ic,dias],i)=>`<button data-hl="${i}" ${ya.has(n.toLowerCase())?'disabled':''}>${hbIco(ic)}<span>${n}</span>${ya.has(n.toLowerCase())?'<em>Ya lo tienes</em>':`<i aria-hidden="true">+</i>`}</button>`).join('')}</div>
+    <button class="btn soft block" id="hbown" style="margin-top:14px">Crear el mío</button>`;
+    box.querySelector('.close').onclick=()=>m.remove();
+    box.querySelectorAll('[data-hc]').forEach(b=>b.onclick=()=>{cat=b.dataset.hc;draw()});
+    box.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{const [n,ic,dias]=HB_LIB[cat][+b.dataset.hl];m.remove();hbEditar(u,null,redraw,{n,ic,cat,dias})});
+    box.querySelector('#hbown').onclick=()=>{m.remove();hbEditar(u,null,redraw,{n:'',ic:'estrella',cat})}};
+  draw()}
+/* Editor de hábito (nuevo o existente) */
+function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
+  const f=nuevo?{n:pre.n,ic:pre.ic,cat:pre.cat,dias:(pre.dias||HB_TODOS).slice(),ini:today(),rec:{on:false,h:'09:00'},nt:true}
+    :{n:h.n,ic:h.ic,cat:h.cat,dias:hbDias(h,today()).slice(),ini:h.ini,rec:{...(h.rec||{on:false,h:'09:00'})},nt:h.nt!==false};
+  const m=modal('<div class="hbew"></div>','hbsheet wide');const box=m.querySelector('.hbew');
+  const draw=()=>{const paus=h&&(h.pausas||[]).find(p=>!p.h),dos=h&&hbDosNo(u,h),pe=typeof pushEstado==='function'?pushEstado():'no';
+    box.innerHTML=`<div class="top"><b>${nuevo?'Nuevo hábito':'Editar hábito'}</b><button class="close">✕</button></div>
+    ${dos?`<div class="hbadj"><p>Las dos últimas oportunidades no salieron. Es normal. ¿Te ayudaría hacerlo más sencillo o cambiar los días?</p></div>`:''}
+    <label class="hbf"><span>Nombre</span><input class="in" id="hbnm" maxlength="60" value="${esc(f.n)}" placeholder="${f.cat==='dej'?'Por ejemplo: Día sin fumar':'Por ejemplo: Leer 10 min'}"></label>
+    ${f.cat==='dej'?'<p class="hbtip">Escríbelo como una acción positiva: «Día sin…», «Sin pantallas antes de dormir».</p>':''}
+    <div class="hbf"><span>Icono</span><div class="hbics" role="radiogroup" aria-label="Icono">${Object.keys(HB_IC).map(k=>`<button role="radio" aria-checked="${f.ic===k}" data-ic="${k}" class="${f.ic===k?'on':''}" aria-label="${k}">${hbIco(k)}</button>`).join('')}</div></div>
+    <div class="hbf"><span>Categoría</span><div class="hbseg" role="radiogroup">${HB_CAT.map(([k,t])=>`<button role="radio" aria-checked="${f.cat===k}" data-cat="${k}" class="${f.cat===k?'on':''}">${t}</button>`).join('')}</div></div>
+    <div class="hbf"><span>Días</span><div class="hbdays" role="group" aria-label="Días programados">${[1,2,3,4,5,6,0].map(i=>`<button aria-pressed="${f.dias.includes(i)}" data-dw="${i}" class="${f.dias.includes(i)?'on':''}" aria-label="${HB_DN[i]}">${HB_DL[i]}</button>`).join('')}</div>
+      <button class="hblink" id="hbtodos">${f.dias.length===7?'Elegir días concretos':'Todos los días'}</button>
+      <p class="hbtip">Los días no marcados son descanso: no interrumpen nada.${!nuevo?' Cambiar los días no modifica tus semanas anteriores.':''}</p></div>
+    <label class="hbf"><span>Fecha de inicio</span><input class="in" type="date" id="hbini" value="${f.ini}" ${nuevo?'':'disabled'}></label>
+    <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Not Twice</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
+    <div class="hbf hbsw"><label><input type="checkbox" id="hbrec" ${f.rec.on?'checked':''}> <span><b>Recordatorio</b><small>Guardamos la hora que elijas. El envío de recordatorios de hábitos llega en la próxima actualización, y solo si tienes los avisos de Vuelve activados.</small></span></label><input type="time" class="in hbrh" id="hbrh" value="${f.rec.h}" ${f.rec.on?'':'disabled'} aria-label="Hora del recordatorio"></div>
+    <p class="hberr" id="hberr" role="alert"></p>
+    <button class="btn block" id="hbsave">${nuevo?'Añadir hábito':'Guardar cambios'}</button>
+    ${nuevo?'':`<div class="hbmore"><button id="hbpause">${paus?'Reanudar':'Pausar'}</button><button id="hbarch">Archivar</button></div><p class="hbtip" style="text-align:center">Pausar o archivar conserva todo tu historial.</p>`}`;
+    const rd=()=>{f.n=box.querySelector('#hbnm').value;f.ini=box.querySelector('#hbini').value||f.ini;f.rec.h=box.querySelector('#hbrh').value||f.rec.h;draw()};
+    box.querySelector('.close').onclick=()=>m.remove();
+    box.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{f.ic=b.dataset.ic;rd()});
+    box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{f.cat=b.dataset.cat;rd()});
+    box.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dw;f.dias=f.dias.includes(i)?f.dias.filter(x=>x!==i):[...f.dias,i];rd()});
+    box.querySelector('#hbtodos').onclick=()=>{f.dias=f.dias.length===7?[1,3,5]:HB_TODOS.slice();rd()};
+    box.querySelector('#hbnt').onchange=e=>{f.nt=e.target.checked};
+    box.querySelector('#hbrec').onchange=e=>{f.rec.on=e.target.checked;box.querySelector('#hbrh').disabled=!f.rec.on};
+    box.querySelector('#hbsave').onclick=()=>{const n=box.querySelector('#hbnm').value.trim(),ini=box.querySelector('#hbini').value||today(),err=box.querySelector('#hberr');
+      if(!n){err.textContent='Ponle un nombre a tu hábito.';return}if(!f.dias.length){err.textContent='Elige al menos un día.';return}
+      f.rec.h=box.querySelector('#hbrh').value||'09:00';
+      if(nuevo){const x=hbNuevo({n,ic:f.ic,cat:f.cat,dias:f.dias.slice().sort(),ini});x.rec={...f.rec};x.nt=f.nt;hbAll(u).push(x)}
+      else{h.n=n;h.ic=f.ic;h.cat=f.cat;h.nt=f.nt;h.rec={...f.rec};
+        const cur=hbDias(h,today()).slice().sort().join(),nw=f.dias.slice().sort();
+        if(cur!==nw.join()){const t=today(),last=h.prog[h.prog.length-1];if(last.d===t)last.dias=nw;else h.prog.push({d:t,dias:nw})}}
+      save();hbRecSync(u);m.remove();toast(nuevo?'Hábito añadido':'Cambios guardados');redraw();
+      if(nuevo&&!u.ntIntro)setTimeout(()=>ntIntro(u,redraw),350)};
+    if(!nuevo){box.querySelector('#hbpause').onclick=()=>{h.pausas=h.pausas||[];const p=h.pausas.find(x=>!x.h),t=today();
+        if(p){if(p.d===t)h.pausas=h.pausas.filter(x=>x!==p);else p.h=addDays(t,-1);toast('Hábito reanudado')}else{h.pausas.push({d:t,h:null});toast('Hábito en pausa')}
+        save();hbRecSync(u);m.remove();redraw()};
+      box.querySelector('#hbarch').onclick=()=>{h.arch=today();save();hbRecSync(u);m.remove();toast('Hábito archivado. Tu historial se conserva.');redraw()}}
+  };draw()}
+/* Recordatorios: solo con consentimiento; se guardan en push_prefs si el servidor los admite */
+function hbRecSync(u){/* pendiente: envío desde el servidor (push_prefs) */}
+
+/* ---- Introducción Not Twice (onboarding y primera vez) ---- */
+function ntDemo(){const st=['h','h','h','n','v','sr','sr'],dl=['S','D','L','M','X','J','V'];
+  return `<div class="ntdemo" role="img" aria-label="Ejemplo: tres días hechos, un día no hecho y al día siguiente vuelve"><div class="ntdr">${dl.map(x=>`<small>${x}</small>`).join('')}</div><div class="ntdr">${st.map(s=>`<i class="hbd s-${s==='sr'?'fut':s}">${HB_SVG[s]||''}</i>`).join('')}</div><div class="ntdr"><span></span><span></span><span></span><span></span><em>Has vuelto</em><span></span><span></span></div></div>`}
+function ntIntro(u,done){u.ntIntro=today();save();
+  const m=modal(`<div class="ntin"><p class="ntey">Not Twice Method</p><h2>Lo importante es volver.</h2>
+    <p class="ntl">No necesitas una racha perfecta. Si un día no sale, vuelve en tu próxima oportunidad.</p>${ntDemo()}
+    <ul class="ntpr"><li>${hbIco('libro')}<span>Un día no borra tu progreso.</span></li><li>${hbIco('hoja')}<span>Los descansos también forman parte de tu plan.</span></li></ul>
+    <button class="btn block" id="ntyes">Empezar a mi ritmo <span aria-hidden="true">→</span></button><button class="ntno" id="ntno">Ahora no</button></div>`,'ntsheet');
+  const fin=v=>{u.nt=v;save();m.remove();done&&done()};
+  m.querySelector('#ntyes').onclick=()=>fin(true);m.querySelector('#ntno').onclick=()=>{fin(false);toast('Puedes activarlo cuando quieras en Configuración → Mi semana')};
+  const x=m.querySelector('.close');if(x)x.onclick=()=>fin(u.nt!==false)}
+/* Onboarding: elegir hábitos por categoría y después la introducción */
+function ntOnboard(next){const u=me();if(!u||u.guest||u.ntIntro||hbAll(u).length)return next&&next();
+  const sel={inc:new Set(),man:new Set(),dej:new Set()};
+  const m=modal('<div class="ntob"></div>','ntsheet');const box=m.querySelector('.ntob');
+  box.innerHTML=`<p class="ntey">Tus hábitos</p><h2>¿Qué quieres cultivar?</h2><p class="ntl">Elige pocos. Puedes añadir, cambiar o quitar hábitos cuando quieras.</p>
+    ${HB_CAT.map(([k,t,s])=>`<section class="ntcat"><h3>${t}</h3><p>${s}</p><div class="ntchips">${HB_LIB[k].map(([n,ic],i)=>`<button aria-pressed="false" data-oc="${k}" data-oi="${i}">${hbIco(ic)}<span>${n}</span></button>`).join('')}</div></section>`).join('')}
+    <button class="btn block" id="ntsig" style="margin-top:18px">Continuar <span aria-hidden="true">→</span></button><button class="ntno" id="ntskip">Ahora no</button>`;
+  box.querySelectorAll('[data-oc]').forEach(b=>b.onclick=()=>{const s=sel[b.dataset.oc],i=+b.dataset.oi;s.has(i)?s.delete(i):s.add(i);b.setAttribute('aria-pressed',s.has(i));b.classList.toggle('on',s.has(i))});
+  const sigue=()=>{m.remove();ntIntro(u,()=>{if(UI.view==='diario')vDiario();next&&next()})};
+  box.querySelector('#ntsig').onclick=()=>{for(const k in sel)for(const i of sel[k]){const [n,ic,dias]=HB_LIB[k][i];hbAll(u).push(hbNuevo({n,ic,cat:k,dias}))}save();sigue()};
+  box.querySelector('#ntskip').onclick=()=>{u.ntIntro=today();save();m.remove();next&&next()};
+}
+
+/* ---- Progreso → Mi constancia ---- */
+function habConsHTML(u,P3){const hs=hbAll(u).filter(h=>!h.arch||h.arch>addDays(today(),-100));
+  if(!hs.length)return `<section class="edsec hbcons" id="hbcons"><h2>Mis hábitos</h2><p class="hbempty2">Aún no tienes hábitos. Puedes crearlos desde Hoy, en «Mis hábitos».</p><button class="hblink" id="hbconsadd">Añadir un hábito</button></section>`;
+  if(P3==='mes'){const m0=UI.hbm||today().slice(0,7),[y,mo]=m0.split('-').map(Number),first=`${m0}-01`,dim=new Date(y,mo,0).getDate(),off=(parse(first).getDay()-semIni()+7)%7;
+    const hv=hs.filter(h=>h.ini<=`${m0}-${String(dim).padStart(2,'0')}`&&(!h.arch||h.arch>first));
+    return `<section class="edsec hbcons" id="hbcons"><div class="hbch2"><h2>Mis hábitos</h2><div class="hbnav"><button data-hbm="-1" aria-label="Mes anterior">‹</button><b>${cap(MONL[mo-1])} ${y}</b><button data-hbm="1" aria-label="Mes siguiente" ${m0>=today().slice(0,7)?'disabled':''}>›</button></div></div>
+      ${hv.length?hv.map(h=>{const S=hbStats(u,first,`${m0}-${String(dim).padStart(2,'0')}`,[h]);return `<div class="hbmon"><div class="hbmh">${hbIco(h.ic)}<b>${esc(h.n)}</b><small>${S.hechos} hechos${S.vueltas?` · ${S.vueltas} ${S.vueltas>1?'vueltas':'vuelta'}`:''}</small></div>
+        <div class="hbmg"><div class="hbmgh">${[...Array(7)].map((_,i)=>`<small>${HB_DL[(semIni()+i)%7]}</small>`).join('')}</div><div class="hbmgd">${'<span></span>'.repeat(off)}${[...Array(dim)].map((_,i)=>{const d=`${m0}-${String(i+1).padStart(2,'0')}`;return `<span class="hbmc">${hbDot(u,h,d)}<small>${i+1}</small></span>`}).join('')}</div></div></div>`}).join(''):'<p class="hbempty2">No había hábitos activos este mes.</p>'}
+      ${hbLeyenda()}<p class="hbtip">Toca un día para ver o cambiar su registro.</p></section>`}
+  if(P3==='3m'){const ws0=weekStart(today()),W=[...Array(13)].map((_,i)=>addDays(ws0,-7*(12-i)));
+    const D=W.map(ws=>{const S=hbStats(u,ws,addDays(ws,6),hs);return {ws,S,r:S.opH+S.opN?S.opH/(S.opH+S.opN):null}});
+    const tot=D.reduce((a,x)=>a+x.S.vueltas,0),h2=D.reduce((a,x)=>a+x.S.opH,0),n2=D.reduce((a,x)=>a+x.S.opN,0),sr=D.reduce((a,x)=>a+x.S.opSr,0);
+    const Wd=Math.min(innerWidth-40,560),H=150,bw=(Wd-20)/13;
+    const svg=`<svg class="hb3m" viewBox="0 0 ${Wd} ${H+34}" width="100%" role="img" aria-label="Constancia y vueltas en las últimas 13 semanas">
+      <line x1="0" x2="${Wd}" y1="${H}" y2="${H}" class="hb3b"/>${D.map((x,i)=>{const cx=10+i*bw+bw/2,hh=x.r==null?0:Math.max(3,x.r*(H-24));
+        return `${x.r==null?`<line x1="${cx-bw*.28}" x2="${cx+bw*.28}" y1="${H-1.5}" y2="${H-1.5}" class="hb3n"/>`:`<rect x="${cx-bw*.28}" y="${H-hh}" width="${bw*.56}" height="${hh}" rx="3" class="hb3r"/>`}
+        ${[...Array(Math.min(x.S.vueltas,4))].map((_,k)=>`<circle cx="${cx}" cy="${H-hh-8-k*9}" r="3.2" class="hb3v"/>`).join('')}
+        ${i%3===0||i===12?`<text x="${cx}" y="${H+18}" text-anchor="middle" class="hb3t">${parse(x.ws).getDate()} ${MON[parse(x.ws).getMonth()]}</text>`:''}`}).join('')}</svg>`;
+    return `<section class="edsec hbcons" id="hbcons"><h2>Mis hábitos · 3 meses</h2>
+      <div class="hbmet"><div><b class="ed-num">${tot}</b><span>Veces que volviste</span></div><div><b class="ed-num">${h2}</b><span>de ${h2+n2} oportunidades registradas hechas</span></div></div>
+      ${svg}<div class="hbleg"><span><i class="hb3k r"></i>Hechas sobre oportunidades registradas</span><span><i class="hb3k v"></i>Vueltas</span><span><i class="hb3k n"></i>Sin datos</span></div>
+      <p class="hbtip">${sr?`${sr} oportunidades quedaron sin registrar y no cuentan ni a favor ni en contra.`:'Las semanas sin registros no cuentan ni a favor ni en contra.'}</p></section>`}
+  const ws=UI.hbws||weekStart(today()),we=addDays(ws,6),S=hbStats(u,ws,we,hs),hsw=hs.filter(h=>h.ini<=we&&(!h.arch||h.arch>ws));
+  const f=d=>`${parse(d).getDate()} ${MON[parse(d).getMonth()]}`;
+  return `<section class="edsec hbcons" id="hbcons"><div class="hbch2"><h2>Mis hábitos</h2><div class="hbnav"><button data-hbw="-1" aria-label="Semana anterior">‹</button><b>${f(ws)} – ${f(we)}</b><button data-hbw="1" aria-label="Semana siguiente" ${ws>=weekStart(today())?'disabled':''}>›</button></div></div>
+    ${hsw.length?hbMatrix(u,hsw,ws,null,{cls:'hbmx-c'}):'<p class="hbempty2">No había hábitos activos esta semana.</p>'}
+    ${hbLeyenda()}
+    <div class="hbmet hbmet4"><div><b class="ed-num">${S.vueltas}</b><span>Veces que volviste</span></div><div><b class="ed-num">${S.hechos}</b><span>Hábitos realizados</span></div><div><b class="ed-num">${S.dias.size}</b><span>Días con registros</span></div><div><b class="ed-num">${S.opH}<small> de ${S.opH+S.opN}</small></b><span>Oportunidades registradas hechas${S.opSr?` · ${S.opSr} sin registrar`:''}</span></div></div>
+    <p class="hbnote">${hbIco('hoja')}Una vuelta cuenta tanto como la constancia.</p></section>`}
+function habConsBind(u){const s=$('#hbcons');if(!s)return;const rd=()=>{const y=scrollY;vProgreso();scrollTo(0,y)};
+  hbBindDots(s,u,rd);
+  s.querySelectorAll('[data-hbw]').forEach(b=>b.onclick=()=>{UI.hbws=addDays(UI.hbws||weekStart(today()),7*+b.dataset.hbw);rd()});
+  s.querySelectorAll('[data-hbm]').forEach(b=>b.onclick=()=>{const [y,m]=(UI.hbm||today().slice(0,7)).split('-').map(Number),d=new Date(y,m-1+ +b.dataset.hbm,1);UI.hbm=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;rd()});
+  const a=s.querySelector('#hbconsadd');if(a)a.onclick=()=>hbCrear(u,rd);
+}
+
+/* ---- Cierre semanal: Tu semana en perspectiva ---- */
+const NT_OPC=[['momento','Elegir un momento concreto','plan-fecha'],['sencillo','Hacerlo más sencillo','act-ligera'],['rutina','Mantener mi rutina','corazon'],['ajustar','Ajustar un hábito','editar'],['propia','Escribir mi propia intención','notas']];
+function ntSemanaHTML(u,ws){const hs=hbAll(u);if(!hs.length)return '';const we=addDays(ws,6),S=hbStats(u,ws,we,hs),f=d=>`${parse(d).getDate()} ${MON[parse(d).getMonth()]}`;
+  const cab=S.vueltas?`<h2 class="ntbig">Has vuelto a ti.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntnum"><b class="ed-num">${S.vueltas}</b> ${S.vueltas>1?'vueltas':'vuelta'}</p><p class="ntl">${S.vueltas>1?`Retomaste hábitos ${S.vueltas} veces esta semana.`:'Retomaste un hábito esta semana.'}</p>
+      <ul class="ntvl">${S.lista.map(([h,d])=>`<li>${hbDot(u,h,d,'span')}<b>${esc(h.n)}</b><span>· ${HB_DN[parse(d).getDay()]} ${parse(d).getDate()}</span></li>`).join('')}</ul>`
+    :S.hechos?`<h2 class="ntbig">Tu semana, tal como fue.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntl">Registraste ${S.hechos} ${S.hechos>1?'hábitos hechos':'hábito hecho'} en ${S.dias.size} ${S.dias.size>1?'días':'día'}.${S.opSr?` ${S.opSr} oportunidades quedaron sin registrar.`:''}</p>`
+    :`<h2 class="ntbig">Una semana nueva empieza.</h2><p class="ntrng">${f(ws)} – ${f(we)}</p><p class="ntl">La semana pasada no hubo registros de hábitos. No pasa nada: esta semana puedes volver.</p>`;
+  return `<section class="ntsem"><p class="ntey">Tu semana en perspectiva</p>${cab}
+    <h3 class="ntq">¿Qué quieres facilitar la próxima semana?</h3><div class="ntopc" role="radiogroup">${NT_OPC.map(([k,t,ic])=>`<button role="radio" aria-checked="false" data-nto="${k}">${ico(ic,'mi')}<span>${t}</span><i aria-hidden="true"></i></button>`).join('')}</div>
+    <textarea class="in ntown" id="ntown" rows="2" maxlength="140" placeholder="Por ejemplo: leer antes de dormir" hidden></textarea></section>`}
+function ntSemanaBind(m,u){let k=null;const ta=m.querySelector('#ntown');
+  m.querySelectorAll('[data-nto]').forEach(b=>b.onclick=()=>{k=b.dataset.nto;m.querySelectorAll('[data-nto]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});ta.hidden=k!=='propia';if(k==='propia')ta.focus()});
+  return ()=>{if(!k)return;const t=k==='propia'?(ta.value.trim()):NT_OPC.find(x=>x[0]===k)[1];if(!t)return;u.ntInt=u.ntInt||{};u.ntInt[weekStart(today())]={k,t};save()}}
 
 /* ---------- Pasos automáticos (Atajo de iPhone) ---------- */
 const PAUTO={token:null,estado:null,checked:false};
@@ -13745,13 +14197,14 @@ function vProgreso(){
   <div class="card" style="margin-top:16px"><p class="eyebrow">Últimos 3 meses · ${DOWL[semIni()]} a ${DOWL[(semIni()+6)%7]}</p>${B.svg}
     <div class="legend"><span><i style="background:var(--base)"></i>Días cumplidos (±10% kcal)</span><span><i style="background:${themeDark()?'rgb(243,226,169)':'#99A78A'}"></i>Días de movimiento</span><span>- - meta ${B.goal} días</span></div>
     <p class="tiny muted" style="margin-top:10px">Los días sin registro no cuentan como descanso: simplemente no hay datos.</p></div>`}
-    body=`${P3==='3m'?'':stats}${body}<div class="edrows"><button class="edrow" id="pmed"><span class="edri">${ico('celebrar-trofeo','mi')}</span><span class="edrt"><b>${L2('Hitos y medallas','Milestones and medals')}</b><small>${L2('Lo que has ido consiguiendo','What you’ve achieved so far')}</small></span><i aria-hidden="true">→</i></button></div>${PRG.d?`<section class="edsec edpts"><h2>${L2('Puntos y nivel','Points and level')}</h2>${prgPerfilHTML()}</section>`:''}`;
+    body=`${habConsHTML(u,P3)}${P3==='3m'?'':stats}${body}<div class="edrows"><button class="edrow" id="pmed"><span class="edri">${ico('celebrar-trofeo','mi')}</span><span class="edrt"><b>${L2('Hitos y medallas','Milestones and medals')}</b><small>${L2('Lo que has ido consiguiendo','What you’ve achieved so far')}</small></span><i aria-hidden="true">→</i></button></div>${PRG.d?`<section class="edsec edpts"><h2>${L2('Puntos y nivel','Points and level')}</h2>${prgPerfilHTML()}</section>`:''}`;
   }
   const sub=P1==='cons'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
   const hd=P1==='evo'&&!PEV?edHead(L2('Tu progreso','Your progress'),u,selR):P1==='cons'?edHead(L2('Tu constancia','Your consistency'),u):'';
   $('#view').innerHTML=`<div class="seg ptabs edptabs" id="ptabs" role="tablist">${[['evo',L2('Mi evolución','My progress')],['cons',L2('Mi constancia','My consistency')]].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}${k==='evo'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')}</div>
   ${hd}${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
   if(P1==='cons'&&P3==='mes')mesBind();
+  if(P1==='cons')habConsBind(u);
   $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;UI.pev=null;vProgreso();scrollTo(0,0)});
   $$('[data-ptr]').forEach(b=>b.onclick=()=>{UI.ptr=b.dataset.ptr;vProgreso()});
   if($('#prsel'))$('#prsel').onchange=e=>{UI.pwr=e.target.value;vProgreso()};
@@ -14062,7 +14515,7 @@ const CFG_IDX=[
   ['objetivos','compromiso','Mi compromiso y cuentas atrás','compromiso meta cuenta atras fecha objetivo evento boda viaje'],['objetivos','datos','Mis datos de cálculo','peso grasa enfoque objetivo calorias macros editar datos calculo recalcular'],
   ['movimiento','actividad','Nivel de actividad','actividad nivel sedentaria ligera moderada alta factor'],['movimiento','dias','Días de entrenamiento','dias entreno entrenamiento semana objetivo semanal movimiento'],['movimiento','movil','Movilidad y esfuerzo','movilidad silla esfuerzo energia'],
   ['alimentacion','dieta','Tipo de menú, intolerancias y alergias','dieta menu vegetariana vegana celiaca gluten lactosa intolerancia alergia keto paleo pescetariana'],['alimentacion','ayuno','Ayuno intermitente','ayuno ventana comer'],['alimentacion','objetivo','Tus calorías y macros','calorias kcal macros proteinas carbohidratos grasas'],
-  ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],
+  ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],['semana','notwice','Not Twice Method','not twice habitos hábitos volver racha'],
   ['notificaciones','avisos','Avisos en este dispositivo','avisos push notificaciones activar desactivar mensajes retos consejos recordatorio fotos prueba'],['notificaciones','comidas','Recordatorios de comidas','recordatorio comidas desayuno media manana comida almuerzo merienda cena hora avisos'],['notificaciones','circnot','Avisos de mi círculo y retos','invitaciones reacciones comentarios animo toques peticiones circulo'],
   ['privacidad','circ','Qué comparto con Mi círculo','compartir actividad registro diario clasificacion ranking privacidad circulo'],['privacidad','privado','Datos siempre privados','privado peso medidas calorias macros comidas'],['privacidad','fotosvis','Visibilidad de las fotos','fotos visibilidad compartir'],['privacidad','perfilsoc','Visibilidad de mi perfil y logros','perfil social logros visibilidad'],
   ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','silueta','Silueta de medidas','silueta cuerpo figura medidas mujer hombre ilustracion'],['apariencia','temas','Paleta de colores','paleta jardin bruma sage salvia verde colores estilo'],
@@ -14192,8 +14645,9 @@ CFG_SEC.alimentacion={h(){const u=me(),pf=u.profile,t=targetFor(u,today());
  b(){const u=me();$('#ed').onclick=()=>startOnboarding(true);{const b=$('#ayesp');if(b)b.onclick=()=>openAyunoSetup(()=>vConfig())}
   $$('[data-dtm]').forEach(b=>b.onclick=()=>{u.profile.dieta=dietaToggle(u.profile.dieta||[],b.dataset.dtm);save();vConfig();toast('Guardado ✓')})}};
 CFG_SEC.semana={h(){return cfgCard('Día de cierre de la semana',`<div class="seg semfin" role="group" aria-label="Día de cierre">${[1,2,3,4,5,6,0].map(d=>`<button data-semfin="${d}" class="${(semIni()+6)%7===d?'on':''}" aria-label="${DOWL[d]}">${['D','L','M','X','J','V','S'][d]}</button>`).join('')}</div><p class="small" style="margin-top:10px">Tu semana va de <b>${DOWL[semIni()]}</b> a <b>${DOWL[(semIni()+6)%7]}</b>.</p>`,'semfin','¿Qué día cierras tu semana? Por ejemplo, el día que te pesas y te mides. Las semanas de tu progreso, tus notas y Movimiento irán hasta ese día.')
-  +cfgCard('Check-in semanal',`<p class="small">Tu check-in es tu <b>peso semanal</b>: lo registras el día que cierras tu semana y lo ves en Progreso.</p>`,'checkin')},
- b(){const u=me();$$('[data-semfin]').forEach(b=>b.onclick=()=>{const fin=+b.dataset.semfin;u.profile.semIni=(fin+1)%7;BAL_WS=null;save();toast('Tu semana ahora termina el '+DOWL[fin]+' ✓');vConfig()})}};
+  +cfgCard('Check-in semanal',`<p class="small">Tu check-in es tu <b>peso semanal</b>: lo registras el día que cierras tu semana y lo ves en Progreso.</p>`,'checkin')
+  +cfgCard('Not Twice Method',`<label class="fpsw"><input type="checkbox" id="ntcfg" ${me().nt!==false?'checked':''}> Reconocer cuando vuelves a un hábito</label><p class="small muted" style="margin-top:8px">Lo importante es volver. Si un día no sale, Vuelve te recuerda con calma tu próxima oportunidad. Sin castigos ni rachas perdidas.</p>`,'notwice')},
+ b(){const u=me();{const n=$('#ntcfg');if(n)n.onchange=()=>{u.nt=n.checked;u.ntIntro=u.ntIntro||today();save();toast(n.checked?'Not Twice activado':'Not Twice desactivado')}}$$('[data-semfin]').forEach(b=>b.onclick=()=>{const fin=+b.dataset.semfin;u.profile.semIni=(fin+1)%7;BAL_WS=null;save();toast('Tu semana ahora termina el '+DOWL[fin]+' ✓');vConfig()})}};
 CFG_SEC.notificaciones={h(){const A=(typeof CIR!=='undefined'&&CIR.aj&&CIR.aj.notif)||{};
   return `<div data-set="avisos">${pushCardHTML()||cfgCard('Avisos en este dispositivo','<p class="small muted">Disponible con tu cuenta online de Vuelve.</p>')}</div>`
   +(cirOk()?cfgCard('Silenciar notificaciones',`<p class="small muted" style="margin:0 0 4px">Pausa todos los avisos de tu círculo y tus retos en la campana. Tu actividad se sigue guardando y podrás verla cuando quieras.</p>${cfgSwi('silencio','Silenciar todos los avisos','',A.silencio===true,'data-nf')}`,'silnot'):'')
@@ -15734,7 +16188,7 @@ function route(){
   renderApp();
   if(SERVER&&!PUSH.inited){PUSH.inited=true;pushInit()}
   pushAbrirDesdeURL();
-  if(!maybeCheckin())pedirUsuarioInicio(()=>pushPopup(()=>tourInicio(()=>{if(SERVER&&!FOTOS.loaded)Promise.race([fotosLoad(),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{if(me()?.profile&&!document.querySelector('.modal'))maybeTip(maybeWelcome)});else if(!document.querySelector('.modal'))maybeTip(maybeWelcome)})));
+  if(!maybeCheckin())pedirUsuarioInicio(()=>ntOnboard(()=>pushPopup(()=>tourInicio(()=>{if(SERVER&&!FOTOS.loaded)Promise.race([fotosLoad(),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{if(me()?.profile&&!document.querySelector('.modal'))maybeTip(maybeWelcome)});else if(!document.querySelector('.modal'))maybeTip(maybeWelcome)}))));
   maybeCelebrarAyer();
   if(SERVER&&!PFOTO.loaded)setTimeout(()=>{pesoFotoLoad().catch(()=>{})},1200);
   setTimeout(precargarFotos,900);
