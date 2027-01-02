@@ -10411,7 +10411,7 @@ function vDiario(){
   const right=`<button class="btn ghost" id="hoy">Ir a hoy</button>`;
   let head=heroHTML('Tus comidas','Hoy','cuenta.',right)+edHead(L2('Tus comidas','Your meals'),u);
   const tg0=targetFor(u,UI.date);
-  head+=weekStripHTML(u)+`<p class="tipl"><button class="linkb" id="tipl">💡 Consejos del mes</button></p>`;
+  head+=weekStripHTML(u);
   const OBJ=`<div class="strip" id="strip" role="button" tabindex="0" style="cursor:pointer" title="Ajustar calorías"><span class="sti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="stt">Objetivo · ${fmt(tg0.kcal)} kcal${tg0.ciclo?` <small class="stc">(${fmt(tg0.kcal-100)} + 100 por tu ciclo)</small>`:''}<small class="stm">${pf.meta?'Meta · '+parse(pf.meta).getDate()+' '+MON[parse(pf.meta).getMonth()]:ENFOQUES[pf.enfoque].t}</small></span><b class="stj">Ajustar</b></div>`;
   const TABS=`<div class="seg ctabs" id="ctabs" role="tablist">${[['cal','Calorías'],['mac','Macros'],['mic','Micros']].map(([k,t])=>`<button role="tab" aria-selected="${CT===k}" data-ct="${k}" class="${CT===k?'on':''}">${t}</button>`).join('')}</div>`;
   if(CT!=='cal')head+=OBJ+TABS;
