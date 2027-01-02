@@ -6242,6 +6242,43 @@ html:not(#z1):not(#z2) body .hbd:is(.s-hoy,.s-sr,.s-fut){background:hsl(333 22% 
 html:not(#z1):not(#z2) body .hbd.s-fut{opacity:.55}
 html[data-oscuro="1"]:not(#z1):not(#z2) body .hbd:is(.s-hoy,.s-sr,.s-fut){background:hsl(330 5% 16%)!important;box-shadow:inset 0 1px 2px hsl(0 0% 0% / .3)!important}
 html:not(#z1):not(#z2) body .hbd.s-hoy:hover{background:hsl(333 26% 90%)!important}
+/* ==========================================================
+   SISTEMA COMÚN DE PÁGINA (como un componente de Figma):
+   contenedor, barra de pestañas superior y segmentados iguales en todas las páginas
+   ========================================================== */
+:root{--pg-gut:max(clamp(28px,3vw,56px),(100vw - var(--sbw) - 1480px)/2)}
+@media(min-width:1200px){
+  html:not(#z1):not(#z2) body main#view.wrap:not(.sb){max-width:none!important;width:auto!important;margin-left:calc(var(--sbw) + var(--pg-gut))!important;margin-right:var(--pg-gut)!important;padding-left:0!important;padding-right:0!important}
+  html:not(#z1):not(#z2) body .subnav{margin-left:calc(var(--sbw) + var(--pg-gut))!important;margin-right:var(--pg-gut)!important;max-width:none!important;width:auto!important;left:auto!important;padding-left:0!important;padding-right:0!important}
+  html.hoyrow:not(#z1):not(#z2):not(#z3) body .subnav{left:calc(var(--sbw) + var(--pg-gut))!important;width:calc(100vw - var(--sbw) - 2 * var(--pg-gut))!important;margin:0!important;padding:0!important}
+}
+/* Barra de pestañas de página: Mi día·Menú·Ciclo es la referencia; Progreso y Retos usan exactamente la misma */
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs){display:flex!important;gap:0!important;padding:0!important;margin:0!important;height:46px!important;min-height:0!important;width:100%!important;max-width:none!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;position:relative}
+html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin:2px 0 20px!important;position:static!important;top:auto!important}
+html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs)::before,html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs)::after{display:none!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:6px!important;padding:12px 16px!important;margin:0 0 -1px!important;height:46px!important;min-height:0!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;border-radius:0!important;box-shadow:none!important;font:400 16px/1.2 var(--f-ui)!important;letter-spacing:0!important;color:var(--aura-muted)!important;position:relative!important;white-space:nowrap}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button.on{font-weight:600!important;color:var(--aura-ink)!important;border-bottom-color:#711844!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button+button::before{content:''!important;display:block!important;position:absolute!important;left:0!important;top:15px!important;height:16px!important;width:0!important;border-left:1px solid var(--aura-divider)!important;background:none!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button::after{display:none!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button span{font:inherit!important;color:inherit!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button.on{color:hsl(330 18% 94%)!important;border-bottom-color:hsl(334 60% 72%)!important}
+html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button .mi,html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button svg{display:none!important}
+@media(max-width:640px){html:not(#z1):not(#z2) body :is(.subnav .snb,#view .seg.ptabs,#view #rtabs)>button{flex:1 1 0!important;justify-content:center!important;padding:12px 8px!important;font-size:15px!important}}
+/* Segmentados secundarios (Peso·Medidas·Fuerza, periodos…): un único estilo */
+html:not(#z1):not(#z2) body .v-progreso .edtr{display:inline-flex!important;gap:0!important;border:1px solid var(--aura-divider)!important;border-radius:10px!important;overflow:hidden!important;background:transparent!important;box-shadow:none!important;padding:0!important;height:auto!important}
+html:not(#z1):not(#z2) body .v-progreso .edtr::before,html:not(#z1):not(#z2) body .v-progreso .edtr::after{display:none!important}
+html:not(#z1):not(#z2) body .v-progreso .edtr>button{flex:1 1 auto!important;padding:0 20px!important;min-height:40px!important;border:0!important;border-left:1px solid var(--aura-divider)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font:400 15px var(--f-ui)!important;color:var(--aura-ink)!important;margin:0!important}
+html:not(#z1):not(#z2) body .v-progreso .edtr>button:first-child{border-left:0!important}
+html:not(#z1):not(#z2) body .v-progreso .edtr>button.on{background:hsl(330 45% 96%)!important;color:#711844!important;font-weight:500!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-progreso .edtr>button.on{background:hsl(334 30% 100% / .07)!important;color:hsl(334 60% 82%)!important}
+/* Un único botón: .au-btn (antiguo, en píldora) se ve exactamente como .btn */
+html:not(#z1):not(#z2) body .au-btn{border-radius:var(--r)!important;min-height:46px!important;padding:0 22px!important;font:500 15px var(--f-ui)!important;letter-spacing:0!important;box-shadow:none!important;background:var(--aura-wine,#711844)!important;color:#FEFDFC!important;border:1px solid var(--aura-wine,#711844)!important}
+html:not(#z1):not(#z2) body .au-btn:hover{background:#5e1438!important}
+html:not(#z1):not(#z2) body .au-btn.sm{min-height:40px!important;padding:0 16px!important;font-size:14px!important}
+html:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line){background:transparent!important;color:var(--aura-wine,#711844)!important;border:1px solid var(--aura-divider)!important}
+html:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line):hover{border-color:var(--aura-wine,#711844)!important;background:transparent!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .au-btn:not(.soft):not(.ghost):not(.line){background:rgb(137,67,97)!important;border-color:rgb(137,67,97)!important;color:hsl(0 0% 100%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line){color:hsl(334 60% 80%)!important;border-color:hsl(0 0% 100% / .15)!important}
 </style>
 </head>
 <body>
