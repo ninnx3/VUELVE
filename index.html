@@ -9340,9 +9340,12 @@ function cyFaseHTML(u,c,cd){const F=cd.F,X=CICLO_EXTRA[cd.f],L=peekLog(u,today()
   return `<div class="cyfp">
     <button class="exback cyback" id="cyback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg>Mi ciclo</button>
     <h1 class="cyt">Entender mi fase</h1><p class="cysub">Fase ${F.n.toLowerCase()} estimada · día ${cd.dia} de ${cd.dur}</p>
-    ${acc('ea',CY_BOLT,'Energía y ánimo',`<div class="cyea"><div class="cyeac en">${CY_BOLT}<span><b>Energía</b><small>${L.energia?cap(L.energia):'¿Cómo está hoy?'}</small></span></div><div class="cyeac an">${CY_SM}<span><b>Ánimo</b><small>${(L.sent||[]).length?esc(cyAnTxt(L.sent)):'¿Cómo te sientes?'}</small></span></div></div>
-      <button type="button" class="cylink" id="cysent">${has?'Editar registro':'Registrar cómo me siento'}</button><p class="cytxt">${esc(F.energia)} ${esc(F.animo)}</p>`)}
+    <section class="cyfood cyeas"><h2 class="cyah cyfh">${CY_BOLT}<span>Energía y ánimo</span></h2>
+      <p class="cytxt cy1">Cómo estás hoy y lo que suele notarse en esta fase.</p>
+      <div class="cyea"><div class="cyeac en">${CY_BOLT}<span><b>Energía</b><small>${L.energia?cap(L.energia):'¿Cómo está hoy?'}</small></span></div><div class="cyeac an">${CY_SM}<span><b>Ánimo</b><small>${(L.sent||[]).length?esc(cyAnTxt(L.sent)):'¿Cómo te sientes?'}</small></span></div></div>
+      <button type="button" class="cylink" id="cysent">${has?'Editar registro':'Registrar cómo me siento'}</button><p class="cytxt">${esc(F.energia)} ${esc(F.animo)}</p></section>
     <section class="cyfood"><h2 class="cyah cyfh">${CY_FORK}<span>Alimentación</span></h2>
+      <p class="cytxt cy1">Sugerencias para acompañar tu fase y aliviar molestias.</p>
       <div class="cyfr" role="list">${F.come.map((n,i)=>`<div class="cyft" role="listitem" style="--fb:${CY_PAST[i%CY_PAST.length]}"><span class="cyfe" aria-hidden="true">${cyEmoji(n)}</span><b>${esc(n.replace(/ \(.*\)$/,''))}</b></div>`).join('')}</div>
       <p class="cytxt">${esc(F.porque)}${cd.f==='lutea'&&c.ajusta?' Estos días sumamos +100 kcal a tu objetivo.':''}</p>
       <div class="cyfa"><button type="button" class="cylink" id="ccm">Ideas de comidas</button><span aria-hidden="true">·</span><button type="button" class="cylink" id="cmp">Meal prep para mi fase</button></div></section>
