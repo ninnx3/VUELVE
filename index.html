@@ -6770,6 +6770,8 @@ html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .hdp .btn.hdsave{backgroun
 .hdsheet .hdsub{flex-wrap:nowrap}
 .hdsheet .hdphl{flex:1 1 100%;width:100%}
 .hdsheet .hdsub .hdhl{flex:none!important;order:0!important;margin:0 0 0 auto!important}
+/* AuraRing: línea de apoyo, más pequeña (p. ej. «Te quedan 582») */
+html:not(#z1):not(#z2) body svg.auraring .ar-note{font:400 6.2px var(--f-num);fill:var(--ar-lab)}
 </style>
 </head>
 <body>
@@ -11631,7 +11633,7 @@ function vDiario(){
   const MACC=`<div id="planm" class="planm"></div>`;
   const HID=!!pf.ocultaCifras,hoyD=UI.date===today();
   const DAYC=HID?'':`<section class="mdsum" aria-label="Resumen nutricional">
-    <div class="mdsr">${mdDonut(tt)}</div>
+    <div class="mdsr">${mdDonut(tt,disp)}</div>
     <div class="mac3 mdmac">
       <div><b style="color:var(--p)">${fmt1(tt.p)}g<small>/${tg.p}g</small></b><div class="l">Proteínas</div>${mb(tt.p,tg.p,'var(--p)')}</div>
       <div><b style="color:var(--c)">${fmt1(tt.c)}g<small>/${tg.c}g</small></b><div class="l">Carbohidratos</div>${mb(tt.c,tg.c,'var(--c)')}</div>
@@ -11713,12 +11715,14 @@ function AuraRing(o){
   const ir=r-sw/2;
   const halo=o.halo===false?'':`<defs><radialGradient id="${uid}h"><stop offset="0" style="stop-color:var(--ar-halo)"/><stop offset=".72" style="stop-color:var(--ar-halo);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ar-halo);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="${(ir-.4).toFixed(2)}" fill="url(#${uid}h)"/>`;
   let mark='';if(o.marker&&!empty){const a=o.marker.frac*2*Math.PI-Math.PI/2;mark=`<circle class="ar-mark" cx="${(50+r*Math.cos(a)).toFixed(2)}" cy="${(50+r*Math.sin(a)).toFixed(2)}" r="${mk.toFixed(2)}" stroke-width="${mkw.toFixed(2)}"/>`}
-  let ctr='';if(o.center){const c=o.center,sb=!!c.sub,nl=String(c.num??'').length,fs=nl>5?Math.max(16,24*5/nl):24;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?35:40):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?59.5:65):59}" text-anchor="middle" style="font-size:${fs.toFixed(1)}px">${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="71.5" text-anchor="middle"${String(c.sub).length>18?` style="font-size:${Math.max(6,7.4*18/String(c.sub).length).toFixed(1)}px"`:''}>${c.sub}</text>`:'')}
+  let ctr='';if(o.center){const c=o.center,sb=!!c.sub,nt=!!c.note,nl=String(c.num??'').length,fs=nl>5?Math.max(16,24*5/nl):24;
+    const yN=c.label?(sb?59.5:65):nt?55:59,yS=c.label?71.5:nt?67:71.5;
+    ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?35:40):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${yN}" text-anchor="middle" style="font-size:${fs.toFixed(1)}px">${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="${yS}" text-anchor="middle"${String(c.sub).length>18?` style="font-size:${Math.max(6,7.4*18/String(c.sub).length).toFixed(1)}px"`:''}>${c.sub}</text>`:'')+(nt?`<text class="ar-note" x="50" y="${yS+9.5}" text-anchor="middle">${c.note}</text>`:'')}
   return `<svg class="auraring ${o.cls||''}${anim?' ar-anim':''}${empty?' ar-empty':''}" viewBox="0 0 100 100" role="img" aria-label="${o.aria||''}">${halo}${arcs}${mark}${ctr}</svg>`}
 /* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
-function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
-  return AuraRing({id:'mdia',size:170,cls:'ar-macros',center:{label:'Energía',num:fmt(tt.k||0),sub:'kcal registradas'},segs:[{v:kp,color:'var(--p)'},{v:kc,color:'var(--c)'},{v:kg,color:'var(--g)'}],
-    aria:tot?`${fmt(tt.k||0)} kcal registradas. Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %`:`${fmt(tt.k||0)} kcal registradas, sin macros todavía`})}
+function mdDonut(tt,disp){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
+  return AuraRing({id:'mdia',size:170,cls:'ar-macros',center:{num:fmt(tt.k||0),sub:'kcal registradas',note:disp==null?null:disp>=0?`Te quedan ${fmt(Math.round(disp))} kcal`:`${fmt(Math.round(-disp))} kcal por encima`},segs:[{v:kp,color:'var(--p)'},{v:kc,color:'var(--c)'},{v:kg,color:'var(--g)'}],
+    aria:tot?`${fmt(tt.k||0)} kcal registradas${disp==null?'':disp>=0?`, te quedan ${fmt(Math.round(disp))}`:`, ${fmt(Math.round(-disp))} por encima`}. Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %`:`${fmt(tt.k||0)} kcal registradas, sin macros todavía`})}
 /* Detalle nutricional: energía registrada, macros, micros y gasto estimado (información secundaria) */
 function mdDetalle(u,date){const log=peekLog(u,date),tt=totals(log.foods),r=calcular(u.profile),ex=exKcal(u,log.mov)+pasosKcal(u,log),gasto=Math.round(r.get+ex);let tab='res';
   const m=modal('<div class="mdd"></div>','mddsheet');const box=m.querySelector('.mdd');
