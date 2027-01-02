@@ -5412,6 +5412,11 @@ html:not(#z1):not(#z2) body .ob .chip{box-shadow:none!important}
 html:not(#z1):not(#z2) body .ob-nav{background:linear-gradient(rgba(251,248,243,0),#FBF8F3 40%)!important}
 html[data-oscuro="1"]:not(#z1):not(#z2) body .ob-nav{background:linear-gradient(transparent,hsl(312 11% 12%) 40%)!important}
 html:not(#z1):not(#z2) body .ob h3.h3 .tiny{font:400 14px var(--f-ui)!important;color:var(--aura-muted)!important;display:inline;white-space:nowrap}
+
+/* Añadir alimento: sin título en el buscador principal, para ganar espacio */
+html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .axtt{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .axhd{justify-content:flex-end!important;min-height:0!important;margin:0 0 6px!important}
+html:not(#z1):not(#z2) body .modal .sheet.addx[data-mode=buscar]:not(.sub) .axhd .close{width:36px!important;height:36px!important;font-size:14px}
 </style>
 </head>
 <body>
