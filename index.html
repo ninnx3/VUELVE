@@ -6555,6 +6555,44 @@ html:not(#z1):not(#z2):not(#z3) body #view .mrtipos{margin-left:0!important;marg
 /* Ciclo › Historial: gota rellena en vino (token de marca; se adapta en oscuro) */
 html:not(#z1):not(#z2) body .cyhist .cyli svg,html:not(#z1):not(#z2) body .cyhist .cyli svg *{fill:var(--aura-wine)!important;stroke:var(--aura-wine)!important}
 html:not(#z1):not(#z2):not(#z3) body .cyhist .cyli svg,html:not(#z1):not(#z2):not(#z3) body .cyhist .cyli svg *{fill:var(--cy-menstrual,var(--aura-wine))!important;stroke:var(--cy-menstrual,var(--aura-wine))!important}
+
+/* =====================================================================
+   CICLO · bloque del aro con la jerarquía de «Macros» en Hoy
+   estado arriba · aro con Día / cifra / fase · tres columnas (icono, valor 17/600, etiqueta 14 muted)
+   ===================================================================== */
+html:not(#z1):not(#z2) body svg.auraring .ar-sub{font:500 8.6px var(--f-num);fill:var(--aura-ink)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body svg.auraring .ar-sub{fill:hsl(330 18% 94%)}
+html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyring{display:block!important;padding:0!important;text-align:left!important}
+/* fila de estado */
+html:not(#z1):not(#z2) body .v-ciclo .cyst2{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider)}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2i{display:inline-grid;color:var(--aura-wine)}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2i svg{width:22px;height:22px}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2>b{flex:1;font:var(--ty-item)!important;color:var(--aura-ink)}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2l{border:0;background:transparent;padding:10px 0;min-height:44px;font:var(--ty-link)!important;color:var(--aura-wine)!important;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+html:not(#z1):not(#z2) body .v-ciclo :is(.cyst2l,.cycols) i{font-style:normal;font-size:18px;line-height:1}
+html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyring .cyhalo{display:flex!important;justify-content:center;margin:24px auto 4px!important}
+/* columnas: mismas medidas que .mdmac de Hoy */
+html:not(#z1):not(#z2) body .v-ciclo .cycols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols>*{padding:0 12px;border:0;border-left:1px solid var(--aura-divider);background:transparent;text-align:left;font:400 15px/1.5 var(--f-ui);color:var(--aura-ink);display:flex;flex-direction:column;align-items:flex-start}
+html:not(#z1):not(#z2) body .v-ciclo .cycols>:first-child{border-left:0;padding-left:0}
+html:not(#z1):not(#z2) body .v-ciclo .cycols>button{cursor:pointer;min-height:44px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols .cyci{display:inline-grid;place-items:center;height:26px;color:var(--aura-wine);margin-bottom:10px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols .cyci svg{width:24px;height:24px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols .cyci svg[viewBox="0 0 28 16"]{width:30px;height:18px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols b{font:600 17px/1.5 var(--f-ui)!important;letter-spacing:-.01em;color:var(--aura-ink)!important;display:inline-flex;align-items:center;gap:6px}
+html:not(#z1):not(#z2) body .v-ciclo .cycols .l{font:400 14px/1.5 var(--f-ui)!important;color:var(--aura-muted)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .v-ciclo .cycols b{color:hsl(330 18% 94%)!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyring .cyent{margin-top:24px!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2i svg,html:not(#z1):not(#z2) body .v-ciclo .cyst2i svg *{fill:var(--cy-menstrual,var(--aura-wine))!important;stroke:var(--cy-menstrual,var(--aura-wine))!important}
+html:not(#z1):not(#z2) body .v-ciclo .cyst2i{color:var(--cy-menstrual,var(--aura-wine))}
+/* la fila de estado sustituye a «Última regla» */
+html:not(#z1):not(#z2):not(#z3) body .v-ciclo #cylast{display:none!important}
+html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyring .cyent{width:100%!important;max-width:none!important;box-sizing:border-box}
+@media(min-width:1100px){html:not(#z1):not(#z2):not(#z3) body #view .cyw{column-gap:56px!important}
+ html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyring{padding-top:0!important;margin-top:24px!important}
+ html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyhorm{margin-top:24px!important}}
+html:not(#z1):not(#z2) body :is(.v-ciclo .cycols,.ntplb) .calico{width:22px;height:22px;fill:none!important;stroke:currentColor!important;stroke-width:1.5;stroke-linecap:round}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .v-ciclo :is(.cyst2l,.cycols .cyci){color:hsl(332 52% 72%)!important}
 </style>
 </head>
 <body>
@@ -10160,7 +10198,7 @@ function cyDayInfo(u,d,RD,ED){const c=u.profile.ciclo,ini=(c.inicios||[]).includ
 function cyAro(cd,size){
   const segs=[['menstrual',1,cd.reg],['folicular',cd.reg+1,cd.ov-2],['ovulatoria',cd.ov-1,cd.ov+1],['lutea',cd.ov+2,cd.dur]].filter(x=>x[2]>=x[1]).map(([k,a,b])=>({v:b-a+1,color:`var(--cy-${k})`}));
   const day=Math.min(cd.dia,cd.dur);
-  return AuraRing({id:'ciclo',size:size||170,cls:'ar-ciclo',segs,marker:{frac:(day-.5)/cd.dur},center:{label:'Día',num:cd.dia},
+  return AuraRing({id:'ciclo',size:size||170,cls:'ar-ciclo',segs,marker:{frac:(day-.5)/cd.dur},center:{label:'Día',num:cd.dia,sub:cd.F.n},
     aria:`Día ${cd.dia} de tu ciclo de ${cd.dur} días, fase ${cd.F.n.toLowerCase()} estimada`})}
 /* tira de semanas deslizable */
 function cyStripHTML(u,cdT,sel){const t=today(),RD=cyRegDays(u),ED=cyEstDays(u,cdT),w0=weekStart(addDays(t,-7*30)),wN=weekStart(addDays(t,7*10)),W=[];
@@ -10177,11 +10215,20 @@ function cySummaryCard(u,cdT,sel){const L=cyLast(u),RD=cyRegDays(u),ED=cyEstDays
     <div class="wkr"><button type="button" class="wka" data-cyw="-1" aria-label="Semana anterior">‹</button>${cyStripHTML(u,cdT,sel)}<button type="button" class="wka" data-cyw="1" aria-label="Semana siguiente">›</button></div>
     <button type="button" class="cylast" id="cylast" ${L?'':'disabled'}><span class="cyli">${CREG_ICO}</span><span class="cylt"><b>${L?`Última regla · ${hace}`:'Aún no has registrado tu regla'}</b><small id="cysel">${sel!==t||CY.showSel?`${cyDM(sel)} · ${cyDayInfo(u,sel,RD,ED)}`:''}</small></span>${L?'<i class="cychev" aria-hidden="true">›</i>':''}</button>
   </section>`}
-function cyMain(u,c,cdT){const cd=cdT,F=cd.F,t=today();
-  const prox=cd.tarde?`Esperábamos tu regla el ${cyDL(cd.prox)}`:cd.faltan===0?'Tu regla podría llegar hoy':`Próxima regla · hacia el ${cyDL(cd.prox)}`;
-  return `<section class="cyring"><div class="cyhalo">${cyAro(cd,220)}</div>
-    <h2 class="cyfase">Fase ${F.n.toLowerCase()} estimada</h2><p class="cyprox">${prox}</p>
-    <button class="btn block cyreg" id="cyregb">Registrar regla</button>
+const CY_ENER=e=>e<=2?'Ve con calma':e===3?'Energía estable':e===4?'Energía en alza':'Energía alta';
+const CY_BAT=e=>{const n=Math.max(1,Math.min(3,Math.round(e/5*3)));return `<svg viewBox="0 0 28 16" aria-hidden="true"><rect x="1" y="1.5" width="23" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="25" y="5.5" width="2" height="5" rx="1" fill="currentColor"/>${[0,1,2].map(i=>`<rect x="${3.5+i*6.6}" y="4" width="5.4" height="8" rx="1.2" fill="currentColor" opacity="${i<n?1:.18}"/>`).join('')}</svg>`};
+function cyMain(u,c,cdT){const cd=cdT,F=cd.F,t=today(),enRegla=cyRegDays(u).has(t);
+  const est=enRegla?'Regla en curso':cd.tarde?'Tu regla se retrasa':`Fase ${F.n.toLowerCase()} estimada`;
+  const lnk=enRegla?'Editar registro':'Registrar regla';
+  const px=cd.tarde?['Con retraso',`Esperada el ${cyDM(cd.prox)}`]:cd.faltan===0?['Hoy','Próxima regla estimada']:[cyDM(cd.prox)+'.','Próxima regla estimada'];
+  return `<section class="cyring">
+    <div class="cyst2"><span class="cyst2i" aria-hidden="true">${CREG_ICO}</span><b>${est}</b><button type="button" class="cyst2l" id="cyregb">${lnk}<i aria-hidden="true">›</i></button></div>
+    <div class="cyhalo">${cyAro(cd,220)}</div>
+    <div class="cycols">
+      <div><span class="cyci">${CY_BAT(F.e)}</span><b>${CY_ENER(F.e)}</b><div class="l">Energía estimada</div></div>
+      <button type="button" id="cysent"><span class="cyci">${ico('animo-muy-bien','mi')}</span><b>Registrar<i aria-hidden="true">›</i></b><div class="l">Ánimo, energía y descanso</div></button>
+      <div><span class="cyci">${CAL_ICO}</span><b>${px[0]}</b><div class="l">${px[1]}</div></div>
+    </div>
     <button type="button" class="cyent" id="cyent"><span>Entender mi fase</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg></button>
     <div class="cymini"><button type="button" id="cadj2b">${GEAR_ICO}<span>Ajustar mi ciclo</span></button><button type="button" id="cshare">${SHARE_ICO}<span>Compartir</span></button></div>
   </section>`}
@@ -10318,6 +10365,7 @@ function cyBind(u,c,cdT){const V=$('#view'),S=$('#cystrip'),t=today(),RD=cyRegDa
   const L=cyLast(u);if(L)$('#cylast').onclick=()=>{CY.showSel=true;select(L.d,true)};
   $('#cymon').onclick=()=>cyMonthSheet(u,cdT,(d)=>{CY.showSel=true;select(d,true)});
   $('#cyregb').onclick=()=>cyRegistrarRegla(u,c,()=>{vCiclo()});
+  const cse=$('#cysent');if(cse)cse.onclick=()=>cySentir(u,today(),()=>vCiclo());
   $('#cyent').onclick=()=>{CY.pg='fase';try{history.pushState({cyf:1},'',location.href)}catch(e){}vCiclo();scrollTo(0,0)};
   $('#cadj2b').onclick=()=>openCicloAjustes(vCiclo);$('#cshare').onclick=()=>cicloShare(cdT);
   const dk=$('#cydesk');if(dk){let mo=CY.sel.slice(0,7);const dr=()=>{dk.innerHTML=cyMonthHTML(u,cdT,mo,CY.sel)+cyHistHTML(u);dk.querySelectorAll('[data-cym]').forEach(b=>b.onclick=()=>{const [y,mm]=mo.split('-').map(Number);mo=iso(new Date(y,mm-1+(+b.dataset.cym),1)).slice(0,7);dr()});dk.querySelectorAll('[data-cy]').forEach(b=>b.onclick=()=>{CY.showSel=true;select(b.dataset.cy,true)})};dr()}}
@@ -11475,7 +11523,7 @@ function AuraRing(o){
   const ir=r-sw/2;
   const halo=o.halo===false?'':`<defs><radialGradient id="${uid}h"><stop offset="0" style="stop-color:var(--ar-halo)"/><stop offset=".72" style="stop-color:var(--ar-halo);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ar-halo);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="${(ir-.4).toFixed(2)}" fill="url(#${uid}h)"/>`;
   let mark='';if(o.marker&&!empty){const a=o.marker.frac*2*Math.PI-Math.PI/2;mark=`<circle class="ar-mark" cx="${(50+r*Math.cos(a)).toFixed(2)}" cy="${(50+r*Math.sin(a)).toFixed(2)}" r="${mk.toFixed(2)}" stroke-width="${mkw.toFixed(2)}"/>`}
-  let ctr='';if(o.center){const c=o.center;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?36:53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?67:62}" text-anchor="middle">${c.num}</text>`:'')}
+  let ctr='';if(o.center){const c=o.center,sb=!!c.sub;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?31:36):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?61:67):62}" text-anchor="middle">${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="76" text-anchor="middle">${c.sub}</text>`:'')}
   return `<svg class="auraring ${o.cls||''}${anim?' ar-anim':''}${empty?' ar-empty':''}" viewBox="0 0 100 100" role="img" aria-label="${o.aria||''}">${halo}${arcs}${mark}${ctr}</svg>`}
 /* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
 function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
@@ -15996,7 +16044,7 @@ function ntLista(){
   const PL=[['blanco','notas','Página en blanco'],['metas','enfoque-define','Mis metas'],['semana','fecha','Plan de la semana'],['compra','lista-compra','Lista de la compra'],['diario','corazon','Cómo me siento']];
   $('#view').innerHTML=heroHTML('Mi espacio','Mi','cuaderno.',`<button class="btn" id="ntnew">+ ${L2('Nueva','New')}</button>`)+
   `<p class="muted ntsub">Tus metas, planes e ideas en un solo sitio. Solo los ves tú.</p>
-  <div class="ntpl"><p class="eyebrow">Empieza con una plantilla</p><div class="ntplr">${PL.map(([k,e,t])=>`<button class="ntplb" data-pl="${k}"><span aria-hidden="true">${ico(e,'mi')}</span>${t}</button>`).join('')}</div></div>
+  <div class="ntpl"><p class="eyebrow">Empieza con una plantilla</p><div class="ntplr">${PL.map(([k,e,t])=>`<button class="ntplb" data-pl="${k}"><span aria-hidden="true">${e==='fecha'?CAL_ICO:ico(e,'mi')}</span>${t}</button>`).join('')}</div></div>
   ${ps.length?`<div class="ntlist">${ps.map(p=>{const pv=prev(p),mt=[tareas(p),ntCuando(p.u)].filter(Boolean).join(' · ');
     return `<div class="card ntit"><button class="ntopen" data-pg="${p.id}"><span class="ntie" aria-hidden="true">${esc(p.e||'📝')}</span><span class="ntib"><b data-notr>${esc(p.t||L2('Sin título','Untitled'))}</b>${pv?`<small data-notr>${esc(ntCorta(pv))}</small>`:''}<i>${esc(mt)}</i></span></button></div>`}).join('')}</div>`
   :`<div class="card ntvacio"><span aria-hidden="true">${ico('notas','mi')}</span><b>Tu cuaderno está vacío</b><p class="small muted">Elige una plantilla o empieza en blanco. Mientras escribes, pulsa <b>/</b> para añadir títulos, listas o tareas.</p></div>`}`;
