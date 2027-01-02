@@ -12147,7 +12147,7 @@ function hbMatrix(u,hs,ws,sel,opt={}){
 /* ---- Hoy: Mis hábitos ---- */
 function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
   const vol=date===t?hbVolverHoy(u):[],it=(u.ntInt||{})[weekStart(t)];
-  const card=vol.length?`<section class="ntcard" aria-label="Not Twice"><p class="ntey">Not Twice</p><h3>Hoy puedes volver.</h3>
+  const card=vol.length?`<section class="ntcard" aria-label="Método Vuelve"><p class="ntey">Método Vuelve</p><h3>Hoy puedes volver.</h3>
     <p>Tu próximo paso: ${esc(hbProxPaso(vol))}, si te viene bien.</p>
     <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
   return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><h2 id="hbh">Mis hábitos</h2>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
@@ -12209,7 +12209,7 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
       <button class="hblink" id="hbtodos">${f.dias.length===7?'Elegir días concretos':'Todos los días'}</button>
       <p class="hbtip">Los días no marcados son descanso: no interrumpen nada.${!nuevo?' Cambiar los días no modifica tus semanas anteriores.':''}</p></div>
     <label class="hbf"><span>Fecha de inicio</span><input class="in" type="date" id="hbini" value="${f.ini}" ${nuevo?'':'disabled'}></label>
-    <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Not Twice</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
+    <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Método Vuelve</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
     ${nuevo?'':`<div class="hbf hbsw"><label><input type="checkbox" id="hbinteg" ${f.integ?'checked':''}> <span><b>Ya forma parte de mi vida</b><small>Márcalo cuando sientas que este hábito ya es tuyo.</small></span></label></div>`}
     <div class="hbf hbsw"><label><input type="checkbox" id="hbrec" ${f.rec.on?'checked':''}> <span><b>Recordatorio</b><small>Guardamos la hora que elijas. El envío de recordatorios de hábitos llega en la próxima actualización, y solo si tienes los avisos de Vuelve activados.</small></span></label><input type="time" class="in hbrh" id="hbrh" value="${f.rec.h}" ${f.rec.on?'':'disabled'} aria-label="Hora del recordatorio"></div>
     <p class="hberr" id="hberr" role="alert"></p>
@@ -12245,7 +12245,7 @@ function hbRecSync(u){/* pendiente: envío desde el servidor (push_prefs) */}
 function ntDemo(){const st=['h','h','h','sr','v','fut','fut'],dl=['S','D','L','M','X','J','V'];
   return `<div class="ntdemo" role="img" aria-label="Ejemplo: tres días hechos, un día no hecho y al día siguiente vuelve"><div class="ntdr">${dl.map(x=>`<small>${x}</small>`).join('')}</div><div class="ntdr">${st.map(s=>`<i class="hbd s-${s}">${HB_SVG[s]||''}</i>`).join('')}</div><div class="ntdr"><span></span><span></span><span></span><span></span><em>Has vuelto</em><span></span><span></span></div></div>`}
 function ntIntro(u,done){u.ntIntro=today();save();
-  const m=modal(`<div class="ntin"><p class="ntey">Not Twice Method</p><h2>Lo importante es volver.</h2>
+  const m=modal(`<div class="ntin"><p class="ntey">Método Vuelve</p><h2>Lo importante es volver.</h2>
     <p class="ntl">No necesitas una racha perfecta. Si un día no sale, vuelve en tu próxima oportunidad.</p>${ntDemo()}
     <ul class="ntpr"><li>${hbIco('libro')}<span>Un día no borra tu progreso.</span></li><li>${hbIco('hoja')}<span>Los descansos también forman parte de tu plan.</span></li></ul>
     <button class="btn block" id="ntyes">Empezar a mi ritmo <span aria-hidden="true">→</span></button><button class="ntno" id="ntno">Ahora no</button></div>`,'ntsheet');
@@ -12309,9 +12309,9 @@ function cpResumen(u,R){
 /* ---- 3. Mis hábitos ---- */
 function cpHabitos(u,R){const hs=hbAll(u).filter(h=>h.ini<=R.b&&(!h.arch||h.arch>R.a));
   const acts=`<div class="cphba"><button class="cplk" id="hbman">Gestionar hábitos</button><button class="cplk" id="hbnew">${ico('ui-plus','mi')} Añadir hábito</button></div>`;
-  if(!hbAll(u).length)return `<section class="edsec hbcons" id="hbcons"><h2 class="cph">Mis hábitos</h2><p class="cpempty">Aún no tienes hábitos. Con Not Twice no buscamos rachas perfectas: lo importante es volver.</p>${acts}</section>`;
+  if(!hbAll(u).length)return `<section class="edsec hbcons" id="hbcons"><h2 class="cph">Mis hábitos</h2><p class="cpempty">Aún no tienes hábitos. Con el Método Vuelve no buscamos rachas perfectas: lo importante es volver.</p>${acts}</section>`;
   const S=hbStats(u,R.a,R.hasta,hs);
-  const nt=S.vueltas&&u.nt!==false?`<div class="cpnt"><p class="ntey">Not Twice Method</p><p class="cpntt">Lo importante es volver.</p><p>${S.lista.slice(-3).map(([h,d])=>`Retomaste <b>${esc(h.n.charAt(0).toLowerCase()+h.n.slice(1))}</b> el ${HB_DN[parse(d).getDay()]} ${parse(d).getDate()}`).join('. ')}.</p></div>`:'';
+  const nt=S.vueltas&&u.nt!==false?`<div class="cpnt"><p class="ntey">Método Vuelve</p><p class="cpntt">Lo importante es volver.</p><p>${S.lista.slice(-3).map(([h,d])=>`Retomaste <b>${esc(h.n.charAt(0).toLowerCase()+h.n.slice(1))}</b> el ${HB_DN[parse(d).getDay()]} ${parse(d).getDate()}`).join('. ')}.</p></div>`:'';
   let body='';
   if(!hs.length)body='<p class="cpempty">No había hábitos activos en este período.</p>';
   else if(R.m==='semana')body=hbMatrix(u,hs,R.a,null,{cls:'hbmx-c'})+hbLeyenda();
@@ -12324,7 +12324,7 @@ function cpHabitos(u,R){const hs=hbAll(u).filter(h=>h.ini<=R.b&&(!h.arch||h.arch
         <div class="cp3w" role="img" aria-label="${esc(h.n)}: evolución semanal">${wk.map(x=>`<span class="${x.r==null?'nd':''}" title="${x.s.opH} de ${x.s.opH+x.s.opN} días"><i style="height:${x.r==null?0:Math.max(8,Math.round(x.r*100))}%"></i>${x.s.vueltas?'<em></em>':''}</span>`).join('')}</div>
         <p class="cp3m">${meses.map(mk=>{const [y,mo]=mk.split('-').map(Number),s=hbStats(u,mk+'-01',mk+'-31',[h]);return `<span>${MON[mo-1]} <b class="ed-num">${s.hechos}</b></span>`}).join('')}</p></div>`}).join('')}</div>
       <div class="hbleg"><span><i class="hb3k r"></i>Días hechos sobre días programados, por semana</span><span><i class="hb3k v"></i>Semana con vuelta</span></div>`}
-  return `<section class="edsec hbcons" id="hbcons"><div class="cphd"><h2 class="cph">Mis hábitos</h2><p>Not Twice Method</p></div>${body}${nt}${acts}</section>`}
+  return `<section class="edsec hbcons" id="hbcons"><div class="cphd"><h2 class="cph">Mis hábitos</h2><p>Método Vuelve</p></div>${body}${nt}${acts}</section>`}
 
 /* ---- 4. Mis patrones: Lo que vas construyendo ---- */
 function cpPatrones(u,R){const D=cpDays(R.a,R.hasta),L=d=>u.logs[d]||{},hs=hbAll(u);
@@ -14803,7 +14803,7 @@ const CFG_IDX=[
   ['objetivos','compromiso','Mi compromiso y cuentas atrás','compromiso meta cuenta atras fecha objetivo evento boda viaje'],['objetivos','datos','Mis datos de cálculo','peso grasa enfoque objetivo calorias macros editar datos calculo recalcular'],
   ['movimiento','actividad','Nivel de actividad','actividad nivel sedentaria ligera moderada alta factor'],['movimiento','dias','Días de entrenamiento','dias entreno entrenamiento semana objetivo semanal movimiento'],['movimiento','movil','Movilidad y esfuerzo','movilidad silla esfuerzo energia'],
   ['alimentacion','dieta','Tipo de menú, intolerancias y alergias','dieta menu vegetariana vegana celiaca gluten lactosa intolerancia alergia keto paleo pescetariana'],['alimentacion','ayuno','Ayuno intermitente','ayuno ventana comer'],['alimentacion','objetivo','Tus calorías y macros','calorias kcal macros proteinas carbohidratos grasas'],
-  ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],['semana','notwice','Not Twice Method','not twice habitos hábitos volver racha'],
+  ['semana','semfin','Día de cierre de la semana','semana cierre dia pesar medir calendario inicio'],['semana','checkin','Check-in semanal','check-in checkin peso semanal'],['semana','notwice','Método Vuelve','metodo vuelve not twice habitos hábitos volver racha'],
   ['notificaciones','avisos','Avisos en este dispositivo','avisos push notificaciones activar desactivar mensajes retos consejos recordatorio fotos prueba'],['notificaciones','comidas','Recordatorios de comidas','recordatorio comidas desayuno media manana comida almuerzo merienda cena hora avisos'],['notificaciones','circnot','Avisos de mi círculo y retos','invitaciones reacciones comentarios animo toques peticiones circulo'],
   ['privacidad','circ','Qué comparto con Mi círculo','compartir actividad registro diario clasificacion ranking privacidad circulo'],['privacidad','privado','Datos siempre privados','privado peso medidas calorias macros comidas'],['privacidad','fotosvis','Visibilidad de las fotos','fotos visibilidad compartir'],['privacidad','perfilsoc','Visibilidad de mi perfil y logros','perfil social logros visibilidad'],
   ['apariencia','modo','Modo claro, oscuro o automático','modo claro oscuro automatico noche tema'],['apariencia','silueta','Silueta de medidas','silueta cuerpo figura medidas mujer hombre ilustracion'],['apariencia','temas','Paleta de colores','paleta jardin bruma sage salvia verde colores estilo'],
@@ -14934,8 +14934,8 @@ CFG_SEC.alimentacion={h(){const u=me(),pf=u.profile,t=targetFor(u,today());
   $$('[data-dtm]').forEach(b=>b.onclick=()=>{u.profile.dieta=dietaToggle(u.profile.dieta||[],b.dataset.dtm);save();vConfig();toast('Guardado ✓')})}};
 CFG_SEC.semana={h(){return cfgCard('Día de cierre de la semana',`<div class="seg semfin" role="group" aria-label="Día de cierre">${[1,2,3,4,5,6,0].map(d=>`<button data-semfin="${d}" class="${(semIni()+6)%7===d?'on':''}" aria-label="${DOWL[d]}">${['D','L','M','X','J','V','S'][d]}</button>`).join('')}</div><p class="small" style="margin-top:10px">Tu semana va de <b>${DOWL[semIni()]}</b> a <b>${DOWL[(semIni()+6)%7]}</b>.</p>`,'semfin','¿Qué día cierras tu semana? Por ejemplo, el día que te pesas y te mides. Las semanas de tu progreso, tus notas y Movimiento irán hasta ese día.')
   +cfgCard('Check-in semanal',`<p class="small">Tu check-in es tu <b>peso semanal</b>: lo registras el día que cierras tu semana y lo ves en Progreso.</p>`,'checkin')
-  +cfgCard('Not Twice Method',`<label class="fpsw"><input type="checkbox" id="ntcfg" ${me().nt!==false?'checked':''}> Reconocer cuando vuelves a un hábito</label><p class="small muted" style="margin-top:8px">Lo importante es volver. Si un día no sale, Vuelve te recuerda con calma tu próxima oportunidad. Sin castigos ni rachas perdidas.</p>`,'notwice')},
- b(){const u=me();{const n=$('#ntcfg');if(n)n.onchange=()=>{u.nt=n.checked;u.ntIntro=u.ntIntro||today();save();toast(n.checked?'Not Twice activado':'Not Twice desactivado')}}$$('[data-semfin]').forEach(b=>b.onclick=()=>{const fin=+b.dataset.semfin;u.profile.semIni=(fin+1)%7;BAL_WS=null;save();toast('Tu semana ahora termina el '+DOWL[fin]+' ✓');vConfig()})}};
+  +cfgCard('Método Vuelve',`<label class="fpsw"><input type="checkbox" id="ntcfg" ${me().nt!==false?'checked':''}> Reconocer cuando vuelves a un hábito</label><p class="small muted" style="margin-top:8px">Lo importante es volver. Si un día no sale, Vuelve te recuerda con calma tu próxima oportunidad. Sin castigos ni rachas perdidas.</p>`,'notwice')},
+ b(){const u=me();{const n=$('#ntcfg');if(n)n.onchange=()=>{u.nt=n.checked;u.ntIntro=u.ntIntro||today();save();toast(n.checked?'Método Vuelve activado':'Método Vuelve desactivado')}}$$('[data-semfin]').forEach(b=>b.onclick=()=>{const fin=+b.dataset.semfin;u.profile.semIni=(fin+1)%7;BAL_WS=null;save();toast('Tu semana ahora termina el '+DOWL[fin]+' ✓');vConfig()})}};
 CFG_SEC.notificaciones={h(){const A=(typeof CIR!=='undefined'&&CIR.aj&&CIR.aj.notif)||{};
   return `<div data-set="avisos">${pushCardHTML()||cfgCard('Avisos en este dispositivo','<p class="small muted">Disponible con tu cuenta online de Vuelve.</p>')}</div>`
   +(cirOk()?cfgCard('Silenciar notificaciones',`<p class="small muted" style="margin:0 0 4px">Pausa todos los avisos de tu círculo y tus retos en la campana. Tu actividad se sigue guardando y podrás verla cuando quieras.</p>${cfgSwi('silencio','Silenciar todos los avisos','',A.silencio===true,'data-nf')}`,'silnot'):'')
