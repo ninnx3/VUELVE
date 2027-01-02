@@ -6545,6 +6545,13 @@ html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyhalo{width:auto!important;backg
 svg.auraring.ar-anim .ar-seg{animation:arDraw .8s cubic-bezier(.2,.7,.2,1) both}
 svg.auraring.ar-anim .ar-mark{animation:arFade .4s .5s ease-out both}
 @media (prefers-reduced-motion:reduce){svg.auraring.ar-anim .ar-seg,svg.auraring.ar-anim .ar-mark{animation:none}}
+/* Mis recetas › filtros de comida bajo el buscador (mismos chips que ¿Qué como ahora?) */
+html:not(#z1):not(#z2) body #view .mrtipos{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+html:not(#z1):not(#z2):not(#z3) body #view .mrtipos{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--pg-gut,20px));margin-right:calc(-1 * var(--pg-gut,20px));padding:0 var(--pg-gut,20px) 2px;scroll-padding-left:var(--pg-gut,20px)}
+html:not(#z1):not(#z2) body #view .mrtipos::-webkit-scrollbar{display:none}
+html:not(#z1):not(#z2) body #view .mrtipos button{flex:none;white-space:nowrap}
+@media(min-width:768px){html:not(#z1):not(#z2):not(#z3) body #view .mrtipos{margin-left:0;margin-right:0;padding:0;overflow:visible}}
+html:not(#z1):not(#z2):not(#z3) body #view .mrtipos{margin-left:0!important;margin-right:0!important;padding:0 0 2px!important}
 </style>
 </head>
 <body>
@@ -16559,23 +16566,25 @@ function vAhora(){const u=me();AH.meal=AH.meal||defaultMeal();
   if(AH.lib||LIB.recetas)draw(AH.lib||LIB.recetas);else libLoad().then(L=>{AH.lib=L;if(UI.view==='menu'&&MP.screen==='ahora')draw(L)}).catch(()=>{const e=$('#ahres');if(e)e.innerHTML='<p class="rcxmsg">No he podido cargar las ideas. Revisa tu conexión.</p>'})}
 
 /* ---------- Mis recetas: tus recetas + recetas de Vuelve; crear nuevas; añadir al diario ---------- */
-const MR={tab:'mias',q:''};
+const MR={tab:'mias',q:'',tipo:''};
 function mnRecTot(x){const t=(x.items||[]).reduce((a,i)=>{const f=(+i.q||0)/100;a.k+=(i.k||0)*f;a.p+=(i.p||0)*f;a.c+=(i.c||0)*f;a.g+=(i.g||0)*f;return a},{k:0,p:0,c:0,g:0}),n=Math.max(1,+x.porc||1);return {k:Math.round(t.k/n),p:Math.round(t.p/n),c:Math.round(t.c/n),g:Math.round(t.g/n),n}}
 function mnRecRow(x){const t=mnRecTot(x);return `<button type="button" class="mnrow" data-myr="${esc(x.id)}"><span class="mnrth mine" aria-hidden="true">${hbIco('pluma')}</span><span class="mnrtx"><b>${esc(x.n||'Mi receta')}</b><small>${(x.items||[]).length} ingredientes · ${t.k} kcal por ración</small></span><i aria-hidden="true">›</i></button>`}
 function vMisRecetas(){const u=me(),mias=(u.recetas||[]).filter(x=>!x.borrada),q=mpxN(MR.q);
   $('#view').innerHTML=`<div class="mpx mnsub">${mnBack()}<div class="mnhrow"><h1 class="mnh1">Mis recetas</h1><button type="button" class="btn sm" id="mrnew">${ico('ui-plus','mi')} Crear receta</button></div>
     <div class="mrtabs" role="tablist">${[['mias','Mías'],['vuelve','Recetas de Vuelve']].map(([k,t])=>`<button role="tab" aria-selected="${MR.tab===k}" data-mrt="${k}" class="${MR.tab===k?'on':''}">${t}</button>`).join('')}</div>
     <label class="rcxsearch" style="margin-top:12px">${mpxIco.search}<input id="mrq" type="search" placeholder="Buscar receta" value="${esc(MR.q)}" aria-label="Buscar receta"></label>
+    ${MR.tab==='vuelve'?`<div class="cmxtipos mrtipos" role="group" aria-label="Tipo de comida">${[['','Todas'],...MEAL_NAMES.map(m=>[m,m])].map(([k,t])=>`<button type="button" data-mrf="${k}" class="${MR.tipo===k?'on':''}" aria-pressed="${MR.tipo===k}">${t}</button>`).join('')}</div>`:''}
     <div id="mrl" class="mnlist" style="margin-top:12px"></div></div>`;
   mnBindBack();
   $$('[data-mrt]').forEach(b=>b.onclick=()=>{MR.tab=b.dataset.mrt;vMisRecetas()});
+  $$('[data-mrf]').forEach(b=>b.onclick=()=>{MR.tipo=b.dataset.mrf;$$('[data-mrf]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});draw()});
   $('#mrnew').onclick=()=>openAdd(null,{newRec:true});
   const draw=()=>{const Q=mpxN(MR.q),el=$('#mrl');
     if(MR.tab==='mias'){const L=mias.filter(x=>!Q||mpxN(x.n).includes(Q));el.innerHTML=L.length?L.map(mnRecRow).join(''):`<p class="rcxmsg">${mias.length?'No hay recetas con ese nombre.':'Aún no tienes recetas propias. Crea la primera con tus ingredientes: calculamos sus calorías y macros por ración.'}</p>`;
       el.querySelectorAll('[data-myr]').forEach(b=>b.onclick=()=>mnMiReceta(u,b.dataset.myr));return}
     const lib=LIB.recetas;if(!lib){el.innerHTML='<p class="rcxmsg">Cargando recetas…</p>';libLoad().then(()=>{if(UI.view==='menu'&&MP.screen==='recetas')draw()}).catch(()=>{el.innerHTML='<p class="rcxmsg">No he podido cargar las recetas.</p>'});return}
-    const dz=(u.profile&&u.profile.dieta)||[],L=lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&dietaOk(r,dz)&&(!Q||mpxN(r.nombre).includes(Q)));
-    el.innerHTML=L.length?L.map(r=>{const f=recFoto(r);return `<button type="button" class="mnrow" data-lr="${esc(r.id)}">${f?`<span class="mnrth" style="background-image:url('${esc(f)}')"></span>`:'<span class="mnrth noimg"></span>'}<span class="mnrtx"><b>${esc(r.nombre)}</b><small>${esc(r.tipo||'')} · ${r.kcal} kcal por ración</small></span><i aria-hidden="true">›</i></button>`}).join(''):'<p class="rcxmsg">No hay recetas con ese nombre.</p>';
+    const dz=(u.profile&&u.profile.dieta)||[],L=lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&dietaOk(r,dz)&&(!MR.tipo||r.tipo===MR.tipo)&&(!Q||mpxN(r.nombre).includes(Q)));
+    el.innerHTML=L.length?L.map(r=>{const f=recFoto(r);return `<button type="button" class="mnrow" data-lr="${esc(r.id)}">${f?`<span class="mnrth" style="background-image:url('${esc(f)}')"></span>`:'<span class="mnrth noimg"></span>'}<span class="mnrtx"><b>${esc(r.nombre)}</b><small>${esc(r.tipo||'')} · ${r.kcal} kcal por ración</small></span><i aria-hidden="true">›</i></button>`}).join(''):`<p class="rcxmsg">${MR.tipo&&!Q?'Aún no hay recetas de '+MR.tipo.toLowerCase()+' para tus preferencias.':'No hay recetas con ese nombre.'}</p>`;
     el.querySelectorAll('[data-lr]').forEach(b=>b.onclick=()=>{const r=lib.find(x=>String(x.id)===b.dataset.lr);if(r)openRecipe(libScale(r,r.kcal,'lr'+r.id))})};
   $('#mrq').oninput=e=>{MR.q=e.target.value;draw()};draw()}
 function mnMiReceta(u,id){const x=(u.recetas||[]).find(y=>y.id===id);if(!x)return;const t=mnRecTot(x);let meal=defaultMeal();
