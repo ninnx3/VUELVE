@@ -35,7 +35,7 @@
   --tile:#faf6ef; --seg:#eadee9;
   --line:#eadee9; --bg:#fefdfc; --green:#547969;
   --gold:#d4ac52; --base:#7aa898; --ex:#a99bd0; --food:#e2a08c;
-  --p:#711943; --c:#f2a15d; --g:#c69dc3; --warn:#c0504d;
+  --p:hsl(330 65% 27%); --c:hsl(28 86% 66%); --g:hsl(302 30% 69%); --warn:#c0504d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -156,7 +156,7 @@ header.app .in2{max-width:1000px;margin:0 auto;padding:0 20px;height:72px;displa
 .logo b{display:none}
 .logo .wm{height:40px;width:auto;color:var(--plum);flex-shrink:0;display:block}
 html[data-oscuro="1"]{color-scheme:dark}
-html[data-oscuro="1"]{--p:#d98cb0;--c:#f2a15d;--g:#c69dc3}
+html[data-oscuro="1"]{--p:hsl(332 52% 70%)!important;--c:hsl(28 86% 66%)!important;--g:hsl(302 30% 69%)!important}
 html[data-oscuro="1"] body .eyebrow,html[data-oscuro="1"] body .cj,html[data-oscuro="1"] body .chigh .hbox small,html[data-oscuro="1"] body .hbox small,html[data-oscuro="1"] body .msub{color:rgb(206,203,199)!important}
 html[data-oscuro="1"] .legend span:nth-child(1) i{background:rgb(124,198,214)!important}html[data-oscuro="1"] .legend span:nth-child(2) i{background:rgb(243,226,169)!important}
 html[data-oscuro="1"] .cfases div{opacity:1!important}html[data-oscuro="1"] .cfases div:not(.on) b,html[data-oscuro="1"] .cfases div:not(.on) small{opacity:.8}html[data-oscuro="1"] .cfases i{opacity:1!important}
@@ -954,7 +954,7 @@ header.app .in2{height:84px}
 .wkmeal{display:grid;grid-template-columns:1fr auto;gap:2px 10px;margin-bottom:10px}.wkmeal b{font-size:14px}.wkmeal p{grid-column:1/-1;line-height:1.45}
 @media(prefers-reduced-motion:reduce){.wkbody{transition:none}}
 /* macros paleta corporativa */
-html[data-tema=ciruela]:not([data-oscuro="1"]){--p:#711943;--c:#f2a15d;--g:#c69dc3}
+html[data-tema=ciruela]:not([data-oscuro="1"]){--p:hsl(330 65% 27%);--c:hsl(28 86% 66%);--g:hsl(302 30% 69%)}
 .ay-more[hidden]{display:none}.ay-tog{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:9px;border:0;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--plum);cursor:pointer;border-top:1px solid var(--line)}.ay-tog svg{transition:transform .25s}.ay-tog[aria-expanded=true] svg{transform:rotate(180deg)}
 .intro .introc{padding-bottom:8px}.ifoot{position:sticky;bottom:0;z-index:5;width:100%;max-width:440px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fefdfc 14px);padding:14px 4px calc(14px + env(safe-area-inset-bottom));margin-top:auto}.ifoot .idots{margin:0 0 14px}
 @media(min-width:900px){.intro{justify-content:flex-start}.intro .introc{flex:0 0 auto;min-height:600px;margin-top:max(0px,calc((100dvh - 860px)/2))}.ifoot{position:static;margin-top:0}}
@@ -2439,7 +2439,7 @@ body.addx-open nav.tabs{visibility:hidden}
    Tema Sage 2.0 · salvia, petróleo y vino de marca
    (el color base viene de sageStr; aquí va la estructura y el contraste)
    ========================================================= */
-html[data-sage="1"]:not([data-oscuro="1"]){--p:#711943;--c:#f2a15d;--g:#c69dc3;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#E6F1EC;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--card-shadow:0 4px 16px rgba(40,89,88,.08);--sg-primary:#285958;--sg-primary-d:#204746;--sg-accent:#70AE94;--sg-accent-d:#4F8D73;--sg-mint:#E6F1EC;--sg-pale:#F4F8F6}
+html[data-sage="1"]:not([data-oscuro="1"]){--p:hsl(330 65% 27%);--c:hsl(28 86% 66%);--g:hsl(302 30% 69%);--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#E6F1EC;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--card-shadow:0 4px 16px rgba(40,89,88,.08);--sg-primary:#285958;--sg-primary-d:#204746;--sg-accent:#70AE94;--sg-accent-d:#4F8D73;--sg-mint:#E6F1EC;--sg-pale:#F4F8F6}
 html[data-sage="1"]:not([data-oscuro="1"]) body{background:linear-gradient(180deg,#F4F8F6 0%,#FFFFFF 45%,#E6F1EC 100%) fixed no-repeat #FFFFFF!important;background-attachment:fixed!important;color:#333333;font-variant-numeric:tabular-nums}
 /* cabecera: logo vino, iconos petróleo */
 html[data-sage="1"]:not([data-oscuro="1"]) header.app{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #E5E7EB;box-shadow:none}
@@ -6180,8 +6180,63 @@ html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button.on{backg
 @media(min-width:1200px){
   html:not(#z1):not(#z2) body #view .mdfull{margin-top:22px;padding-top:24px;border-top:1px solid var(--aura-divider)}
   html:not(#z1):not(#z2) body #view .mdgrid.mdgfull{margin-top:32px}
-  html:not(#z1):not(#z2) body #view .mdfull .enfopts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+/* ==========================================================
+   MACROS · Tu enfoque, cálculo y Cambiar enfoque — estilo AURA Editorial
+   (sin tarjetas, separadores finos, Canela en titulares)
+   ========================================================== */
+html:not(#z1):not(#z2) body .planm .phero.fhero{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+html:not(#z1):not(#z2) body .planm .fhero .pp{padding:0!important}
+html:not(#z1):not(#z2) body .planm .fhero .eyebrow{background:none!important;color:var(--aura-muted)!important;font:500 12px/1 var(--f-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;padding:0!important;border:0!important;box-shadow:none!important;margin:0 0 14px!important}
+html:not(#z1):not(#z2) body .planm .fenf{gap:12px!important;align-items:center!important}
+html:not(#z1):not(#z2) body .planm .fenf .ic{width:40px!important;height:40px!important;border-radius:50%!important;background:transparent!important;border:1px solid var(--aura-divider)!important;box-shadow:none!important;color:#711844!important;flex:none}
+html:not(#z1):not(#z2) body .planm .fenf .ic svg{width:20px!important;height:20px!important}
+html:not(#z1):not(#z2) body .planm .fenf b{font:500 16px/1.3 var(--f-ui)!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2) body .planm .fenf small{font:400 14px/1.4 var(--f-ui)!important;color:var(--aura-muted)!important}
+html:not(#z1):not(#z2) body .planm .fc-t{font:400 clamp(30px,3.6vw,44px)/1.1 var(--f-display)!important;letter-spacing:-.01em!important;color:var(--aura-ink)!important;margin-top:22px!important}
+html:not(#z1):not(#z2) body .planm .fc-s{font:400 14px/1.45 var(--f-ui)!important;color:var(--aura-muted)!important;margin-top:8px!important}
+html:not(#z1):not(#z2) body .planm .fmac{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;margin:26px 0 0!important}
+html:not(#z1):not(#z2) body .planm .cmmac{background:transparent!important;border:0!important;border-left:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:0 16px!important;min-width:0}
+html:not(#z1):not(#z2) body .planm .cmmac:first-child{border-left:0!important;padding-left:0!important}
+html:not(#z1):not(#z2) body .planm .cmmac .l{display:flex!important;align-items:center;gap:7px;font:500 13px var(--f-ui)!important;color:var(--aura-muted)!important}
+html:not(#z1):not(#z2) body .planm .cmmac .l::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mc);flex:none}
+html:not(#z1):not(#z2) body .planm .cmmac b{display:block;font:500 26px/1.2 var(--f-ui)!important;color:var(--aura-ink)!important;margin-top:8px!important}
+html:not(#z1):not(#z2) body .planm .cmmac .mk{font:400 13px var(--f-ui)!important;color:var(--aura-muted)!important}
+html:not(#z1):not(#z2) body .planm .cmmac .cmb{height:4px!important;border-radius:2px!important;background:hsl(330 12% 92%)!important;margin-top:12px!important;overflow:hidden}
+html:not(#z1):not(#z2) body .planm .cmmac .cmb i{background:var(--mc)!important;border-radius:2px!important}
+html:not(#z1):not(#z2) body .planm .pp2{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:10px 22px!important}
+html:not(#z1):not(#z2) body .planm .pp2 .fmac{flex:0 0 100%}
+html:not(#z1):not(#z2) body .planm .pp2 #ajb{width:auto!important;display:inline-flex!important;padding:0 28px!important;min-height:48px!important;margin-top:26px!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body .planm .pp2 #enfgo{width:auto!important;display:inline-flex!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:44px!important;margin-top:26px!important;color:#711844!important;font:500 15px var(--f-ui)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .planm .pp2 #enfgo{color:hsl(334 60% 80%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .planm .cmmac .cmb{background:hsl(0 0% 100% / .1)!important}
+/* Cómo lo hemos calculado */
+html:not(#z1):not(#z2) body .planm .card:not(.enfcard){background:transparent!important;border:0!important;border-top:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:26px 0 0!important;margin-top:28px!important}
+html:not(#z1):not(#z2) body .planm .card:not(.enfcard) p.eyebrow,html:not(#z1):not(#z2) body #view .planm .card:not(.enfcard) p.eyebrow{font:400 24px/1.2 var(--f-display)!important;letter-spacing:0!important;text-transform:none!important;color:var(--aura-ink)!important;margin-bottom:10px!important}
+html:not(#z1):not(#z2) body .planm .card:not(.enfcard) .tip{background:transparent!important;color:var(--aura-muted)!important;border:0!important;border-left:2px solid #C59DC4!important;border-radius:0!important;padding:2px 0 2px 14px!important;margin-top:16px!important;font:400 14px/1.55 var(--f-ui)!important}
+html:not(#z1):not(#z2) body .planm .card:not(.enfcard) .tip b{color:var(--aura-ink)!important}
+/* Cambiar enfoque: lista editorial */
+html:not(#z1):not(#z2) body .planm .enfcard{background:transparent!important;border:0!important;border-top:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:26px 0 0!important;margin-top:28px!important}
+html:not(#z1):not(#z2) body .planm .enfcard .cj{font:500 12px/1 var(--f-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--aura-muted)!important}
+html:not(#z1):not(#z2) body .planm .enfcard .ct{font:400 clamp(24px,2.6vw,30px)/1.15 var(--f-display)!important;color:var(--aura-ink)!important;margin:8px 0 8px!important}
+html:not(#z1):not(#z2) body .planm .enfcard .enfopts{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;column-gap:48px!important}
+@media(min-width:900px){html:not(#z1):not(#z2) body .planm .enfcard .enfopts{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html:not(#z1):not(#z2) body .planm .enfcard .opt{background:transparent!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:18px 0!important;gap:14px!important;align-items:flex-start!important;height:auto!important;position:relative}
+html:not(#z1):not(#z2) body .planm .enfcard .opt .ic.enf{width:40px!important;height:40px!important;border-radius:50%!important;background:transparent!important;border:1px solid var(--aura-divider)!important;color:var(--aura-muted)!important;flex:none}
+html:not(#z1):not(#z2) body .planm .enfcard .opt .ic.enf svg{width:20px!important;height:20px!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt b{font:500 16px/1.3 var(--f-ui)!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt small{font:400 14px/1.45 var(--f-ui)!important;color:var(--aura-muted)!important;display:block;margin-top:3px}
+html:not(#z1):not(#z2) body .planm .enfcard .opt .ebar2{height:4px!important;border-radius:2px!important;gap:2px!important;margin-top:12px!important;overflow:hidden}
+html:not(#z1):not(#z2) body .planm .enfcard .opt .emt{font:400 13px var(--f-ui)!important;color:var(--aura-muted)!important;margin-top:8px!important;gap:12px!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt .emt b{font:500 14px var(--f-ui)!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt.on .ic.enf{border-color:#711844!important;color:#711844!important;background:hsl(330 45% 96%)!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt.on>div>b{color:#711844!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt.on>div>b::after{content:'Actual';margin-left:10px;padding:2px 8px;border-radius:999px;background:hsl(330 45% 94%);color:#711844;font:500 11px var(--f-ui);vertical-align:2px}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .planm .enfcard .opt.on b{color:hsl(334 60% 82%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .planm .enfcard .opt.on .ic.enf{background:hsl(334 30% 100% / .06)!important;border-color:hsl(334 60% 72%)!important;color:hsl(334 60% 82%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .planm .enfcard .opt.on>div>b::after{background:hsl(334 30% 30%);color:hsl(334 60% 88%)}
+html:not(#z1):not(#z2) body .planm .enfcard .opt:not(.on):hover{background:transparent!important}
+html:not(#z1):not(#z2) body .planm .enfcard .opt:not(.on):hover b{color:#711844!important}
 </style>
 </head>
 <body>
@@ -7555,8 +7610,8 @@ const MA_ICO={
   C:'<path d="M-6 9L5-6M-1.5 3.5c-3-.5-4.5-3-4-6 3 .2 4.8 2.5 4 6zM1.5-.5c-3-.5-4.5-3-4-6 3 .2 4.8 2.5 4 6zM-1.5 3.5c.5-3 3-4.5 6-4-.2 3-2.5 4.8-6 4zM1.5-.5c.5-3 3-4.5 6-4-.2 3-2.5 4.8-6 4zM4.5-4.5c-1-2.5 0-5 2.5-6 1 2.5 0 5-2.5 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   G:'<path d="M0-9C-3-4-6-.5-6 3a6 6 0 0012 0C6-.5 3-4 0-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M-2.5 3.5a2.5 2.5 0 002.5 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'};
 function macroArt(m,etq){
-  const tot=m.p*4+m.c*4+m.g*9||1,parts=[['P','Proteína',m.p,m.p*4,'#711943','#711943','#711943'],['C','Carbos',m.c,m.c*4,'#f2a15d','#f2a15d','#f2a15d'],['G','Grasas',m.g,m.g*9,'#c69dc3','#c69dc3','#c69dc3']];
-  if(themeDark()){parts[0].splice(4,3,'rgb(216,213,209)','rgb(240,238,235)','rgb(184,180,175)');parts[1].splice(4,3,'rgb(143,201,174)','rgb(184,226,206)','rgb(104,170,139)');parts[2].splice(4,3,'rgb(243,226,169)','rgb(250,240,201)','rgb(226,205,134)')}
+  const tot=m.p*4+m.c*4+m.g*9||1,parts=[['P','Proteína',m.p,m.p*4,'hsl(330 65% 27%)','hsl(330 65% 27%)','hsl(330 65% 27%)'],['C','Carbos',m.c,m.c*4,'hsl(28 86% 66%)','hsl(28 86% 66%)','hsl(28 86% 66%)'],['G','Grasas',m.g,m.g*9,'hsl(302 30% 69%)','hsl(302 30% 69%)','hsl(302 30% 69%)']];
+  if(themeDark()){parts[0].splice(4,3,'hsl(332 52% 70%)','hsl(332 52% 70%)','hsl(332 52% 70%)')}
   const donut=(W,H,cx,cy,r,w,big)=>{const uid='ma'+Math.random().toString(36).slice(2,7);const gapA=.035;let ang=-Math.PI/2,segs='',defs='',badges='';
     const pt=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
     parts.forEach(([k,lab,g,v,col,c1,c2],i)=>{const fr=v/tot,a0=ang+gapA/2,a1=ang+fr*2*Math.PI-gapA/2;
@@ -7566,7 +7621,7 @@ function macroArt(m,etq){
       const am=ang+fr*Math.PI,bw=big?172:134,bh=big?62:50,[mx,my]=pt(am,r+(big?18:14));
       let bx=Math.cos(am)>=0?mx-bw*.28:mx-bw*.72,by=my-bh/2;bx=Math.max(big?cx-r-w/2-24:4,Math.min(W-bw-4,bx));by=Math.max(4,Math.min(H-bh-4,by));
       const pct=Math.round(fr*100),ir=big?17:14,ix=bx+(big?30:24),iy=by+bh/2,tx=ix+ir+(big?12:9);
-      badges+=`<g filter="url(#${uid}sh)"><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh}" rx="${bh/2}" fill="#fefdfc" stroke="${col}" stroke-width="2"/></g>
+      badges+=`<g><rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh}" rx="${bh/2}" fill="#fefdfc" stroke="${col}" stroke-width="1.2"/></g>
         <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="${ir}" fill="${c1}" opacity=".18"/><g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) scale(${big?1.15:.95})" style="color:${col}">${MA_ICO[k]}</g>
         <text x="${tx.toFixed(1)}" y="${(iy-(big?4:3)).toFixed(1)}" font-family="'Inter Tight',sans-serif" font-size="${big?16:13}" font-weight="800" fill="#3a3538">${lab}</text>
         <text x="${tx.toFixed(1)}" y="${(iy+(big?16:13)).toFixed(1)}" font-family="'Inter Tight',sans-serif" font-size="${big?13.5:11.5}" font-weight="500" fill="#3a3538" fill-opacity=".72">${fmt(g)} g · ${pct}%</text>`;
@@ -7575,11 +7630,11 @@ function macroArt(m,etq){
     return `<defs>${defs}<filter id="${uid}sh" x="-20%" y="-30%" width="140%" height="170%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#711943" flood-opacity=".12"/></filter>
       <radialGradient id="${uid}in" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#fefdfc"/><stop offset="1" stop-color="#faf6ef"/></radialGradient></defs>
       <circle cx="${cx}" cy="${cy}" r="${r+w/2+7}" fill="#fefdfc" opacity=".7"/>${segs}
-      <circle cx="${cx}" cy="${cy}" r="${ir}" fill="url(#${uid}in)" stroke="#fefdfc" stroke-width="3" filter="url(#${uid}sh)"/>
+      <circle cx="${cx}" cy="${cy}" r="${ir}" fill="url(#${uid}in)" stroke="#fefdfc" stroke-width="3"/>
       <circle cx="${cx}" cy="${cy-ir*.56}" r="${big?17:14}" fill="#f6dddf"/>
       <path transform="translate(${cx} ${cy-ir*.56}) scale(${big?1:.85})" d="M0-9c1 3.5 6 5.5 6 10.5a6 6 0 01-12 0c0-2.5 1.5-4 2.5-5 .3 1.6 1.2 2.6 2.4 3C-2 4.5 -1-3 0-9z" fill="none" stroke="#8d4769" stroke-width="1.6" stroke-linejoin="round"/>
       <text x="${cx}" y="${cy-(big?6:5)}" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="${big?16:13}" font-weight="600" fill="#3a3538" fill-opacity=".62">${etq?esc(etq.replace('KCAL · ','').toLowerCase()).replace(/^./,x=>x.toUpperCase()):'Calorías'}</text>
-      <text x="${cx}" y="${cy+fz*.72}" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="${fz}" font-weight="800" letter-spacing="-1.5" fill="#551332">${fmt(m.kcal)}</text>
+      <text x="${cx}" y="${cy+fz*.72}" text-anchor="middle" font-family="Canela,'Newsreader',Georgia,serif" font-size="${fz}" font-weight="400" letter-spacing="-.5" fill="#373536">${fmt(m.kcal)}</text>
       <text x="${cx}" y="${cy+fz*.72+(big?24:20)}" text-anchor="middle" font-family="'Inter Tight',sans-serif" font-size="${big?12:10.5}" font-weight="700" letter-spacing="2.4" fill="#3a3538" fill-opacity=".62">KCAL / DÍA</text>
       <g transform="translate(${cx} ${cy+fz*.72+(big?44:36)})" stroke="#c69dc3" stroke-width="1.2" fill="none" stroke-linecap="round"><path d="M-36 0H-12M12 0H36"/><path d="M-1 4c-5-1-6-6-4-9 4 1 5 5 4 9zM1 4c5-1 6-6 4-9-4 1-5 5-4 9z"/></g>
       ${badges}`};
