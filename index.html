@@ -6279,6 +6279,47 @@ html:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line){backgro
 html:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line):hover{border-color:var(--aura-wine,#711844)!important;background:transparent!important}
 html[data-oscuro="1"]:not(#z1):not(#z2) body .au-btn:not(.soft):not(.ghost):not(.line){background:rgb(137,67,97)!important;border-color:rgb(137,67,97)!important;color:hsl(0 0% 100%)!important}
 html[data-oscuro="1"]:not(#z1):not(#z2) body :is(.au-btn.soft,.au-btn.ghost,.au-btn.line){color:hsl(334 60% 80%)!important;border-color:hsl(0 0% 100% / .15)!important}
+/* Cierre del día: celebración de constancia + cómo vas respecto a tu objetivo */
+html:not(#z1):not(#z2) body .modal .sheet.crsheet{padding:0!important;overflow:hidden!important;max-width:460px!important;background:var(--aura-canvas,#FEFDFC)!important}
+.crsheet .crtop{position:relative;text-align:center;padding:44px 24px 34px;color:hsl(0 0% 100%);background:radial-gradient(circle at 88% 8%,hsl(44 83% 78% / .55),transparent 42%),linear-gradient(160deg,hsl(180 44% 18%),hsl(173 34% 29%))}
+html:not(#z1):not(#z2) body .crsheet .crtop .close{position:absolute!important;top:10px;right:10px;color:hsl(0 0% 100%)!important}
+.crsheet .crn{font:400 96px/1 var(--f-display);letter-spacing:-.02em;animation:crpop .6s cubic-bezier(.2,1.4,.4,1) both}
+.crsheet .crl{font:500 18px var(--f-ui);margin:10px 0 0}
+.crsheet .crs{font:400 14px var(--f-ui);opacity:.8;margin:6px 0 0}
+@keyframes crpop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.crsheet .crn{animation:none}}
+.crsheet .crbody{padding:22px 24px calc(22px + env(safe-area-inset-bottom))}
+.crsheet .crsem{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding-bottom:18px;border-bottom:1px solid var(--aura-divider)}
+.crsheet .crsem span{display:flex;flex-direction:column;align-items:center;gap:6px}
+.crsheet .crsem i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:hsl(333 22% 93%);box-shadow:inset 0 1px 2px hsl(315 33% 18% / .14)}
+.crsheet .crsem .on i{background:hsl(90 14% 60%);box-shadow:none;color:hsl(0 0% 100%)}
+.crsheet .crsem i svg{width:18px;height:18px}
+.crsheet .crsem small{font:500 12px var(--f-ui);color:var(--aura-muted)}
+.crsheet .crsem .hoy small{color:var(--aura-ink);font-weight:700}
+.crsheet .crins{padding:18px 0 20px}
+.crsheet .crt{font:400 22px/1.2 var(--f-display);color:var(--aura-ink);margin:0}
+.crsheet .crins.ok .crt{color:hsl(173 34% 29%)}
+.crsheet .crnum{display:flex;align-items:baseline;gap:8px;margin-top:12px}
+.crsheet .crnum b{font:500 28px var(--f-ui);color:var(--aura-ink)}
+.crsheet .crnum span{font:400 14px var(--f-ui);color:var(--aura-muted)}
+.crsheet .crbar{position:relative;height:8px;border-radius:99px;background:hsl(333 22% 93%);box-shadow:inset 0 1px 2px hsl(315 33% 18% / .12);margin-top:10px;overflow:visible}
+.crsheet .crbar i{display:block;height:100%;border-radius:99px;background:hsl(173 34% 29%)}
+.crsheet .crins.bajo .crbar i{background:hsl(28 86% 66%)}
+.crsheet .crins.alto .crbar i{background:hsl(330 65% 27%)}
+.crsheet .crbar em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--aura-ink);border-radius:1px}
+.crsheet .crx{font:400 14px/1.5 var(--f-ui);color:var(--aura-muted);margin:12px 0 0}
+.crsheet .crw{font:400 13px/1.45 var(--f-ui);color:var(--aura-muted);margin:10px 0 0;padding-top:10px;border-top:1px solid var(--aura-divider)}
+.crsheet .crw b{color:var(--aura-ink);font-weight:500}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .sheet.crsheet{background:hsl(312 11% 12%)!important}
+html[data-oscuro="1"] .crsheet .crsem i,html[data-oscuro="1"] .crsheet .crbar{background:hsl(330 5% 18%);box-shadow:inset 0 1px 2px hsl(0 0% 0% / .3)}
+html[data-oscuro="1"] .crsheet .crt,html[data-oscuro="1"] .crsheet .crnum b,html[data-oscuro="1"] .crsheet .crw b{color:hsl(330 18% 94%)}
+html[data-oscuro="1"] .crsheet .crins.ok .crt{color:hsl(168 35% 65%)}
+html:not(#z1):not(#z2) body .crsheet .crtop :is(.crn,.crl,.crs){color:hsl(0 0% 100%)!important}
+html[data-oscuro="1"] .crsheet .crsem .on i{background:hsl(90 14% 55%);box-shadow:none;color:hsl(0 0% 100%)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .crsheet #crok{background:rgb(137,67,97)!important;border-color:rgb(137,67,97)!important;color:hsl(0 0% 100%)!important}
+/* Progreso y Retos: la barra de pestañas a la misma altura que en Hoy y Ejercicio */
+html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin-top:0!important}
+@media(min-width:1100px){html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin-top:-4px!important}}
 </style>
 </head>
 <body>
@@ -11069,6 +11110,36 @@ function mxBind(){
   $$('#meals [data-mm]').forEach(b=>b.onclick=e=>{e.stopPropagation();mxMealMenu(UI.date,b.dataset.mm)});
   $$('#meals [data-fm]').forEach(b=>b.onclick=e=>{e.stopPropagation();mxFoodMenu(UI.date,+b.dataset.fm)});
   $$('#meals .mxi').forEach(r=>r.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===r){e.preventDefault();editFood(UI.date,+r.dataset.ed)}})}
+/* Cierre del día: días seguidos cerrando el día + cómo vas respecto a tu objetivo */
+function cierreRacha(u,d){let n=0,x=d;while(true){const l=peekLog(u,x);if(!l||!l.cerrado)break;n++;x=addDays(x,-1);if(n>999)break}return n}
+function cierreResumen(u,d){
+  const lg=dayLog(u,d),t=Math.round(totals(lg.foods).k),tg=Math.round(targetFor(u,d).kcal)||0,racha=cierreRacha(u,d),HID=!!(u.profile&&u.profile.ocultaCifras);
+  const ws=weekStart(d),dias=[...Array(7)].map((_,i)=>addDays(ws,i));
+  const sem=dias.filter(x=>x<=d).map(x=>({x,l:peekLog(u,x)})).filter(o=>o.l&&o.l.foods&&o.l.foods.length);
+  const med=sem.length?Math.round(sem.reduce((a,o)=>a+totals(o.l.foods).k,0)/sem.length):0,tgm=sem.length?Math.round(sem.reduce((a,o)=>a+(targetFor(u,o.x).kcal||0),0)/sem.length):tg;
+  const pct=tg?Math.round(t/tg*100):0,pm=tgm?Math.round(med/tgm*100):0;
+  const msg=p=>p>=90&&p<=110?['ok','Vas por buen camino','Has comido muy cerca de tu objetivo. Así es como se nota el progreso.']
+    :p<70?['bajo','Bastante por debajo de tu objetivo','Comer muy poco de forma habitual frena el progreso y cansa. Si te queda hambre, un snack con proteína es buena idea.']
+    :p<90?['bajo','Un poco por debajo de tu objetivo','Si es algo puntual, no pasa nada. Lo que cuenta es la media de la semana.']
+    :p<=125?['alto','Un poco por encima de tu objetivo','Un día no cambia la tendencia. Mañana, vuelve a tu plan.']
+    :['alto','Bastante por encima de tu objetivo','Pasa. Lo importante es la semana, no un día. Mañana, vuelve.'];
+  const [k,tit,txt]=t>0?msg(pct):['','',''];
+  const dl=['L','M','X','J','V','S','D'],ico='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const semHTML=`<div class="crsem" role="img" aria-label="Días cerrados esta semana">${dias.map((x,i)=>{const l=peekLog(u,x),c=!!(l&&l.cerrado);return `<span class="${c?'on':''}${x===d?' hoy':''}"><i>${c?ico:''}</i><small>${dl[(parse(x).getDay()+6)%7]}</small></span>`}).join('')}</div>`;
+  const ins=t<=0?`<div class="crins"><p class="crt">Hoy no registraste comidas</p><p class="crx">No pasa nada: cerrar el día también cuenta. Mañana, vuelve.</p></div>`
+    :HID?`<div class="crins"><p class="crt">Día registrado</p><p class="crx">Has apuntado lo que comiste. Con eso, tu plan se ajusta a ti.</p></div>`
+    :`<div class="crins ${k}"><p class="crt">${tit}</p>
+      <div class="crnum"><b>${fmt(t)}</b><span>de ${fmt(tg)} kcal · ${pct} %</span></div>
+      <div class="crbar"><i style="width:${Math.min(100,pct)}%"></i>${pct>100?`<em style="left:${Math.round(100/pct*100)}%"></em>`:''}</div>
+      <p class="crx">${txt}</p>
+      ${sem.length>1?`<p class="crw">Media de esta semana: <b>${fmt(med)} kcal/día</b> · objetivo ${fmt(tgm)} (${pm} %)</p>`:''}</div>`;
+  const m=modal(`<div class="crtop"><button class="close" aria-label="Cerrar">✕</button>
+      <div class="crn">${racha}</div><p class="crl">${racha===1?'día cerrado':'días seguidos cerrando tu día'}</p>
+      <p class="crs">${racha===1?'Hoy empieza tu constancia.':racha<7?'Cada cierre cuenta.':'Qué bonita constancia.'}</p></div>
+    <div class="crbody">${semHTML}${ins}<button class="btn block" id="crok">${racha>1?'¡Seguimos!':'¡Hecho!'}</button></div>`,'crsheet');
+  buzz([12,40,12]);
+  m.querySelector('#crok').onclick=()=>m.remove();
+}
 function vDiario(){
   const u=me(),pf=u.profile;UI.range='dia';const CT=UI.ctab||'cal';
   const right=`<button class="btn ghost" id="hoy">Ir a hoy</button>`;
@@ -11137,7 +11208,7 @@ function vDiario(){
     lg.cerrado=true;if(UI.date===addDays(today(),-1))u.celebrado=UI.date;save();vDiario();
     /* Cierre neutro: información, sin premios ni reproches por calorías */
     const gst=Math.round(calcular(u.profile).get+exKcal(u,lg.mov)+pasosKcal(u,lg));
-    celebrate('dia-cerrado','Día cerrado',t>0?`Registraste ${fmt(Math.round(t))} kcal. Tu gasto estimado del día completo ronda las ${fmt(gst)} kcal. Es una estimación, no un balance exacto.`:'Hoy no registraste comidas. No pasa nada: mañana, vuelve.',{n:0,ms:5200})};
+    cierreResumen(u,UI.date)};
   $$('[data-meal]').forEach(b=>b.onclick=()=>openAdd(b.dataset.meal));
   weekStripBind(u);fdBind();
   $$('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();dayLog(u,UI.date).foods.splice(+b.dataset.del,1);save();vDiario()});
@@ -16195,7 +16266,7 @@ const mnImg=k=>imgBase()+MN_IMG[k]+'?v=1';
 const MN_ARR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 function vMenuHub(){
   const it=(k,t)=>`<button type="button" class="mnit" data-mn="${k}"><span class="mnph"><img src="${mnImg(k)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="mnt">${t}</span></button>`;
-  $('#view').innerHTML=`<div class="mnhub"><h1 class="mnh1">Tu menú</h1>
+  $('#view').innerHTML=`<div class="mnhub"><h1 class="sr-only">Tu menú</h1>
     <button type="button" class="mnhero" data-mn="ahora"><span class="mnph mnph169"><img src="${mnImg('ahora')}" alt="" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span>
       <span class="mnhx"><span><b class="mnht">¿Qué como ahora?</b><small>Ideas para tu próxima comida.</small></span><i class="mnarr">${MN_ARR}</i></span></button>
     <div class="mngrid">${it('contengo','Con lo que tengo')}${it('mealprep','Meal prep')}${it('recetas','Mis recetas')}${it('semana','Planificar mi semana')}</div></div>`;
