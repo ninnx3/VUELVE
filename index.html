@@ -26,7 +26,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vuelve","url":"https://vuelvehaciati.com/","applicationCategory":"HealthApplication","operatingSystem":"Web, iOS, Android","inLanguage":["es","en"],"description":"Diario de calorías y macros a tu ritmo: recomposición corporal, recetas con macros, mealprep y retos con amigos y amigas.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com"><link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#372333; --muted:#7d6c7a; --soft:#94738b; --accent:#a17998;
@@ -6518,6 +6518,33 @@ html:not(#z1):not(#z2) body #view .mpxfase{background:transparent!important;bord
 /* Páginas secundarias (Medallas…) ocupan el ancho del contenedor común, como el resto */
 @media (min-width:1100px){html:not(#z1):not(#z2) body #view .pfp{max-width:none!important}}
 @media (min-width:1100px){html:not(#z1):not(#z2) body #view .pfp .mdgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))!important}}
+
+/* =====================================================================
+   AuraRing · un solo componente para todos los aros de Vuelve
+   Grosor 7,5 % del diámetro · separaciones rectas 1,6 % · halo interior sutil por tema
+   ===================================================================== */
+:root{--f-num:'Satoshi',var(--f-ui);--ar-halo:hsl(330 48% 62% / .13);--ar-track:var(--aura-divider,hsl(330 10% 89%));--ar-lab:var(--aura-muted,hsl(320 3% 38%));--ar-num:hsl(172 34% 29%);--ar-mark-fill:hsl(30 50% 99%);--ar-mark:var(--aura-ink,hsl(330 2% 21%))}
+html[data-gris="1"]{--ar-halo:hsl(250 38% 74% / .2)}
+html[data-sage="1"]{--ar-halo:hsl(150 16% 60% / .18)}
+html[data-oscuro="1"]{--ar-halo:hsl(330 40% 62% / .14);--ar-track:hsl(320 8% 24%);--ar-lab:hsl(320 10% 72%);--ar-num:hsl(168 35% 65%);--ar-mark-fill:hsl(316 10% 14%);--ar-mark:hsl(330 18% 94%)}
+html:not(#z1):not(#z2) body svg.auraring{display:block;flex:none;width:var(--ar-size,120px)!important;height:auto!important;aspect-ratio:1;max-width:100%;overflow:visible}
+html:not(#z1):not(#z2) body svg.auraring .ar-track{stroke:var(--ar-track)}
+html:not(#z1):not(#z2) body svg.auraring .ar-mark{fill:var(--ar-mark-fill);stroke:var(--ar-mark)}
+html:not(#z1):not(#z2) body svg.auraring .ar-lab{font:400 9px var(--f-num);fill:var(--ar-lab);letter-spacing:.01em}
+html:not(#z1):not(#z2) body svg.auraring .ar-num{font:500 34px var(--f-num);fill:var(--ar-num);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* Variantes: tamaños distintos, mismas proporciones */
+html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:104px}
+html:not(#z1):not(#z2) body svg.auraring.ar-ciclo{--ar-size:160px}
+@media(min-width:768px){html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:112px}html:not(#z1):not(#z2) body svg.auraring.ar-ciclo{--ar-size:180px}}
+@media(min-width:1100px){html:not(#z1):not(#z2) body svg.auraring.ar-ciclo{--ar-size:210px}}
+/* El halo lo pone el componente: el contenedor de Ciclo ya no añade el suyo */
+html:not(#z1):not(#z2):not(#z3) body .v-ciclo .cyhalo{width:auto!important;background:none!important;margin:0 auto!important;aspect-ratio:auto!important}
+/* Animación suave solo cuando cambian los datos */
+@keyframes arDraw{from{stroke-dasharray:0 var(--C)}}
+@keyframes arFade{from{opacity:0}}
+svg.auraring.ar-anim .ar-seg{animation:arDraw .8s cubic-bezier(.2,.7,.2,1) both}
+svg.auraring.ar-anim .ar-mark{animation:arFade .4s .5s ease-out both}
+@media (prefers-reduced-motion:reduce){svg.auraring.ar-anim .ar-seg,svg.auraring.ar-anim .ar-mark{animation:none}}
 </style>
 </head>
 <body>
@@ -10120,13 +10147,11 @@ function cyDayInfo(u,d,RD,ED){const c=u.profile.ciclo,ini=(c.inicios||[]).includ
   if(ED.has(d))return 'Regla estimada';
   const x=cicloDia(u,d);if(!x)return 'Sin datos del ciclo';return `Fase ${x.F.n.toLowerCase()}${d>today()?' estimada':''} · día ${x.dia}`}
 /* aro grueso con 4 fases y marcador del día */
-function cyAro(cd,size){const W=size,R=W/2,sw=Math.round(W*.058),r=R-sw/2-W*.07,C=2*Math.PI*r,gap=Math.max(3,W*.016);
-  const segs=[['menstrual',1,cd.reg],['folicular',cd.reg+1,cd.ov-2],['ovulatoria',cd.ov-1,cd.ov+1],['lutea',cd.ov+2,cd.dur]].filter(s=>s[2]>=s[1]);
-  const arc=([k,a,b])=>{const len=(b-a+1)/cd.dur*C-gap,off=-(a-1)/cd.dur*C;return `<circle cx="${R}" cy="${R}" r="${r.toFixed(2)}" fill="none" stroke="var(--cy-${k})" stroke-width="${sw}" stroke-dasharray="${Math.max(1,len).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${R} ${R})"/>`};
-  const day=Math.min(cd.dia,cd.dur),ang=((day-.5)/cd.dur)*2*Math.PI-Math.PI/2,mx=R+r*Math.cos(ang),my=R+r*Math.sin(ang);
-  return `<svg class="cyaro" viewBox="0 0 ${W} ${W}" role="img" aria-label="Día ${cd.dia} de tu ciclo de ${cd.dur} días, fase ${cd.F.n.toLowerCase()}">${segs.map(arc).join('')}
-    <circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${(sw*.62).toFixed(1)}" class="cymark"/>
-    <text x="${R}" y="${R-W*.12}" text-anchor="middle" class="cyd1">Día</text><text x="${R}" y="${R+W*.16}" text-anchor="middle" class="cyd2">${cd.dia}</text></svg>`}
+function cyAro(cd,size){
+  const segs=[['menstrual',1,cd.reg],['folicular',cd.reg+1,cd.ov-2],['ovulatoria',cd.ov-1,cd.ov+1],['lutea',cd.ov+2,cd.dur]].filter(x=>x[2]>=x[1]).map(([k,a,b])=>({v:b-a+1,color:`var(--cy-${k})`}));
+  const day=Math.min(cd.dia,cd.dur);
+  return AuraRing({id:'ciclo',size:size||170,cls:'ar-ciclo',segs,marker:{frac:(day-.5)/cd.dur},center:{label:'Día',num:cd.dia},
+    aria:`Día ${cd.dia} de tu ciclo de ${cd.dur} días, fase ${cd.F.n.toLowerCase()} estimada`})}
 /* tira de semanas deslizable */
 function cyStripHTML(u,cdT,sel){const t=today(),RD=cyRegDays(u),ED=cyEstDays(u,cdT),w0=weekStart(addDays(t,-7*30)),wN=weekStart(addDays(t,7*10)),W=[];
   for(let w=w0;w<=wN;w=addDays(w,7))W.push(w);
@@ -11421,11 +11446,31 @@ function vDiario(){
   if($('#cd'))tick();
   if($('#gor'))$('#gor').onclick=()=>{UI.view='retos';renderApp();scrollTo(0,0)};
 }
+/* ================= AuraRing · componente único de aros (Aura Editorial) =================
+   opts: {id, size(px nominal), thick(.075 = 7,5 % del diámetro), gap(% del diámetro), segs:[{v,color}],
+          halo(bool), marker:{frac}|null, center:{label,num}|null, empty(bool), aria, cls, animate(bool)}
+   Dibuja en viewBox 0–100: siempre circular y nítido a cualquier tamaño. Colores solo por tokens (var(--…)). */
+function AuraRing(o){
+  AuraRing.n=(AuraRing.n||0)+1;const uid='ar'+AuraRing.n,size=o.size||120;
+  const sw=(o.thick||.075)*100,mk=o.marker?sw*.62:0,mkw=o.marker?Math.max(1.1,sw*.19):0;
+  const r=50-Math.max(sw/2,mk+mkw/2)-.6,C=2*Math.PI*r;
+  const gap=Math.max(o.gap!=null?o.gap:1.6,160/size);
+  const segs=(o.segs||[]).filter(x=>x.v>0),tot=segs.reduce((a,x)=>a+x.v,0),empty=o.empty||!tot;
+  const sig=JSON.stringify([segs.map(x=>+x.v.toFixed(3)),o.marker&&+o.marker.frac.toFixed(3),o.center&&o.center.num]);
+  AuraRing.s=AuraRing.s||{};const anim=o.animate!==false&&(!o.id||AuraRing.s[o.id]!==sig);if(o.id)AuraRing.s[o.id]=sig;
+  const tr=`transform="rotate(-90 50 50)"`;let arcs='';
+  if(empty)arcs=`<circle class="ar-track" cx="50" cy="50" r="${r.toFixed(2)}" fill="none" stroke-width="${sw}"/>`;
+  else{let off=0;const g=segs.length>1?gap:0;
+    arcs=segs.map(x=>{const L=x.v/tot*C,len=Math.max(.6,L-g),el=`<circle class="ar-seg" cx="50" cy="50" r="${r.toFixed(2)}" fill="none" stroke="${x.color}" stroke-width="${sw}" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off-g/2).toFixed(2)}" style="--C:${C.toFixed(2)}" ${tr}/>`;off+=L;return el}).join('')}
+  const ir=r-sw/2;
+  const halo=o.halo===false?'':`<defs><radialGradient id="${uid}h"><stop offset="0" style="stop-color:var(--ar-halo)"/><stop offset=".72" style="stop-color:var(--ar-halo);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ar-halo);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="${(ir-.4).toFixed(2)}" fill="url(#${uid}h)"/>`;
+  let mark='';if(o.marker&&!empty){const a=o.marker.frac*2*Math.PI-Math.PI/2;mark=`<circle class="ar-mark" cx="${(50+r*Math.cos(a)).toFixed(2)}" cy="${(50+r*Math.sin(a)).toFixed(2)}" r="${mk.toFixed(2)}" stroke-width="${mkw.toFixed(2)}"/>`}
+  let ctr='';if(o.center){const c=o.center;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?36:53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?67:62}" text-anchor="middle">${c.num}</text>`:'')}
+  return `<svg class="auraring ${o.cls||''}${anim?' ar-anim':''}${empty?' ar-empty':''}" viewBox="0 0 100 100" role="img" aria-label="${o.aria||''}">${halo}${arcs}${mark}${ctr}</svg>`}
 /* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
-function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg,R=38,C=2*Math.PI*R;
-  if(!tot)return `<svg class="mddon" viewBox="0 0 100 100" role="img" aria-label="Sin registros todavía"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--aura-divider)" stroke-width="12"/></svg>`;
-  let off=0;const seg=[[kp,'var(--p)'],[kc,'var(--c)'],[kg,'var(--g)']].map(([v,c])=>{const L=v/tot*C,g=v>0&&v<tot?1.5:0,x=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${Math.max(0,L-g)} ${C-Math.max(0,L-g)}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=L;return x}).join('');
-  return `<svg class="mddon" viewBox="0 0 100 100" role="img" aria-label="Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %">${seg}</svg>`}
+function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
+  return AuraRing({id:'mdia',size:112,cls:'ar-macros',segs:[{v:kp,color:'var(--p)'},{v:kc,color:'var(--c)'},{v:kg,color:'var(--g)'}],
+    aria:tot?`Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %`:'Sin registros todavía'})}
 /* Detalle nutricional: energía registrada, macros, micros y gasto estimado (información secundaria) */
 function mdDetalle(u,date){const log=peekLog(u,date),tt=totals(log.foods),r=calcular(u.profile),ex=exKcal(u,log.mov)+pasosKcal(u,log),gasto=Math.round(r.get+ex);let tab='res';
   const m=modal('<div class="mdd"></div>','mddsheet');const box=m.querySelector('.mdd');
