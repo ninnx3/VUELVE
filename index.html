@@ -12523,7 +12523,7 @@ function hbCrear(u,redraw,cat0){let cat=cat0||'inc';
   draw()}
 /* Editor de hábito (nuevo o existente) */
 function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
-  const f=nuevo?{n:pre.n,ic:pre.ic,cat:pre.cat,dias:(pre.dias||HB_TODOS).slice(),ini:today(),rec:{on:false,h:'09:00'},nt:true}
+  const f=nuevo?{n:pre.n,ic:pre.ic,cat:pre.cat,dias:[],ini:today(),rec:{on:false,h:'09:00'},nt:true}
     :{n:h.n,ic:h.ic,cat:h.cat,dias:hbDias(h,today()).slice(),ini:h.ini,rec:{...(h.rec||{on:false,h:'09:00'})},nt:h.nt!==false,integ:!!h.integ};
   const m=modal('<div class="hbew"></div>','hbsheet wide');const box=m.querySelector('.hbew');
   const draw=()=>{const paus=h&&(h.pausas||[]).find(p=>!p.h),dos=h&&hbDosNo(u,h),pe=typeof pushEstado==='function'?pushEstado():'no';
@@ -12534,8 +12534,8 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
     <div class="hbf"><span>Icono</span><div class="hbics" role="radiogroup" aria-label="Icono">${Object.keys(HB_IC).map(k=>`<button role="radio" aria-checked="${f.ic===k}" data-ic="${k}" class="${f.ic===k?'on':''}" aria-label="${k}">${hbIco(k)}</button>`).join('')}</div></div>
     <div class="hbf"><span>Categoría</span><div class="hbseg" role="radiogroup">${HB_CAT.map(([k,t])=>`<button role="radio" aria-checked="${f.cat===k}" data-cat="${k}" class="${f.cat===k?'on':''}">${t}</button>`).join('')}</div></div>
     <div class="hbf"><span>Días</span><div class="hbdays" role="group" aria-label="Días programados">${[1,2,3,4,5,6,0].map(i=>`<button aria-pressed="${f.dias.includes(i)}" data-dw="${i}" class="${f.dias.includes(i)?'on':''}" aria-label="${HB_DN[i]}">${HB_DL[i]}</button>`).join('')}</div>
-      <button class="hblink" id="hbtodos">${f.dias.length===7?'Elegir días concretos':'Todos los días'}</button>
-      <p class="hbtip">Los días no marcados son descanso: no interrumpen nada.${!nuevo?' Cambiar los días no modifica tus semanas anteriores.':''}</p></div>
+      <button class="hblink" id="hbtodos">${f.dias.length===7?'Quitar todos':'Todos los días'}</button>
+      <p class="hbtip">${nuevo&&!f.dias.length?'Toca los días en los que quieres hacerlo. ':''}Los días no marcados son descanso: no interrumpen nada.${!nuevo?' Cambiar los días no modifica tus semanas anteriores.':''}</p></div>
     <label class="hbf"><span>Fecha de inicio</span><input class="in" type="date" id="hbini" value="${f.ini}" ${nuevo?'':'disabled'}></label>
     <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Método Vuelve</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
     ${nuevo?'':`<div class="hbf hbsw"><label><input type="checkbox" id="hbinteg" ${f.integ?'checked':''}> <span><b>Ya forma parte de mi vida</b><small>Márcalo cuando sientas que este hábito ya es tuyo.</small></span></label></div>`}
@@ -12548,7 +12548,7 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
     box.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{f.ic=b.dataset.ic;rd()});
     box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{f.cat=b.dataset.cat;rd()});
     box.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dw;f.dias=f.dias.includes(i)?f.dias.filter(x=>x!==i):[...f.dias,i];rd()});
-    box.querySelector('#hbtodos').onclick=()=>{f.dias=f.dias.length===7?[1,3,5]:HB_TODOS.slice();rd()};
+    box.querySelector('#hbtodos').onclick=()=>{f.dias=f.dias.length===7?[]:HB_TODOS.slice();rd()};
     box.querySelector('#hbnt').onchange=e=>{f.nt=e.target.checked};{const ig=box.querySelector('#hbinteg');if(ig)ig.onchange=e=>{f.integ=e.target.checked}}
     box.querySelector('#hbrec').onchange=async e=>{const cb=e.target;f.rec.on=cb.checked;box.querySelector('#hbrh').disabled=!f.rec.on;
       if(cb.checked&&typeof pushEstado==='function'&&pushEstado()!=='on'){const st=pushEstado();
