@@ -6600,6 +6600,26 @@ html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:160px}
 html:not(#z1):not(#z2):not(#z3) body #view :is(.mdsum,.mdc1) .mdsr{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:0!important;margin:24px 0 4px!important}
 /* Texto interior idéntico en todos los aros: etiqueta 9 · cifra 24 · subtítulo 7,4 (unidades del aro) */
 html:not(#z1):not(#z2):not(#z3) body svg.auraring .ar-sub{font-size:7.4px}
+/* Mi día ≥1200 · nueva distribución: alimentación | comidas de hoy · hábitos a todo el ancho debajo · micros en una columna */
+@media(min-width:1200px){
+  html:not(#z1):not(#z2):not(#z3) body #view .mdc2 .mdmeals{margin-top:0!important;padding-top:0!important;border-top:0!important}
+  html:not(#z1):not(#z2):not(#z3) body #view :is(.mdc2,.mdrow) .mdmeals h2{font:var(--ty-section)!important}
+  html:not(#z1):not(#z2) body #view .mdrow{margin-top:40px;padding-top:28px;border-top:1px solid var(--aura-divider)}
+  html:not(#z1):not(#z2):not(#z3) body #view .mdrow .mdmeals{margin-top:0!important;padding-top:0!important;border-top:0!important}
+  html:not(#z1):not(#z2):not(#z3) body #view .mdhab .hbsec{margin-top:0!important;padding-top:0!important;border-top:0!important}
+  html:not(#z1):not(#z2):not(#z3) body #view .mdhab .hbhd h2{font:var(--ty-section)!important}
+  html:not(#z1):not(#z2):not(#z3) body #view .mdhab .mdclose{margin-top:24px!important}
+  /* el aro y las columnas de macros ocupan bien su columna */
+  html:not(#z1):not(#z2):not(#z3) body #view .mdg2 .mdc1 .mdsr{flex-direction:row!important;justify-content:center!important;gap:0!important}
+}
+@media(min-width:1200px){
+  html:not(#z1):not(#z2):not(#z3) body #view .mdc2 .mdmh{align-items:flex-start!important;min-height:0!important}
+  html:not(#z1):not(#z2):not(#z3) body #view .mdc2 .mdmh h2{margin:0!important;line-height:1.15!important}
+  /* columna de kcal de cada comida con ancho fijo: separadores alineados */
+  html:not(#z1):not(#z2):not(#z3) body #view #meals .mxk{flex:0 0 150px!important;width:150px!important;box-sizing:border-box}
+  /* botones de la franja de hábitos: ancho de botón, no de página */
+  html:not(#z1):not(#z2):not(#z3) body #view .mdhab :is(.mdclose .btn,.hbsec .btn.block){width:auto!important;min-width:280px;display:inline-flex!important;justify-content:center;padding-left:32px!important;padding-right:32px!important}
+}
 </style>
 </head>
 <body>
@@ -11477,7 +11497,10 @@ function vDiario(){
   ${CT==='mic'&&!HID?microCardHTML(u,log):''}`;
   UI.mdWide=innerWidth>=1200;
   const AH=HID?'':`<div class="mdah"><h2 class="mnh2">Mi alimentación</h2></div>`,FULL=CT==='mac'&&!HID;
-  $('#view').innerHTML=head+(UI.mdWide?`${FULL?`<div class="mdfull">${AH}${NUT}</div>`:''}<div class="mdgrid${FULL?' mdgfull':''}"><div class="mdc1">${FULL?'':AH+NUT}${MEALSC}</div><div class="mdc2">${habHoyHTML(u,UI.date)}${CLOSEC}</div></div>`:`${NUT}
+  /* Escritorio: Calorías y Macros → alimentación | comidas de hoy, y hábitos a todo el ancho debajo. Micros → todo a una columna */
+  const MIC=CT==='mic'&&!HID;
+  $('#view').innerHTML=head+(UI.mdWide?(MIC?`<div class="mdfull">${AH}${NUT}</div><div class="mdrow mdmealsw">${MEALSC}</div><div class="mdrow mdhab">${habHoyHTML(u,UI.date)}${CLOSEC}</div>`
+    :`<div class="mdgrid mdg2"><div class="mdc1">${AH+NUT}</div><div class="mdc2">${MEALSC}</div></div><div class="mdrow mdhab">${habHoyHTML(u,UI.date)}${CLOSEC}</div>`):`${NUT}
   ${MEALSC}
   ${habHoyHTML(u,UI.date)}
   ${CLOSEC}`);
