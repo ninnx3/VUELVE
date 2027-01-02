@@ -6114,11 +6114,11 @@ nav.tabs .navx{display:none}
   html:not(#z1):not(#z2) body #view .mdc1{padding-right:clamp(24px,2.6vw,44px);min-width:0}
   html:not(#z1):not(#z2) body #view .mdc2{padding-left:clamp(24px,2.6vw,44px);border-left:1px solid var(--aura-divider);min-width:0;min-height:100%}
   html:not(#z1):not(#z2) body #view .mdah .mnh2{margin:0!important;font:400 28px/1.15 var(--f-display)!important}
-  html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs{position:static!important;display:flex!important;width:100%!important;max-width:none!important;margin:12px 0 20px!important;padding:0!important;gap:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important}
-  html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs::before,html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs::after{display:none!important}
-  html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button{flex:0 0 auto!important;padding:10px 18px!important;min-height:42px!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;margin-bottom:-1px!important;border-radius:0!important;box-shadow:none!important;color:var(--aura-muted)!important;font:500 15px var(--f-ui)!important}
-  html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button.on{color:var(--aura-ink)!important;border-bottom-color:#711844!important;font-weight:600!important}
-  html[data-oscuro="1"]:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button.on{color:hsl(330 18% 94%)!important;border-bottom-color:hsl(334 60% 72%)!important}
+  html:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs{position:static!important;display:flex!important;width:100%!important;max-width:none!important;margin:12px 0 20px!important;padding:0!important;gap:0!important;background:transparent!important;border:0!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important}
+  html:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs::before,html:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs::after{display:none!important}
+  html:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs button{flex:0 0 auto!important;padding:10px 18px!important;min-height:42px!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;margin-bottom:-1px!important;border-radius:0!important;box-shadow:none!important;color:var(--aura-muted)!important;font:500 15px var(--f-ui)!important}
+  html:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs button.on{color:var(--aura-ink)!important;border-bottom-color:#711844!important;font-weight:600!important}
+  html[data-oscuro="1"]:not(#z1):not(#z2) body #view :is(.mdc1,.mdfull) .seg.ctabs button.on{color:hsl(330 18% 94%)!important;border-bottom-color:hsl(334 60% 72%)!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdsum{margin-top:0!important;padding-top:20px!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdsr{flex-direction:row-reverse!important;justify-content:flex-end!important;gap:28px!important;align-items:center!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdmeals{margin-top:8px!important}
@@ -6176,6 +6176,12 @@ html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button.on{backg
 /* Tus medidas: aire a la izquierda del separador */
 @media(min-width:900px){html:not(#z1):not(#z2) body #view.v-progreso .edgrid .edmed{padding-left:clamp(24px,2.6vw,44px)!important}}
 @media(max-width:700px){html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button{flex:1 1 auto!important;white-space:nowrap!important;padding:0 10px!important}}
+
+@media(min-width:1200px){
+  html:not(#z1):not(#z2) body #view .mdfull{margin-top:22px;padding-top:24px;border-top:1px solid var(--aura-divider)}
+  html:not(#z1):not(#z2) body #view .mdgrid.mdgfull{margin-top:32px}
+  html:not(#z1):not(#z2) body #view .mdfull .enfopts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
 </style>
 </head>
 <body>
@@ -10792,7 +10798,7 @@ function dayStripBind(root,o){if(!root)return;const t=today(),WS=o.ws||weekStart
     if(pv)pv.disabled=S.scrollLeft<=1;if(nx)nx.disabled=S.scrollLeft>=S.scrollWidth-S.clientWidth-1};
   requestAnimationFrame(()=>{go(pos,false);sync()});
   S.addEventListener('scroll',sync,{passive:true});
-  if(window.ResizeObserver){let lw=S.clientWidth;new ResizeObserver(()=>{if(!S.isConnected||S.clientWidth===lw)return;const p=Math.round(S.scrollLeft/(lw||1));lw=S.clientWidth;go(p,false)}).observe(S)}
+  if(window.ResizeObserver){let lw=S.clientWidth,li=Math.round(pos);S.addEventListener('scroll',()=>{if(S.clientWidth===lw)li=Math.round(S.scrollLeft/(lw||1))},{passive:true});new ResizeObserver(()=>{if(!S.isConnected||S.clientWidth===lw)return;lw=S.clientWidth;go(li,false)}).observe(S)}
   root.querySelectorAll('[data-dwk]').forEach(b=>b.onclick=()=>go(Math.round(S.scrollLeft/S.clientWidth)+(+b.dataset.dwk),true));
   if(hoyB)hoyB.onclick=()=>{if(o.sel!==t)o.pick(t);else go(idx(WS(t)),true)};
   if(window.ResizeObserver){let pw=S.clientWidth;const ro=new ResizeObserver(()=>{if(!S.isConnected){ro.disconnect();return}if(S.clientWidth&&S.clientWidth!==pw){const p=pos;pw=S.clientWidth;S.scrollLeft=p*S.clientWidth}});ro.observe(S)}}
@@ -11005,7 +11011,8 @@ function vDiario(){
   ${CT==='cal'?DAYC:CT==='mac'&&!HID?MACC:''}
   ${CT==='mic'&&!HID?microCardHTML(u,log):''}`;
   UI.mdWide=innerWidth>=1200;
-  $('#view').innerHTML=head+(UI.mdWide?`<div class="mdgrid"><div class="mdc1">${HID?'':`<div class="mdah"><h2 class="mnh2">Mi alimentación</h2></div>`}${NUT}${MEALSC}</div><div class="mdc2">${habHoyHTML(u,UI.date)}${CLOSEC}</div></div>`:`${NUT}
+  const AH=HID?'':`<div class="mdah"><h2 class="mnh2">Mi alimentación</h2></div>`,FULL=CT==='mac'&&!HID;
+  $('#view').innerHTML=head+(UI.mdWide?`${FULL?`<div class="mdfull">${AH}${NUT}</div>`:''}<div class="mdgrid${FULL?' mdgfull':''}"><div class="mdc1">${FULL?'':AH+NUT}${MEALSC}</div><div class="mdc2">${habHoyHTML(u,UI.date)}${CLOSEC}</div></div>`:`${NUT}
   ${MEALSC}
   ${habHoyHTML(u,UI.date)}
   ${CLOSEC}`);
