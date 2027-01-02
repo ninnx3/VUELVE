@@ -35,7 +35,7 @@
   --tile:#faf6ef; --seg:#eadee9;
   --line:#eadee9; --bg:#fefdfc; --green:#547969;
   --gold:#d4ac52; --base:#7aa898; --ex:#a99bd0; --food:#e2a08c;
-  --p:#711943; --c:#8d3d89; --g:#f2a15d; --warn:#c0504d;
+  --p:#711943; --c:#f2a15d; --g:#c69dc3; --warn:#c0504d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -156,7 +156,7 @@ header.app .in2{max-width:1000px;margin:0 auto;padding:0 20px;height:72px;displa
 .logo b{display:none}
 .logo .wm{height:40px;width:auto;color:var(--plum);flex-shrink:0;display:block}
 html[data-oscuro="1"]{color-scheme:dark}
-html[data-oscuro="1"]{--p:rgb(216,213,209);--c:rgb(143,201,174);--g:rgb(243,226,169)}
+html[data-oscuro="1"]{--p:#d98cb0;--c:#f2a15d;--g:#c69dc3}
 html[data-oscuro="1"] body .eyebrow,html[data-oscuro="1"] body .cj,html[data-oscuro="1"] body .chigh .hbox small,html[data-oscuro="1"] body .hbox small,html[data-oscuro="1"] body .msub{color:rgb(206,203,199)!important}
 html[data-oscuro="1"] .legend span:nth-child(1) i{background:rgb(124,198,214)!important}html[data-oscuro="1"] .legend span:nth-child(2) i{background:rgb(243,226,169)!important}
 html[data-oscuro="1"] .cfases div{opacity:1!important}html[data-oscuro="1"] .cfases div:not(.on) b,html[data-oscuro="1"] .cfases div:not(.on) small{opacity:.8}html[data-oscuro="1"] .cfases i{opacity:1!important}
@@ -2439,7 +2439,7 @@ body.addx-open nav.tabs{visibility:hidden}
    Tema Sage 2.0 · salvia, petróleo y vino de marca
    (el color base viene de sageStr; aquí va la estructura y el contraste)
    ========================================================= */
-html[data-sage="1"]:not([data-oscuro="1"]){--p:#6496CB;--c:#E7B45C;--g:#70AE94;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#E6F1EC;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--card-shadow:0 4px 16px rgba(40,89,88,.08);--sg-primary:#285958;--sg-primary-d:#204746;--sg-accent:#70AE94;--sg-accent-d:#4F8D73;--sg-mint:#E6F1EC;--sg-pale:#F4F8F6}
+html[data-sage="1"]:not([data-oscuro="1"]){--p:#711943;--c:#f2a15d;--g:#c69dc3;--bg:#FFFFFF;--line:#E5E7EB;--bd:#E5E7EB;--seg:#E6F1EC;--tile:#F4F8F6;--ink:#333333;--muted:#6B7280;--hl:none;--s1:none;--s2:none;--rec:none;--card-shadow:0 4px 16px rgba(40,89,88,.08);--sg-primary:#285958;--sg-primary-d:#204746;--sg-accent:#70AE94;--sg-accent-d:#4F8D73;--sg-mint:#E6F1EC;--sg-pale:#F4F8F6}
 html[data-sage="1"]:not([data-oscuro="1"]) body{background:linear-gradient(180deg,#F4F8F6 0%,#FFFFFF 45%,#E6F1EC 100%) fixed no-repeat #FFFFFF!important;background-attachment:fixed!important;color:#333333;font-variant-numeric:tabular-nums}
 /* cabecera: logo vino, iconos petróleo */
 html[data-sage="1"]:not([data-oscuro="1"]) header.app{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #E5E7EB;box-shadow:none}
@@ -6164,6 +6164,18 @@ html:not(#z1):not(#z2) body .addx .axsearch,html:not(#z1):not(#z2) body .addx .a
   html:not(#z1):not(#z2) body #view .mdc1 .mdmac{margin-top:28px!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdver{margin-top:14px!important}
 }
+/* Progreso: periodos como segmentado (igual que Peso · Medidas · Fuerza), alineados a la derecha */
+html:not(#z1):not(#z2) body .v-progreso .edrng,html:not(#z1):not(#z2) body .v-progreso .ptsubs.edtr{min-width:0!important;width:auto!important}
+html:not(#z1):not(#z2) body .v-progreso .edhd,html:not(#z1):not(#z2) body .v-progreso .edh{justify-content:flex-end}
+html:not(#z1):not(#z2) body .v-progreso .edrng{margin-left:auto!important}
+html:not(#z1):not(#z2) body .v-progreso .ptsubw{display:flex;justify-content:flex-end;margin:20px 0 6px}
+html:not(#z1):not(#z2) body .v-progreso .ptsubs.edtr{display:flex!important;gap:0!important;margin:0!important;overflow:visible!important;flex-wrap:nowrap!important}
+html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button{border-radius:0!important;border:0!important;padding:0 22px!important;min-height:42px!important;font:400 15px var(--f-ui)!important;background:transparent!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button.on{background:var(--aura-blush-soft)!important;color:var(--aura-wine)!important;font-weight:500!important}
+@media(max-width:700px){html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr){width:100%!important}html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button{flex:1 1 0!important;padding:0 8px!important;font-size:14px!important}html:not(#z1):not(#z2) body .v-progreso .ptsubw{margin-top:14px}}
+/* Tus medidas: aire a la izquierda del separador */
+@media(min-width:900px){html:not(#z1):not(#z2) body #view.v-progreso .edgrid .edmed{padding-left:clamp(24px,2.6vw,44px)!important}}
+@media(max-width:700px){html:not(#z1):not(#z2) body .v-progreso :is(.edrng,.ptsubs.edtr) button{flex:1 1 auto!important;white-space:nowrap!important;padding:0 10px!important}}
 </style>
 </head>
 <body>
@@ -7537,7 +7549,7 @@ const MA_ICO={
   C:'<path d="M-6 9L5-6M-1.5 3.5c-3-.5-4.5-3-4-6 3 .2 4.8 2.5 4 6zM1.5-.5c-3-.5-4.5-3-4-6 3 .2 4.8 2.5 4 6zM-1.5 3.5c.5-3 3-4.5 6-4-.2 3-2.5 4.8-6 4zM1.5-.5c.5-3 3-4.5 6-4-.2 3-2.5 4.8-6 4zM4.5-4.5c-1-2.5 0-5 2.5-6 1 2.5 0 5-2.5 6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>',
   G:'<path d="M0-9C-3-4-6-.5-6 3a6 6 0 0012 0C6-.5 3-4 0-9z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M-2.5 3.5a2.5 2.5 0 002.5 2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'};
 function macroArt(m,etq){
-  const tot=m.p*4+m.c*4+m.g*9||1,parts=[['P','Proteína',m.p,m.p*4,'#711943','#711943','#711943'],['C','Carbos',m.c,m.c*4,'#8d3d89','#8d3d89','#8d3d89'],['G','Grasas',m.g,m.g*9,'#f2a15d','#f2a15d','#f2a15d']];
+  const tot=m.p*4+m.c*4+m.g*9||1,parts=[['P','Proteína',m.p,m.p*4,'#711943','#711943','#711943'],['C','Carbos',m.c,m.c*4,'#f2a15d','#f2a15d','#f2a15d'],['G','Grasas',m.g,m.g*9,'#c69dc3','#c69dc3','#c69dc3']];
   if(themeDark()){parts[0].splice(4,3,'rgb(216,213,209)','rgb(240,238,235)','rgb(184,180,175)');parts[1].splice(4,3,'rgb(143,201,174)','rgb(184,226,206)','rgb(104,170,139)');parts[2].splice(4,3,'rgb(243,226,169)','rgb(250,240,201)','rgb(226,205,134)')}
   const donut=(W,H,cx,cy,r,w,big)=>{const uid='ma'+Math.random().toString(36).slice(2,7);const gapA=.035;let ang=-Math.PI/2,segs='',defs='',badges='';
     const pt=(a,rr)=>[cx+rr*Math.cos(a),cy+rr*Math.sin(a)];
@@ -14913,7 +14925,7 @@ function vProgreso(){
   const kg=chg(Wr.map(w=>({v:w.kg})),'v'),cin=chg(Mr,'cintura');
   const met=(v,un,l,sub)=>`<div class="edm"><b class="ed-num">${v}${un&&v!=='—'?`<small> ${un}</small>`:''}</b><span>${l}</span>${sub?`<em>${sub}</em>`:''}</div>`;
   const ultCk=[...W.map(w=>w.date),...(u.medidas||[]).map(x=>x.date)].sort().pop();
-  const selR=`<label class="edsel"><span class="sr-only">${L2('Periodo','Period')}</span><select id="prsel">${['todo','3m','1m'].map(k=>`<option value="${k}" ${rng===k?'selected':''}>${rngTxt[k]}</option>`).join('')}</select></label>`;
+  const selR=`<div class="seg ctabs edtr edrng" role="group" aria-label="${L2('Periodo','Period')}">${[['todo',L2('Desde el inicio','Since the start')],['3m',L2('3 meses','3 months')],['1m',L2('1 mes','1 month')]].map(([k,t])=>`<button type="button" data-prng="${k}" class="${rng===k?'on':''}" aria-pressed="${rng===k}">${t}</button>`).join('')}</div>`;
   const backEvo=t=>`<button class="edback" id="pevb">‹ ${L2('Mi evolución','My progress')}</button><h1 class="edsub">${t}</h1>`;
   /* serie de fuerza: ejercicio con más sesiones con peso; 1RM estimado (Epley) */
   const fz=(()=>{const by={};Object.entries(u.logs).forEach(([d,l])=>{if(!inR(d))return;(l.mov||[]).forEach(m=>(m.ej||[]).forEach(e=>{const best=Math.max(0,...(e.sets||[]).map(st=>{const k=+String(st.kg).replace(',','.'),r=+st.r;return k>0&&r>0?k*(1+r/30):0}));if(best>0){(by[e.n]=by[e.n]||{})[d]=Math.max(by[e.n][d]||0,best)}}))});
@@ -14949,11 +14961,11 @@ function vProgreso(){
   const sub=P1==='cons'?[['semana','Semana'],['mes','Mes'],['3m','3 meses']].map(([k,t])=>`<button data-p3="${k}" class="${P3===k?'on':''}">${t}</button>`).join(''):'';
   const hd=P1==='evo'&&!PEV?edHead(L2('Tu progreso','Your progress'),u,selR):P1==='cons'?edHead(L2('Tu constancia','Your consistency'),u):'';
   $('#view').innerHTML=`<div class="seg ptabs edptabs" id="ptabs" role="tablist">${[['evo',L2('Mi evolución','My progress')],['cons',L2('Mi constancia','My consistency')]].map(([k,l])=>`<button role="tab" aria-selected="${P1===k}" data-p1="${k}" class="${P1===k?'on':''}">${l}${k==='evo'&&navDot('progreso')?'<i class="tdot" title="Tienes un aviso aquí"></i>':''}</button>`).join('')}</div>
-  ${hd}${sub?`<div class="ptsubs" id="ptsubs" role="tablist">${sub}</div>`:''}<div class="ptbody">${body}</div>`;
+  ${hd}${sub?`<div class="ptsubw"><div class="seg ctabs edtr ptsubs" id="ptsubs" role="tablist">${sub}</div></div>`:''}<div class="ptbody">${body}</div>`;
   if(P1==='cons')consBind(u);
   $$('[data-p1]').forEach(b=>b.onclick=()=>{UI.pn1=b.dataset.p1;UI.pev=null;vProgreso();scrollTo(0,0)});
   $$('[data-ptr]').forEach(b=>b.onclick=()=>{UI.ptr=b.dataset.ptr;vProgreso()});
-  if($('#prsel'))$('#prsel').onchange=e=>{UI.pwr=e.target.value;vProgreso()};
+  $$('[data-prng]').forEach(b=>b.onclick=()=>{UI.pwr=b.dataset.prng;vProgreso()});
   {const gp=k=>{UI.pev=k;vProgreso();scrollTo(0,0)};
   [['pevpeso','peso'],['pevmed','medidas'],['pevcomp','comp'],['pevfot','fotos']].forEach(([id,k])=>{if($('#'+id))$('#'+id).onclick=()=>gp(k)});
   if($('#pevb'))$('#pevb').onclick=()=>gp(null);}
