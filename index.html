@@ -6119,7 +6119,7 @@ nav.tabs .navx{display:none}
   html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button{flex:0 0 auto!important;padding:10px 18px!important;min-height:42px!important;background:transparent!important;border:0!important;border-bottom:2px solid transparent!important;margin-bottom:-1px!important;border-radius:0!important;box-shadow:none!important;color:var(--aura-muted)!important;font:500 15px var(--f-ui)!important}
   html:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button.on{color:var(--aura-ink)!important;border-bottom-color:#711844!important;font-weight:600!important}
   html[data-oscuro="1"]:not(#z1):not(#z2) body #view .mdc1 .seg.ctabs button.on{color:hsl(330 18% 94%)!important;border-bottom-color:hsl(334 60% 72%)!important}
-  html:not(#z1):not(#z2) body #view .mdc1 .mdsum{margin-top:0!important;padding-top:0!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .mdsum{margin-top:0!important;padding-top:20px!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdsr{flex-direction:row-reverse!important;justify-content:flex-end!important;gap:28px!important;align-items:center!important}
   html:not(#z1):not(#z2) body #view .mdc1 .mdmeals{margin-top:8px!important}
   html:not(#z1):not(#z2) body #view .mdc2 .hbsec{margin-top:0!important;padding-top:0!important;border-top:0!important}
@@ -6149,6 +6149,21 @@ html:not(#z1):not(#z2) body .addx .axsearch,html:not(#z1):not(#z2) body .addx .a
   html:not(#z1):not(#z2) body .subnav:has(~ main.v-diario){margin-left:calc(var(--sbw) + max(clamp(28px,3vw,56px),(100vw - var(--sbw) - 1480px)/2))!important;margin-right:max(clamp(28px,3vw,56px),(100vw - var(--sbw) - 1480px)/2)!important;max-width:none!important;width:auto!important;left:auto!important;padding-left:0!important;padding-right:0!important}
 }
 @media(min-width:900px) and (max-width:1199px){html:not(#z1):not(#z2) body main#view.wrap.v-diario{max-width:1100px!important}}
+/* Macros dentro de la columna de escritorio: mismo orden que en móvil (anillo en su propio espacio, nada superpuesto) */
+@media(min-width:1200px){
+  html:not(#z1):not(#z2) body #view .mdc1 .phero.fhero{display:block!important;padding:22px 24px 22px!important;min-height:0!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .fhero .pp{max-width:none!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .fhero .fdn{position:relative!important;height:318px!important;margin:6px -24px 10px!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .fhero .macroart:not(.mob){display:none!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .fhero .macroart.mob{display:block!important;position:absolute!important;left:0;right:0;top:8px;width:100%!important;height:300px!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .machips{display:flex!important}
+  /* Calorías: más aire entre anillo, cifra y macros */
+  html:not(#z1):not(#z2) body #view .mdc1 .mdsr{gap:32px!important;margin:4px 0 8px!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .mddon{width:112px!important;height:112px!important;flex:none}
+  html:not(#z1):not(#z2) body #view .mdc1 .mdsk span{display:block;margin-top:6px}
+  html:not(#z1):not(#z2) body #view .mdc1 .mdmac{margin-top:28px!important}
+  html:not(#z1):not(#z2) body #view .mdc1 .mdver{margin-top:14px!important}
+}
 </style>
 </head>
 <body>
