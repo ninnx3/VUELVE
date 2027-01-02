@@ -5812,6 +5812,61 @@ html[data-oscuro="1"] .mdf2-b{color:hsl(334 60% 82%);border-color:hsl(334 60% 80
 /* Comidas: el + y los tres puntos siempre pegados al margen derecho, con o sin alimentos */
 html:not(#z1):not(#z2) body .mealx .mxh>.mxa{grid-column:-2/-1!important;justify-self:end}
 html:not(#z1):not(#z2) body .mealx.vacia .mxh{grid-template-columns:minmax(0,1fr) auto!important}
+
+/* =====================  MENÚ · Tu menú  ===================== */
+.mnhub{padding:4px 0 8px}
+html:not(#z1):not(#z2) body #view h1.mnh1{font-family:var(--f-display)!important;font-weight:400!important;font-size:34px!important;line-height:1.08!important;letter-spacing:-.015em!important;color:var(--aura-ink)!important;margin:14px 0 14px!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body #view h1.mnh1{color:hsl(330 18% 94%)!important}
+.mnhero,.mnit{display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.mnph{display:block;position:relative;overflow:hidden;border-radius:12px;background:hsl(30 30% 92%);aspect-ratio:4/3}
+.mnph169{aspect-ratio:16/9}
+.mnph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.mnph.noimg{background:linear-gradient(135deg,hsl(30 35% 90%),hsl(330 20% 90%))}
+html[data-oscuro="1"] .mnph{background:hsl(330 8% 20%)}
+@media (hover:hover){.mnhero:hover .mnph img,.mnit:hover .mnph img{transform:scale(1.03)}}
+.mnhx{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 16px;border-bottom:1px solid var(--aura-divider)}
+.mnht{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.15;color:var(--aura-ink)}
+.mnhx small{display:block;font:400 14px var(--f-ui);color:var(--aura-muted);margin-top:2px}
+.mnarr{width:44px;height:44px;display:grid;place-items:center;color:#711844;flex:none}.mnarr svg{width:22px;height:22px}
+html[data-oscuro="1"] .mnht{color:hsl(330 18% 94%)}html[data-oscuro="1"] .mnarr{color:hsl(334 60% 80%)}
+.mngrid{display:grid;grid-template-columns:1fr 1fr;gap:22px 14px;margin-top:20px}
+.mnt{display:block;font:500 16px/1.25 var(--f-ui);color:var(--aura-ink);margin-top:8px;padding:0 2px;min-height:22px}
+html[data-oscuro="1"] .mnt{color:hsl(330 18% 94%)}
+.mnhero:focus-visible,.mnit:focus-visible{outline:2px solid #711844;outline-offset:4px;border-radius:12px}
+@media (min-width:900px){
+  .mnhub{display:grid;grid-template-columns:1.35fr 1fr;gap:0 28px;align-items:start}
+  .mnhub .mnh1{grid-column:1/-1}
+  .mngrid{margin-top:0}
+}
+/* Subpantallas */
+.mnback{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#711844;font:500 15px var(--f-ui);padding:8px 0;min-height:44px;cursor:pointer}
+.mnback svg{width:18px;height:18px}
+html[data-oscuro="1"] .mnback{color:hsl(334 60% 80%)}
+.mnbackw{padding-top:2px!important;padding-bottom:0!important}
+.mnsub .mnh1{margin-top:4px!important}
+.mnlead{font:400 15px/1.45 var(--f-ui);color:var(--aura-muted);margin:-6px 0 14px}
+.mnhrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mnhrow .btn .mi{width:16px;height:16px}
+html:not(#z1):not(#z2) body #view h2.mnh2{font-family:var(--f-display)!important;font-weight:400!important;font-size:22px!important;margin:24px 0 8px!important;color:var(--aura-ink)!important}
+.mnnote{font-size:13.5px;color:var(--aura-muted);margin:12px 0 4px}
+.mnlist{display:flex;flex-direction:column;border-top:1px solid var(--aura-divider);margin-top:12px}
+.mnrow{display:grid;grid-template-columns:64px minmax(0,1fr) 16px;align-items:center;gap:12px;border:0;border-bottom:1px solid var(--aura-divider);background:transparent;padding:10px 0;text-align:left;cursor:pointer;font:inherit;min-height:64px}
+.mnrth{width:64px;height:48px;border-radius:8px;background-size:cover;background-position:center;background-color:hsl(30 30% 92%);display:grid;place-items:center}
+.mnrth.mine{color:#711844}.mnrth .hbic{width:22px;height:22px;color:#711844}
+.mnrtx b{display:block;font:500 15px/1.3 var(--f-ui);color:var(--aura-ink)}.mnrtx small{font-size:13px;color:var(--aura-muted)}
+.mnrow>i{font-style:normal;color:var(--aura-muted);font-size:20px}
+html[data-oscuro="1"] .mnrtx b{color:hsl(330 18% 94%)}html[data-oscuro="1"] .mnrth{background-color:hsl(330 8% 20%)}
+.mrtabs{margin-top:10px}
+.mnmrt{font-family:var(--f-display);font-weight:400;font-size:28px;margin:8px 0 4px;color:var(--aura-ink)}
+.mrtabs{display:flex;border-bottom:1px solid var(--aura-divider);gap:4px;margin-top:10px}
+.mrtabs button{flex:1;border:0;background:transparent;padding:10px 4px;font:500 15px var(--f-ui);color:var(--aura-muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;min-height:44px}
+.mrtabs button.on{color:#711844;border-bottom-color:#711844}
+html[data-oscuro="1"] .mrtabs button.on{color:hsl(334 60% 80%);border-bottom-color:hsl(334 60% 80%)}
+.mnsub .rcxsearch{display:flex;align-items:center;gap:10px;border:1px solid var(--aura-divider);border-radius:12px;padding:0 14px;min-height:46px;background:var(--aura-canvas)}
+.mnsub .rcxsearch svg{width:18px;height:18px;flex:none;color:var(--aura-muted)}
+.mnsub .rcxsearch input{flex:1;border:0;background:transparent;font:400 16px var(--f-ui);color:var(--aura-ink);outline:none;min-width:0}
+html[data-oscuro="1"] .mnsub .rcxsearch{background:hsl(0 0% 100% / .04)}html[data-oscuro="1"] .mnsub .rcxsearch input{color:hsl(330 18% 94%)}
+html:not(#z1):not(#z2) body .mnsub .rcxsearch input{border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;border-radius:0!important}
 </style>
 </head>
 <body>
@@ -9554,8 +9609,8 @@ function cyFaseBind(u,c,cd){const V=$('#view'),re=()=>{const y=scrollY;vCiclo();
   $('#cysent').onclick=()=>cySentir(u,today(),re);
   V.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const k=b.dataset.mv;if(k==='caminar'||k==='clase'){openActividad(null,k);return}UI.view='movimiento';EXS.tab='ent';EXS.pg=null;exGo({p:'cat',id:k})});
   $('#cics').onclick=()=>cicloICS(u);
-  $('#cmp').onclick=()=>{MP.tab='semana';MP.prefs=mpDefaults(u);MP.prefs.fase=cd.f;MP.step=0;MP.screen='wizard';UI.view='menu';renderApp();scrollTo(0,0)};
-  $('#ccm').onclick=()=>{MP.tab='comida';CM.fase=cd.f;UI.view='menu';renderApp();scrollTo(0,0)};
+  $('#cmp').onclick=()=>{MP.tab='semana';MP.prefs=mpDefaults(u);MP.prefs.fase=cd.f;MP.step=0;MP.screen='wizard';MP.keep=true;UI.view='menu';renderApp();scrollTo(0,0)};
+  $('#ccm').onclick=()=>{MP.screen='ahora';MP.keep=true;AH.meal=defaultMeal();CM.fase=cd.f;UI.view='menu';renderApp();scrollTo(0,0)};
   if(c.etapa==='peri')etBind(V,u,re)}
 addEventListener('popstate',e=>{if(UI.view!=='ciclo')return;const on=!!(e.state&&e.state.cyf);if(on!==(CY.pg==='fase')){CY.pg=on?'fase':null;vCiclo();scrollTo(0,0)}});
 /* ---------- Resumen: comportamiento ---------- */
@@ -9926,7 +9981,7 @@ function renderApp(){
   if($('#stk'))$('#stk').onclick=()=>rachaInfo(u);
   $('#home').onclick=e=>{e.preventDefault();cfgGuard(()=>{$$('.modal').forEach(m=>m.remove());const go=()=>{UI.view='diario';UI.date=today();UI.range='dia';MP.screen=MP.screen==='gen'?'gen':'home';renderApp();scrollTo({top:0,behavior:'smooth'})};if(UI._fam)famExit(go);else go()})};
   if(UI.view==='espacio'){UI.view='config';UI.cfgFrom=UI.cfgFrom||'diario'}if(UI.view==='plan'||UI.view==='juntas')UI.view=UI.view==='plan'?'progreso':'retos';if(UI.view==='ciclo'&&me()?.profile?.sexo!=='Mujer')UI.view='diario';
-  if(UI.view==='menu'&&MP._pv!=='menu'){MP.week=null;MP.day=null;if(MP.screen==='compra'||MP.screen==='cocina')MP.screen='home'}MP._pv=UI.view;
+  if(UI.view==='menu'&&MP._pv!=='menu'){MP.week=null;MP.day=null;if(!MP.keep)MP.screen='hub';MP.keep=false}MP._pv=UI.view;
   ({ciclo:vCiclo,juntas:vRetosPage,diario:vDiario,movimiento:vMov,progreso:vProgreso,plan:vPlan,config:vConfig,perfil:vPerfil,admin:vAdmin,avisos:vAvisos,menu:vMenu,retos:vRetosPage,biblio:vBiblio,lista:vLista,descargas:vDescargas,productos:vProductos,notas:vNotas,medallas:vMedallas})[UI.view]();
   if(SERVER&&!LIB.adminChecked)libCheckAdmin().then(()=>{if(ADM_V.includes(UI.view)&&!LIB.admin){UI.view='diario';renderApp()}}).catch(()=>{});
   if(!FAM.includes(UI.view)&&UI._fam&&!UI._after){const n=UI._fam;UI._fam=0;try{history.go(-n)}catch(e){}}
@@ -10640,7 +10695,7 @@ function vDiario(){
       ${MEAL_NAMES.map(m=>mxMealHTML(log,m)).join('')}
     </div>
     </div>
-    ${UI.range==='dia'?'<div id="dplan"></div>':''}
+
     <details class="card denergy dex" ${innerWidth<=640&&!UI.exOpen?'':'open'}><summary class="dexs"><span>Gasto y balance de hoy</span><b>${fmt(gasto)} kcal</b></summary>
     <div class="grid2" style="margin-top:0;display:none">
       <div class="tile"><div class="lbl">Tu objetivo</div><div class="big">${fmt(tg.kcal)}<small>kcal</small></div></div>
@@ -11852,6 +11907,7 @@ function openAdd(meal0,opts){
     }
   };
   if(opts&&opts.rec){const x=(u.recetas||[]).find(y=>y.id===opts.rec&&!y.borrada);if(x){rec=JSON.parse(JSON.stringify(x));mode='receta'}}
+  if(opts&&opts.newRec){rec=null;rq='';roff=null;rv='draft';rscroll=0;mode='receta'}
   draw();
 }
 
@@ -15721,8 +15777,89 @@ const CM_ICON={Desayuno:'comida-desayuno',Comida:'comida-almuerzo',Cena:'comida-
 function menuFaseHTML(){const u=me(),cd=faseActual(u);if(!cd)return '';const F=cd.F,mp=u.mealprep,pf=mp&&mp.prefs&&mp.prefs.fase;
   return `<div class="mpfase big" style="--fc:${F.col}"><span class="cic">${ico('corazon','mi')}</span><div style="flex:1;min-width:0"><b>Estás en tu fase ${F.n.toLowerCase()}</b><small>Te favorecen: ${F.come.slice(0,6).map(n=>n.replace(/ \(.*\)$/,'')).join(', ')}${pf&&pf===cd.f?' · tu mealprep ya está adaptado ✓':''}</small></div>${pf===cd.f?'':`<button class="btn sm" id="mpfase">${mp?'Rehacer para mi fase':'Mealprep para mi fase'}</button>`}</div>`}
 function bindMenuFase(){const b=$('#mpfase');if(b)b.onclick=()=>{const u=me();if(mpFor(u,MP.week||weekStartLunes(today()))&&!confirmar('Se creará un menú nuevo para esta semana adaptado a tu fase y sustituirá el actual. ¿Seguir?'))return;MP.genWeek=MP.week;MP.tab='semana';MP.prefs=u.mealprep?{...JSON.parse(JSON.stringify(u.mealprep.prefs)),fase:faseActual(u).f}:mpDefaults(u);MP.step=0;MP.screen='wizard';vMenu();scrollTo(0,0)}}
-function menuTabsHTML(){return `<div class="mtabs mnutabs" role="tablist" aria-label="Tipo de menú"><button role="tab" data-mt="semana" aria-selected="${MP.tab!=='comida'}" class="${MP.tab!=='comida'?'on':''}">Mealprep</button><button role="tab" data-mt="comida" aria-selected="${MP.tab==='comida'}" class="${MP.tab==='comida'?'on':''}">Lo que tengo</button></div>`}
-function bindMenuTabs(){$$('[data-mt]').forEach(b=>b.onclick=()=>{MP.tab=b.dataset.mt;vMenu();scrollTo(0,0)})}
+/* Las subpantallas de Menú vuelven a «Tu menú» (portada) en lugar de usar pestañas */
+function menuTabsHTML(){return `<div class="mpx mnbackw">${mnBack()}</div>`}
+function menuTabsHTML_old(){return `<div class="mtabs mnutabs" role="tablist" aria-label="Tipo de menú"><button role="tab" data-mt="semana" aria-selected="${MP.tab!=='comida'}" class="${MP.tab!=='comida'?'on':''}">Mealprep</button><button role="tab" data-mt="comida" aria-selected="${MP.tab==='comida'}" class="${MP.tab==='comida'?'on':''}">Lo que tengo</button></div>`}
+function bindMenuTabs(){mnBindBack()}
+/* =========================================================
+   MENÚ · «Tu menú» (portada editorial) + ¿Qué como ahora? + Mis recetas
+   ========================================================= */
+const MN_IMG={ahora:'img/menu/ahora.webp',contengo:'img/menu/contengo.webp',mealprep:'img/menu/mealprep.webp',recetas:'img/menu/recetas.webp',semana:'img/menu/semana.webp'};
+const mnImg=k=>imgBase()+MN_IMG[k]+'?v=1';
+const MN_ARR='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function vMenuHub(){
+  const it=(k,t)=>`<button type="button" class="mnit" data-mn="${k}"><span class="mnph"><img src="${mnImg(k)}" alt="" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span><span class="mnt">${t}</span></button>`;
+  $('#view').innerHTML=`<div class="mnhub"><h1 class="mnh1">Tu menú</h1>
+    <button type="button" class="mnhero" data-mn="ahora"><span class="mnph mnph169"><img src="${mnImg('ahora')}" alt="" decoding="async" onerror="this.parentNode.classList.add('noimg');this.remove()"></span>
+      <span class="mnhx"><span><b class="mnht">¿Qué como ahora?</b><small>Ideas para tu próxima comida.</small></span><i class="mnarr">${MN_ARR}</i></span></button>
+    <div class="mngrid">${it('contengo','Con lo que tengo')}${it('mealprep','Meal prep')}${it('recetas','Mis recetas')}${it('semana','Planificar mi semana')}</div></div>`;
+  $$('[data-mn]').forEach(b=>b.onclick=()=>{const k=b.dataset.mn;MP.from='hub';
+    if(k==='ahora'){MP.screen='ahora';AH.meal=defaultMeal();AH.seed=0}
+    else if(k==='contengo'){MP.tab='comida';MP.screen='home';CM.step='ing'}
+    else if(k==='mealprep'){MP.tab='semana';MP.week=weekStartLunes(today());MP.screen=mpFor(me(),MP.week)?'cocina':'home';MP.ckFromHub=true}
+    else if(k==='recetas'){MP.screen='recetas'}
+    else{MP.tab='semana';MP.screen='home'}
+    vMenu();scrollTo(0,0)})}
+const mnBack=()=>`<button type="button" class="mnback" id="mnback">${mpxIco.back}<span>Tu menú</span></button>`;
+function mnBindBack(){const b=$('#mnback');if(b)b.onclick=()=>{MP.screen='hub';vMenu();scrollTo(0,0)}}
+
+/* ---------- ¿Qué como ahora? ideas según preferencias, intolerancias, lo que hay en casa y tus recetas (sin limitar a las calorías que quedan) ---------- */
+const AH={meal:null,seed:0,lib:null};
+function ahIdeas(u,lib){const dz=(u.profile&&u.profile.dieta)||[],pr=(u.mealprep&&u.mealprep.prefs)||{},evit=pr.evitar||[],txtEv=(pr.evitarTxt||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>2);
+  const casa=cmxEnCasa(u).map(n=>cmxKw(n)).filter(k=>k.length),fase=typeof faseActual==='function'?faseActual(u):null,fk=fase?faseKw(fase.f):[];
+  const tipoOk=r=>AH.meal==='Snack'?['Snack','Capricho'].includes(r.tipo):r.tipo===AH.meal;
+  return lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&tipoOk(r)&&dietaOk(r,dz)&&!(r.alergenos||[]).some(a=>evit.includes(a))&&!evitaReceta(r,evit,txtEv)).map(r=>{
+    const its=(r.ingredientes||[]).map(i=>mpxN(i.item)),usa=its.filter(t=>casa.some(kw=>kw.every(w=>t.includes(w)))).length,fz=fk.some(w=>its.some(t=>t.includes(w)))?1:0;
+    const rnd=((r.id+'').split('').reduce((a,c)=>a+c.charCodeAt(0),0)*(AH.seed+7))%97/97;
+    return {r,usa,fz,s:usa*3+fz*1.5+rnd*2}}).sort((a,b)=>b.s-a.s)}
+function vAhora(){const u=me();AH.meal=AH.meal||defaultMeal();
+  const mias=(u.recetas||[]).filter(x=>!x.borrada).slice(0,4);
+  $('#view').innerHTML=`<div class="mpx mnsub">${mnBack()}<h1 class="mnh1">¿Qué como ahora?</h1><p class="mnlead">Ideas para tu próxima comida, según tus preferencias y lo que tienes en casa.</p>
+    <div class="cmxtipos" role="group" aria-label="Comida">${MEAL_NAMES.map(m=>`<button type="button" data-ahm="${m}" class="${AH.meal===m?'on':''}" aria-pressed="${AH.meal===m}">${m}</button>`).join('')}</div>
+    <div id="ahres"><p class="rcxmsg">Buscando ideas…</p></div>
+    ${mias.length?`<h2 class="mnh2">De tus recetas</h2><div class="mnlist">${mias.map(x=>mnRecRow(x)).join('')}</div>`:''}</div>`;
+  mnBindBack();
+  $$('[data-ahm]').forEach(b=>b.onclick=()=>{AH.meal=b.dataset.ahm;AH.seed=0;vAhora()});
+  $$('.mnlist [data-myr]').forEach(b=>b.onclick=()=>mnMiReceta(u,b.dataset.myr));
+  const draw=L=>{const I=ahIdeas(u,L),V=I.slice(0,6),casa=I.some(x=>x.usa);
+    $('#ahres').innerHTML=V.length?`${casa?'<p class="mnnote">Primero, las que aprovechan lo que tienes en casa.</p>':''}<div class="mnlist">${V.map(x=>{const f=recFoto(x.r),min=(x.r.prep_min||0)+(x.r.coccion_min||0);
+        return `<button type="button" class="mnrow" data-ahr="${esc(x.r.id)}">${f?`<span class="mnrth" style="background-image:url('${esc(f)}')"></span>`:'<span class="mnrth noimg"></span>'}<span class="mnrtx"><b>${esc(x.r.nombre)}</b><small>${min?min+' min · ':''}${x.r.kcal} kcal por ración${x.usa?' · usa lo que tienes':''}</small></span><i aria-hidden="true">›</i></button>`}).join('')}</div>
+      ${I.length>6?'<button type="button" class="cplk" id="ahmore">Otras ideas</button>':''}`
+      :`<p class="rcxmsg">No hay ideas de ${AH.meal.toLowerCase()} que encajen con tus preferencias. Prueba otra comida o revisa tus preferencias del menú.</p>`;
+    $$('#ahres [data-ahr]').forEach(b=>b.onclick=()=>{const r=L.find(x=>String(x.id)===b.dataset.ahr);if(r)openRecipe(libScale(r,r.kcal,'ah'+r.id))});
+    const mo=$('#ahmore');if(mo)mo.onclick=()=>{AH.seed++;draw(L)}};
+  if(AH.lib||LIB.recetas)draw(AH.lib||LIB.recetas);else libLoad().then(L=>{AH.lib=L;if(UI.view==='menu'&&MP.screen==='ahora')draw(L)}).catch(()=>{const e=$('#ahres');if(e)e.innerHTML='<p class="rcxmsg">No he podido cargar las ideas. Revisa tu conexión.</p>'})}
+
+/* ---------- Mis recetas: tus recetas + recetas de Vuelve; crear nuevas; añadir al diario ---------- */
+const MR={tab:'mias',q:''};
+function mnRecTot(x){const t=(x.items||[]).reduce((a,i)=>{const f=(+i.q||0)/100;a.k+=(i.k||0)*f;a.p+=(i.p||0)*f;a.c+=(i.c||0)*f;a.g+=(i.g||0)*f;return a},{k:0,p:0,c:0,g:0}),n=Math.max(1,+x.porc||1);return {k:Math.round(t.k/n),p:Math.round(t.p/n),c:Math.round(t.c/n),g:Math.round(t.g/n),n}}
+function mnRecRow(x){const t=mnRecTot(x);return `<button type="button" class="mnrow" data-myr="${esc(x.id)}"><span class="mnrth mine" aria-hidden="true">${hbIco('pluma')}</span><span class="mnrtx"><b>${esc(x.n||'Mi receta')}</b><small>${(x.items||[]).length} ingredientes · ${t.k} kcal por ración</small></span><i aria-hidden="true">›</i></button>`}
+function vMisRecetas(){const u=me(),mias=(u.recetas||[]).filter(x=>!x.borrada),q=mpxN(MR.q);
+  $('#view').innerHTML=`<div class="mpx mnsub">${mnBack()}<div class="mnhrow"><h1 class="mnh1">Mis recetas</h1><button type="button" class="btn sm" id="mrnew">${ico('ui-plus','mi')} Crear receta</button></div>
+    <div class="mrtabs" role="tablist">${[['mias','Mías'],['vuelve','Recetas de Vuelve']].map(([k,t])=>`<button role="tab" aria-selected="${MR.tab===k}" data-mrt="${k}" class="${MR.tab===k?'on':''}">${t}</button>`).join('')}</div>
+    <label class="rcxsearch" style="margin-top:12px">${mpxIco.search}<input id="mrq" type="search" placeholder="Buscar receta" value="${esc(MR.q)}" aria-label="Buscar receta"></label>
+    <div id="mrl" class="mnlist" style="margin-top:12px"></div></div>`;
+  mnBindBack();
+  $$('[data-mrt]').forEach(b=>b.onclick=()=>{MR.tab=b.dataset.mrt;vMisRecetas()});
+  $('#mrnew').onclick=()=>openAdd(null,{newRec:true});
+  const draw=()=>{const Q=mpxN(MR.q),el=$('#mrl');
+    if(MR.tab==='mias'){const L=mias.filter(x=>!Q||mpxN(x.n).includes(Q));el.innerHTML=L.length?L.map(mnRecRow).join(''):`<p class="rcxmsg">${mias.length?'No hay recetas con ese nombre.':'Aún no tienes recetas propias. Crea la primera con tus ingredientes: calculamos sus calorías y macros por ración.'}</p>`;
+      el.querySelectorAll('[data-myr]').forEach(b=>b.onclick=()=>mnMiReceta(u,b.dataset.myr));return}
+    const lib=LIB.recetas;if(!lib){el.innerHTML='<p class="rcxmsg">Cargando recetas…</p>';libLoad().then(()=>{if(UI.view==='menu'&&MP.screen==='recetas')draw()}).catch(()=>{el.innerHTML='<p class="rcxmsg">No he podido cargar las recetas.</p>'});return}
+    const dz=(u.profile&&u.profile.dieta)||[],L=lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&dietaOk(r,dz)&&(!Q||mpxN(r.nombre).includes(Q)));
+    el.innerHTML=L.length?L.map(r=>{const f=recFoto(r);return `<button type="button" class="mnrow" data-lr="${esc(r.id)}">${f?`<span class="mnrth" style="background-image:url('${esc(f)}')"></span>`:'<span class="mnrth noimg"></span>'}<span class="mnrtx"><b>${esc(r.nombre)}</b><small>${esc(r.tipo||'')} · ${r.kcal} kcal por ración</small></span><i aria-hidden="true">›</i></button>`}).join(''):'<p class="rcxmsg">No hay recetas con ese nombre.</p>';
+    el.querySelectorAll('[data-lr]').forEach(b=>b.onclick=()=>{const r=lib.find(x=>String(x.id)===b.dataset.lr);if(r)openRecipe(libScale(r,r.kcal,'lr'+r.id))})};
+  $('#mrq').oninput=e=>{MR.q=e.target.value;draw()};draw()}
+function mnMiReceta(u,id){const x=(u.recetas||[]).find(y=>y.id===id);if(!x)return;const t=mnRecTot(x);let meal=defaultMeal();
+  const m=modal(`<div class="top"><b>Mi receta</b><button class="close" aria-label="Cerrar">✕</button></div>
+    <h2 class="mnmrt">${esc(x.n||'Mi receta')}</h2><p class="mnlead">${t.n>1?`${t.n} raciones · `:''}${t.k} kcal · P ${t.p} g · C ${t.c} g · G ${t.g} g por ración</p>
+    <ul class="ing">${(x.items||[]).map(i=>`<li>${esc(i.n)}<span>${fmt(i.q)} g</span></li>`).join('')}</ul>
+    <p class="cmxl" style="margin-top:16px">Añadir 1 ración a mi diario de hoy</p><div class="cmxtipos">${MEAL_NAMES.map(n=>`<button type="button" data-mm2="${n}" class="${n===meal?'on':''}">${n}</button>`).join('')}</div>
+    <button class="btn block" id="mradd" style="margin-top:12px">Añadir al diario</button><button class="cplk" id="mred" style="display:block;margin:6px auto 0">Editar receta</button>`,'hbsheet');
+  m.querySelectorAll('[data-mm2]').forEach(b=>b.onclick=()=>{meal=b.dataset.mm2;m.querySelectorAll('[data-mm2]').forEach(y=>y.classList.toggle('on',y===b))});
+  m.querySelector('#mradd').onclick=()=>{dayLog(u,today()).foods.push({fid:'rc_'+x.id,n:x.n||'Mi receta',k:t.k,p:t.p,c:t.c,g:t.g,meal});save();m.remove();toast(`Añadido a ${meal} de hoy`)};
+  m.querySelector('#mred').onclick=()=>{m.remove();openAdd(null,{rec:x.id})}}
+
 
 /* =========================================================
    MENÚ · Mealprep semanal y Con lo que tengo (rediseño móvil, dic 2026)
@@ -15797,6 +15934,9 @@ function mpxCocina(mp){const plan=mp.plan,uses={};
 (()=>{const vv=window.visualViewport;if(!vv)return;const f=()=>document.documentElement.classList.toggle('kbopen',innerHeight-vv.height>120);vv.addEventListener('resize',f)})();
 function vMenu(){
   const u=me();mpxMigrate(u);
+  if(!MP.screen||MP.screen==='hub')return vMenuHub();
+  if(MP.screen==='ahora')return vAhora();
+  if(MP.screen==='recetas')return vMisRecetas();
   if(MP.screen==='wizard')return mpWizard();
   if(MP.screen==='gen')return mpGenView();
   if(MP.tab==='comida')return vComida();
@@ -15825,7 +15965,7 @@ function vMenuSemana(){
   const fase=menuFaseHTML();
   const MNO={sel:date,fut:true,ws:weekStartLunes,has:x=>{const m2=mpFor(u,weekStartLunes(x)),p2=m2&&m2.plan,s2=p2&&p2.semana[(parse(x).getDay()+6)%7];return !!(s2&&Object.values(s2.comidas||{}).some(Boolean))},legend:'<i></i> Días con menú planificado',pick:x=>{MP.week=weekStartLunes(x);MP.day=(parse(x).getDay()+6)%7;vMenuSemana();scrollTo(0,0)}};
   $('#view').innerHTML=menuTabsHTML()+`<div class="mpx">
-    <div class="mpxh"><h1>Menú semanal</h1><button type="button" class="mpxiw big" id="mppref" aria-label="Preferencias del menú semanal">${mpxIco.gear}</button></div>
+    <div class="mpxh"><h1>Planificar mi semana</h1><button type="button" class="mpxiw big" id="mppref" aria-label="Preferencias del menú semanal">${mpxIco.gear}</button></div>
     ${dayStripHTML(MNO)}
     <div class="mpxa"><button type="button" id="shop" ${plan?'':'disabled'}>${mpxIco.basket}<span>Lista de la compra</span></button><button type="button" id="cook" ${plan?'':'disabled'}>${mpxIco.pot}<span>Plan de cocina</span></button></div>
     ${body}
@@ -15882,7 +16022,7 @@ function vCompra(){
       :`<div class="mpxempty"><b>${tab==='pend'?(all.length?'¡Lo tienes todo!':'La lista está vacía'):'Aún no has marcado nada'}</b><p>${tab==='pend'?(all.length?'Todo está en «En casa».':'Este menú no tiene lista de la compra.'):'Toca un artículo en «Pendientes» cuando lo tengas.'}</p></div>`}
     ${all.length?`<button type="button" class="btn soft mpxshare" id="cpsh">${mpxIco.share} Compartir lista</button>`:''}
   </div>`;
-  $('#mpback').onclick=()=>{MP.screen='home';vMenu();scrollTo(0,0)};mpxBindWeek();
+  $('#mpback').onclick=()=>{MP.screen=MP.ckFromHub&&MP.screen==='cocina'?'hub':'home';MP.ckFromHub=false;vMenu();scrollTo(0,0)};mpxBindWeek();
   $$('[data-cpt]').forEach(b=>b.onclick=()=>{MP.cpTab=b.dataset.cpt;vCompra()});
   $$('[data-cp]').forEach(b=>b.onclick=()=>{const k=b.dataset.cp,it=all.find(x=>x.key===k);if(!it)return;mp.compraOk=mp.compraOk||{};const prev=mp.compraOk[k];
     if(tab==='pend'){mp.compraOk[k]=it.v==null?true:it.v;save();vCompra();toastUndo(it.name+' · en casa',()=>{if(prev===undefined)delete mp.compraOk[k];else mp.compraOk[k]=prev;save();if(MP.screen==='compra')vCompra()})}
@@ -15896,7 +16036,7 @@ function vCompra(){
 /* ---------- Plan de cocina ---------- */
 function vCocina(){
   const u=me(),mp=mpFor(u,MP.week);MP.ckTab=MP.ckTab||'prep';
-  const back=`<div class="mpxtop"><button type="button" class="mpxiw" id="mpback" aria-label="Volver al menú semanal">${mpxIco.back}</button><h1>Plan de cocina</h1></div>`;
+  const back=`<div class="mpxtop"><button type="button" class="mpxiw" id="mpback" aria-label="Volver">${mpxIco.back}</button><h1>Meal prep</h1></div>`;
   const C=mp?mpxCocina(mp):{prep:[],mont:[]},L=MP.ckTab==='prep'?C.prep:C.mont,okS=(mp&&mp.cocinaOk)||{};
   $('#view').innerHTML=`<div class="mpx">${back}${mpxWeekNav('ckrg')}
     <div class="seg mpxseg mpxck" role="tablist"><button role="tab" data-ckt="prep" class="${MP.ckTab==='prep'?'on':''}" aria-selected="${MP.ckTab==='prep'}">Preparar</button><button role="tab" data-ckt="mont" class="${MP.ckTab==='mont'?'on':''}" aria-selected="${MP.ckTab==='mont'}">Montar</button></div>
@@ -15904,7 +16044,7 @@ function vCocina(){
     ${L.length?L.map(g=>`<div class="ckg"><p class="ckh">${mpxIco.cal}<span>${esc(g.g)}</span></p>${g.tasks.map(t=>`<div class="ckt${okS[t.id]?' ok':''}"><button type="button" class="ckb" data-ck="${esc(t.id)}" aria-pressed="${!!okS[t.id]}" aria-label="${okS[t.id]?'Desmarcar':'Marcar como hecha'}: ${esc(t.t)}"><span class="cpbx">${okS[t.id]?mpxIco.check:''}</span><span class="ckx"><b>${esc(t.t)}</b>${t.sub?`<small>${esc(t.sub)}</small>`:''}</span></button>${t.rid?`<button type="button" class="ckgo" data-ckr="${esc(t.rid)}" aria-label="Ver receta">›</button>`:''}</div>`).join('')}</div>`).join('')
       :`<div class="mpxempty"><b>No hay preparación para esta semana</b><p>${mp?'Este menú no tiene platos para cocinar con antelación.':'Crea un menú para tener tu plan de cocina.'}</p></div>`}
   </div>`;
-  $('#mpback').onclick=()=>{MP.screen='home';vMenu();scrollTo(0,0)};mpxBindWeek();
+  $('#mpback').onclick=()=>{MP.screen=MP.ckFromHub&&MP.screen==='cocina'?'hub':'home';MP.ckFromHub=false;vMenu();scrollTo(0,0)};mpxBindWeek();
   $$('[data-ckt]').forEach(b=>b.onclick=()=>{MP.ckTab=b.dataset.ckt;vCocina()});
   $$('[data-ck]').forEach(b=>b.onclick=()=>{mp.cocinaOk=mp.cocinaOk||{};const k=b.dataset.ck;if(mp.cocinaOk[k])delete mp.cocinaOk[k];else mp.cocinaOk[k]=1;save();vCocina()});
   $$('[data-ckr]').forEach(b=>b.onclick=()=>openRecipe(mp.plan.recetas.find(r=>r.id===b.dataset.ckr)));
