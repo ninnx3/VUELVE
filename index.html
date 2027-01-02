@@ -6636,6 +6636,140 @@ html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view .seg.ctabs.au-seg bu
 @media(min-width:1100px){html:not(#z1):not(#z2):not(#z3) body #view.v-progreso>.edh:has(.edrng){height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;position:relative;overflow:visible}
  html:not(#z1):not(#z2):not(#z3) body #view.v-progreso>.edh:has(.edrng) .edrng{position:absolute!important;right:0;bottom:calc(100% + 1px);margin:0!important}}
 @media(min-width:1100px){html:not(#z1):not(#z2):not(#z3) body #view.v-progreso>.edh:has(.edrng) .edrng{bottom:auto!important;top:calc(-1 * var(--prng-up,65px))!important;z-index:40}}
+
+/* =====================================================================
+   DIARIO DE HÁBITOS (Mis hábitos) · Aura Editorial
+   escritorio: lista 55 % | panel 45 % · móvil: hoja inferior
+   ===================================================================== */
+/* selección de fila */
+html:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel{background:var(--aura-blush-soft,hsl(348 45% 95%))!important;border-radius:0}
+html:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel .hbn,html:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel .hbn span,html:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel .hbch{color:var(--aura-wine)!important}
+html:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel .hbn svg{color:var(--aura-wine)!important;stroke:var(--aura-wine)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel{background:hsl(330 22% 20%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view .hbdr.sel :is(.hbn,.hbn span,.hbch){color:hsl(332 52% 78%)!important}
+@media(min-width:1200px){
+  html:not(#z1):not(#z2):not(#z3) body #view .hbsec.hdwide{display:grid!important;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:start}
+  html:not(#z1):not(#z2):not(#z3) body #view .hdleft{padding-right:clamp(24px,2.4vw,32px);min-width:0}
+  html:not(#z1):not(#z2):not(#z3) body #view .hdright{padding-left:clamp(24px,2.4vw,32px);border-left:1px solid var(--aura-divider);min-width:0;align-self:stretch}
+  html:not(#z1):not(#z2):not(#z3) body #view .hdleft .hbdr{padding-left:10px;padding-right:6px;margin-left:-10px}
+}
+/* panel */
+.hdp{font:400 15px/1.5 var(--f-num,var(--f-ui));color:var(--aura-ink)}
+.hdph{display:flex;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--aura-divider);margin-bottom:20px}
+.hdphl{flex:1;min-width:0}
+html:not(#z1):not(#z2):not(#z3) body .hdp h3.hdt{font:var(--ty-section)!important;margin:0!important;color:var(--aura-ink)!important;letter-spacing:0!important}
+.hdd{margin:4px 0 0;font:400 15px/1.4 var(--f-ui);color:var(--aura-muted)}
+.hdhl,.hdlink{border:0;background:transparent;padding:0;min-height:44px;cursor:pointer;font:500 15px/1.3 var(--f-ui);color:var(--aura-wine);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hdhl{margin-top:2px}
+.hdback{min-height:32px;margin-bottom:4px;font-size:14px}
+.hdey{margin:0 0 8px;font:var(--ty-eyebrow);letter-spacing:.08em;text-transform:uppercase;color:var(--aura-muted)}
+.hdf{display:flex;flex-wrap:wrap;gap:20px 16px}
+.hdl{flex:1 1 100%;display:flex;flex-direction:column;gap:8px;min-width:0}
+.hdl.half{flex:1 1 calc(50% - 8px)}
+.hdl>b{font:600 15px/1.3 var(--f-num,var(--f-ui));color:var(--aura-ink)}
+.hdl>b span{font-weight:400;color:var(--aura-muted)}
+html:not(#z1):not(#z2):not(#z3) body .hdp .in{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border:1px solid var(--aura-divider)!important;border-radius:8px!important;background:var(--aura-paper,hsl(30 50% 99%))!important;box-shadow:none!important;font:400 16px/1.4 var(--f-num,var(--f-ui))!important;color:var(--aura-ink)!important}
+html:not(#z1):not(#z2):not(#z3) body .hdp .in:focus{border-color:var(--aura-wine)!important;outline:0!important}
+html:not(#z1):not(#z2):not(#z3) body .hdp textarea.in{min-height:96px;resize:vertical}
+.hdin{position:relative;display:block}
+.hdin.hdic>svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--aura-muted);pointer-events:none}
+html:not(#z1):not(#z2):not(#z3) body .hdp .hdin.hdic .in{padding-left:46px}
+.hdin.hdun i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:400 15px var(--f-ui);font-style:normal;color:var(--aura-muted);pointer-events:none}
+html:not(#z1):not(#z2):not(#z3) body .hdp .hdin.hdun .in{padding-right:64px}
+.hdhint{font:400 14px/1.4 var(--f-ui);color:var(--aura-muted)}
+.hdchips{display:flex;flex-wrap:wrap;gap:8px}
+.hdchips button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--aura-divider);background:transparent;color:var(--aura-ink);font:400 15px/1 var(--f-ui);cursor:pointer}
+.hdchips button.on{background:var(--aura-blush-soft,hsl(348 45% 95%));border-color:var(--aura-wine);color:var(--aura-wine);font-weight:500}
+.hdstars{display:flex;gap:4px}
+.hdstars button{width:44px;height:44px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--aura-divider);cursor:pointer;padding:0}
+.hdstars button.on{color:var(--aura-wine)}
+.hdchk{flex:1 1 100%;display:flex;align-items:center;gap:10px;min-height:44px;font:400 15px var(--f-ui);cursor:pointer}
+.hdchk input{width:20px;height:20px;accent-color:var(--aura-wine)}
+.hdfadd{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px dashed var(--aura-divider);border-radius:8px;background:transparent;color:var(--aura-wine);font:500 15px var(--f-ui);cursor:pointer}
+.hdfadd .mi{width:18px;height:18px}
+.hdfimg{display:block;width:120px;height:120px;border-radius:8px;background:var(--aura-divider) center/cover no-repeat;margin-bottom:6px}
+.hdfimg.big{width:100%;max-width:280px;height:200px}
+.hdacts{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;margin-top:4px}
+html:not(#z1):not(#z2):not(#z3) body .hdp .hdsave{min-height:48px;padding:0 28px!important;width:auto!important}
+.hdcfg{margin-left:auto;color:var(--aura-muted)!important;font-weight:400!important}
+.hddel{color:var(--aura-muted)!important}
+.hdask{flex:1 1 100%;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:10px 0;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider);font:400 15px var(--f-ui);color:var(--aura-ink)}
+.hdask[hidden]{display:none}
+.hdmsg{margin:8px 0;font:400 15px/1.5 var(--f-ui);color:var(--aura-muted)}
+.hdvu,.hdses{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--aura-divider)}
+.hdvr,.hdsr{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;font:400 15px var(--f-ui)}
+.hdvr b{font-weight:600}.hdvr span{color:var(--aura-muted)}
+.hdsr span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hdsr.on span{color:var(--aura-wine)}
+/* historial */
+html:not(#z1):not(#z2):not(#z3) body .hdp .seg.ctabs.au-seg.hdper{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%!important;margin:0 0 24px!important}
+html:not(#z1):not(#z2):not(#z3) body .hdp .seg.ctabs.au-seg.hdper button{padding:0 6px!important;font-size:14px!important;min-width:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdres{margin-top:0}
+/* resumen: mismas medidas que las columnas de macros de Mi día */
+.hdcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 28px}
+.hdcols>div{padding:0 12px;border-left:1px solid var(--aura-divider);min-width:0}
+.hdcols>div:first-child{border-left:0;padding-left:0}
+.hdcols b{display:block;font:600 17px/1.5 var(--f-num,var(--f-ui));letter-spacing:-.01em;color:var(--ar-num,var(--aura-petrol))}
+.hdcols .l{font:400 14px/1.45 var(--f-ui);color:var(--aura-muted)}
+.hdday{border-top:1px solid var(--aura-divider);padding:14px 0 6px}
+.hddh{margin:0 0 4px;font:600 15px var(--f-ui);color:var(--aura-ink)}
+.hdhr{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font:400 15px/1.4 var(--f-num,var(--f-ui));color:var(--aura-ink)}
+.hdhr svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--aura-muted);stroke-width:1.5;transition:transform .2s}
+.hdhi.open .hdhr svg{transform:rotate(180deg)}
+.hdhb{padding:4px 0 10px}
+.hdhb p{margin:0 0 8px;font:400 15px/1.5 var(--f-ui)}
+.hdhb p b{display:block;font:500 13px var(--f-ui);color:var(--aura-muted)}
+.hdhba{display:flex;gap:24px}
+/* configuración en el editor del hábito */
+.hdcfgd{margin:8px 0 4px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider)}
+.hdcfgd>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:52px;cursor:pointer;font:600 16px var(--f-ui);color:var(--aura-ink)}
+.hdcfgd>summary::-webkit-details-marker{display:none}
+.hdcfgd>summary span{font:400 14px var(--f-ui);color:var(--aura-muted)}
+.hdcfgd>summary::after{content:'';width:8px;height:8px;border-right:1.5px solid var(--aura-muted);border-bottom:1.5px solid var(--aura-muted);transform:rotate(45deg);margin-left:12px}
+.hdcfgd[open]>summary::after{transform:rotate(-135deg)}
+.hdcfgb{padding:4px 0 16px;display:flex;flex-direction:column;gap:14px}
+.hdcfl{display:flex;flex-direction:column}
+.hdcfr{display:flex;align-items:center;gap:4px;min-height:52px;border-top:1px solid var(--aura-divider)}
+.hdcfr:last-child{border-bottom:1px solid var(--aura-divider)}
+.hdcfr>span{flex:1;min-width:0;display:flex;flex-direction:column}
+.hdcfr>span b{font:500 15px var(--f-ui)}.hdcfr>span small{font:400 13px var(--f-ui);color:var(--aura-muted)}
+.hdcfr button{width:36px;height:40px;border:0;background:transparent;color:var(--aura-muted);font:400 16px var(--f-ui);cursor:pointer}
+.hdcfr button:disabled{opacity:.3}
+.hdcfs{margin:0;font:500 14px var(--f-ui);color:var(--aura-muted)}
+.hdcfn{display:flex;flex-direction:column;gap:12px;padding:14px 0;border-top:1px solid var(--aura-divider)}
+.hdobj{display:flex;gap:8px}.hdobj .in:first-child{max-width:110px}
+/* hoja inferior (móvil y tablet) */
+html:not(#z1):not(#z2):not(#z3) body .modal .sheet.hdsheet{background:var(--aura-paper,hsl(30 50% 99%))!important;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;padding:8px 20px calc(20px + env(safe-area-inset-bottom))!important;border-radius:22px 22px 0 0!important;scroll-padding-bottom:120px}
+.hdgrab{width:40px;height:4px;border-radius:2px;background:var(--aura-divider);margin:2px auto 14px}
+.hdsheet .hdx{width:44px;height:44px;margin:-6px -10px 0 0;border:0;background:transparent;color:var(--aura-wine);font:300 22px/1 var(--f-ui);cursor:pointer}
+.hdsheet .hdph{flex-wrap:wrap}
+.hdsheet .hdhl{order:3;flex-basis:100%;justify-content:flex-start;margin-top:-6px}
+.hdsheet .hdphl{order:1}.hdsheet .hdx{order:2}
+html:not(#z1):not(#z2):not(#z3) body .hdsheet .hdsave{flex:1 1 100%;width:100%!important}
+@media(min-width:768px){html:not(#z1):not(#z2):not(#z3) body .modal .sheet.hdsheet{max-width:620px}}
+/* oscuro */
+html[data-oscuro="1"] .hdp .hdchips button.on{background:hsl(330 22% 22%);color:hsl(332 52% 80%);border-color:hsl(332 40% 55%)}
+html[data-oscuro="1"] :is(.hdhl,.hdlink,.hdfadd){color:hsl(332 52% 76%)}
+html[data-oscuro="1"] .hdstars button.on{color:hsl(332 52% 72%)}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .hdp .in{background:hsl(316 10% 12%)!important;color:hsl(330 18% 94%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .modal .sheet.hdsheet{background:hsl(316 10% 14%)!important}
+html[data-oscuro="1"] .hdcols b{color:hsl(168 35% 65%)}
+@media(min-width:1200px){html:not(#z1):not(#z2):not(#z3) body #view .hbsec.hdwide{max-width:none!important;width:100%!important}}
+html:not(#z1):not(#z2):not(#z3) body :is(#view,.modal) .hdp h3.hdt{font:400 28px/1.15 var(--f-display)!important}
+html:not(#z1):not(#z2):not(#z3) body .hdp .seg.ctabs.au-seg.hdper{grid-template-columns:auto auto auto minmax(max-content,1.4fr)!important}
+html:not(#z1):not(#z2):not(#z3) body .hdp .seg.ctabs.au-seg.hdper button{padding:0 10px!important;overflow:visible;text-overflow:clip}
+.hdsub{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hdsheet .hdsub .hdhl{min-height:36px;margin:0}
+.hdsheet .hdph{flex-wrap:nowrap}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body .hdp .btn.hdsave{background:rgb(137,67,97)!important;color:rgb(255,255,255)!important;border-color:rgb(137,67,97)!important}
+.hdd{white-space:nowrap}
+.hdsheet .hdsub{flex-wrap:wrap;gap:0 12px}
+.hdsheet .hdph{position:relative}
+.hdsheet .hdphl h3.hdt{padding-right:44px}
+.hdsheet .hdx{position:absolute;right:0;top:0;margin:-8px -10px 0 0!important}
+.hdsheet .hdsub{flex-wrap:nowrap}
+.hdsheet .hdphl{flex:1 1 100%;width:100%}
+.hdsheet .hdsub .hdhl{flex:none!important;order:0!important;margin:0 0 0 auto!important}
 </style>
 </head>
 <body>
@@ -6828,7 +6962,9 @@ const ekey=e=>e.replace(/[^a-zA-Z0-9_\-.~:@+]/g,'_');
 function toDocs(){
   const d=load(),docs={},accounts={session:d.session,users:{},retos:SERVER?{}:(d.retos||{})};
   for(const [em,u] of Object.entries(d.users)){
-    const {logs,mealprep,notas,...rest}=u;accounts.users[em]=rest;
+    const {logs,mealprep,notas,hbDiario,...rest}=u;accounts.users[em]=rest;
+    if(hbDiario){const byHM={};for(const e of Object.values(hbDiario.e||{})){const m=e.d.slice(0,7);(byHM[m]=byHM[m]||{e:{},del:{}}).e[e.id]=e}for(const [id,x] of Object.entries(hbDiario.del||{})){const m=(x.d||'0000-00').slice(0,7);(byHM[m]=byHM[m]||{e:{},del:{}}).del[id]=x}
+      for(const [m,b] of Object.entries(byHM))docs['hd~'+ekey(em)+'~'+m]={email:em,month:m,json:JSON.stringify(b)}}
     if(mealprep)docs['mp~'+ekey(em)]={email:em,json:JSON.stringify(mealprep)};
     if(notas&&(notas.p||[]).length+Object.keys(notas.del||{}).length)docs['nt~'+ekey(em)]={email:em,json:JSON.stringify(notas)};
     const byM={};
@@ -6858,7 +6994,7 @@ async function flush(){
     // Si otro dispositivo (o una importación) cambió los datos en el servidor, se juntan antes de escribir
     if(SERVER){const u=me();let merged=false;
       for(const id of Object.keys(docs)){const s=JSON.stringify(docs[id]);if(CLOUD.last[id]===s)continue;
-        if(!(id==='accounts'||id.startsWith('log~')||id.startsWith('nt~')))continue;
+        if(!(id==='accounts'||id.startsWith('log~')||id.startsWith('nt~')||id.startsWith('hd~')))continue;
         const {data:row}=await SB.from('user_docs').select('body').eq('user_id',SBUID).eq('id',id).maybeSingle();
         const lastJ=CLOUD.last[id]?JSON.parse(CLOUD.last[id]).json:null;
         if(!row||row.body?.json===lastJ)continue;
@@ -6869,6 +7005,7 @@ async function flush(){
             for(const k of ['foods','mov'])if(!(loc[k]||[]).length&&(l[k]||[]).length){loc[k]=l[k];merged=true}
             for(const k of ['tipo','pasos','animo','nota','cerrado','ayuno','sups'])if(loc[k]==null&&l[k]!=null){loc[k]=l[k];merged=true}}}
           else if(id.startsWith('nt~')){if(ntMerge(u,srv))merged=true}
+          else if(id.startsWith('hd~')){if(hdMerge(u,srv))merged=true}
           else{const su=Object.values(srv.users||{})[0]||{};
             for(const w of su.weights||[])if(!u.weights.some(x=>x.date===w.date)){u.weights.push(w);merged=true}
             u.weights.sort((a,b)=>a.date.localeCompare(b.date));
@@ -6902,12 +7039,14 @@ async function initCloud(){
     CLOUD.db=db;CLOUD.uid=uid;
     const loc=load();
     if(snap.empty){setSync('cloud');if(Object.keys(loc.users).length)flush();return}
-    const remote={users:{},session:null,retos:{}};const logs=[],mps=[],nts=[];
+    const remote={users:{},session:null,retos:{}};const logs=[],mps=[],nts=[],hds=[];
     snap.docs.forEach(d=>{const b=d.data();CLOUD.last[d.id]=JSON.stringify(b);
       if(d.id==='accounts'){const a=JSON.parse(b.json);remote.session=a.session;remote.retos=a.retos||{};for(const [em,u] of Object.entries(a.users))remote.users[em]={...u,logs:{}}}
       else if(d.id.startsWith('log~'))logs.push(b);
       else if(d.id.startsWith('mp~'))mps.push(b);
-      else if(d.id.startsWith('nt~'))nts.push(b)});
+      else if(d.id.startsWith('nt~'))nts.push(b);
+      else if(d.id.startsWith('hd~'))hds.push(b)});
+    hds.forEach(b=>{const u=remote.users[b.email];if(u)try{const x=JSON.parse(b.json);u.hbDiario=u.hbDiario||{e:{},del:{}};Object.assign(u.hbDiario.e,x.e||{});Object.assign(u.hbDiario.del,x.del||{})}catch(e){}});
     logs.forEach(b=>{const u=remote.users[b.email];if(u)Object.assign(u.logs,JSON.parse(b.json))});
     mps.forEach(b=>{const u=remote.users[b.email];if(u)u.mealprep=JSON.parse(b.json)});
     nts.forEach(b=>{const u=remote.users[b.email];if(u)try{u.notas=JSON.parse(b.json)}catch(e){}});
@@ -6950,13 +7089,14 @@ async function initServer(){
 async function sbLoadUser(user){
   SBUID=user.id;const email=(user.email||'').toLowerCase();
   const {data,error}=await SB.from('user_docs').select('id,body');if(error)throw error;
-  CLOUD.last={};let u=null,mp=null,nt=null;const logs={};
+  CLOUD.last={};let u=null,mp=null,nt=null;const logs={},hdRows={e:{},del:{}};
   for(const row of data){CLOUD.last[row.id]=JSON.stringify(row.body);
     if(row.id==='accounts'){try{u=Object.values(JSON.parse(row.body.json).users)[0]||null}catch(e){}}
     else if(row.id.startsWith('log~'))Object.assign(logs,JSON.parse(row.body.json));
     else if(row.id.startsWith('mp~'))mp=JSON.parse(row.body.json);
-    else if(row.id.startsWith('nt~')){try{nt=JSON.parse(row.body.json)}catch(e){}}}
-  if(u){u.logs=logs;if(mp)u.mealprep=mp;if(nt)u.notas=nt}
+    else if(row.id.startsWith('nt~')){try{nt=JSON.parse(row.body.json)}catch(e){}}
+    else if(row.id.startsWith('hd~')){try{const b=JSON.parse(row.body.json);Object.assign(hdRows.e,b.e||{});Object.assign(hdRows.del,b.del||{})}catch(e){}}}
+  if(u){u.logs=logs;if(mp)u.mealprep=mp;if(nt)u.notas=nt;if(Object.keys(hdRows.e).length||Object.keys(hdRows.del).length)u.hbDiario=hdRows}
   else{ // Primera vez en el servidor: si este navegador tiene una cuenta de prueba con el mismo email, se trae sus datos.
     let old=null;try{old=JSON.parse(localStorage.getItem('vuelve_proto_v1'))?.users?.[email]||null}catch(e){}
     u=old?JSON.parse(JSON.stringify(old)):{email,nombre:user.user_metadata?.nombre||email.split('@')[0],creada:today(),profile:null,logs:{},weights:[],favs:[],custom:[],off:[]};
@@ -13090,14 +13230,14 @@ function hbEst(u,h,d){
 function hbDosNo(u,h){const t=today(),d=hbL(u,h,t)==='h'?null:hbPrev(u,h,t);if(!d||hbL(u,h,d)==='h'||!hbAntes(u,h,d))return false;const p=hbPrev(u,h,d);return !!p&&hbL(u,h,p)!=='h'}
 /* Se puede volver hoy: hoy toca, aún no está registrado y la oportunidad anterior fue «no realizado» */
 function hbVolverHoy(u){const t=today();return hbAct(u).filter(h=>ntOn(u,h)&&hbProg(h,t)&&!hbL(u,h,t)&&(()=>{const p=hbPrev(u,h,t);return p&&hbL(u,h,p)!=='h'&&hbAntes(u,h,p)})())}
-function hbSet(u,h,d,v){const L=hbLogs(u,h);if(v)L[d]=v;else delete L[d];save();if(v==='h')ntMedCheck(u);
+function hbSet(u,h,d,v){const L=hbLogs(u,h);if(v)L[d]=v;else delete L[d];{const K=h.id+'|'+d;if(v)u.hbNoAuto&&delete u.hbNoAuto[K];else if(d<=today())(u.hbNoAuto=u.hbNoAuto||{})[K]=1}save();if(v==='h')ntMedCheck(u);
   if(v==='h'&&hbVuelta(u,h,d)){buzz(18);toast('Has vuelto.')}}
 function hbStats(u,a,b,hs){const t=today();if(b>t)b=t;const S={hechos:0,vueltas:0,op:0,opH:0,opN:0,opSr:0,dias:new Set(),lista:[]};if(a>b)return S;
   for(const h of hs||hbAll(u)){for(let d=a;d<=b;d=addDays(d,1)){if(d<h.ini)continue;const L=hbL(u,h,d),op=hbProg(h,d);
     if(L)S.dias.add(d);if(L==='h')S.hechos++;if(hbVuelta(u,h,d)){S.vueltas++;S.lista.push([h,d])}
     if(op&&(d<t||L==='h')){S.op++;if(L==='h')S.opH++;else S.opN++}}}
   return S}
-function hbNuevo(o){return {id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:o.n,ic:o.ic||'estrella',cat:o.cat||'inc',prog:[{d:o.ini||today(),dias:o.dias||HB_TODOS.slice()}],ini:o.ini||today(),rec:{on:false,h:'09:00'},nt:true,pausas:[],arch:null,c:today()}}
+function hbNuevo(o){return {tpl:o.tpl||hdTplInfer(o.n,o.ic||'estrella',o.cat||'inc'),id:'h'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:o.n,ic:o.ic||'estrella',cat:o.cat||'inc',prog:[{d:o.ini||today(),dias:o.dias||HB_TODOS.slice()}],ini:o.ini||today(),rec:{on:false,h:'09:00'},nt:true,pausas:[],arch:null,c:today()}}
 const hbProxPaso=hs=>{const ns=hs.map(h=>h.n.charAt(0).toLowerCase()+h.n.slice(1));return ns.length>1?ns.slice(0,-1).join(', ')+' y '+ns.at(-1):ns[0]};
 
 /* ---- componente: círculo de estado (mismo sistema visual en todos los calendarios) ---- */
@@ -13122,14 +13262,16 @@ function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
   const card=vol.length?`<section class="ntcard" aria-label="Método Vuelve"><p class="ntey">Método Vuelve</p><h3>Hoy puedes volver.</h3>
     <p>Tu próximo paso: ${esc(hbProxPaso(vol))}, si te viene bien.</p>
     <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
-  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><div class="hbhl"><h2 id="hbh">Mis hábitos</h2><button class="hbinfo" id="hbinfo" aria-label="Qué es el Método Vuelve">Método Vuelve <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">+</button>`:''}</div>
+  const wide=UI.view==='diario'&&UI.mdWide&&hs.length&&!UI.hbWeek,selH=wide?(hs.find(h=>h.id===HD.sel)||hs[0]):null;
+  const inner=`<div class="hbhd"><div class="hbhl"><h2 id="hbh">Mis hábitos</h2><button class="hbinfo" id="hbinfo" aria-label="Qué es el Método Vuelve">Método Vuelve <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">+</button>`:''}</div>
     ${it&&hs.length?`<p class="hbint"><span>Tu intención esta semana</span>${esc(it.t)}</p>`:''}
-    ${hs.length?(UI.hbWeek?hbMatrix(u,hs,ws,date,{cls:'hbmx-hoy'})+hbLeyenda():hbDiaLista(u,hs,date)):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
+    ${hs.length?(UI.hbWeek?hbMatrix(u,hs,ws,date,{cls:'hbmx-hoy'})+hbLeyenda():hbDiaLista(u,hs,date,UI.view==='diario'&&UI.mdWide?(hs.find(h=>h.id===HD.sel)||hs[0]).id:null)):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
     ${card}
-    ${hs.length?`<div class="hbwk2"><button class="hbweek" id="hbweek" aria-expanded="${!!UI.hbWeek}">${UI.hbWeek?'Ver solo hoy':'Ver mi semana'} <span aria-hidden="true">${UI.hbWeek?'↑':'↓'}</span></button>${UI.hbWeek?'<button class="hbweek hbmore2" id="hbcons2">Más en Mi constancia →</button>':''}</div>`:''}</section>`}
+    ${hs.length?`<div class="hbwk2"><button class="hbweek" id="hbweek" aria-expanded="${!!UI.hbWeek}">${UI.hbWeek?'Ver solo hoy':'Ver mi semana'} <span aria-hidden="true">${UI.hbWeek?'↑':'↓'}</span></button>${UI.hbWeek?'<button class="hbweek hbmore2" id="hbcons2">Más en Mi constancia →</button>':''}</div>`:''}`;
+  return `<section class="hbsec ${wide?'hdwide':''}" id="hbsec" aria-labelledby="hbh">${wide?`<div class="hdleft">${inner}</div><div class="hdright" id="hdpanel" aria-live="polite">${hdPanelHTML(u,selH,date,false)}</div>`:inner}</section>`}
 /* Hoy: solo el día elegido en la tira de arriba (sin un segundo calendario). La semana completa está en Mi constancia. */
-function hbDiaLista(u,hs,date){return `<div class="hbday">${hs.map(h=>{const e=hbEst(u,h,date),nota=e==='d'?'Descanso':e==='p'?'En pausa':e==='pre'?'Aún no ha empezado':e==='v'?'Has vuelto':'';
-  return `<div class="hbdr"><button type="button" class="hbn" data-hbed="${h.id}">${hbIco(h.ic)}<span>${esc(h.n)}${nota?`<em>${nota}</em>`:''}</span></button>${hbDot(u,h,date)}<button type="button" class="hbch" data-hbed="${h.id}" aria-label="Editar ${esc(h.n)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button></div>`}).join('')}</div>`}
+function hbDiaLista(u,hs,date,selId){return `<div class="hbday">${hs.map(h=>{const e=hbEst(u,h,date),nota=e==='d'?'Descanso':e==='p'?'En pausa':e==='pre'?'Aún no ha empezado':e==='v'?'Has vuelto':'';
+  return `<div class="hbdr ${selId===h.id?'sel':''}" data-hbr="${h.id}"><button type="button" class="hbn" data-hbdi="${h.id}" ${selId?`aria-current="${selId===h.id}"`:''}>${hbIco(h.ic)}<span>${esc(h.n)}${nota?`<em>${nota}</em>`:''}</span></button>${hbDot(u,h,date)}<button type="button" class="hbch" data-hbdi="${h.id}" aria-label="Registro de ${esc(h.n)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button></div>`}).join('')}</div>`}
 function habHoyBind(u,redraw){const sec=$('#hbsec');if(!sec)return;redraw=redraw||(()=>vDiario());
   hbBindDots(sec,u,redraw);
   sec.querySelectorAll('[data-hpick]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.hpick;redraw()});
@@ -13145,6 +13287,8 @@ function hbBindDots(root,u,redraw){
     if(e==='sr'||e==='hoy'){hbSet(u,h,d,'h');redraw();return}
     hbEstado(u,h,d,redraw)});
   root.querySelectorAll('[data-hbed]').forEach(b=>b.onclick=()=>hbEditar(u,hbAll(u).find(x=>x.id===b.dataset.hbed),redraw));
+  root.querySelectorAll('[data-hbdi]').forEach(b=>b.onclick=()=>hdOpen(u,hbAll(u).find(x=>x.id===b.dataset.hbdi),UI.date,redraw));
+  const P=root.querySelector('#hdpanel');if(P){const hh=hbAll(u).find(x=>x.id===(P.querySelector('[data-hdh]')||{}).dataset?.hdh);if(hh)hdBindPanel(P,u,hh,UI.date,redraw,null)}
 }
 /* Editar el estado de un día (o deshacer) */
 function hbEstado(u,h,d,redraw){const L=hbL(u,h,d),prog=hbProg(h,d);
@@ -13174,6 +13318,8 @@ function hbCrear(u,redraw,cat0){let cat=cat0||'inc';
 function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
   const f=nuevo?{n:pre.n,ic:pre.ic,cat:pre.cat,dias:[],ini:today(),rec:{on:false,h:'09:00'},nt:true}
     :{n:h.n,ic:h.ic,cat:h.cat,dias:hbDias(h,today()).slice(),ini:h.ini,rec:{...(h.rec||{on:false,h:'09:00'})},nt:h.nt!==false,integ:!!h.integ};
+  /* Diario de hábitos: plantilla, campos y objetivo (configuración opcional, plegada) */
+  f.tpl=nuevo?hdTplInfer(pre.n,pre.ic,pre.cat):hdTplOf(h);f.campos=(nuevo?HD_TPL[f.tpl].f:hdFields(h)).map(x=>({...x}));f.obj=nuevo?hdObj({n:pre.n,tpl:f.tpl,campos:f.campos}):hdObj(h);f.tplAuto=nuevo||!h.tpl;let hdSv=()=>{};
   const m=modal('<div class="hbew"></div>','hbsheet wide');const box=m.querySelector('.hbew');
   const draw=()=>{const paus=h&&(h.pausas||[]).find(p=>!p.h),dos=h&&hbDosNo(u,h),pe=typeof pushEstado==='function'?pushEstado():'no';
     box.innerHTML=`<div class="top"><b>${nuevo?'Nuevo hábito':'Editar hábito'}</b><button class="close">✕</button></div>
@@ -13189,12 +13335,14 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
     <div class="hbf hbsw"><label><input type="checkbox" id="hbnt" ${f.nt?'checked':''} ${u.nt===false?'disabled':''}> <span><b>Método Vuelve</b><small>${u.nt===false?'El método está desactivado. Puedes activarlo en Configuración → Mi semana.':'Te avisamos con calma cuando puedas volver.'}</small></span></label></div>
     ${nuevo?'':`<div class="hbf hbsw"><label><input type="checkbox" id="hbinteg" ${f.integ?'checked':''}> <span><b>Ya forma parte de mi vida</b><small>Márcalo cuando sientas que este hábito ya es tuyo.</small></span></label></div>`}
     <div class="hbf hbsw"><label><input type="checkbox" id="hbrec" ${f.rec.on?'checked':''}> <span><b>Recordatorio</b><small>${pe==='on'?(u.profile&&u.profile.pushHab===false?'Tienes los recordatorios de hábitos desactivados en Configuración → Notificaciones.':'Te avisamos a esta hora los días que toca, solo si aún no lo has hecho.'):pe==='ios-instalar'?'Para recibir avisos en iPhone, añade Vuelve a tu pantalla de inicio.':'Te pediremos permiso para enviarte avisos.'}</small></span></label><input type="time" class="in hbrh" id="hbrh" value="${f.rec.h}" ${f.rec.on?'':'disabled'} aria-label="Hora del recordatorio"></div>
+    ${hdCfgHTML(f)}
     <p class="hberr" id="hberr" role="alert"></p>
     <button class="btn block" id="hbsave">${nuevo?'Añadir hábito':'Guardar cambios'}</button>
     ${nuevo?'':`<div class="hbmore"><button id="hbpause">${paus?'Reanudar':'Pausar'}</button><button id="hbarch">Archivar</button></div><p class="hbtip" style="text-align:center">Pausar o archivar conserva todo tu historial.</p>`}`;
     const rd=()=>{f.n=box.querySelector('#hbnm').value;f.ini=box.querySelector('#hbini').value||f.ini;f.rec.h=box.querySelector('#hbrh').value||f.rec.h;draw()};
     box.querySelector('.close').onclick=()=>m.remove();
-    box.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{f.ic=b.dataset.ic;rd()});
+    hdSv=hdCfgBind(box,f,rd);
+    box.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{f.ic=b.dataset.ic;if(f.tplAuto&&!f.cfgTouched){f.tpl=hdTplInfer(box.querySelector('#hbnm').value,f.ic,f.cat);f.campos=HD_TPL[f.tpl].f.map(x=>({...x}));f.obj=hdObj({n:box.querySelector('#hbnm').value,tpl:f.tpl,campos:f.campos})}rd()});
     box.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{f.cat=b.dataset.cat;rd()});
     box.querySelectorAll('[data-dw]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dw;f.dias=f.dias.includes(i)?f.dias.filter(x=>x!==i):[...f.dias,i];rd()});
     box.querySelector('#hbtodos').onclick=()=>{f.dias=f.dias.length===7?[]:HB_TODOS.slice();rd()};
@@ -13206,9 +13354,11 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
       if(cb.checked&&u.profile&&u.profile.pushHab===false){u.profile.pushHab=true;save()}};
     box.querySelector('#hbsave').onclick=()=>{const n=box.querySelector('#hbnm').value.trim(),ini=box.querySelector('#hbini').value||today(),err=box.querySelector('#hberr');
       if(!n){err.textContent='Ponle un nombre a tu hábito.';return}if(!f.dias.length){err.textContent='Elige al menos un día.';return}
-      f.rec.h=box.querySelector('#hbrh').value||'09:00';
-      if(nuevo){const x=hbNuevo({n,ic:f.ic,cat:f.cat,dias:f.dias.slice().sort(),ini});x.rec={...f.rec};x.nt=f.nt;hbAll(u).push(x)}
-      else{h.n=n;h.ic=f.ic;h.cat=f.cat;h.nt=f.nt;h.rec={...f.rec};
+      f.rec.h=box.querySelector('#hbrh').value||'09:00';hdSv();
+      const hdApply=x=>{x.tpl=f.tpl;const def=JSON.stringify(HD_TPL[f.tpl].f);if(JSON.stringify(f.campos)!==def)x.campos=f.campos.map(c=>{const o={...c};Object.keys(o).forEach(k=>o[k]===undefined&&delete o[k]);return o});else delete x.campos;
+        const inf=hdObj({n:x.n,tpl:x.tpl,campos:x.campos});if(JSON.stringify(f.obj??null)===JSON.stringify(inf??null))delete x.obj;else x.obj=f.obj||null};
+      if(nuevo){const x=hbNuevo({n,ic:f.ic,cat:f.cat,dias:f.dias.slice().sort(),ini});x.rec={...f.rec};x.nt=f.nt;hdApply(x);hbAll(u).push(x)}
+      else{h.n=n;h.ic=f.ic;h.cat=f.cat;h.nt=f.nt;h.rec={...f.rec};hdApply(h);
         const cur=hbDias(h,today()).slice().sort().join(),nw=f.dias.slice().sort();
         if(cur!==nw.join()){const t=today(),last=h.prog[h.prog.length-1];if(last.d===t)last.dias=nw;else h.prog.push({d:t,dias:nw});u.ntAdj=u.ntAdj||t}
         h.integ=f.integ?(h.integ||today()):null}
@@ -13219,6 +13369,240 @@ function hbEditar(u,h,redraw,pre){if(!h&&!pre)return;const nuevo=!h;
         save();hbRecSync(u);m.remove();redraw()};
       box.querySelector('#hbarch').onclick=()=>{h.arch=today();save();hbRecSync(u);m.remove();toast('Hábito archivado. Tu historial se conserva.');redraw()}}
   };draw()}
+/* =====================================================================
+   DIARIO DE HÁBITOS (en la interfaz: «Mis hábitos»)
+   Registro detallado opcional por hábito y día, independiente del cumplimiento (habLog).
+   Datos: u.hbDiario = {e:{[id]:{id,h,d,ts,upd,tpl,f:[[k,l,t,u]],v:{}}}, del:{[id]:{d,t}}}
+   Se guarda en documentos privados hd~email~AAAA-MM (nunca se comparte con Mi círculo).
+   ===================================================================== */
+const HD_TIPOS={tiempo:'Tiempo dedicado',cantidad:'Cantidad',distancia:'Distancia',texto:'Texto breve',largo:'Texto largo',valor:'Valoración',sens:'Sensaciones',opcion:'Opción',nota:'Notas personales',foto:'Fotografía',check:'Casilla',hora:'Hora'};
+const HD_SENS=['En calma','Con energía','Contenta','Concentrada','Cansada','Con tensión','Dispersa'];
+const HD_NOTA={k:'nota',t:'nota',l:'Nota personal'};
+const HD_DEJAR=[{k:'como',t:'opcion',l:'¿Cómo te ha resultado hoy?',o:['Fácil','Llevadero','Difícil']},{k:'dificil',t:'largo',l:'Momentos difíciles'},{k:'ayuda',t:'largo',l:'¿Qué te ha ayudado?'},HD_NOTA];
+const HD_TPL={
+  lectura:{n:'Lectura',t:'Mi lectura',f:[{k:'libro',t:'texto',l:'¿Qué estás leyendo?',rem:1,ic:'libro',ph:'Título del libro'},{k:'autor',t:'texto',l:'Autor',rem:1,op:1},{k:'min',t:'tiempo',l:'Tiempo de lectura',half:1},{k:'pag',t:'cantidad',l:'Página actual',half:1,ref:1},HD_NOTA,{k:'fin',t:'check',l:'He terminado este libro'}]},
+  meditacion:{n:'Meditación',t:'Mi meditación',f:[{k:'min',t:'tiempo',l:'Duración',half:1},{k:'tipo',t:'opcion',l:'Tipo de meditación',o:['Respiración','Guiada','Body scan','Atención plena','En movimiento','Otra']},{k:'sens',t:'sens',l:'Sensación al terminar',op:1,o:['En calma','Más ligera','Con energía','Dispersa','Con sueño']},HD_NOTA]},
+  estudio:{n:'Aprendizaje',t:'Mi aprendizaje',f:[{k:'curso',t:'texto',l:'¿Qué estás estudiando?',rem:1,ic:'pluma',ph:'Curso, idioma, materia…'},{k:'tema',t:'texto',l:'Tema o lección'},{k:'min',t:'tiempo',l:'Tiempo dedicado',half:1},{k:'apr',t:'largo',l:'¿Qué has aprendido?'},HD_NOTA]},
+  estiramientos:{n:'Estiramientos',t:'Mis estiramientos',f:[{k:'min',t:'tiempo',l:'Duración',half:1},{k:'zonas',t:'sens',l:'Zonas trabajadas',o:['Cuello','Hombros','Espalda','Cadera','Isquiotibiales','Cuádriceps','Gemelos','Cuerpo completo']},{k:'sens',t:'sens',l:'Sensaciones',op:1,o:['Más suelta','Relajada','Con tensión','Alguna molestia']},HD_NOTA]},
+  paseo:{n:'Paseo',t:'Mi paseo',esp:'paseo',f:[{k:'pasos',t:'cantidad',l:'Pasos',u:'pasos',half:1},{k:'km',t:'distancia',l:'Distancia',half:1},{k:'min',t:'tiempo',l:'Duración',half:1},HD_NOTA]},
+  entreno:{n:'Entrenamiento',t:'Mi entrenamiento',esp:'entreno',f:[{k:'tipo',t:'opcion',l:'Tipo de entrenamiento',o:['Fuerza','Cardio','Movilidad','Clase','Otro']},{k:'min',t:'tiempo',l:'Duración',half:1},HD_NOTA]},
+  sinfumar:{n:'Día sin fumar',t:'Mi día sin fumar',f:HD_DEJAR},
+  sinalcohol:{n:'Día sin alcohol',t:'Mi día sin alcohol',f:HD_DEJAR},
+  sinrefrescos:{n:'Día sin refrescos',t:'Mi día sin refrescos',f:HD_DEJAR},
+  pantallas:{n:'Sin pantallas',t:'Mis noches sin pantallas',f:[{k:'como',t:'opcion',l:'¿Cómo te ha resultado hoy?',o:['Fácil','Llevadero','Difícil']},{k:'alt',t:'texto',l:'¿Qué has hecho en su lugar?'},HD_NOTA]},
+  dejar:{n:'Dejar atrás',t:'',f:HD_DEJAR},
+  agua:{n:'Agua',t:'Mi hidratación',f:[{k:'vasos',t:'cantidad',l:'Vasos',u:'vasos',half:1},HD_NOTA]},
+  sueno:{n:'Descanso',t:'Mi descanso',f:[{k:'hora',t:'hora',l:'Hora de acostarme',half:1},{k:'cal',t:'valor',l:'¿Cómo has dormido?'},HD_NOTA]},
+  fruta:{n:'Fruta',t:'Mi fruta',f:[{k:'piezas',t:'cantidad',l:'Piezas',u:'piezas',half:1},{k:'cual',t:'texto',l:'¿Cuál?'},HD_NOTA]},
+  escritura:{n:'Escritura',t:'Mi diario',f:[{k:'min',t:'tiempo',l:'Tiempo dedicado',half:1},{k:'tema',t:'texto',l:'¿Sobre qué has escrito?'},HD_NOTA]},
+  bienestar:{n:'Tiempo para mí',t:'Mi tiempo',f:[{k:'min',t:'tiempo',l:'Tiempo dedicado',half:1},{k:'que',t:'texto',l:'¿Qué has hecho?'},{k:'sens',t:'sens',l:'Sensaciones',op:1,o:['En calma','Con energía','Contenta','Cansada']},HD_NOTA]},
+  comida:{n:'Comida',t:'Mi desayuno',f:[{k:'que',t:'texto',l:'¿Qué has desayunado?'},HD_NOTA]},
+  generico:{n:'Genérica',t:'',f:[{k:'min',t:'tiempo',l:'Tiempo dedicado',half:1},HD_NOTA]}};
+const HD_LIBTPL={'Leer 10 min':'lectura','Pasear':'paseo','Beber agua':'agua','Meditar 5 min':'meditacion','Estirar':'estiramientos','Acostarme antes de las 23:00':'sueno','Comer fruta':'fruta','Escribir mi diario':'escritura','Entrenar':'entreno','Tiempo para mí':'bienestar','Desayuno con proteína':'comida','Caminar 8.000 pasos':'paseo','Día sin fumar':'sinfumar','Sin pantallas antes de dormir':'pantallas','Día sin alcohol':'sinalcohol','Día sin refrescos':'sinrefrescos'};
+const HD_ICTPL={libro:'lectura',hoja:'meditacion',estirar:'estiramientos',pasear:'paseo',pesa:'entreno',agua:'agua',luna:'sueno',manzana:'fruta',corazon:'bienestar',taza:'comida',nofumar:'sinfumar',copa:'sinalcohol',vaso:'sinrefrescos',movil:'pantallas'};
+/* Plantilla por identificador interno: la elegida por la usuaria, la del catálogo o la del icono. El nombre solo desempata el icono «pluma». */
+function hdTplInfer(n,ic,cat){if(HD_LIBTPL[n])return HD_LIBTPL[n];if(HD_ICTPL[ic])return HD_ICTPL[ic];
+  if(ic==='pluma')return /estudi|aprend|curso|idioma|clase|repas|excel|ingl/i.test(n||'')?'estudio':'escritura';return cat==='dej'?'dejar':'generico'}
+const hdTplOf=h=>HD_TPL[h.tpl]?h.tpl:hdTplInfer(h.n,h.ic,h.cat);
+const hdFields=h=>(h.campos&&h.campos.length?h.campos:HD_TPL[hdTplOf(h)].f);
+const hdTitle=h=>HD_TPL[hdTplOf(h)].t||h.n;
+/* Objetivo cuantificable: el configurado o el que dice el propio hábito («10 min», «8.000 pasos») */
+function hdObj(h){if(h.obj!==undefined)return h.obj;const F=hdFields(h),n=h.n||'',m=n.match(/(\d[\d.]*)\s*(min|minutos|pasos|vasos|p[aá]ginas|km|piezas)/i);if(!m)return null;
+  const v=+m[1].replace(/\./g,''),un=m[2].toLowerCase(),f=F.find(x=>un.startsWith('min')?x.t==='tiempo':un==='km'?x.t==='distancia':x.t==='cantidad'&&(!x.u||un.startsWith(x.u.slice(0,3))||un.startsWith('p')&&x.k==='pag'));
+  return f&&v?{k:f.k,v}:null}
+/* ---- datos ---- */
+const hdD=u=>u.hbDiario||(u.hbDiario={e:{},del:{}});
+const hdId=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const hdList=(u,hid)=>Object.values(hdD(u).e).filter(e=>e.h===hid).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.ts-b.ts);
+const hdDia=(u,hid,d)=>hdList(u,hid).filter(e=>e.d===d);
+const hdNum=x=>{const v=parseFloat(String(x??'').replace(',','.'));return isFinite(v)?v:0};
+function hdTotal(u,hid,d,k){return hdDia(u,hid,d).reduce((a,e)=>a+hdNum(e.v[k]),0)}
+function hdGuardar(u,e){const D=hdD(u),now=Date.now();e.upd=now;if(!e.ts)e.ts=now;D.e[e.id]=e;delete D.del[e.id];save()}
+function hdBorrar(u,id){const D=hdD(u),e=D.e[id];if(!e)return null;delete D.e[id];D.del[id]={d:e.d,t:Date.now()};save();return e}
+function hdRestaurar(u,e){const D=hdD(u);delete D.del[e.id];e.upd=Date.now();D.e[e.id]=e;save()}
+/* Sincronización: une por id; gana la edición más reciente; un borrado gana si es posterior a la última edición */
+function hdMerge(u,srv){const D=hdD(u);let ch=false;
+  for(const [id,x] of Object.entries(srv.del||{})){const l=D.e[id];if(l&&(l.upd||0)<=x.t){delete D.e[id];ch=true}if(!D.del[id]){D.del[id]=x;ch=true}}
+  for(const [id,e] of Object.entries(srv.e||{})){if(D.del[id]&&D.del[id].t>=(e.upd||0))continue;const l=D.e[id];if(!l||(e.upd||0)>(l.upd||0)){D.e[id]=e;ch=true}}
+  return ch}
+/* Valor recordado: último registro de ese hábito (un libro terminado no se recuerda) */
+function hdPrev(u,h,d,exceptId){const L=hdList(u,h.id).filter(e=>e.d<=d&&e.id!==exceptId);return L[L.length-1]||null}
+function hdRecordados(u,h,d,exceptId){const p=hdPrev(u,h,d,exceptId),o={};if(!p)return o;const fin=!!p.v.fin;
+  for(const f of hdFields(h))if(f.rem&&p.v[f.k]!=null&&p.v[f.k]!==''&&!(fin&&(f.k==='libro'||f.k==='autor')))o[f.k]=p.v[f.k];return o}
+function hdRef(u,h,d,f,libro,exceptId){if(!f.ref)return null;const L=hdList(u,h.id).filter(e=>e.d<=d&&e.id!==exceptId&&hdNum(e.v[f.k])>0&&(!libro||!e.v.libro||e.v.libro===libro));const p=L[L.length-1];return p?hdNum(p.v[f.k]):null}
+const hdFmtMin=m=>{m=Math.round(m);if(m<60)return m+' min';const h=Math.floor(m/60),r=m%60;return h+' h'+(r?' '+r+' min':'')};
+const hdFmtV=(f,v)=>{if(v==null||v===''||(Array.isArray(v)&&!v.length))return '';
+  switch(f[2]||f.t){case 'tiempo':return hdFmtMin(hdNum(v));case 'distancia':return String(hdNum(v)).replace('.',',')+' km';case 'cantidad':{const un=f[3]||f.u;return fmt(hdNum(v))+(un?' '+un:'')}
+    case 'valor':return '★'.repeat(+v)+'☆'.repeat(Math.max(0,5-+v));case 'sens':return v.join(', ');case 'check':return v?(f[1]||f.l):'';case 'foto':return 'Foto';default:return String(v)}};
+/* Línea resumen de un registro: «Hábitos atómicos · 25 min · Página 84» */
+function hdLinea(e){const F=e.f||[],V=e.v,p=[];
+  for(const f of F){const v=V[f[0]];if(v==null||v===''||f[2]==='nota'||f[2]==='largo'||f[2]==='foto'||f[0]==='autor')continue;if(Array.isArray(v)&&!v.length)continue;
+    if(f[0]==='pag'){p.push('Página '+v);continue}if(f[2]==='check'){if(v)p.push(f[0]==='fin'?'Libro terminado':f[1]);continue}
+    if(f[2]==='texto'||f[2]==='opcion'||f[2]==='hora')p.push(String(v));else p.push(hdFmtV(f,v))}
+  if(!p.length&&V.nota)p.push('Nota');return p.slice(0,4).join(' · ')}
+/* Datos que Vuelve ya tiene ese día (sin duplicar) */
+function hdVuelve(u,h,d){const esp=HD_TPL[hdTplOf(h)].esp;if(!esp)return null;const L=peekLog(u,d);
+  if(esp==='entreno'){const M=(L.mov||[]);return M.length?{esp,mov:M}:null}
+  if(esp==='paseo'){const p=+L.pasos||0;return p?{esp,pasos:p}:null}return null}
+/* ---- formulario ---- */
+function hdCampo(f,v,ctx){const id='hdf_'+f.k,lab=`${esc(f.l)}${f.op?' <span>(opcional)</span>':''}`,val=v??'';
+  switch(f.t){
+    case 'tiempo':return `<label class="hdl ${f.half?'half':''}"><b>${lab}</b><span class="hdin hdun"><input class="in" id="${id}" inputmode="numeric" pattern="[0-9]*" data-k="${f.k}" value="${esc(val)}" placeholder="0" autocomplete="off"><i>min</i></span></label>`;
+    case 'cantidad':case 'distancia':{const un=f.t==='distancia'?'km':(f.u||'');return `<label class="hdl ${f.half?'half':''}"><b>${lab}</b><span class="hdin ${un?'hdun':''}"><input class="in" id="${id}" inputmode="decimal" data-k="${f.k}" value="${esc(String(val).replace('.',','))}" placeholder="${f.t==='distancia'?'0,0':'0'}" autocomplete="off">${un?`<i>${esc(un)}</i>`:''}</span></label>${ctx.ref!=null?'':''}`}
+    case 'hora':return `<label class="hdl ${f.half?'half':''}"><b>${lab}</b><input class="in" type="time" id="${id}" data-k="${f.k}" value="${esc(val)}"></label>`;
+    case 'texto':return `<label class="hdl"><b>${lab}</b><span class="hdin ${f.ic?'hdic':''}">${f.ic?hbIco(f.ic):''}<input class="in" id="${id}" data-k="${f.k}" value="${esc(val)}" placeholder="${esc(f.ph||'')}" maxlength="120" autocomplete="off"></span>${ctx.hint?`<small class="hdhint">${ctx.hint}</small>`:''}</label>`;
+    case 'largo':case 'nota':return `<label class="hdl"><b>${f.t==='nota'?`${esc(f.l)} <span>(opcional)</span>`:lab}</b><textarea class="in" id="${id}" data-k="${f.k}" rows="3" maxlength="2000">${esc(val)}</textarea></label>`;
+    case 'valor':return `<div class="hdl"><b>${lab}</b><div class="hdstars" role="radiogroup" aria-label="${esc(f.l)}" data-k="${f.k}" data-v="${esc(val)}">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${+val===i}" data-st="${i}" class="${+val>=i?'on':''}" aria-label="${i} de 5">★</button>`).join('')}</div></div>`;
+    case 'sens':case 'opcion':{const multi=f.t==='sens',sel=multi?(Array.isArray(v)?v:[]):[v];const O=f.o||HD_SENS;
+      return `<div class="hdl"><b>${lab}</b><div class="hdchips" data-k="${f.k}" data-multi="${multi?1:''}" role="group" aria-label="${esc(f.l)}">${O.map(o=>`<button type="button" class="${sel.includes(o)?'on':''}" aria-pressed="${sel.includes(o)}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div></div>`}
+    case 'check':return `<label class="hdchk"><input type="checkbox" id="${id}" data-k="${f.k}" ${v?'checked':''}><span>${esc(f.l)}</span></label>`;
+    case 'foto':return `<div class="hdl"><b>${lab}</b><div class="hdfoto" data-k="${f.k}" data-v="${esc(val)}">${val?`<span class="hdfimg" data-fp="${esc(val)}"></span><button type="button" class="hdlink" data-fq>Quitar foto</button>`:`<button type="button" class="hdfadd" data-fa>${ico('ui-plus','mi')} Añadir foto</button>`}</div></div>`}
+  return ''}
+function hdLeer(box,h){const v={};
+  box.querySelectorAll('[data-k]').forEach(el=>{const k=el.dataset.k;
+    if(el.matches('input[type=checkbox]'))v[k]=el.checked||undefined;
+    else if(el.matches('input,textarea')){const x=el.value.trim();if(x!==''){const f=hdFields(h).find(f=>f.k===k);v[k]=f&&/tiempo|cantidad|distancia/.test(f.t)?hdNum(x):x}}
+    else if(el.classList.contains('hdstars')){if(+el.dataset.v)v[k]=+el.dataset.v}
+    else if(el.classList.contains('hdchips')){const on=[...el.querySelectorAll('button.on')].map(b=>b.dataset.o);if(on.length)v[k]=el.dataset.multi?on:on[0]}
+    else if(el.classList.contains('hdfoto')){if(el.dataset.v)v[k]=el.dataset.v}});
+  Object.keys(v).forEach(k=>v[k]===undefined&&delete v[k]);return v}
+/* ---- panel (escritorio) / hoja (móvil) ---- */
+const HD={sel:null,edit:null,hist:false,per:'todo',open:{}};
+try{HD.sel=localStorage.getItem('vuelve_hdsel')}catch(e){}
+function hdPanelHTML(u,h,d,sheet){if(!h)return '';if(HD.hist)return hdHistHTML(u,h,sheet);
+  const ed=HD.edit&&hdD(u).e[HD.edit]&&hdD(u).e[HD.edit].h===h.id?hdD(u).e[HD.edit]:null;
+  const F=hdFields(h),base=ed?ed.v:hdRecordados(u,h,d),ses=hdDia(u,h.id,d),vu=hdVuelve(u,h,d),obj=hdObj(h);
+  const libro=base.libro,fpag=F.find(f=>f.k==='pag'),ref=fpag?hdRef(u,h,d,fpag,libro,ed&&ed.id):null;
+  let pre='';
+  if(vu&&vu.esp==='entreno')pre=`<div class="hdvu"><p class="hdey">Registrado en Ejercicio</p>${vu.mov.map(m=>`<div class="hdvr"><b>${esc(m.t||'Actividad')}</b><span>${m.min?m.min+' min':''}${m.kcal?' · '+fmt(m.kcal)+' kcal':''}</span></div>`).join('')}<button type="button" class="hdlink" data-hdgo="mov">Ver detalles de la sesión →</button></div>`;
+  if(vu&&vu.esp==='paseo')pre=`<div class="hdvu"><p class="hdey">Registrado en Vuelve</p><div class="hdvr"><b>${fmt(vu.pasos)} pasos</b><span>este día</span></div></div>`;
+  const skip=k=>(vu&&vu.esp==='entreno'&&(k==='min'||k==='tipo'))||(vu&&vu.esp==='paseo'&&k==='pasos');
+  const sesH=ses.length?`<div class="hdses"><p class="hdey">${ses.length===1?'Registro de este día':ses.length+' registros este día'}${obj&&hdTotal(u,h.id,d,obj.k)?` · ${hdFmtV(F.find(f=>f.k===obj.k)||{t:'cantidad'},hdTotal(u,h.id,d,obj.k))} en total`:''}</p>${ses.map(e=>`<div class="hdsr ${ed&&ed.id===e.id?'on':''}"><span>${esc(hdLinea(e)||'Registro')}</span><button type="button" class="hdlink" data-hded="${e.id}">${ed&&ed.id===e.id?'Editando':'Editar'}</button></div>`).join('')}${ed?'<button type="button" class="hdlink" data-hdnew>+ Nuevo registro</button>':''}</div>`:'';
+  const fields=F.filter(f=>!skip(f.k)).map(f=>hdCampo(f,base[f.k],{hint:f.k==='libro'&&ref?`La última vez llegaste a la página ${fmt(ref)}.`:f.k==='curso'&&base.curso&&!ed?'Seguimos con lo mismo. Cámbialo si empiezas algo nuevo.':''})).join('');
+  const L=hbL(u,h,d),fut=d>today();
+  return `<div class="hdp" data-hdh="${h.id}">
+    <div class="hdph"><div class="hdphl"><h3 class="hdt">${esc(hdTitle(h))}</h3><div class="hdsub"><p class="hdd">${hdFechaL(d)}</p>${sheet?'<button type="button" class="hdhl" data-hdhist>Ver historial <span aria-hidden="true">→</span></button>':''}</div></div>${sheet?'<button class="close hdx" aria-label="Cerrar">✕</button>':'<button type="button" class="hdhl" data-hdhist>Ver historial <span aria-hidden="true">→</span></button>'}</div>
+    ${fut?'<p class="hdmsg">Este día aún no ha llegado. Podrás registrarlo cuando llegue.</p>':`${pre}${sesH}
+    <form class="hdf" novalidate>${fields}
+      <p class="hdask" id="hdask" hidden></p>
+      <div class="hdacts"><button type="submit" class="btn hdsave">${ed?'Guardar cambios':'Guardar registro'}</button>${!sheet||ed?`<button type="button" class="hdlink" data-hdcancel>Cancelar</button>`:''}${ed?`<button type="button" class="hdlink hddel" data-hddel="${ed.id}">Eliminar</button>`:''}<button type="button" class="hdlink hdcfg" data-hdcfg>Editar hábito</button></div>
+    </form>`}
+  </div>`}
+function hdBindPanel(root,u,h,d,redraw,close){if(!root||!h)return;
+  const rerender=()=>hdShow(u,h,d,redraw,close);
+  root.querySelectorAll('[data-hdhist]').forEach(b=>b.onclick=()=>{HD.hist=true;rerender()});
+  root.querySelectorAll('[data-hdback]').forEach(b=>b.onclick=()=>{HD.hist=false;rerender()});
+  root.querySelectorAll('[data-hdper]').forEach(b=>b.onclick=()=>{HD.per=b.dataset.hdper;rerender()});
+  root.querySelectorAll('[data-hdgo]').forEach(b=>b.onclick=()=>{close&&close();UI.date=d;UI.view='movimiento';renderApp();scrollTo(0,0)});
+  root.querySelectorAll('[data-hdcfg]').forEach(b=>b.onclick=()=>{close&&close();hbEditar(u,h,redraw)});
+  root.querySelectorAll('[data-hded]').forEach(b=>b.onclick=()=>{HD.edit=b.dataset.hded;HD.hist=false;rerender()});
+  root.querySelectorAll('[data-hdnew],[data-hdcancel]').forEach(b=>b.onclick=()=>{const was=!!HD.edit;HD.edit=null;if(!was&&b.hasAttribute('data-hdcancel')&&close){close();return}rerender()});
+  root.querySelectorAll('[data-hddel]').forEach(b=>b.onclick=()=>{const e=hdBorrar(u,b.dataset.hddel);HD.edit=null;rerender();if(e)toastUndo('Registro eliminado',()=>{hdRestaurar(u,e);rerender()})});
+  root.querySelectorAll('[data-hdtg]').forEach(b=>b.onclick=()=>{const id=b.dataset.hdtg;HD.open[id]=!HD.open[id];const it=b.closest('.hdhi');it.classList.toggle('open',HD.open[id]);b.setAttribute('aria-expanded',!!HD.open[id]);it.querySelector('.hdhb').hidden=!HD.open[id];hdFotos(it)});
+  root.querySelectorAll('.hdstars').forEach(g=>g.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const v=+b.dataset.st,nv=+g.dataset.v===v?0:v;g.dataset.v=nv||'';g.querySelectorAll('[data-st]').forEach(x=>{x.classList.toggle('on',+x.dataset.st<=nv);x.setAttribute('aria-checked',+x.dataset.st===nv)})}));
+  root.querySelectorAll('.hdchips').forEach(g=>g.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const on=!b.classList.contains('on');if(!g.dataset.multi)g.querySelectorAll('[data-o]').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}));
+  root.querySelectorAll('.hdfoto').forEach(fb=>{const a=fb.querySelector('[data-fa]'),q=fb.querySelector('[data-fq]');
+    if(a)a.onclick=()=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=async()=>{const f=inp.files[0];if(!f)return;a.disabled=true;a.textContent='Guardando foto…';try{fb.dataset.v=await hdFotoSubir(f);fb.innerHTML=`<span class="hdfimg" data-fp="${esc(fb.dataset.v)}"></span><button type="button" class="hdlink" data-fq>Quitar foto</button>`;fb.querySelector('[data-fq]').onclick=()=>{fb.dataset.v='';rerender()};hdFotos(fb)}catch(e){toast('No he podido guardar la foto.');a.disabled=false;a.innerHTML=ico('ui-plus','mi')+' Añadir foto'}};inp.click()};
+    if(q)q.onclick=()=>{fb.dataset.v='';fb.innerHTML=`<button type="button" class="hdfadd" data-fa>${ico('ui-plus','mi')} Añadir foto</button>`;hdBindPanel(fb,u,h,d,redraw,close)}});
+  hdFotos(root);
+  const form=root.querySelector('form.hdf');if(!form)return;
+  form.onsubmit=ev=>{ev.preventDefault();const v=hdLeer(form,h);
+    const ed=HD.edit&&hdD(u).e[HD.edit];
+    if(!Object.keys(v).length){if(ed){const e=hdBorrar(u,ed.id);HD.edit=null;rerender();if(e)toastUndo('Registro eliminado',()=>{hdRestaurar(u,e);rerender()});return}toast('Escribe o elige algo para guardar el registro.');return}
+    const F=hdFields(h),e=ed?{...ed,v}:{id:hdId(),h:h.id,d,tpl:hdTplOf(h),v};
+    e.f=F.map(f=>[f.k,f.l,f.t,f.t==='distancia'?'km':(f.u||'')]);if(ed&&ed.f)for(const x of ed.f)if(!e.f.some(y=>y[0]===x[0]))e.f.push(x);
+    hdGuardar(u,e);HD.edit=null;
+    /* cumplimiento: independiente. Solo se marca solo al alcanzar un objetivo cuantificable, y nunca si la usuaria lo desmarcó ese día */
+    const obj=hdObj(h),L=hbL(u,h,d),num=F.some(f=>/tiempo|cantidad|distancia|check|valor|opcion|sens|texto|hora/.test(f.t)&&v[f.k]!=null);let ask=null,auto=false;
+    if(L!=='h'&&d>=h.ini&&d<=today()){const tot=obj?hdTotal(u,h.id,d,obj.k):0,no=((u.hbNoAuto||{})[h.id+'|'+d]);
+      if(obj&&tot>=obj.v&&!no){hbSet(u,h,d,'h');auto=true}
+      else if(num)ask=obj&&tot>0?`Llevas ${hdFmtV(F.find(f=>f.k===obj.k)||{t:'cantidad'},tot)} de ${hdFmtV(F.find(f=>f.k===obj.k)||{t:'cantidad'},obj.v)}.`:'¿Lo cuentas como hecho?'}
+    toast(auto?'Registro guardado · hábito hecho':'Registro guardado');
+    redraw&&redraw();hdShow(u,h,d,redraw,close);
+    if(ask){const box=document.querySelector(close?'.modal .hdsheet .hdp':'#hdpanel .hdp');const a=box&&box.querySelector('#hdask');if(a){a.hidden=false;a.innerHTML=`<span>${esc(ask)}</span><button type="button" class="hdlink" id="hdmark">Marcar como hecho</button>`;a.querySelector('#hdmark').onclick=()=>{hbSet(u,h,d,'h');a.hidden=true;toast('Hábito marcado como hecho');redraw&&redraw();hdShow(u,h,d,redraw,close)}}}};
+}
+/* Fotos privadas (carpeta privadas/ del almacenamiento; sin servidor, una miniatura en el propio registro) */
+async function hdFotoSubir(file){const blob=await fotoComprimir(file,1200);
+  if(SERVER&&typeof SB!=='undefined'&&SB&&SBUID){const path=`privadas/${SBUID}/habitos/${Date.now().toString(36)}${Math.random().toString(36).slice(2,5)}.jpg`;const {error}=await SB.storage.from('fotos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;return path}
+  const small=await fotoComprimir(file,480);return await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=ko;r.readAsDataURL(small)})}
+const HD_URL={};
+function hdFotos(root){root.querySelectorAll('.hdfimg[data-fp]').forEach(async el=>{const p=el.dataset.fp;if(el.dataset.ok)return;el.dataset.ok=1;
+  let url=p.startsWith('data:')?p:HD_URL[p];if(!url&&SERVER&&typeof SB!=='undefined'&&SB){try{const {data}=await SB.storage.from('fotos').createSignedUrl(p,3600);url=data&&data.signedUrl;if(url)HD_URL[p]=url}catch(e){}}
+  if(url)el.style.backgroundImage=`url("${url}")`})}
+/* ---- historial ---- */
+const HD_PER=[['sem','Semana',7],['mes','Mes',30],['3m','3 meses',91],['todo','Desde el inicio',0]];
+function hdResumen(u,h,L){const tpl=hdTplOf(h),F=hdFields(h),dias=new Set(L.map(e=>e.d)).size,sum=k=>L.reduce((a,e)=>a+hdNum(e.v[k]),0),R=[];
+  const add=(v,l)=>{if(v)R.push([v,l])};
+  const tmin=sum('min');
+  if(tpl==='lectura'){add(tmin&&hdFmtMin(tmin),'Tiempo dedicado');add(dias&&`${dias} ${dias===1?'día':'días'}`,'Días de lectura');const fin=L.filter(e=>e.v.fin).length;add(fin&&`${fin} ${fin===1?'libro':'libros'}`,'Libros terminados')}
+  else if(tpl==='paseo'){const km=sum('km');add(km&&String(Math.round(km*10)/10).replace('.',',')+' km','Distancia recorrida');add(tmin&&hdFmtMin(tmin),'Tiempo caminando');add(dias&&`${dias} ${dias===1?'día':'días'}`,'Días de paseo')}
+  else if(tpl==='estudio'){add(tmin&&hdFmtMin(tmin),'Horas de aprendizaje');add(dias&&`${dias} ${dias===1?'día':'días'}`,'Días de estudio');const te=new Set(L.map(e=>e.v.tema).filter(Boolean)).size;add(te&&`${te} ${te===1?'tema':'temas'}`,'Temas trabajados')}
+  else if(/^(sinfumar|sinalcohol|sinrefrescos|pantallas|dejar)$/.test(tpl)){add(dias&&`${dias} ${dias===1?'día':'días'}`,'Días registrados');const fa=L.filter(e=>e.v.como==='Fácil'||e.v.como==='Llevadero').length;add(fa&&`${fa} ${fa===1?'día':'días'}`,'Fáciles o llevaderos');const ay=L.filter(e=>e.v.ayuda).length;add(ay&&`${ay}`,'Cosas que te ayudaron')}
+  else{add(tmin&&hdFmtMin(tmin),tpl==='meditacion'?'Tiempo meditando':tpl==='estiramientos'?'Tiempo estirando':'Tiempo dedicado');
+    for(const f of F)if(R.length<2&&(f.t==='cantidad'||f.t==='distancia')&&f.k!=='pag'){const s=sum(f.k);add(s&&hdFmtV(f,s),f.l)}
+    add(L.length&&`${L.length} ${L.length===1?'sesión':'sesiones'}`,tpl==='meditacion'?'Sesiones de meditación':'Sesiones');add(dias&&`${dias} ${dias===1?'día':'días'}`,'Días con registro')}
+  return R.slice(0,3)}
+function hdHistHTML(u,h,sheet){const per=HD_PER.find(p=>p[0]===HD.per)||HD_PER[3],desde=per[2]?addDays(today(),-(per[2]-1)):'0000';
+  const L=hdList(u,h.id).filter(e=>e.d>=desde),R=hdResumen(u,h,L),byD={};L.forEach(e=>(byD[e.d]=byD[e.d]||[]).push(e));
+  const dias=Object.keys(byD).sort().reverse();
+  return `<div class="hdp hdhist" data-hdh="${h.id}">
+    <div class="hdph"><div class="hdphl"><button type="button" class="hdlink hdback" data-hdback><span aria-hidden="true">←</span> Registro</button><h3 class="hdt">${esc(hdTitle(h))}</h3></div>${sheet?'<button class="close hdx" aria-label="Cerrar">✕</button>':''}</div>
+    <div class="seg ctabs au-seg hdper" role="group" aria-label="Periodo">${HD_PER.map(([k,t])=>`<button type="button" data-hdper="${k}" class="${per[0]===k?'on':''}" aria-pressed="${per[0]===k}">${t}</button>`).join('')}</div>
+    ${R.length?`<p class="hdey hdres">Resumen</p><div class="hdcols">${R.map(([v,l])=>`<div><b>${esc(String(v))}</b><div class="l">${esc(l)}</div></div>`).join('')}</div>`:''}
+    ${dias.length?`<div class="hdlist">${dias.map(d=>`<div class="hdday"><p class="hddh">${cap(hdFechaCorta(d))}</p>${byD[d].map(e=>{const op=!!HD.open[e.id],det=(e.f||[]).filter(f=>e.v[f[0]]!=null&&e.v[f[0]]!==''&&(f[2]==='nota'||f[2]==='largo'||f[2]==='foto'||f[2]==='sens'||f[2]==='valor'));
+      return `<div class="hdhi ${op?'open':''}"><button type="button" class="hdhr" data-hdtg="${e.id}" aria-expanded="${op}"><span>${esc(hdLinea(e)||'Registro')}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+        <div class="hdhb" ${op?'':'hidden'}>${det.map(f=>f[2]==='foto'?`<span class="hdfimg big" data-fp="${esc(e.v[f[0]])}"></span>`:`<p><b>${esc(f[1])}</b>${esc(hdFmtV(f,e.v[f[0]]))}</p>`).join('')}<div class="hdhba"><button type="button" class="hdlink" data-hded="${e.id}">Editar</button><button type="button" class="hdlink hddel" data-hddel="${e.id}">Eliminar</button></div></div></div>`}).join('')}</div>`).join('')}</div>`
+      :`<p class="hdmsg">${hdList(u,h.id).length?'No hay registros en este periodo.':'Aún no hay registros de este hábito. Cuando guardes el primero, aparecerá aquí.'}</p>`}
+  </div>`}
+const hdFechaL=d=>{const x=parse(d);return `${cap(HB_DN[x.getDay()])}, ${x.getDate()} de ${MONL[x.getMonth()]}`};
+const hdFechaCorta=d=>{const x=parse(d);return `${x.getDate()} de ${MONL[x.getMonth()]}${x.getFullYear()!==parse(today()).getFullYear()?' de '+x.getFullYear():''}`};
+/* ---- mostrar: panel en escritorio, hoja inferior en móvil ---- */
+const hdWide=()=>!!document.getElementById('hdpanel');
+function hdShow(u,h,d,redraw,close){
+  if(!close&&hdWide()){const P=document.getElementById('hdpanel');P.innerHTML=hdPanelHTML(u,h,d,false);hdBindPanel(P,u,h,d,redraw,null);return}
+  let m=document.querySelector('.modal .hdsheet');
+  if(!m){const mm=modal('<div class="hdgrab" aria-hidden="true"></div><div class="hdsb"></div>','hdsheet');m=mm.querySelector('.hdsheet');hdSwipe(mm,m);
+    const obs=new MutationObserver(()=>{if(!mm.isConnected){obs.disconnect();HD.edit=null;HD.hist=false}});obs.observe(document.body,{childList:true})}
+  if(!m.dataset.kb){m.dataset.kb=1;m.addEventListener('focusin',e=>{if(e.target.matches('input,textarea'))setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),320)})}
+  const mm=m.closest('.modal'),cl=()=>mm.remove(),b=m.querySelector('.hdsb');b.innerHTML=hdPanelHTML(u,h,d,true);
+  b.querySelectorAll('.close').forEach(x=>x.onclick=cl);hdBindPanel(b,u,h,d,redraw,cl)}
+function hdOpen(u,h,d,redraw){if(!h)return;HD.sel=h.id;try{localStorage.setItem('vuelve_hdsel',h.id)}catch(e){}HD.edit=null;HD.hist=false;
+  if(hdWide()){document.querySelectorAll('.hbdr').forEach(r=>{const on=r.dataset.hbr===h.id;r.classList.toggle('sel',on);const n=r.querySelector('.hbn');if(n)n.setAttribute('aria-current',on?'true':'false')})}
+  hdShow(u,h,d,redraw,null)}
+/* deslizar hacia abajo para cerrar (desde el asa o la cabecera) */
+function hdSwipe(mm,sh){let y0=null,dy=0;const st=e=>{if(!e.target.closest('.hdgrab,.hdph'))return;y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},
+  mv=e=>{if(y0==null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform=`translateY(${dy}px)`},
+  en=()=>{if(y0==null)return;sh.style.transition='';if(dy>110)mm.remove();else sh.style.transform='';y0=null};
+  sh.addEventListener('touchstart',st,{passive:true});sh.addEventListener('touchmove',mv,{passive:true});sh.addEventListener('touchend',en)}
+/* ---- configuración: «¿Qué quieres registrar?» (dentro del editor del hábito, plegada) ---- */
+const HD_ADD=[['tiempo','Tiempo dedicado'],['cantidad','Cantidad'],['distancia','Distancia'],['texto','Texto breve'],['valor','Valoración'],['sens','Sensaciones'],['nota','Notas personales'],['foto','Fotografía'],['custom','Campo personalizado']];
+function hdCfgHTML(f){const F=f.campos,obj=f.obj,num=F.filter(x=>/tiempo|cantidad|distancia/.test(x.t)&&x.k!=='pag');
+  return `<details class="hdcfgd" ${f.cfgOpen?'open':''}><summary>¿Qué quieres registrar?<span>Opcional</span></summary>
+    <div class="hdcfgb"><div class="hbf"><span>Plantilla</span><select class="in" id="hdtpl">${Object.entries(HD_TPL).map(([k,t])=>`<option value="${k}" ${f.tpl===k?'selected':''}>${t.n}</option>`).join('')}</select></div>
+    <div class="hdcfl">${F.map((x,i)=>`<div class="hdcfr"><span><b>${esc(x.l)}</b><small>${HD_TIPOS[x.t]||x.t}${x.u?' · '+esc(x.u):''}${x.rem?' · recuerda el último':''}</small></span>
+      <button type="button" data-fup="${i}" aria-label="Subir ${esc(x.l)}" ${i?'':'disabled'}>↑</button><button type="button" data-fdn="${i}" aria-label="Bajar ${esc(x.l)}" ${i<F.length-1?'':'disabled'}>↓</button><button type="button" data-frm="${i}" aria-label="Quitar ${esc(x.l)}">✕</button></div>`).join('')||'<p class="hbtip">Sin campos: solo marcarás si lo has hecho.</p>'}</div>
+    <p class="hdcfs">Añadir un campo</p><div class="hdchips hdcfa">${HD_ADD.map(([k,t])=>`<button type="button" data-fadd="${k}">${t}</button>`).join('')}</div>
+    ${f.nuevo?`<div class="hdcfn"><label class="hbf"><span>Nombre del campo</span><input class="in" id="hdnn" maxlength="40" placeholder="Por ejemplo: Canción"></label>
+      <label class="hbf"><span>Tipo de dato</span><select class="in" id="hdnt">${['texto','tiempo','cantidad','distancia','valor','largo','check','hora'].map(k=>`<option value="${k}">${HD_TIPOS[k]}</option>`).join('')}</select></label>
+      <label class="hbf"><span>Unidad (si tiene)</span><input class="in" id="hdnu" maxlength="14" placeholder="Por ejemplo: acordes"></label>
+      <label class="hdchk"><input type="checkbox" id="hdnr"><span>Recordar el último valor</span></label>
+      <button type="button" class="btn soft" id="hdnok">Añadir campo</button></div>`:''}
+    ${num.length?`<div class="hbf"><span>Marcar como hecho al llegar a</span><div class="hdobj"><input class="in" id="hdobjv" inputmode="numeric" value="${obj?obj.v:''}" placeholder="—"><select class="in" id="hdobjk">${num.map(x=>`<option value="${x.k}" ${obj&&obj.k===x.k?'selected':''}>${esc(x.t==='tiempo'?'min · '+x.l:(x.u||x.l))}</option>`).join('')}</select></div><small class="hbtip">Déjalo vacío si prefieres marcarlo tú siempre.</small></div>`:''}
+    <button type="button" class="hdlink" id="hdreset">Volver a la plantilla original</button></div></details>`}
+function hdCfgBind(box,f,rd){const q=s=>box.querySelector(s);
+  const dd=q('.hdcfgd');if(dd)dd.ontoggle=()=>{f.cfgOpen=dd.open};
+  const sv=()=>{const ov=q('#hdobjv'),ok=q('#hdobjk');if(ov){const v=hdNum(ov.value);f.obj=v>0?{k:ok.value,v}:null}};
+  const T=q('#hdtpl');if(T)T.onchange=()=>{sv();f.tpl=T.value;f.campos=HD_TPL[f.tpl].f.map(x=>({...x}));f.obj=undefined;f.obj=hdObj({n:f.n,tpl:f.tpl,campos:f.campos});f.cfgOpen=true;rd()};
+  box.querySelectorAll('[data-fup]').forEach(b=>b.onclick=()=>{sv();const i=+b.dataset.fup;[f.campos[i-1],f.campos[i]]=[f.campos[i],f.campos[i-1]];rd()});
+  box.querySelectorAll('[data-fdn]').forEach(b=>b.onclick=()=>{sv();const i=+b.dataset.fdn;[f.campos[i+1],f.campos[i]]=[f.campos[i],f.campos[i+1]];rd()});
+  box.querySelectorAll('[data-frm]').forEach(b=>b.onclick=()=>{sv();const x=f.campos.splice(+b.dataset.frm,1)[0];if(f.obj&&x&&f.obj.k===x.k)f.obj=null;rd()});
+  box.querySelectorAll('[data-fadd]').forEach(b=>b.onclick=()=>{sv();const t=b.dataset.fadd;if(t==='custom'){f.nuevo=true;rd();return}
+    const lab=HD_ADD.find(x=>x[0]===t)[1],k=t+'_'+Math.random().toString(36).slice(2,6);f.campos.push(t==='nota'?{k:'nota'+(f.campos.some(x=>x.k==='nota')?'_'+k:''),t:'nota',l:'Nota personal'}:{k,t,l:t==='sens'?'Sensaciones':t==='valor'?'Valoración':lab,half:/tiempo|cantidad|distancia/.test(t)?1:0,o:t==='sens'?HD_SENS:undefined});rd()});
+  const ok=q('#hdnok');if(ok)ok.onclick=()=>{sv();const n=q('#hdnn').value.trim();if(!n){q('#hdnn').focus();return}const t=q('#hdnt').value;
+    f.campos.push({k:'c_'+Math.random().toString(36).slice(2,8),t,l:n,u:q('#hdnu').value.trim()||undefined,rem:q('#hdnr').checked?1:0,half:/tiempo|cantidad|distancia|hora/.test(t)?1:0,custom:1});f.nuevo=false;rd()};
+  const rs=q('#hdreset');if(rs)rs.onclick=()=>{f.campos=HD_TPL[f.tpl].f.map(x=>({...x}));f.obj=undefined;f.obj=hdObj({n:f.n,tpl:f.tpl,campos:f.campos});rd()};
+  return sv}
+
 /* Recordatorios: solo con consentimiento; se guardan en push_prefs si el servidor los admite */
 /* Recordatorios de hábitos: se mandan desde el servidor (push_prefs.habitos) solo si la usuaria los activa */
 function hbRecList(u){if(!u||u.guest||!u.profile||u.profile.pushHab===false)return [];const t=today();
@@ -16905,7 +17289,7 @@ const CMX_ING=[
  ['lentejas','Lentejas','legumbres',['lenteja']],['garbanzos','Garbanzos','legumbres',['garbanzo']],['alubias-negras','Alubias negras','legumbres',['alubias negras','alubia negra','frijol negro','frijoles negros','caraota negra','caraotas negras','judias negras','alubia']],['alubias-blancas','Alubias blancas','legumbres',['alubias blancas','alubia blanca','frijoles blancos','judias blancas','cannellini','alubia']],['alubias-rojas','Alubias rojas','legumbres',['alubias rojas','alubia roja','frijoles rojos','judias rojas','alubia']],['guisantes','Guisantes','legumbres',['guisante','arveja','chicharo','petit pois']],
  ['proteina-en-polvo','Proteína en polvo','despensa',['proteina en polvo','proteina whey','whey','batido de proteina','proteina vegetal en polvo']],['aceite-de-oliva','Aceite de oliva','despensa',['aceite']],['vinagre-balsamico','Vinagre balsámico','despensa',['vinagre']],['sal','Sal','despensa',['sal$']],['pimienta-negra','Pimienta negra','despensa',['pimienta']],['miel','Miel','despensa',['miel']],['tomate-triturado','Tomate triturado','despensa',['tomate triturado','tomate molido']],['tortillatrigo','Tortillas de trigo','despensa',['tortilla de trigo','wrap']],['nueces','Frutos secos','despensa',['nuez','nueces','almendra','anacardo']],['tofu','Tofu','despensa',['tofu']],['hummus','Hummus','despensa',['hummus']]
 ].map(([id,n,cat,kw])=>({id,n,cat,kw}));
-const CMX_IMG=new Set(['hummus','nueces','tofu','frutosrojos','skyr','queso','tortillatrigo','lentejas','garbanzos','alubias-negras','alubias-blancas','alubias-rojas','guisantes','aceite-de-oliva','vinagre-balsamico','sal','pimienta-negra','miel','tomate-triturado','huevos','leche','bebida-de-soja','bebida-de-avena','yogur-natural','yogur-griego','yogur-de-soja','queso-fresco','queso-feta','mozzarella','arroz-blanco','arroz-integral','avena','pasta','pan-blanco','pan-integral','quinoa','cuscus','patata','boniato','yuca','platano-macho','salmon','merluza','bacalao','atun-fresco','atun-en-conserva','sardinas','gambas','mejillones','calamar','pulpo','calabacin', 'zanahoria', 'tomate', 'berenjena', 'pimiento-rojo', 'pimiento-verde', 'pepino', 'brocoli', 'coliflor', 'espinacas', 'lechuga', 'cebolla', 'ajo', 'puerro', 'champinones', 'judias-verdes', 'esparragos', 'repollo', 'calabaza', 'apio', 'remolacha', 'rabano', 'manzana', 'pera', 'platano', 'naranja', 'mandarina', 'limon', 'fresas', 'arandanos', 'frambuesas', 'uvas', 'kiwi', 'pina', 'mango', 'melocoton', 'sandia', 'melon', 'aguacate', 'cerezas']); /* slugs con foto en img/ing/<slug>.webp */
+const CMX_IMG=new Set(['pollo','pavo','ternera','carnepicada','cerdo','arepas','proteina-en-polvo','hummus','nueces','tofu','frutosrojos','skyr','queso','tortillatrigo','lentejas','garbanzos','alubias-negras','alubias-blancas','alubias-rojas','guisantes','aceite-de-oliva','vinagre-balsamico','sal','pimienta-negra','miel','tomate-triturado','huevos','leche','bebida-de-soja','bebida-de-avena','yogur-natural','yogur-griego','yogur-de-soja','queso-fresco','queso-feta','mozzarella','arroz-blanco','arroz-integral','avena','pasta','pan-blanco','pan-integral','quinoa','cuscus','patata','boniato','yuca','platano-macho','salmon','merluza','bacalao','atun-fresco','atun-en-conserva','sardinas','gambas','mejillones','calamar','pulpo','calabacin', 'zanahoria', 'tomate', 'berenjena', 'pimiento-rojo', 'pimiento-verde', 'pepino', 'brocoli', 'coliflor', 'espinacas', 'lechuga', 'cebolla', 'ajo', 'puerro', 'champinones', 'judias-verdes', 'esparragos', 'repollo', 'calabaza', 'apio', 'remolacha', 'rabano', 'manzana', 'pera', 'platano', 'naranja', 'mandarina', 'limon', 'fresas', 'arandanos', 'frambuesas', 'uvas', 'kiwi', 'pina', 'mango', 'melocoton', 'sandia', 'melon', 'aguacate', 'cerezas']); /* slugs con foto en img/ing/<slug>.webp */
 const CMX_CIC=(()=>{const w=d=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;return {
   verduras:w('<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/>'),
   fruta:w('<path d="M12 8c-3-2-7 0-7 5s3 8 5 8c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-3 5-8s-4-7-7-5z"/><path d="M12 8c0-2 1-4 3-5"/>'),
