@@ -6598,6 +6598,8 @@ html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:160px}
 @media(min-width:768px){html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:180px}}
 @media(min-width:1100px){html:not(#z1):not(#z2) body svg.auraring.ar-macros{--ar-size:210px}}
 html:not(#z1):not(#z2):not(#z3) body #view :is(.mdsum,.mdc1) .mdsr{display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;gap:0!important;margin:24px 0 4px!important}
+/* Texto interior idéntico en todos los aros: etiqueta 9 · cifra 24 · subtítulo 7,4 (unidades del aro) */
+html:not(#z1):not(#z2):not(#z3) body svg.auraring .ar-sub{font-size:7.4px}
 </style>
 </head>
 <body>
@@ -11531,7 +11533,7 @@ function AuraRing(o){
   const ir=r-sw/2;
   const halo=o.halo===false?'':`<defs><radialGradient id="${uid}h"><stop offset="0" style="stop-color:var(--ar-halo)"/><stop offset=".72" style="stop-color:var(--ar-halo);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--ar-halo);stop-opacity:0"/></radialGradient></defs><circle cx="50" cy="50" r="${(ir-.4).toFixed(2)}" fill="url(#${uid}h)"/>`;
   let mark='';if(o.marker&&!empty){const a=o.marker.frac*2*Math.PI-Math.PI/2;mark=`<circle class="ar-mark" cx="${(50+r*Math.cos(a)).toFixed(2)}" cy="${(50+r*Math.sin(a)).toFixed(2)}" r="${mk.toFixed(2)}" stroke-width="${mkw.toFixed(2)}"/>`}
-  let ctr='';if(o.center){const c=o.center,sb=!!c.sub;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?31:36):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?61:67):62}" text-anchor="middle"${String(c.num).length>2?` style="font-size:${[0,34,34,31,27,24,21][Math.min(6,String(c.num).length)]}px"`:''}>${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="76" text-anchor="middle"${String(c.sub).length>11?` style="font-size:${Math.max(6.4,8.6*11/String(c.sub).length).toFixed(1)}px"`:''}>${c.sub}</text>`:'')}
+  let ctr='';if(o.center){const c=o.center,sb=!!c.sub,nl=String(c.num??'').length,fs=nl>5?Math.max(16,24*5/nl):24;ctr=(c.label?`<text class="ar-lab" x="50" y="${c.num!=null?(sb?35:40):53}" text-anchor="middle">${c.label}</text>`:'')+(c.num!=null?`<text class="ar-num" x="50" y="${c.label?(sb?59.5:65):59}" text-anchor="middle" style="font-size:${fs.toFixed(1)}px">${c.num}</text>`:'')+(sb?`<text class="ar-sub" x="50" y="71.5" text-anchor="middle"${String(c.sub).length>18?` style="font-size:${Math.max(6,7.4*18/String(c.sub).length).toFixed(1)}px"`:''}>${c.sub}</text>`:'')}
   return `<svg class="auraring ${o.cls||''}${anim?' ar-anim':''}${empty?' ar-empty':''}" viewBox="0 0 100 100" role="img" aria-label="${o.aria||''}">${halo}${arcs}${mark}${ctr}</svg>`}
 /* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
 function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg;
