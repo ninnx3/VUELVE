@@ -5867,6 +5867,57 @@ html[data-oscuro="1"] .mrtabs button.on{color:hsl(334 60% 80%);border-bottom-col
 .mnsub .rcxsearch input{flex:1;border:0;background:transparent;font:400 16px var(--f-ui);color:var(--aura-ink);outline:none;min-width:0}
 html[data-oscuro="1"] .mnsub .rcxsearch{background:hsl(0 0% 100% / .04)}html[data-oscuro="1"] .mnsub .rcxsearch input{color:hsl(330 18% 94%)}
 html:not(#z1):not(#z2) body .mnsub .rcxsearch input{border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;border-radius:0!important}
+
+/* =====================  MI DÍA  ===================== */
+html:not(#z1):not(#z2) body #view.v-diario #ctabs{margin:18px 0 0!important}
+.mdsum{padding:20px 0 6px;border-bottom:1px solid var(--aura-divider)}
+.mdsr{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.mdsk b{display:block;font:550 46px/1 var(--f-ui)!important;font-variant-numeric:tabular-nums;color:var(--aura-ink)!important;letter-spacing:-.02em}
+.mdsk span{display:block;font:400 14px var(--f-ui);color:var(--aura-muted);margin-top:6px}
+html[data-oscuro="1"] .mdsk b{color:hsl(330 18% 94%)!important}
+.mddon{width:96px;height:96px;flex:none}
+html:not(#z1):not(#z2) body #view .mdsum .mdmac{display:grid!important;grid-template-columns:repeat(3,1fr)!important;margin-top:18px!important;border:0!important;background:transparent!important;padding:0!important;box-shadow:none!important}
+html:not(#z1):not(#z2) body #view .mdsum .mdmac>div{padding:0 12px!important;border-left:1px solid var(--aura-divider)!important;background:transparent!important}
+html:not(#z1):not(#z2) body #view .mdsum .mdmac>div:first-child{border-left:0!important;padding-left:0!important}
+.mdver{margin-top:8px}
+.mdmeals{padding-top:22px}
+.mdmh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+html:not(#z1):not(#z2) body #view .mdmh h2{font-family:var(--f-display)!important;font-weight:400!important;font-size:28px!important;margin:0!important;color:var(--aura-ink)!important;letter-spacing:-.01em}
+html[data-oscuro="1"]:not(#z1):not(#z2) body #view .mdmh h2{color:hsl(330 18% 94%)!important}
+.mdfotos{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:#711844;font:500 15px var(--f-ui);min-height:44px;padding:0 2px;cursor:pointer}
+.mdfotos svg{width:20px;height:20px}
+html[data-oscuro="1"] .mdfotos{color:hsl(334 60% 80%)}
+html:not(#z1):not(#z2) body #view .mdmeals .dmeals{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.mdclose{padding:22px 0 8px}
+html:not(#z1):not(#z2) body #view .mdclose .btn{min-height:50px}
+/* Detalle nutricional */
+html:not(#z1):not(#z2) body .modal .sheet.mddsheet{background:linear-gradient(172deg,#FEFDFC,#FBF8F3 55%,#F8F5F9)!important;max-width:520px;max-height:min(92vh,calc(100dvh - 16px));overflow-y:auto;padding:12px 24px calc(22px + env(safe-area-inset-bottom))!important}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .modal .sheet.mddsheet{background:linear-gradient(172deg,hsl(312 11% 12%),hsl(300 12% 14%))!important}
+.mddh{display:flex;align-items:center;justify-content:space-between}
+.mddh h2{font-family:var(--f-display);font-weight:400;font-size:30px;margin:6px 0 0;color:var(--aura-ink)}
+html[data-oscuro="1"] .mddh h2{color:hsl(330 18% 94%)}
+html:not(#z1):not(#z2) body .mddh .mddx{position:relative!important;width:44px;height:44px;border:0!important;background:transparent!important;box-shadow:none!important;font-size:20px;color:#711844!important;margin-right:-10px}
+.mddf{font-size:14px;color:var(--aura-muted);margin:2px 0 8px}
+.mddrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;font:400 16px var(--f-ui);color:var(--aura-ink)}
+.mddrow span{display:flex;align-items:center;gap:10px}.mddrow i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mddrow b{font-weight:550}.mddtot{border-bottom:1px solid var(--aura-divider);margin-top:6px}.mddtot b{font-size:20px}
+.mddrow.sm{font-size:14px;padding:6px 0;color:var(--aura-muted)}
+html[data-oscuro="1"] .mddrow{color:hsl(330 18% 94%)}
+.mddgas{border-top:1px solid var(--aura-divider);margin-top:8px;padding-top:6px}
+.mddgas summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;padding:10px 0;min-height:44px}
+.mddgas summary::-webkit-details-marker{display:none}
+.mddgas summary b{display:block;font:400 16px var(--f-ui);color:var(--aura-ink)}.mddgas summary small{display:block;font-size:13px;color:var(--aura-muted)}
+.mddgas summary em{font-style:normal;font:400 16px var(--f-ui);color:var(--aura-muted)}
+html[data-oscuro="1"] .mddgas summary b{color:hsl(330 18% 94%)}
+.mddn{font-size:13px;color:var(--aura-muted);line-height:1.45;margin:6px 0 4px}
+.mddhow summary{color:#711844;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.mddmic .card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.hbhl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hbinfo{display:inline-flex;align-items:center;gap:4px;border:0;background:transparent;color:#711844;font:500 14px var(--f-ui);padding:6px 0;min-height:40px;cursor:pointer}
+.hbinfo svg{width:16px;height:16px}
+html[data-oscuro="1"] .hbinfo{color:hsl(334 60% 80%)}
+.mddn,.mddgas summary small{font-weight:400!important}
+@media (min-width:900px){html:not(#z1):not(#z2) body #view.v-diario{max-width:760px!important}}
 </style>
 </head>
 <body>
@@ -9968,7 +10019,7 @@ function renderApp(){
       <button class="hbtn ${UI.view==='config'?'on':''}" id="cog" aria-label="Configuración" title="Configuración" ${UI.view==='config'?'aria-current="page"':''}>${auraIcon('ui-cog','ai-hdr')}</button>
       <div class="dd-wrap"><button class="avatar" id="av" title="Mi cuenta" aria-label="Mi cuenta" aria-haspopup="menu" aria-expanded="false" style="${avStyle(u)}${UI.view==='perfil'?';box-shadow:0 0 0 3px #eadee9':''}">${avInner(u)}<i>⌄</i>${pendingInvites(u).length||avisosN(u)?'<span class="dot"></span>':''}</button></div></div>
   </div></header>
-  ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Comidas'],['menu',ico('nav-menu','mi'),'Menú'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
+  ${HOY_V.includes(UI.view)?`<div class="subnav"><div class="snb" role="tablist">${[['diario',ico('nav-diario','mi'),'Mi día'],['menu',ico('nav-menu','mi'),'Menú'],...(u.profile?.sexo==='Mujer'?[['ciclo',ico('corazon','mi'),etapaDe(u)==='post'?'Etapa':etapaDe(u)==='embarazo'?'Embarazo':'Ciclo']]:[])].map(([k,i,t])=>`<button role="tab" data-v="${k}" class="${UI.view===k?'on':''}" aria-selected="${UI.view===k}">${i}<span>${t}</span>${navDot(k)?'<i class="ndot"></i>':''}</button>`).join('')}</div></div>`:''}
   ${UI.view==='movimiento'&&!EXS.pg?`<div class="subnav exsubnav"><div class="snb" role="tablist">${[['mov','Mis movimientos'],['ent','Entrenamientos']].map(([k,t])=>`<button role="tab" data-v="movimiento" data-xt="${k}" class="${EXS.tab===k?'on':''}" aria-selected="${EXS.tab===k}"><span>${t}</span></button>`).join('')}</div></div>`:''}
   ${SB_V.includes(UI.view)?cfgSidebar():''}
   <main class="wrap v-${UI.view}${SB_V.includes(UI.view)?' sb':''}" id="view"></main>
@@ -10456,7 +10507,7 @@ const WK_L=['D','L','M','X','J','V','S'];
 const WKO=u=>({sel:UI.date,fut:false,has:d=>((u.logs[d]||{}).foods||[]).length>0,legend:'<i></i> Días con comidas apuntadas',pick:d=>{UI.date=d;vDiario()}});
 function weekStripHTML(u){
   const r=rachaReg(u);
-  return dayStripHTML({...WKO(u),extra:`<div class="wkx"><button class="wks" id="wkstk" aria-label="Tu racha">${FLAME}<b>${r.n}</b><span>${r.n===1?'día seguido':'días seguidos'}</span></button><button class="wkb" id="wkgal">${CAM_ICO}<span>Diario de fotos</span></button></div>`})}
+  return dayStripHTML({...WKO(u),extra:''})}
 const CAL_ICO='<svg viewBox="0 0 24 24" aria-hidden="true" class="calico"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>';
 /* Tira semanal común (mismo aspecto que la de Comidas) + calendario del mes.
    o={sel, fut:bool, ws:fn(fecha)->inicio de semana, has:fn(fecha)->true|color|'' , pick:fn(fecha), label} */
@@ -10662,7 +10713,6 @@ function vDiario(){
   head+=weekStripHTML(u);
   const OBJ=`<div class="strip" id="strip" role="button" tabindex="0" style="cursor:pointer" title="Ajustar calorías"><span class="sti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="stt">Objetivo · ${fmt(tg0.kcal)} kcal${tg0.ciclo?` <small class="stc">(${fmt(tg0.kcal-100)} + 100 por tu ciclo)</small>`:''}<small class="stm">${pf.meta?'Meta · '+parse(pf.meta).getDate()+' '+MON[parse(pf.meta).getMonth()]:ENFOQUES[pf.enfoque].t}</small></span><b class="stj">Ajustar</b></div>`;
   const TABS=`<div class="seg ctabs" id="ctabs" role="tablist">${[['cal','Calorías'],['mac','Macros'],['mic','Micros']].map(([k,t])=>`<button role="tab" aria-selected="${CT===k}" data-ct="${k}" class="${CT===k?'on':''}">${t}</button>`).join('')}</div>`;
-  if(CT!=='cal')head+=OBJ+TABS;
   const log=peekLog(u,UI.date),tg=tg0,tt=totals(log.foods);
   const r=calcular(pf),ex=exKcal(u,log.mov)+pasosKcal(u,log),gasto=r.get+ex,disp=tg.kcal-tt.k,def=gasto-tt.k;
   const W=Math.max(gasto,tt.k,tg.kcal);
@@ -10670,70 +10720,34 @@ function vDiario(){
   const mb=(v,t,col)=>`<div class="mb"><i style="width:${Math.min(v/t*100||0,100)}%;background:${col}"></i></div>`;
   const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,ks=(kp+kc+kg)||1;
   const MACC=`<div id="planm" class="planm"></div>`;
-  const DAYC=`
-  <div class="daycard"><div class="dcols"><div class="dcol dl">
-    <h2 class="dsumt">${UI.date===today()?'Resumen de hoy':'Resumen del día'}</h2>${OBJ}${TABS}
-    <div class="card dsum">
-    ${balMsg(u,UI.date,tt.k,tg.kcal,r.get,ex)}
-    <div class="sum">
-      <div class="ring">${ring(tt.k,tg.kcal)}<div class="ctr"><div><b>${fmt(tt.k)}</b><small>/ ${fmt(tg.kcal)} kcal</small></div></div></div>
-      <div class="dside"><div class="remtile"><b style="${disp<0?'color:var(--warn)':'color:#285958'}">${fmt(Math.abs(disp))}<small> kcal</small></b><div class="l">${disp>=0?'Te quedan':'Te has pasado'}</div>${mb(tt.k,tg.kcal,disp<0?'var(--warn)':'#5e867d')}</div>
-      </div>
-    </div>
-    <div class="mac3">
-        <div><b style="color:var(--p)">${fmt1(tt.p)}g<small>/${tg.p}g</small></b><div class="l">Proteínas</div>${mb(tt.p,tg.p,'var(--p)')}</div>
-        <div><b style="color:var(--c)">${fmt1(tt.c)}g<small>/${tg.c}g</small></b><div class="l">Carbohidratos</div>${mb(tt.c,tg.c,'var(--c)')}</div>
-        <div><b style="color:var(--g)">${fmt1(tt.g)}g<small>/${tg.g}g</small></b><div class="l">Grasas</div>${mb(tt.g,tg.g,'var(--g)')}</div>
+  const HID=!!pf.ocultaCifras,hoyD=UI.date===today();
+  const DAYC=HID?'':`<section class="mdsum" aria-label="Resumen nutricional">
+    <div class="mdsr"><div class="mdsk"><b class="ed-num">${fmt(tt.k)}</b><span>kcal registradas</span></div>${mdDonut(tt)}</div>
+    <div class="mac3 mdmac">
+      <div><b style="color:var(--p)">${fmt1(tt.p)}g<small>/${tg.p}g</small></b><div class="l">Proteínas</div>${mb(tt.p,tg.p,'var(--p)')}</div>
+      <div><b style="color:var(--c)">${fmt1(tt.c)}g<small>/${tg.c}g</small></b><div class="l">Carbohidratos</div>${mb(tt.c,tg.c,'var(--c)')}</div>
+      <div><b style="color:var(--g)">${fmt1(tt.g)}g<small>/${tg.g}g</small></b><div class="l">Grasas</div>${mb(tt.g,tg.g,'var(--g)')}</div>
     </div>
     ${pf.enfoque==6?`<div class="daytype"><button data-t="entreno" class="${isTrainDay(u,UI.date)?'on':''}">${ico('act-fuerza','mi')} Día de entreno</button><button data-t="descanso" class="${!isTrainDay(u,UI.date)?'on':''}">${ico('act-descanso','mi')} Día de descanso</button></div>`:''}
-    <div class="dbtns"><button class="btn block" style="margin-top:16px" id="add">+ Añadir alimento</button>
-    ${log.foods.length&&UI.date<=today()&&UI.date>=addDays(today(),-1)?`<button class="btn block cerrar ${log.cerrado?'done':''}" id="cerrar">${log.cerrado?'✓ Día cerrado · ver resultado':ico('cerrar-dia','mi')+' Cerrar mi día'}</button>`:''}</div>
-    </div>
-    </div><div class="dcol dr">
-    <div class="card dmeals"><div class="dmh"><h2>Comidas de hoy</h2></div>
-    <div id="meals">
-      ${MEAL_NAMES.map(m=>mxMealHTML(log,m)).join('')}
-    </div>
-    </div>
-
-    <details class="card denergy dex" ${innerWidth<=640&&!UI.exOpen?'':'open'}><summary class="dexs"><span>Gasto y balance de hoy</span><b>${fmt(gasto)} kcal</b></summary>
-    <div class="grid2" style="margin-top:0;display:none">
-      <div class="tile"><div class="lbl">Tu objetivo</div><div class="big">${fmt(tg.kcal)}<small>kcal</small></div></div>
-      <div class="tile"><div class="lbl">${disp>=0?'Te quedan':'Te has pasado'}</div><div class="big" style="${disp<0?'color:var(--warn)':''}">${fmt(Math.abs(disp))}<small>kcal</small></div></div>
-    </div>
-    <div class="energy">
-      <div class="row between"><span class="h3" style="font-size:13px">Gasto diario estimado</span><b>${fmt(gasto)} kcal</b></div>
-      <div class="ebar"><div class="eclip">
-        <div class="seg1" style="width:${r.get/W*100}%"></div>
-        ${ex?`<div class="seg2" style="left:${r.get/W*100}%;width:${ex/W*100}%"></div>`:''}
-        <div class="fd" style="width:${Math.min(tt.k/W*100,100)}%"></div></div>
-        <div class="mk" style="left:${tg.kcal/W*100}%"><span>Objetivo ${fmt(tg.kcal)} kcal</span></div>
-      </div>
-      <div class="row between tiny muted" style="margin-top:6px"><span>0 kcal</span><span>${fmt(W)} kcal</span></div>
-      <div class="legend"><span><i style="background:var(--base)"></i>Base diaria ${fmt(r.get)} kcal</span><span><i style="background:var(--ex)"></i>Ejercicio ${fmt(ex)} kcal</span><span><i style="background:var(--food)"></i>Comida ${fmt(tt.k)} kcal</span></div>
-      ${log.foods.length?`<div class="deficit"><span class="small">${def>=0?'Déficit estimado':'Superávit estimado'}</span><b>${fmt(Math.abs(def))} kcal</b></div>
-      <p class="small" style="margin-top:12px;font-weight:600">Disponibles para tu objetivo: ${fmt(disp)} kcal</p>`:`<div class="deficit"><span class="small">Balance del día</span><b>—</b></div>
-      <p class="small" style="margin-top:12px;font-weight:600">Registra tu primera comida y aquí verás cómo va tu balance.</p>`}
-      <p class="tiny muted" style="margin-top:6px">Balance provisional según las comidas registradas. El ejercicio se añade al gasto; no aumenta tu objetivo de comida.</p>
-    </div>
-    <details class="how"><summary>Cómo se calcula</summary>${calcTable(r,pf)}</details>
-  </details></div></div></div>`;
+    <button class="cplk mdver" id="mdver">Ver detalles</button></section>`;
+  const MEALSC=`<section class="mdmeals" aria-labelledby="mdmh"><div class="mdmh"><h2 id="mdmh">${hoyD?'Comidas de hoy':'Comidas del día'}</h2><button class="mdfotos" id="wkgal">${CAM_ICO}<span>Fotos</span></button></div>
+    <div id="meals" class="dmeals">${MEAL_NAMES.map(m=>mxMealHTML(log,m)).join('')}</div></section>`;
+  const CLOSEC=UI.date>today()?'':`<div class="mdclose">${log.cerrado?`<button class="btn ghost block" id="reflx">Día cerrado · ver mi reflexión</button>`
+    :UI.date>=addDays(today(),-1)?`<button class="btn block" id="cerrar">Cerrar mi día</button>`
+    :`<button class="btn ghost block" id="reflx">${log.animo||log.nota?'Ver mi reflexión':'Añadir cómo me fue'}</button>`}</div>`;
   const nunca=!Object.values(u.logs).some(l=>(l.foods||[]).length);
   if(nunca&&UI.date===today()&&CT==='cal')head+=`<div class="card firstlog"><span class="fli">${ico(MEALS.find(x=>x[0]===defaultMeal())?'comida-desayuno':'comida-desayuno','mi')}</span><div style="flex:1;min-width:0"><b>Tu primer paso</b><small>Apunta lo próximo que comas. Con una sola comida ya ves cómo se mueve tu día.</small></div><button class="btn sm" id="fl1">Añadir</button></div>`;
   if(!nunca&&!u.primeraComida&&UI.date===today()){u.primeraComida=today();save();buzz(25);setTimeout(()=>celebrate('celebrar-trofeo','¡Primera comida apuntada!','Ya has empezado. Así de fácil es cada día.',{n:150,ms:4200}),350)}
   else if(!nunca&&!u.primeraComida)u.primeraComida=today();
   if(UI.date===today()&&log.foods.length&&tg.p&&tt.p>=tg.p*0.95&&!log.protOk){log.protOk=true;save();buzz(20);setTimeout(()=>celebrate('celebrar-trofeo','¡Proteína del día cumplida!',LANG==='en'?`${fmt(tt.p)} g of ${tg.p} g. Your muscles thank you.`:`${fmt(tt.p)} g de ${tg.p} g. Tus músculos te lo agradecen.`,{n:90,ms:3400}),400)}
   $('#view').innerHTML=head+`
-  ${CT==='mac'?'':`<div class="datenav"><button class="ar" id="dp">←</button><div class="t"><b><span class="dlg">${dateTitle(UI.date)}</span><span class="dsh">${dateShort(UI.date)}</span></b>${UI.date===today()?'<small>Tu resumen de hoy</small>':'<button class="hoy2" id="hoy2">Ir a hoy</button>'}</div><button class="ar" id="dn">→</button></div>`}
-  ${CT==='cal'?DAYC:CT==='mac'?MACC:''}
-  ${CT==='mic'?microCardHTML(u,log):''}
-  ${CT==='cal'?habHoyHTML(u,UI.date):''}
-  ${CT==='cal'?ayunoPromoHTML(u):''}
-  ${CT==='cal'&&UI.date===today()?ayunoCardHTML(u):''}
-  ${CT==='cal'&&UI.date===today()?semanaCardHTML(u):''}
-  ${CT==='cal'&&UI.date===today()?juntasCardHTML(u):''}
-  ${cd}
-  <p class="foot">Vuelve por encima de perfección. Cada registro cuenta.</p>`;
+  ${HID?'':TABS}
+  ${CT==='cal'?DAYC:CT==='mac'&&!HID?MACC:''}
+  ${CT==='mic'&&!HID?microCardHTML(u,log):''}
+  ${MEALSC}
+  ${habHoyHTML(u,UI.date)}
+  ${CLOSEC}`;
+  $('#view').classList.toggle('md-hid',HID);
   {const mv=$('#microvm');if(mv)mv.onclick=()=>openMicros(u,peekLog(u,UI.date))}
   {const dp=$('#dplan');if(dp){const over=disp<0,left=Math.round(disp);
     const l1=over?'Hoy te has pasado, y no pasa nada.':`Te quedan ${fmt(left)} kcal.`,l2=over?'Un día no define nada: mañana, vuelve a tu plan.':'Dime qué tienes en casa y te propongo una idea.';
@@ -10751,11 +10765,13 @@ function vDiario(){
   if($('#fl1'))$('#fl1').onclick=()=>openAdd(null);
   mxBind();
   if($('#cerrar'))$('#cerrar').onclick=()=>{const D0=UI.date;preguntarDia(D0,{cierre:()=>{UI.date=D0;cerrarDia(u)}})};
+  if($('#reflx'))$('#reflx').onclick=()=>preguntarDia(UI.date);
+  if($('#mdver'))$('#mdver').onclick=()=>mdDetalle(u,UI.date);
   const cerrarDia=u=>{const lg=dayLog(u,UI.date),st=dayStatus(u,UI.date),t=totals(lg.foods).k,tg2=targetFor(u,UI.date).kcal;
     lg.cerrado=true;if(UI.date===addDays(today(),-1))u.celebrado=UI.date;save();vDiario();
-    if(st==='ok')celebrarDia(u,UI.date,false);
-    else if(t<tg2)celebrate('dia-cerrado','Día cerrado',`Te has quedado ${fmt(tg2-t)} kcal por debajo. Comer muy poco también frena: mañana intenta acercarte a tu objetivo.`,{n:0,ms:4500});
-    else celebrate('corazon','Día cerrado',`Te has pasado ${fmt(t-tg2)} kcal. No pasa nada: un día no define nada. Mañana, vuelve.`,{n:0,ms:4500})};
+    /* Cierre neutro: información, sin premios ni reproches por calorías */
+    const gst=Math.round(calcular(u.profile).get+exKcal(u,lg.mov)+pasosKcal(u,lg));
+    celebrate('dia-cerrado','Día cerrado',t>0?`Registraste ${fmt(Math.round(t))} kcal. Tu gasto estimado del día completo ronda las ${fmt(gst)} kcal. Es una estimación, no un balance exacto.`:'Hoy no registraste comidas. No pasa nada: mañana, vuelve.',{n:0,ms:5200})};
   $$('[data-meal]').forEach(b=>b.onclick=()=>openAdd(b.dataset.meal));
   weekStripBind(u);fdBind();
   $$('[data-del]').forEach(b=>b.onclick=e=>{e.stopPropagation();dayLog(u,UI.date).foods.splice(+b.dataset.del,1);save();vDiario()});
@@ -10764,6 +10780,28 @@ function vDiario(){
   if($('#cd'))tick();
   if($('#gor'))$('#gor').onclick=()=>{UI.view='retos';renderApp();scrollTo(0,0)};
 }
+/* Gráfico de composición energética (proteínas, carbohidratos y grasas); no es un indicador de cumplimiento */
+function mdDonut(tt){const kp=tt.p*4,kc=tt.c*4,kg=tt.g*9,tot=kp+kc+kg,R=38,C=2*Math.PI*R;
+  if(!tot)return `<svg class="mddon" viewBox="0 0 100 100" role="img" aria-label="Sin registros todavía"><circle cx="50" cy="50" r="${R}" fill="none" stroke="var(--aura-divider)" stroke-width="12"/></svg>`;
+  let off=0;const seg=[[kp,'var(--p)'],[kc,'var(--c)'],[kg,'var(--g)']].map(([v,c])=>{const L=v/tot*C,g=v>0&&v<tot?1.5:0,x=`<circle cx="50" cy="50" r="${R}" fill="none" stroke="${c}" stroke-width="12" stroke-dasharray="${Math.max(0,L-g)} ${C-Math.max(0,L-g)}" stroke-dashoffset="${-off}" transform="rotate(-90 50 50)"/>`;off+=L;return x}).join('');
+  return `<svg class="mddon" viewBox="0 0 100 100" role="img" aria-label="Energía: proteínas ${Math.round(kp/tot*100)} %, carbohidratos ${Math.round(kc/tot*100)} %, grasas ${Math.round(kg/tot*100)} %">${seg}</svg>`}
+/* Detalle nutricional: energía registrada, macros, micros y gasto estimado (información secundaria) */
+function mdDetalle(u,date){const log=peekLog(u,date),tt=totals(log.foods),r=calcular(u.profile),ex=exKcal(u,log.mov)+pasosKcal(u,log),gasto=Math.round(r.get+ex);let tab='res';
+  const m=modal('<div class="mdd"></div>','mddsheet');const box=m.querySelector('.mdd');
+  const draw=()=>{box.innerHTML=`<div class="mddh"><h2>Detalle nutricional</h2><button class="close mddx" aria-label="Cerrar">✕</button></div>
+    <p class="mddf">${date===today()?'Hoy':cap(dateTitle(date))}</p>
+    <div class="mrtabs" role="tablist"><button role="tab" data-mdt="res" aria-selected="${tab==='res'}" class="${tab==='res'?'on':''}">Resumen</button><button role="tab" data-mdt="mic" aria-selected="${tab==='mic'}" class="${tab==='mic'?'on':''}">Micronutrientes</button></div>
+    ${tab==='res'?`<div class="mddrow mddtot"><span>Energía registrada</span><b class="ed-num">${fmt(tt.k)} kcal</b></div>
+      ${[['Proteínas',tt.p,'var(--p)'],['Carbohidratos',tt.c,'var(--c)'],['Grasas',tt.g,'var(--g)']].map(([n,v,c])=>`<div class="mddrow"><span><i style="background:${c}"></i>${n}</span><b class="ed-num">${fmt1(v)} g</b></div>`).join('')}
+      <details class="mddgas"><summary><span><b>Gasto diario estimado</b><small>Estimación del día completo.</small></span><em class="ed-num">${fmt(gasto)} kcal</em></summary>
+        <div class="mddrow sm"><span>Metabolismo y actividad diaria</span><b>${fmt(Math.round(r.get))} kcal</b></div>${ex?`<div class="mddrow sm"><span>Ejercicio y pasos registrados</span><b>${fmt(Math.round(ex))} kcal</b></div>`:''}
+        <p class="mddn">Es una estimación para el día entero. La energía registrada es solo lo que has apuntado hasta ahora, así que no se comparan como un balance.</p></details>
+      <details class="how mddhow"><summary>Cómo se calcula</summary>${calcTable(r,u.profile)}</details>`
+    :`<div class="mddmic">${microCardHTML(u,log)}</div>`}`;
+    box.querySelector('.mddx').onclick=()=>m.remove();
+    box.querySelectorAll('[data-mdt]').forEach(b=>b.onclick=()=>{tab=b.dataset.mdt;draw()});
+    const mv=box.querySelector('#microvm');if(mv)mv.onclick=()=>openMicros(u,log)};
+  draw()}
 function bindRange(){
   if($('#strip')){$('#strip').onclick=openAjuste;$('#strip').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAjuste()}}}
   $$('[data-ct]').forEach(b=>b.onclick=()=>{UI.ctab=b.dataset.ct;vDiario()});
@@ -12289,7 +12327,7 @@ function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
   const card=vol.length?`<section class="ntcard" aria-label="Método Vuelve"><p class="ntey">Método Vuelve</p><h3>Hoy puedes volver.</h3>
     <p>Tu próximo paso: ${esc(hbProxPaso(vol))}, si te viene bien.</p>
     <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
-  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><h2 id="hbh">Mis hábitos</h2>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
+  return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><div class="hbhl"><h2 id="hbh">Mis hábitos</h2><button class="hbinfo" id="hbinfo" aria-label="Qué es el Método Vuelve">Método Vuelve <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button></div>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
     ${it&&hs.length?`<p class="hbint"><span>Tu intención esta semana</span>${esc(it.t)}</p>`:''}
     ${hs.length?(UI.hbWeek?hbMatrix(u,hs,ws,date,{cls:'hbmx-hoy'})+hbLeyenda():hbDiaLista(u,hs,date)):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
     ${card}
@@ -12302,6 +12340,7 @@ function habHoyBind(u,redraw){const sec=$('#hbsec');if(!sec)return;redraw=redraw
   sec.querySelectorAll('[data-hpick]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.hpick;redraw()});
   sec.querySelectorAll('[data-hbvol]').forEach(b=>b.onclick=()=>{const h=hbAll(u).find(x=>x.id===b.dataset.hbvol);if(!h)return;hbSet(u,h,today(),'h');redraw()});
   sec.querySelectorAll('#hbadd').forEach(b=>b.onclick=()=>hbCrear(u,redraw));
+  {const inf=sec.querySelector('#hbinfo');if(inf)inf.onclick=()=>ntIntro(u,null,{info:true})}
   const w=sec.querySelector('#hbweek');if(w)w.onclick=()=>{UI.hbWeek=!UI.hbWeek;const y=scrollY;redraw();scrollTo(0,y)};
   const w2=sec.querySelector('#hbcons2');if(w2)w2.onclick=()=>{UI.view='progreso';UI.pn1='cons';UI.pn3='semana';UI.cpRef=today();renderApp();setTimeout(()=>{const s=$('#hbcons');if(s)s.scrollIntoView({block:'start'})},60)};
 }
@@ -12394,11 +12433,12 @@ function hbRecSync(u){if(typeof pushPrefsSync==='function')pushPrefsSync(true)}
 /* ---- Introducción Not Twice (onboarding y primera vez) ---- */
 function ntDemo(){const st=['h','h','h','sr','v','fut','fut'],dl=['S','D','L','M','X','J','V'];
   return `<div class="ntdemo" role="img" aria-label="Ejemplo: tres días hechos, un día no hecho y al día siguiente vuelve"><div class="ntdr">${dl.map(x=>`<small>${x}</small>`).join('')}</div><div class="ntdr">${st.map(s=>`<i class="hbd s-${s}">${HB_SVG[s]||''}</i>`).join('')}</div><div class="ntdr"><span></span><span></span><span></span><span></span><em>Has vuelto</em><span></span><span></span></div></div>`}
-function ntIntro(u,done){u.ntIntro=today();save();
+function ntIntro(u,done,opt={}){if(!opt.info){u.ntIntro=today();save()}
   const m=modal(`<div class="ntin"><p class="ntey">Método Vuelve</p><h2>Lo importante es volver.</h2>
     <p class="ntl">No necesitas una racha perfecta. Si un día no sale, vuelve en tu próxima oportunidad.</p>${ntDemo()}
     <ul class="ntpr"><li>${hbIco('libro')}<span>Un día no borra tu progreso.</span></li><li>${hbIco('hoja')}<span>Los descansos también forman parte de tu plan.</span></li></ul>
-    <button class="btn block" id="ntyes">Empezar a mi ritmo <span aria-hidden="true">→</span></button><button class="ntno" id="ntno">Ahora no</button></div>`,'ntsheet');
+    ${opt.info?`<p class="ntl" style="font-size:14px">Puedes activarlo o desactivarlo en Configuración → Mi semana.</p><button class="btn block" id="ntok">Entendido</button>`:`<button class="btn block" id="ntyes">Empezar a mi ritmo <span aria-hidden="true">→</span></button><button class="ntno" id="ntno">Ahora no</button>`}</div>`,'ntsheet');
+  if(opt.info){m.querySelector('#ntok').onclick=()=>m.remove();return}
   const fin=v=>{u.nt=v;save();m.remove();done&&done()};
   m.querySelector('#ntyes').onclick=()=>fin(true);m.querySelector('#ntno').onclick=()=>{fin(false);toast('Puedes activarlo cuando quieras en Configuración → Mi semana')};
   const x=m.querySelector('.close');if(x)x.onclick=()=>fin(u.nt!==false)}
@@ -14951,7 +14991,7 @@ const cfgIc=(k,sz)=>cfgSvg(CFG_IC[k]||'',sz);
 const CFG_G=[['Cuenta y bienestar',['perfil','objetivos','movimiento','alimentacion','semana']],['Preferencias',['notificaciones','privacidad','apariencia','personalizacion','idioma']],['Soporte y datos',['datos','ayuda','cuenta']]];
 const CFG_T={
   perfil:['Mi perfil','Gestiona tus datos personales y tu identidad en Vuelve.'],
-  objetivos:['Mis objetivos','Tu compromiso, tus metas y las herramientas de cálculo.'],
+  objetivos:['Mi plan','Tu objetivo nutricional, tus metas y tus datos de cálculo.'],
   movimiento:['Movimiento','Tu nivel de actividad y tus días de entrenamiento.'],
   alimentacion:['Alimentación','Cómo comes y qué te proponemos en tu menú.'],
   semana:['Mi semana','Cuándo cierras tu semana y cómo es tu check-in.'],
@@ -14967,6 +15007,7 @@ const CFG_T={
 /* [categoría, id (data-set), nombre, palabras clave] */
 const CFG_IDX=[
   ['perfil','avatar','Editar avatar','avatar foto dibujo color icono imagen'],['perfil','nombre','Nombre','nombre llamo'],['perfil','usuario','Nombre de usuario','usuario arroba @ nick'],['perfil','correo','Correo electrónico','correo email mail'],['perfil','pais','País','pais ubicacion'],['perfil','edad','Edad','edad años cumpleaños'],['perfil','sexo','Sexo','sexo mujer hombre genero'],['perfil','altura','Altura','altura estatura cm'],
+  ['objetivos','objetivo','Mi objetivo nutricional','objetivo calorias ajustar ritmo plan'],['objetivos','cifras','Mostrar cifras nutricionales','ocultar numeros calorias macros cifras'],
   ['objetivos','compromiso','Mi compromiso y cuentas atrás','compromiso meta cuenta atras fecha objetivo evento boda viaje'],['objetivos','datos','Mis datos de cálculo','peso grasa enfoque objetivo calorias macros editar datos calculo recalcular'],
   ['movimiento','actividad','Nivel de actividad','actividad nivel sedentaria ligera moderada alta factor'],['movimiento','dias','Días de entrenamiento','dias entreno entrenamiento semana objetivo semanal movimiento'],['movimiento','movil','Movilidad y esfuerzo','movilidad silla esfuerzo energia'],
   ['alimentacion','dieta','Tipo de menú, intolerancias y alergias','dieta menu vegetariana vegana celiaca gluten lactosa intolerancia alergia keto paleo pescetariana'],['alimentacion','ayuno','Ayuno intermitente','ayuno ventana comer'],['alimentacion','objetivo','Tus calorías y macros','calorias kcal macros proteinas carbohidratos grasas'],
@@ -15075,15 +15116,18 @@ CFG_SEC.perfil={h(){const u=me(),pf=u.profile,us=COM.perfil;
     u.nombre=n;pf.pais=$('#pf-p').value;pf.edad=e;pf.sexo=$('#pf-s').value;pf.altura=h;save();
     if(SERVER&&SB){try{SB.auth.updateUser({data:{nombre:n}})}catch(x){}}
     CFG.dirty=false;toast('Cambios guardados ✓');renderApp()}}};
-CFG_SEC.objetivos={h(){const u=me(),pf=u.profile,L=metasNorm(pf),en=ENFOQUES[pf.enfoque];
-  return cfgCard('Mi compromiso',`<div class="grid2 cfgtl">
+CFG_SEC.objetivos={h(){const u=me(),pf=u.profile,L=metasNorm(pf),en=ENFOQUES[pf.enfoque],tq=targetFor(u,today());
+  return cfgCard('Mi objetivo nutricional',`<p class="small">${fmt(tq.kcal)} kcal al día${en?` · ${esc(en.n||en.t||'')}`:''}</p><p class="small muted" style="margin:8px 0 12px">Ajusta el ritmo de tu plan. No cambiamos tu plan automáticamente.</p><button class="btn soft sm" id="cfgaj">Ajustar mi objetivo</button>`,'objetivo')
+  +cfgCard('Mostrar cifras nutricionales',`<label class="fpsw"><input type="checkbox" id="cfgcif" ${pf.ocultaCifras?'':'checked'}> Ver calorías y macros en Mi día</label><p class="small muted" style="margin-top:8px">Si lo desactivas, puedes seguir registrando tus comidas sin ver números.</p>`,'cifras')
+  +cfgCard('Mi compromiso',`<div class="grid2 cfgtl">
       <div class="tile"><div class="lbl">Alimentación</div><div class="big">${fmt(targetFor(u,today()).kcal)}<small> kcal / día</small></div></div>
       <div class="tile"><div class="lbl">Movimiento</div><div class="big">${pf.dias.length}<small> días / semana</small></div></div>
       <div class="tile"><div class="lbl">Check-in</div><div class="big sm">Peso semanal</div></div>
       <button class="tile" id="espmetas" style="text-align:left;cursor:pointer;border:0;font:inherit"><div class="lbl">Cuentas atrás</div><div class="big sm">${L.length?L.length+(L.length>1?' metas':' meta'):'Añadir'}</div></button></div>`,'compromiso','Tu compromiso personal con tu alimentación y tu movimiento. Gestiona tus cuentas atrás.')
   +cfgCard('Mis datos de cálculo',`<table class="calc"><tr><td>Peso</td><td>${fmt1(pf.peso)} kg</td></tr><tr><td>% grasa</td><td>${pf.grasa!=null?fmt1(pf.grasa)+' %':'Estimado'}</td></tr>${pf.pesoMeta>0?`<tr><td>Peso que quieres tener</td><td>${fmt1(pf.pesoMeta)} kg</td></tr>`:''}${pf.grasaMeta>0?`<tr><td>Grasa corporal deseada</td><td>${fmt1(pf.grasaMeta)} %</td></tr>`:''}${en?`<tr><td>Objetivo</td><td>${esc(en.t)}</td></tr>`:''}${pf.meta?`<tr><td>Meta</td><td>${parse(pf.meta).getDate()} ${MON[parse(pf.meta).getMonth()]}${pf.metaNombre?' · '+esc(pf.metaNombre):''}</td></tr>`:''}</table>
     <p class="small muted" style="margin:12px 0">Con estos datos calculamos tus calorías y macros. Si cambias tu peso, tu objetivo o tu enfoque, se recalculan.</p><button class="btn" id="ed">Editar mis datos</button>`,'datos')},
- b(){const u=me();$('#ed').onclick=()=>startOnboarding(true);const em=$('#espmetas');if(em)em.onclick=()=>metasModal(()=>vConfig())}};
+ b(){const u=me();$('#ed').onclick=()=>startOnboarding(true);const em=$('#espmetas');if(em)em.onclick=()=>metasModal(()=>vConfig());
+  {const a=$('#cfgaj');if(a)a.onclick=()=>openAjuste()}{const c=$('#cfgcif');if(c)c.onchange=()=>{u.profile.ocultaCifras=!c.checked;save();toast(c.checked?'Cifras visibles en Mi día':'Cifras ocultas en Mi día')}}}};
 CFG_SEC.movimiento={h(){const u=me(),pf=u.profile,hay=pf.dias||[];
   return cfgCard('Nivel de actividad',`<label class="sr" for="mvact">Nivel de actividad</label><select class="in" id="mvact">${ACT.map(a=>`<option value="${a.v}" ${a.v==pf.actividad?'selected':''}>${a.t} · ${a.s}</option>`).join('')}</select><p class="small muted" style="margin-top:10px">Se usa para calcular tu gasto diario. Se guarda al cambiarlo.</p>`,'actividad')
   +cfgCard('Días de entrenamiento',`<div class="seg semfin cfgdias" role="group" aria-label="Días de entrenamiento">${[1,2,3,4,5,6,0].map(d=>`<button data-dia="${d}" class="${hay.includes(d)?'on':''}" aria-pressed="${hay.includes(d)}" aria-label="${DOWL[d]}">${['D','L','M','X','J','V','S'][d]}</button>`).join('')}</div>
