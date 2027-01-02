@@ -5921,7 +5921,7 @@ html[data-oscuro="1"] .hbinfo{color:hsl(334 60% 80%)}
 /* ¿Qué como ahora? · editar preferencias */
 html:not(#z1):not(#z2) body .ahedit{display:inline-flex;align-items:center;gap:8px;margin:-4px 0 20px;padding:10px 16px;min-height:44px;border:1px solid hsl(330 40% 80%);border-radius:999px;background:transparent;color:#711844;font:500 14px/1.25 var(--f-ui);text-align:left;cursor:pointer}
 html:not(#z1):not(#z2) body .ahedit svg{width:18px;height:18px;flex:none}
-html[data-oscuro="1"]:not(#z1) body .ahedit{color:hsl(334 60% 80%);border-color:hsl(334 20% 35%)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .ahedit{color:hsl(334 60% 80%);border-color:hsl(334 20% 35%)}
 html:not(#z1):not(#z2) body .modal .sheet.ahsheet .ahh{font:400 22px/1.2 var(--f-display);margin:22px 0 6px}
 html:not(#z1):not(#z2) body .modal .sheet.ahsheet .ahh:first-of-type{margin-top:8px}
 html:not(#z1):not(#z2) body .ahsheet .ahp{font:400 14px/1.45 var(--f-ui);color:#656064;margin:0 0 10px}
@@ -5935,6 +5935,111 @@ html[data-oscuro="1"] .ahsheet .rcxsearch{background:hsl(0 0% 100% / .04)}html[d
 .ahsheet .cmxres{margin-top:6px}
 html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch input,html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch input:focus{border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;padding:10px 0!important;min-height:0!important;height:auto!important}
 html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch:focus-within{border-color:#711844}
+/* ===== Con lo que tengo · selección visual ===== */
+html:not(#z1):not(#z2) body .cmx2 .rcxsearch{display:flex;align-items:center;gap:10px;border:1px solid var(--aura-divider);border-radius:999px;padding:0 16px;min-height:48px;background:var(--aura-canvas);margin-top:4px}
+html:not(#z1):not(#z2) body .cmx2 .rcxsearch svg{width:18px;height:18px;flex:none;color:#711844}
+html:not(#z1):not(#z2) body .cmx2 .rcxsearch input{flex:1;border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;padding:10px 0!important;font:400 16px var(--f-ui);color:var(--aura-ink);min-width:0;min-height:0!important}
+html:not(#z1):not(#z2) body .cmx2 .rcxsearch:focus-within{border-color:#711844}
+html[data-oscuro="1"] .cmx2 .rcxsearch{background:hsl(0 0% 100% / .04)}html[data-oscuro="1"] .cmx2 .rcxsearch input{color:hsl(330 18% 94%)!important}
+.cmx2 .cmxres{margin-top:6px}
+.cmx2 .cmxhint{font:400 14px/1.45 var(--f-ui);color:var(--aura-muted);margin:14px 0 0}
+.cmx2 .cmxsel2{margin-top:16px;padding:14px 16px;border-radius:16px;background:hsl(330 45% 96%)}
+html[data-oscuro="1"] .cmx2 .cmxsel2{background:hsl(330 20% 100% / .06)}
+.cmx2 .cmxselh{display:flex;align-items:center;gap:8px}
+.cmx2 .cmxselh b{font:600 16px var(--f-ui);color:var(--aura-ink)}
+.cmx2 .cmxn{min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:hsl(330 40% 90%);color:#711844;font:600 13px/24px var(--f-ui);text-align:center}
+html[data-oscuro="1"] .cmx2 .cmxn{background:hsl(330 30% 30%);color:hsl(334 60% 86%)}
+html:not(#z1):not(#z2) body .cmx2 .cmxclr{margin-left:auto;border:0;background:transparent;color:#711844;font:500 14px var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:10px 0 10px 12px;min-height:40px;cursor:pointer}
+html:not(#z1):not(#z2) body .cmx2 .cmxchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+html:not(#z1):not(#z2) body .cmx2 .cmxchip{display:inline-flex;align-items:center;gap:2px;padding:0 4px 0 14px;min-height:36px;border-radius:999px;background:hsl(330 40% 91%);color:#5a1336;font:500 14px var(--f-ui);border:0}
+html:not(#z1):not(#z2) body .cmx2 .cmxchip button{width:32px;height:32px;border:0;background:transparent;color:inherit;font-size:18px;line-height:1;cursor:pointer;border-radius:50%;padding:0}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxchip{background:hsl(330 30% 28%);color:hsl(334 60% 90%)}
+.cmx2 .cmxh2{margin-top:28px!important}
+html:not(#z1):not(#z2) body .cmx2 .cmxcats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--aura-divider);margin:10px -20px 0;padding:0 20px}
+.cmx2 .cmxcats::-webkit-scrollbar{display:none}
+html:not(#z1):not(#z2) body .cmx2 .cmxcats button{flex:none;border:0;background:transparent;padding:12px 10px;min-height:44px;font:500 15px var(--f-ui);color:var(--aura-muted);border-bottom:2px solid transparent;margin-bottom:-1px;border-radius:0;cursor:pointer;white-space:nowrap}
+html:not(#z1):not(#z2) body .cmx2 .cmxcats button.on{color:#711844;border-bottom-color:#711844;font-weight:600}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxcats button.on{color:hsl(334 60% 82%);border-bottom-color:hsl(334 60% 72%)}
+.cmx2 .cmxgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (min-width:700px){.cmx2 .cmxgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+html:not(#z1):not(#z2) body .cmx2 .cmxit{position:relative;display:flex;flex-direction:column;align-items:stretch;padding:0 0 10px;border:1px solid var(--aura-divider);border-radius:14px;background:var(--aura-canvas);overflow:hidden;cursor:pointer;text-align:center;min-height:0}
+html[data-oscuro="1"] .cmx2 .cmxit{background:hsl(0 0% 100% / .03)}
+.cmx2 .cmxph2{display:block;aspect-ratio:1/.8;background:center/cover no-repeat;margin:0}
+.cmx2 .cmxph2.noimg{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,hsl(30 40% 95%),hsl(330 30% 93%))}
+html[data-oscuro="1"] .cmx2 .cmxph2.noimg{background:linear-gradient(160deg,hsl(30 10% 22%),hsl(330 12% 20%))}
+.cmx2 .cmxph2 i{font:400 34px var(--f-display);font-style:normal;color:hsl(330 30% 55%)}
+.cmx2 .cmxnm{display:block;font:500 14px/1.25 var(--f-ui);color:var(--aura-ink);padding:8px 6px 0}
+.cmx2 .cmxtg{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1.5px solid #711844;color:#711844;background:hsl(0 0% 100% / .85);display:flex;align-items:center;justify-content:center}
+.cmx2 .cmxtg svg{width:18px;height:18px}
+html:not(#z1):not(#z2) body .cmx2 .cmxit.on{border-color:#711844;box-shadow:0 0 0 1px #711844 inset}
+.cmx2 .cmxit.on .cmxtg{background:#711844;color:#fff}
+html[data-oscuro="1"] .cmx2 .cmxtg{background:hsl(0 0% 0% / .45);border-color:hsl(334 60% 78%);color:hsl(334 60% 85%)}
+html[data-oscuro="1"] .cmx2 .cmxit.on .cmxtg{background:hsl(334 60% 72%);color:#2a1020}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxit.on{border-color:hsl(334 60% 72%);box-shadow:0 0 0 1px hsl(334 60% 72%) inset}
+html:not(#z1):not(#z2) body .cmx2 .cmxdesp{display:inline-flex;align-items:center;gap:8px;margin-top:18px;border:0;background:transparent;color:#711844;font:500 15px var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:8px 0;min-height:44px;cursor:pointer}
+.cmx2 .cmxdesp svg{width:20px;height:20px}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxdesp{color:hsl(334 60% 82%)}
+.cmx2 .cmxbas{display:flex;align-items:center;gap:10px;font:400 14px var(--f-ui);color:var(--aura-muted);min-height:44px;cursor:pointer}
+.cmx2 .cmxbas input{width:20px;height:20px;accent-color:#711844;margin:0}
+/* resultados */
+.cmx2 .cmxrchips{margin-top:4px!important}
+html:not(#z1):not(#z2) body .cmx2 .cmxfilt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px -20px 0;padding:0 20px 2px}
+.cmx2 .cmxfilt::-webkit-scrollbar{display:none}
+html:not(#z1):not(#z2) body .cmx2 .cmxfilt button{flex:none;border:1px solid hsl(330 30% 82%);background:transparent;color:var(--aura-ink);border-radius:999px;padding:0 16px;min-height:40px;font:500 14px var(--f-ui);cursor:pointer;white-space:nowrap}
+html:not(#z1):not(#z2) body .cmx2 .cmxfilt button.on{background:#711844;border-color:#711844;color:#fff}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxfilt button{border-color:hsl(330 15% 35%);color:hsl(330 18% 92%)}
+html[data-oscuro="1"]:not(#z1):not(#z2) body .cmx2 .cmxfilt button.on{background:hsl(334 60% 72%);border-color:hsl(334 60% 72%);color:#2a1020}
+.cmx2 .cmxgrp2{margin-top:26px}
+.cmx2 .cmxgrp2 .mnh2{margin:0 0 12px!important}
+html:not(#z1):not(#z2) body .cmx2 .cmxcard{display:flex;width:100%;align-items:stretch;padding:0;margin:0 0 12px;border:1px solid var(--aura-divider);border-radius:16px;background:var(--aura-canvas);overflow:hidden;text-align:left;cursor:pointer;min-height:150px}
+html[data-oscuro="1"] .cmx2 .cmxcard{background:hsl(0 0% 100% / .03)}
+.cmx2 .cmxcph{flex:0 0 44%;background:center/cover no-repeat}
+.cmx2 .cmxcph.noimg{background:linear-gradient(160deg,hsl(30 40% 94%),hsl(330 30% 92%))}
+.cmx2 .cmxctx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;padding:16px 14px}
+.cmx2 .cmxctx b{font:400 21px/1.15 var(--f-display);color:var(--aura-ink)}
+.cmx2 .cmxctx small{font:400 14px var(--f-ui);color:var(--aura-muted)}
+.cmx2 .cmxctx em{font:500 13px/1.35 var(--f-ui);font-style:normal;margin-top:auto}
+.cmx2 .cmxctx em.ok{display:flex;align-items:center;gap:5px;color:#31645E}
+.cmx2 .cmxctx em.ok svg{width:16px;height:16px;flex:none}
+.cmx2 .cmxctx em.falta{color:#711844}
+html[data-oscuro="1"] .cmx2 .cmxctx em.ok{color:hsl(168 35% 65%)}html[data-oscuro="1"] .cmx2 .cmxctx em.falta{color:hsl(334 60% 80%)}
+.cmx2 .cmxpref{font:400 13px/1.4 var(--f-ui);color:var(--aura-muted);margin-top:22px}
+.cmx2 .cmxpref .cplk{font-size:13px;padding:0 0 0 4px}
+/* detalle */
+.cmx2 .cmxhero{aspect-ratio:16/10;border-radius:16px;background:center/cover no-repeat;margin-top:16px}
+.cmx2 .cmxpers{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding:14px 16px;border-radius:16px;background:hsl(330 45% 96%)}
+html[data-oscuro="1"] .cmx2 .cmxpers{background:hsl(330 20% 100% / .06)}
+.cmx2 .cmxpers>span{font:500 15px var(--f-ui);color:var(--aura-ink)}
+.cmx2 .cmxstep{display:flex;align-items:center;gap:6px}
+html:not(#z1):not(#z2) body .cmx2 .cmxstep button{width:44px;height:44px;border-radius:50%;border:1px solid hsl(330 30% 80%);background:var(--aura-canvas);color:#711844;font:400 22px/1 var(--f-ui);cursor:pointer;padding:0}
+.cmx2 .cmxstep button:disabled{opacity:.35}
+.cmx2 .cmxstep b{min-width:28px;text-align:center;font:400 26px var(--f-display);color:var(--aura-ink)}
+.cmx2 .cmxings{list-style:none;margin:0;padding:0}
+.cmx2 .cmxings li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--aura-divider);font:400 15px var(--f-ui);color:var(--aura-ink)}
+.cmx2 .cmxings li b{font-weight:500;white-space:nowrap}
+.cmx2 .cmxin{display:flex;flex-direction:column;gap:2px}
+.cmx2 .cmxst{font:500 12px var(--f-ui)}
+.cmx2 .cmxst.si{color:#31645E}.cmx2 .cmxst.no{color:#711844}.cmx2 .cmxst.bas{color:var(--aura-muted)}
+html[data-oscuro="1"] .cmx2 .cmxst.si{color:hsl(168 35% 65%)}html[data-oscuro="1"] .cmx2 .cmxst.no{color:hsl(334 60% 80%)}
+.cmx2 .cmxnote2,.cmx2 .cmxtip{font:400 14px/1.45 var(--f-ui);color:var(--aura-muted);margin-top:12px}
+.cmx2 .cmxpasos{margin:0;padding-left:22px;font:400 15px/1.55 var(--f-ui);color:var(--aura-ink)}
+.cmx2 .cmxpasos li{margin-bottom:10px}
+.cmx2 .mnh2{margin-top:26px}
+.cmx2 .cmxnut{margin-top:22px;border-top:1px solid var(--aura-divider);border-bottom:1px solid var(--aura-divider)}
+.cmx2 .cmxnut summary{padding:14px 0;font:500 15px var(--f-ui);color:#711844;cursor:pointer;min-height:44px}
+html[data-oscuro="1"] .cmx2 .cmxnut summary{color:hsl(334 60% 82%)}
+.cmx2 .cmxnutg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 0 14px}
+.cmx2 .cmxnutg span{display:flex;flex-direction:column;font:400 12px var(--f-ui);color:var(--aura-muted)}
+.cmx2 .cmxnutg b{font:500 16px var(--f-ui);color:var(--aura-ink)}
+.cmx2 .cmxacts2 .cmxtipos{margin:0 0 14px}
+.cmx2 .cmxacts2 .btn{margin-top:10px}
+.cmx2 .cmxbuy{display:block;margin:12px auto 0;text-align:center}
+.cmx2.cmxdet2{padding-bottom:24px}
+
+.cmx2 .cmxpers>span{flex:1;min-width:0}
+html:not(#z1):not(#z2) body .cmx2 .cmxstep button{width:40px;height:40px}
+.cmx2 .cmxcph{flex:0 0 min(44%,260px)}
+@media (min-width:900px){html:not(#z1):not(#z2) body .mpx.cmx2{max-width:760px}}
 </style>
 </head>
 <body>
@@ -16119,14 +16224,28 @@ function vCocina(){
 const CMX_PANTRY=/\b(sal|pimienta|aceite|agua|oregano|comino|pimenton|canela|curry|especias?|vinagre|edulcorante|nuez moscada|laurel|tomillo|romero|perejil seco|ajo en polvo|cebolla en polvo|caldo de|levadura|bicarbonato|vainilla|stevia|eritritol|hielo)\b/;
 const CMX_PROC=/salsa|caldo|pan\b|tortilla de trigo|tortillas|embutido|chorizo|bacon|beicon|jamon|pavo loncha|chocolate|galleta|cereal|granola|proteina en polvo|whey|nata|queso rallado|mayonesa|ketchup|tomate frito|wrap/;
 const cmxKw=n=>mpxN(n).replace(/\(.*?\)/g,' ').split(/ con | sin /)[0].split(/[^a-z0-9ñ]+/).filter(w=>w.length>3&&!['natural','entero','entera','cocido','cocida','crudo','cruda','fresco','fresca','asado','asada','frito','frita','hervido','plancha','horno','tostado','tostada','integral','desnatado','semidesnatado','light','para','pieza','filete','lonchas','loncha','pechuga','muslo','contramuslo','solomillo','blanco','blanca','cocidos','cocidas','crudos','crudas','congelado','congelada','lata','conserva'].includes(w)).map(w=>w.replace(/(es|s)$/,''));
-function cmxMatch(u,lib,ings,fb){
-  const mine=ings.map(i=>{const f=fb(i.fid);return f?{n:f.n,kw:cmxKw(f.n)}:null}).filter(x=>x&&x.kw.length);if(!mine.length)return [];
+/* ---------- Con lo que tengo: catálogo visual de ingredientes (Vuelve clasifica por dentro) ---------- */
+const CMX_CATS=[['todos','Todos'],['verduras','Verduras'],['fruta','Fruta'],['carnes','Carnes y pescados'],['huevos','Huevos y lácteos'],['despensa','Despensa']];
+const CMX_ING=[
+ ['tomate','Tomate','verduras',['tomate']],['calabacin','Calabacín','verduras',['calabacin']],['zanahoria','Zanahoria','verduras',['zanahoria']],['cebolla','Cebolla','verduras',['cebolla']],['pimiento','Pimiento','verduras',['pimiento']],['espinacas','Espinacas','verduras',['espinaca']],['brocoli','Brócoli','verduras',['brocoli']],['champinones','Champiñones','verduras',['champinon','seta']],['berenjena','Berenjena','verduras',['berenjena']],['lechuga','Lechuga','verduras',['lechuga','canonigo','rucula','brotes']],['pepino','Pepino','verduras',['pepino']],['patata','Patatas','verduras',['patata']],['boniato','Boniato','verduras',['boniato']],['aguacate','Aguacate','verduras',['aguacate']],['judias','Judías verdes','verduras',['judias verdes']],['calabaza','Calabaza','verduras',['calabaza']],
+ ['platano','Plátano','fruta',['platano']],['manzana','Manzana','fruta',['manzana']],['fresas','Fresas','fruta',['fresa']],['frutosrojos','Frutos rojos','fruta',['frutos rojos','frambuesa']],['arandanos','Arándanos','fruta',['arandano']],['limon','Limón','fruta',['limon']],['naranja','Naranja','fruta',['naranja']],['kiwi','Kiwi','fruta',['kiwi']],
+ ['pollo','Pollo','carnes',['pollo']],['pavo','Pavo','carnes',['pavo']],['ternera','Ternera','carnes',['ternera']],['carnepicada','Carne picada','carnes',['picada']],['cerdo','Cerdo','carnes',['cerdo','lomo']],['salmon','Salmón','carnes',['salmon']],['atun','Atún','carnes',['atun']],['merluza','Merluza','carnes',['merluza']],['bacalao','Bacalao','carnes',['bacalao']],['gambas','Gambas','carnes',['gamba','langostino']],
+ ['huevos','Huevos','huevos',['huevo']],['yogur','Yogur','huevos',['yogur']],['skyr','Skyr','huevos',['skyr']],['quesofresco','Queso fresco','huevos',['queso fresco','requeson','queso batido']],['mozzarella','Mozzarella','huevos',['mozzarella']],['queso','Queso','huevos',['queso']],['leche','Leche','huevos',['leche']],
+ ['arroz','Arroz','despensa',['arroz']],['pasta','Pasta','despensa',['pasta','espagueti','macarron']],['pan','Pan','despensa',['pan']],['avena','Avena','despensa',['avena']],['garbanzos','Garbanzos','despensa',['garbanzo']],['lentejas','Lentejas','despensa',['lenteja']],['alubias','Alubias','despensa',['alubia']],['quinoa','Quinoa','despensa',['quinoa']],['tortillatrigo','Tortillas de trigo','despensa',['tortilla de trigo','wrap']],['tomatetriturado','Tomate triturado','despensa',['tomate triturado']],['nueces','Frutos secos','despensa',['nuez','nueces','almendra','anacardo']],['tofu','Tofu','despensa',['tofu']],['hummus','Hummus','despensa',['hummus']]
+].map(([id,n,cat,kw])=>({id,n,cat,kw}));
+const CMX_IMG=new Set([]); /* slugs con foto en img/ing/<slug>.webp */
+const cmxImg=id=>CMX_IMG.has(id)?`img/ing/${id}.webp`:null;
+const cmxHas=(t,kw)=>kw.every(w=>new RegExp('(^|[^a-z0-9ñ])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t));
+function cmxIngNorm(i){if(i.kw)return i;const c=CMX_ING.find(x=>mpxN(x.n)===mpxN(i.n));if(c)return {id:c.id,n:c.n,kw:c.kw};const k=cmxKw(i.n);return {n:i.n,kw:k.length?[k.join(' ')]:[mpxN(i.n)]}}
+function cmxMatch(u,lib,ings){
+  const mine=ings.map(cmxIngNorm);if(!mine.length)return [];const bas=u.cmBasicos!==false;
   const dz=(u.profile&&u.profile.dieta)||[],pr=(u.mealprep&&u.mealprep.prefs)||{},evit=pr.evitar||[],txtEv=(pr.evitarTxt||'').split(/[,;\n]/).map(x=>x.trim()).filter(x=>x.length>2);
   return lib.filter(r=>r.publicada!==false&&r.tipo!=='Cheatmeal'&&dietaOk(r,dz)&&!(r.alergenos||[]).some(a=>evit.includes(a))&&!evitaReceta(r,evit,txtEv)).map(r=>{
-    const its=(r.ingredientes||[]).map(i=>{const t=mpxN(i.item);return {i,t,opt:/opcional|al gusto/.test(t)||i.cantidad==null||i.unidad==='al gusto'||CMX_PANTRY.test(t)}});
-    its.forEach(x=>{x.have=mine.some(m=>m.kw.every(w=>x.t.includes(w)))});
-    const req=its.filter(x=>!x.opt),falta=req.filter(x=>!x.have),usa=its.filter(x=>x.have);
-    return {r,its,req,falta,usa}}).filter(x=>x.usa.length).sort((a,b)=>a.falta.length-b.falta.length||b.usa.length-a.usa.length||a.r.nombre.localeCompare(b.r.nombre))}
+    const its=(r.ingredientes||[]).map(i=>{const t=mpxN(i.item),pan=CMX_PANTRY.test(t);return {i,t,pan,opt:/opcional|al gusto/.test(t)||i.cantidad==null||i.unidad==='al gusto'||(bas&&pan)}});
+    its.forEach(x=>{x.have=mine.some(m=>m.kw.some(k=>cmxHas(x.t,k.split(' '))))});
+    const req=its.filter(x=>!x.opt),falta=req.filter(x=>!x.have),usa=its.filter(x=>x.have),min=(r.prep_min||0)+(r.coccion_min||0);
+    const facil=req.length<=6&&min<=30&&(r.pasos||[]).length<=6;
+    return {r,its,req,falta,usa,min,facil}}).filter(x=>x.usa.length).sort((a,b)=>a.falta.length-b.falta.length||b.usa.length-a.usa.length||a.min-b.min)}
 function cmxCompraCasa(u){const mp=mpFor(u,weekStartLunes(today()))||u.mealprep;if(!mp||!mp.compraOk)return [];
   return cpItems(mp).flatMap(s=>s.items).filter(i=>!i.pend).map(i=>i.name)}
 function cmxEnCasa(u){const a=[...(u.enCasa||[]),...cmxCompraCasa(u)],seen=new Set();return a.filter(n=>{const k=mpxN(n);if(seen.has(k))return false;seen.add(k);return true})}
@@ -16164,83 +16283,103 @@ function cmxFoodFor(all,term,excl){const q=mpxN(term);if(q.length<2)return null;
   const r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))&&!excl.has(f.id)});
   const key=f=>{const n=mpxN(f.n);return [qt.every(t=>new RegExp('(^|[^a-z0-9])'+t+'([^a-z0-9]|$)').test(n))?0:1,/ con |^flan|^bebida|^tortitas|^salsa/.test(n)?1:0,n.length]};
   r.sort((a,b)=>{const ka=key(a),kb=key(b);return ka[0]-kb[0]||ka[1]-kb[1]||ka[2]-kb[2]});return r[0]||null}
+function cmxChipsHTML(rm){return CM.ings.map((i,k)=>`<span class="cmxchip">${esc(i.n)}<button type="button" data-${rm}="${k}" aria-label="Quitar ${esc(i.n)}">×</button></span>`).join('')}
+function cmxToggle(c){const k=CM.ings.findIndex(i=>i.id===c.id||mpxN(i.n)===mpxN(c.n));if(k<0)CM.ings.push({id:c.id,n:c.n,kw:c.kw});else CM.ings.splice(k,1)}
 function vComida(){
-  const u=me(),all=cmFoods(u),fb=id=>all.find(f=>f.id===id);
-  CM.ings=CM.ings.filter(i=>fb(i.fid));CM.tipo=CM.tipo||'Todas';CM.step=CM.step||'ing';
-  if(CM.step==='det'&&CM.det)return cmxDetail(u,all,fb);
-  if(CM.step==='res'&&CM.ings.length)return cmxResults(u,all,fb);
+  const u=me(),all=cmFoods(u);
+  CM.ings=CM.ings.map(i=>i.n?cmxIngNorm(i):(()=>{const f=all.find(x=>x.id===i.fid);return f?cmxIngNorm({n:f.n.replace(/ \(.*\)$/,'')}):null})()).filter(Boolean);
+  CM.cat=CM.cat||'todos';CM.step=CM.step||'ing';CM.filt=CM.filt||'todas';
+  if(CM.step==='det'&&CM.det)return cmxDetail(u);
+  if(CM.step==='res'&&CM.ings.length)return cmxResults(u);
   CM.step='ing';
-  $('#view').innerHTML=menuTabsHTML()+`<div class="mpx cmx">
-    <h1 class="cmxt">¿Qué tienes en casa?</h1>
-    <div class="cmxs" id="cmxs"><label class="rcxsearch">${mpxIco.search}<input id="cmq" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Añadir ingrediente" aria-label="Añadir ingrediente" value="${esc(CM.q)}"></label><div id="cmres" class="cmxres" aria-live="polite"></div></div>
-    <div id="cmchips"></div><div id="cmsug"></div>
-    <details class="cmxcalc" id="cmcalc" ${CM.calcOpen?'open':''}><summary>Calcular cantidades para una comida</summary><div id="cmcalcb"></div></details>
-    <div class="cmxbar" id="cmbar"><button class="btn" id="cmver">Ver recetas</button></div>
-  </div>`;
-  bindMenuTabs();
-  const qi=$('#cmq');
-  const drawChips=()=>{$('#cmchips').innerHTML=CM.ings.length?`<div class="cmxchips">${CM.ings.map((i,k)=>`<span class="cmxchip">${esc(fb(i.fid).n.replace(/ \(.*\)$/,''))}<button type="button" data-cmx="${k}" aria-label="Quitar ${esc(fb(i.fid).n)}">×</button></span>`).join('')}<button type="button" class="sxlink cmxclear" id="cmclr">Limpiar</button></div>`:`<p class="cmxhint">Añade lo que tienes: una proteína, un hidrato y alguna verdura funcionan muy bien.</p>`;
-    $$('#cmchips [data-cmx]').forEach(b=>b.onclick=()=>{CM.ings.splice(+b.dataset.cmx,1);refresh()});
+  $('#view').innerHTML=`<div class="mpx mnsub cmx2">${mnBack()}<h1 class="mnh1">¿Qué tienes en casa?</h1><p class="mnlead">Elige los ingredientes que tienes a mano.</p>
+    <div class="cmxs" id="cmxs"><label class="rcxsearch">${mpxIco.search}<input id="cmq" type="search" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Busca un ingrediente" aria-label="Busca un ingrediente" value="${esc(CM.q)}"></label><div id="cmres" class="cmxres" aria-live="polite"></div></div>
+    <div id="cmsel"></div>
+    <h2 class="mnh2 cmxh2">Añade más ingredientes</h2>
+    <div class="cmxcats" role="tablist" aria-label="Categorías">${CMX_CATS.map(([k,t])=>`<button role="tab" type="button" data-cmc="${k}" aria-selected="${CM.cat===k}" class="${CM.cat===k?'on':''}">${t}</button>`).join('')}</div>
+    <div class="cmxgrid" id="cmgrid"></div>
+    <button type="button" class="cmxdesp" id="cmdesp">${mpxIco.basket}<span>Usar ingredientes de mi despensa</span></button>
+    <label class="cmxbas"><input type="checkbox" id="cmbas" ${u.cmBasicos!==false?'checked':''}><span>Tengo lo básico: aceite, sal y especias</span></label>
+    <div class="cmxbar" id="cmbar"><button class="btn" id="cmver">Ver recetas <span aria-hidden="true">→</span></button></div></div>`;
+  mnBindBack();
+  const qi=$('#cmq'),isSel=c=>CM.ings.some(i=>i.id===c.id||mpxN(i.n)===mpxN(c.n));
+  const drawSel=()=>{$('#cmsel').innerHTML=CM.ings.length?`<section class="cmxsel2"><div class="cmxselh"><b>Tus ingredientes</b><span class="cmxn">${CM.ings.length}</span><button type="button" class="cmxclr" id="cmclr">Limpiar</button></div><div class="cmxchips">${cmxChipsHTML('cmx')}</div></section>`:`<p class="cmxhint">Puedes empezar con uno solo. No hace falta saber cantidades.</p>`;
+    $$('#cmsel [data-cmx]').forEach(b=>b.onclick=()=>{CM.ings.splice(+b.dataset.cmx,1);refresh()});
     const c=$('#cmclr');if(c)c.onclick=()=>{const prev=CM.ings.slice();CM.ings=[];refresh();toastUndo('Selección borrada',()=>{CM.ings=prev;refresh()})}};
-  const drawSug=()=>{const have=new Set(CM.ings.map(i=>i.fid));const sug=[];
-    cmxEnCasa(u).forEach(n=>{const f=cmxFoodFor(all,n,have);if(f&&!sug.some(x=>x.f.id===f.id))sug.push({n,f})});
-    $('#cmsug').innerHTML=sug.length?`<div class="cmxsug"><p>${mpxIco.basket}<span>De tu lista de la compra</span></p><small>Marcado «En casa». Toca lo que vayas a usar hoy.</small><div class="cmxchips">${sug.slice(0,12).map(x=>`<button type="button" class="cmxadd" data-cmadd="${esc(x.f.id)}">+ ${esc(x.n)}</button>`).join('')}</div></div>`:'';
-    $$('#cmsug [data-cmadd]').forEach(b=>b.onclick=()=>{if(!CM.ings.some(i=>i.fid===b.dataset.cmadd))CM.ings.push({fid:b.dataset.cmadd,fixed:null});refresh()})};
+  const drawGrid=()=>{const L=CMX_ING.filter(c=>CM.cat==='todos'?true:c.cat===CM.cat);
+    $('#cmgrid').innerHTML=L.map(c=>{const s=isSel(c),im=cmxImg(c.id);return `<button type="button" class="cmxit${s?' on':''}" data-ci="${c.id}" aria-pressed="${s}"><span class="cmxph2${im?'':' noimg'}"${im?` style="background-image:url('${im}')"`:''}>${im?'':`<i aria-hidden="true">${esc(c.n[0])}</i>`}</span><span class="cmxnm">${esc(c.n)}</span><span class="cmxtg" aria-hidden="true">${s?'<svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M12 7v10M7 12h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'}</span></button>`}).join('');
+    $$('#cmgrid [data-ci]').forEach(b=>b.onclick=()=>{cmxToggle(CMX_ING.find(c=>c.id===b.dataset.ci));refresh()})};
   const drawRes=()=>{const q=mpxN(CM.q),el=$('#cmres');if(q.length<2){el.innerHTML='';return}
-    const qt=q.split(/\s+/),have=new Set(CM.ings.map(i=>i.fid));
-    const r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))&&!have.has(f.id)}).map((f,ix)=>{const n=mpxN(f.n);return [f,[/ con | al | a la |guisad|asad|frit|empanad|rebozad|kung|agridulce|curry|delicias|ensalada|sopa|bocadillo|wrap|taco|nugget|milanesa|arepa|tortitas|bebida|^pasta|cubana|relleno|rellena| · /.test(n)?1:0,ix]]}).sort((a,b)=>a[1][0]-b[1][0]||a[1][1]-b[1][1]).map(x=>x[0]).slice(0,8);
-    el.innerHTML=r.length?r.map(f=>`<button type="button" class="rcxr" data-cmadd="${esc(f.id)}"><span><b>${esc(f.n)}</b></span><i aria-hidden="true">+</i></button>`).join(''):`<p class="rcxmsg">No lo encuentro. Prueba con otra palabra.</p>`;
-    el.querySelectorAll('[data-cmadd]').forEach(b=>{b.onpointerdown=e=>{if(e.pointerType==='touch')e.preventDefault()};b.onclick=()=>{if(!CM.ings.some(i=>i.fid===b.dataset.cmadd))CM.ings.push({fid:b.dataset.cmadd,fixed:null});CM.q='';qi.value='';el.innerHTML='';refresh();qi.focus()}})};
-  const refresh=()=>{CM.res=null;drawChips();drawSug();drawRes();const bt=$('#cmver');bt.disabled=!CM.ings.length;if(CM.calcOpen)cmxCalc(u,all,fb)};
+    const cat=CMX_ING.filter(c=>mpxN(c.n).includes(q)&&!isSel(c));
+    const qt=q.split(/\s+/),seen=new Set(cat.map(c=>mpxN(c.n)));
+    const r=all.filter(f=>cmxHas(mpxN(f.n),qt)).map((f,ix)=>{const n=mpxN(f.n);return [f,/ con | al | a la |guisad|asad|frit|empanad|rebozad|kung|agridulce|curry|delicias|ensalada|sopa|bocadillo|wrap|taco|nugget|milanesa|arepa|tortitas|bebida|cubana|relleno|rellena| · /.test(n)?1:0,ix]}).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0].n.replace(/ \(.*\)$/,'')).filter(n=>{const k=mpxN(n);if(seen.has(k)||CM.ings.some(i=>mpxN(i.n)===k))return false;seen.add(k);return true}).slice(0,Math.max(0,7-cat.length));
+    const opts=[...cat.map(c=>({n:c.n,id:c.id})),...r.map(n=>({n}))];
+    el.innerHTML=opts.length?opts.map((o,k)=>`<button type="button" class="rcxr" data-cmo="${k}"><span><b>${esc(o.n)}</b></span><i aria-hidden="true">+</i></button>`).join(''):`<p class="rcxmsg">No lo encuentro. Prueba con otra palabra.</p>`;
+    el.querySelectorAll('[data-cmo]').forEach(b=>{b.onpointerdown=e=>{if(e.pointerType==='touch')e.preventDefault()};b.onclick=()=>{const o=opts[+b.dataset.cmo],c=o.id?CMX_ING.find(x=>x.id===o.id):cmxIngNorm({n:o.n});if(!isSel(c))CM.ings.push(c);CM.q='';qi.value='';el.innerHTML='';refresh();qi.focus()}})};
+  const refresh=()=>{CM.res=null;drawSel();drawGrid();drawRes();$('#cmver').disabled=!CM.ings.length};
+  $$('[data-cmc]').forEach(b=>b.onclick=()=>{CM.cat=b.dataset.cmc;$$('[data-cmc]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});drawGrid()});
   qi.oninput=()=>{CM.q=qi.value;drawRes()};
-  qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('#cmres [data-cmadd]');if(b)b.click()}};
-  qi.onfocus=()=>setTimeout(()=>{try{$('#cmxs').scrollIntoView({block:'start',behavior:'smooth'})}catch(e){}},300);
+  qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=$('#cmres [data-cmo]');if(b)b.click()}};
+  $('#cmbas').onchange=e=>{u.cmBasicos=e.target.checked;save()};
+  $('#cmdesp').onclick=()=>{const L=cmxEnCasa(u);if(!L.length){toast('Aún no tienes nada en tu despensa');return ahAjustes(u,()=>vComida())}
+    let n=0;L.forEach(x=>{const c=cmxIngNorm({n:x.replace(/ \(.*\)$/,'')});if(!isSel(c)){CM.ings.push(c);n++}});refresh();toast(n?`${n} ingrediente${n>1?'s':''} de tu despensa`:'Ya estaban todos')};
   $('#cmver').onclick=()=>{if(!CM.ings.length)return;qi.blur();CM.step='res';CM.resScroll=0;vComida();scrollTo(0,0)};
-  $('#cmcalc').ontoggle=()=>{CM.calcOpen=$('#cmcalc').open;if(CM.calcOpen)cmxCalc(u,all,fb)};
-  drawChips();drawSug();drawRes();$('#cmver').disabled=!CM.ings.length;if(CM.calcOpen)cmxCalc(u,all,fb);
+  refresh();
 }
-function cmxResults(u,all,fb){
-  $('#view').innerHTML=menuTabsHTML()+`<div class="mpx cmx"><h1 class="cmxt">Recetas con lo que tienes</h1><button type="button" class="cmxedit" id="cmedit">${MX_ICO.edit}<span>Editar ingredientes</span></button>
-    <p class="cmxsel">${CM.ings.map(i=>esc(fb(i.fid).n.replace(/ \(.*\)$/,''))).join(' · ')}</p><div id="cmrec"><p class="rcxmsg">Buscando recetas…</p></div></div>`;
-  bindMenuTabs();$('#cmedit').onclick=()=>{CM.step='ing';vComida();scrollTo(0,0)};
-  const draw=L=>{let M=cmxMatch(u,L,CM.ings,fb);if(CM.tipo!=='Todas')M=M.filter(x=>x.r.tipo===CM.tipo||(CM.tipo==='Snack'&&x.r.tipo==='Capricho'));
-    const ok=M.filter(x=>!x.falta.length),mas=M.filter(x=>x.falta.length).slice(0,20);CM.match=M;
-    const row=x=>{const f=recFoto(x.r),min=(x.r.prep_min||0)+(x.r.coccion_min||0),F=x.falta.map(y=>y.i.item.replace(/ \(.*\)$/,'').toLowerCase());
-      return `<button type="button" class="cmxr" data-cmr="${esc(x.r.id)}">${f?`<span class="mpxth big" style="background-image:url('${esc(f)}')"></span>`:`<span class="mpxth big ic">${esc(x.r.emoji||'🍽️')}</span>`}<span class="mpxtx"><b>${esc(x.r.nombre)}</b><small>${esc(x.r.tipo)}${min?' · '+min+' min':''}</small>${F.length?`<em class="falta">Te falta: ${esc(F.slice(0,2).join(', '))}${F.length>2?' y '+(F.length-2)+' más':''}</em>`:''}</span><i aria-hidden="true">›</i></button>`};
-    $('#cmrec').innerHTML=`<div class="cmxtipos">${['Todas',...MEAL_NAMES].map(t=>`<button type="button" data-cmt="${t}" class="${CM.tipo===t?'on':''}" aria-pressed="${CM.tipo===t}">${t}</button>`).join('')}</div>
-      <section class="cmxgrp ok"><h2>Puedes prepararlas</h2>${ok.length?ok.map(row).join(''):`<p class="rcxmsg">Ninguna completa con lo que tienes. Mira las más cercanas o <button type="button" class="sxlink" id="cmedit2">edita los ingredientes</button>.</p>`}</section>
-      ${mas.length?`<section class="cmxgrp falta"><h2>Te faltan ingredientes</h2>${mas.map(row).join('')}</section>`:''}
-      ${!M.length?'<p class="rcxmsg">No hay recetas que usen estos ingredientes. Prueba a añadir otros.</p>':''}`;
-    $$('#cmrec [data-cmt]').forEach(b=>b.onclick=()=>{CM.tipo=b.dataset.cmt;draw(L)});
+function cmxResults(u){
+  $('#view').innerHTML=`<div class="mpx mnsub cmx2"><button type="button" class="mnback" id="cmedit">${mpxIco.back}<span>Ingredientes</span></button><h1 class="mnh1">Ideas con lo que tienes</h1>
+    <div class="cmxchips cmxrchips" id="cmrch"></div>
+    <div class="cmxfilt" role="group" aria-label="Filtrar">${[['todas','Todas'],['rapidas','Rápidas'],['faciles','Fáciles'],['sin','Sin añadir ingredientes']].map(([k,t])=>`<button type="button" data-cmf="${k}" class="${CM.filt===k?'on':''}" aria-pressed="${CM.filt===k}">${t}</button>`).join('')}</div>
+    <div id="cmrec"><p class="rcxmsg">Buscando recetas…</p></div></div>`;
+  const edit=()=>{CM.step='ing';vComida();scrollTo(0,0)};$('#cmedit').onclick=edit;
+  const draw=L=>{
+    $('#cmrch').innerHTML=cmxChipsHTML('cmrx');
+    $$('#cmrch [data-cmrx]').forEach(b=>b.onclick=()=>{CM.ings.splice(+b.dataset.cmrx,1);if(!CM.ings.length)return edit();draw(L)});
+    let M=cmxMatch(u,L,CM.ings);CM.match=M;
+    if(CM.filt==='rapidas')M=M.filter(x=>x.min&&x.min<=20);if(CM.filt==='faciles')M=M.filter(x=>x.facil);
+    const ok=M.filter(x=>!x.falta.length),uno=CM.filt==='sin'?[]:M.filter(x=>x.falta.length===1),mas=CM.filt==='sin'||ok.length+uno.length>=3?[]:M.filter(x=>x.falta.length>1&&x.falta.length<=3).slice(0,6);
+    const card=x=>{const f=recFoto(x.r),F=x.falta.map(y=>y.i.item.replace(/ \(.*\)$/,'').toLowerCase());
+      return `<button type="button" class="cmxcard" data-cmr="${esc(x.r.id)}">${f?`<span class="cmxcph" style="background-image:url('${esc(f)}')"></span>`:`<span class="cmxcph noimg"></span>`}<span class="cmxctx"><b>${esc(x.r.nombre)}</b><small>${x.min?x.min+' min · ':''}${x.facil?'Fácil':'Elaboración media'}</small>${F.length?`<em class="falta">Te falta: ${esc(F.join(', '))}</em>`:`<em class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tienes lo principal</em>`}</span></button>`};
+    $('#cmrec').innerHTML=(ok.length?`<section class="cmxgrp2"><h2 class="mnh2">Con tus ingredientes</h2>${ok.map(card).join('')}</section>`:'')
+      +(uno.length?`<section class="cmxgrp2"><h2 class="mnh2">Con un ingrediente más</h2>${uno.slice(0,12).map(card).join('')}</section>`:'')
+      +(mas.length?`<section class="cmxgrp2"><h2 class="mnh2">Con algo más de la compra</h2>${mas.map(card).join('')}</section>`:'')
+      +(!ok.length&&!uno.length&&!mas.length?`<p class="rcxmsg">${CM.filt!=='todas'&&CM.match.length?'Ninguna receta con este filtro. Prueba con «Todas».':'Aún no encontramos recetas con estos ingredientes. Añade alguno más: una proteína y una verdura suelen dar buenas ideas.'}</p><button type="button" class="cplk" id="cmedit2">Añadir ingredientes</button>`:'')
+      +`<p class="cmxpref">Según tus preferencias e intolerancias. <button type="button" class="cplk" id="cmpref">Editar</button></p>`;
+    $$('[data-cmf]').forEach(b=>b.onclick=()=>{CM.filt=b.dataset.cmf;$$('[data-cmf]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});draw(L)});
     $$('#cmrec [data-cmr]').forEach(b=>b.onclick=()=>{CM.resScroll=scrollY;CM.det=b.dataset.cmr;CM.step='det';vComida();scrollTo(0,0)});
-    const e2=$('#cmedit2');if(e2)e2.onclick=()=>{CM.step='ing';vComida();scrollTo(0,0)};
-    if(CM.resScroll)requestAnimationFrame(()=>scrollTo(0,CM.resScroll))};
-  if(CM.lib)draw(CM.lib);else libLoad().then(L=>{CM.lib=L;if(UI.view==='menu'&&MP.tab==='comida'&&CM.step==='res')draw(L)}).catch(()=>{$('#cmrec').innerHTML='<p class="rcxmsg">No he podido cargar las recetas.</p>'});
+    const e2=$('#cmedit2');if(e2)e2.onclick=edit;
+    $('#cmpref').onclick=()=>ahAjustes(u,()=>draw(L));
+    if(CM.resScroll){const y=CM.resScroll;CM.resScroll=0;requestAnimationFrame(()=>scrollTo(0,y))}};
+  if(CM.lib)draw(CM.lib);else libLoad().then(L=>{CM.lib=L;if(UI.view==='menu'&&MP.tab==='comida'&&CM.step==='res')draw(L)}).catch(()=>{$('#cmrec').innerHTML='<p class="rcxmsg">No he podido cargar las recetas. Revisa tu conexión.</p>'});
 }
-function cmxDetail(u,all,fb){
-  const x=(CM.lib?cmxMatch(u,CM.lib,CM.ings,fb):[]).find(y=>y.r.id===CM.det);
+function cmxDetail(u){
+  const x=(CM.lib?cmxMatch(u,CM.lib,CM.ings):[]).find(y=>String(y.r.id)===String(CM.det));
   const back=()=>{CM.step='res';CM.det=null;vComida()};
   if(!x){if(!CM.lib){libLoad().then(L=>{CM.lib=L;vComida()});return}return back()}
-  const r=x.r,dz=(u.profile&&u.profile.dieta)||[],min=(r.prep_min||0)+(r.coccion_min||0),f=recFoto(r);
-  const q=i=>i.cantidad==null||i.unidad==='al gusto'?'al gusto':libQty(i.cantidad,i.unidad);
-  const tiene=x.its.filter(y=>y.have),falta=x.falta,basic=x.its.filter(y=>!y.have&&y.opt);
+  const r=x.r,dz=(u.profile&&u.profile.dieta)||[],f=recFoto(r);let n=Math.min(8,Math.max(1,+u.cmPers||1)),meal=MEAL_NAMES.includes(r.tipo)?r.tipo:defaultMeal();
   const proc=dz.length?x.its.filter(y=>CMX_PROC.test(y.t)).map(y=>y.i.item):[];
-  const li=(a,cl)=>a.map(y=>`<li class="${cl}"><span>${esc(y.i.item)}</span><b>${esc(q(y.i))}</b></li>`).join('');
-  $('#view').innerHTML=`<div class="mpx cmx cmxdet"><div class="mpxtop"><button type="button" class="mpxiw" id="cmback" aria-label="Volver a las recetas">${mpxIco.back}</button><span class="cmxdk">${esc(r.tipo||'Receta')}${min?' · '+min+' min':''}</span></div>
-    <h1 class="cmxt">${esc(r.nombre)}</h1>
-    ${f?`<div class="cmxph" role="img" aria-label="${esc(r.nombre)}" style="background-image:url('${esc(f)}')"></div>`:''}
-    <p class="small muted" style="margin-top:8px">${r.kcal} kcal · P ${r.p} g · C ${r.c} g · G ${r.g} g · 1 ración</p>${dietaChips(r)}
-    ${dz.length?`<p class="cmxnote">Comprobado con tus preferencias a partir de los ingredientes.${proc.length?` Revisa la etiqueta de: ${esc(proc.join(', '))}.`:''}</p>`:''}
-    <section class="cmxbox ok"><h2>Tienes</h2><ul>${li(tiene,'si')}</ul><p class="tiny muted">Comprueba que tienes la cantidad indicada.</p></section>
-    ${falta.length?`<section class="cmxbox falta"><h2>Te falta</h2><ul>${li(falta,'no')}</ul></section>`:''}
-    ${basic.length?`<section class="cmxbox"><h2>Básicos y opcionales</h2><ul>${li(basic,'')}</ul></section>`:''}
-    ${lactosaNota(r,dz)}${celiacaNota(r,dz)}
-    <details class="cmxprep"><summary>Ver preparación</summary><ol>${(r.pasos||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${r.consejo?`<p class="tip">💡 ${esc(r.consejo)}</p>`:''}</details>
-    <div class="cmxacts">${falta.length?`<button class="btn soft block" id="cmxbuy">Añadir lo que falta</button>`:''}<button class="btn block" id="cmxplan">Poner en mi menú</button></div>
-    <p class="tiny muted" style="margin-top:8px;text-align:center">Ponerla en el menú no la registra en tu diario.</p></div>`;
+  const q=i=>i.cantidad==null||i.unidad==='al gusto'?'al gusto':libQty(Math.round(i.cantidad*n*10)/10,i.unidad);
+  const st=y=>y.have?'<span class="cmxst si">Tienes</span>':y.opt?'<span class="cmxst bas">Básico</span>':'<span class="cmxst no">Te falta</span>';
+  const ingHTML=()=>x.its.map(y=>`<li class="${y.have?'si':y.opt?'bas':'no'}"><span class="cmxin">${esc(y.i.item)}${st(y)}</span><b>${esc(q(y.i))}</b></li>`).join('');
+  $('#view').innerHTML=`<div class="mpx mnsub cmx2 cmxdet2"><button type="button" class="mnback" id="cmback">${mpxIco.back}<span>Ideas</span></button>
+    <h1 class="mnh1">${esc(r.nombre)}</h1><p class="mnlead">${x.min?x.min+' min · ':''}${x.facil?'Fácil':'Elaboración media'}${x.falta.length?` · Te falta ${x.falta.length===1?'1 ingrediente':x.falta.length+' ingredientes'}`:' · Tienes lo principal'}</p>
+    ${f?`<div class="cmxhero" role="img" aria-label="${esc(r.nombre)}" style="background-image:url('${esc(f)}')"></div>`:''}
+    <div class="cmxpers"><span>¿Para cuántas personas?</span><div class="cmxstep"><button type="button" id="cmnm" aria-label="Una persona menos">−</button><b id="cmn" aria-live="polite">${n}</b><button type="button" id="cmnp" aria-label="Una persona más">+</button></div></div>
+    <h2 class="mnh2">Ingredientes</h2><ul class="cmxings" id="cmings">${ingHTML()}</ul>
+    ${dz.length?`<p class="cmxnote2">Comprobada con tus preferencias a partir de los ingredientes.${proc.length?` Revisa la etiqueta de: ${esc(proc.join(', '))}.`:''}</p>`:''}${lactosaNota(r,dz)}${celiacaNota(r,dz)}
+    <h2 class="mnh2">Preparación</h2><ol class="cmxpasos">${(r.pasos||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ol>${r.consejo?`<p class="cmxtip">${esc(r.consejo)}</p>`:''}
+    <details class="cmxnut"><summary>Información nutricional · por ración</summary><div class="cmxnutg"><span><b>${r.kcal}</b>kcal</span><span><b>${r.p} g</b>Proteínas</span><span><b>${r.c} g</b>Carbohidratos</span><span><b>${r.g} g</b>Grasas</span></div></details>
+    <section class="cmxacts2"><h2 class="mnh2">¿La preparas hoy?</h2><div class="cmxtipos" role="group" aria-label="Comida">${MEAL_NAMES.map(m=>`<button type="button" data-cmm="${m}" class="${meal===m?'on':''}" aria-pressed="${meal===m}">${m}</button>`).join('')}</div>
+      <button class="btn block" id="cmxlog">Registrar 1 ración en mi día</button>
+      <button class="btn soft block" id="cmxplan">Guardar en mi menú</button>
+      ${x.falta.length?`<button type="button" class="cplk cmxbuy" id="cmxbuy">Añadir lo que falta a la lista de la compra</button>`:''}</section></div>`;
   $('#cmback').onclick=back;
+  const setN=v=>{n=Math.min(8,Math.max(1,v));u.cmPers=n;save();$('#cmn').textContent=n;$('#cmings').innerHTML=ingHTML();$("#cmnm").disabled=n<=1;$("#cmnp").disabled=n>=8};
+  $("#cmnm").onclick=()=>setN(n-1);$("#cmnp").onclick=()=>setN(n+1);setN(n);
+  $$('[data-cmm]').forEach(b=>b.onclick=()=>{meal=b.dataset.cmm;$$('[data-cmm]').forEach(y=>{y.classList.toggle('on',y===b);y.setAttribute('aria-pressed',y===b)})});
+  $('#cmxlog').onclick=()=>{dayLog(u,today()).foods.push({fid:'mp_'+r.id,n:(r.emoji?r.emoji+' ':'')+r.nombre,k:r.kcal,p:r.p,c:r.c,g:r.g,meal});save();toast('Registrada en '+meal.toLowerCase()+' de hoy ✓')};
   $('#cmxplan').onclick=()=>cmxPlan(u,r);
-  const by=$('#cmxbuy');if(by)by.onclick=()=>cmxBuyPick(u,falta.map(y=>y.i));
+  const by=$('#cmxbuy');if(by)by.onclick=()=>cmxBuyPick(u,x.falta.map(y=>({...y.i,cantidad:y.i.cantidad==null?null:Math.round(y.i.cantidad*n*10)/10})));
 }
 function cmxPlan(u,r){let w=MP.week||weekStartLunes(today());let d=w===weekStartLunes(today())?(new Date().getDay()+6)%7:0,slot=MEAL_NAMES.includes(r.tipo)?r.tipo:'Snack',busy=false;
   const q=modal('<div class="mxs cmxsheet" id="cmxps"></div>','mxsheet');const sh=q.querySelector('#cmxps');
