@@ -6320,6 +6320,29 @@ html[data-oscuro="1"]:not(#z1):not(#z2) body .crsheet #crok{background:rgb(137,6
 /* Progreso y Retos: la barra de pestañas a la misma altura que en Hoy y Ejercicio */
 html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin-top:0!important}
 @media(min-width:1100px){html:not(#z1):not(#z2) body :is(#view .seg.ptabs,#view #rtabs){margin-top:-4px!important}}
+/* Reto en solitario: sección editorial abierta (sin tarjeta oscura), mismos círculos que Hábitos */
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo{background:transparent!important;background-image:none!important;border:0!important;border-top:1px solid var(--aura-divider)!important;border-bottom:1px solid var(--aura-divider)!important;border-radius:0!important;box-shadow:none!important;padding:24px 0!important;color:var(--aura-ink)!important;max-width:none!important;overflow:visible!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo::before,html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo::after{display:none!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .cj{font:500 12px/1 var(--f-ui)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--aura-muted)!important;margin:0!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .ct{font:400 clamp(24px,2.6vw,30px)/1.15 var(--f-display)!important;color:var(--aura-ink)!important;margin:10px 0 0!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .small,html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .muted{color:var(--aura-muted)!important;font:400 14px/1.5 var(--f-ui)!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rslink{border:0;background:transparent;color:#711844;font:500 14px var(--f-ui);text-decoration:underline;text-underline-offset:3px;padding:10px 0 10px 12px;min-height:44px;cursor:pointer}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsdots{display:grid!important;grid-template-columns:repeat(7,minmax(0,52px))!important;gap:10px!important;margin:20px 0 0!important;justify-content:start!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd{display:flex;flex-direction:column;align-items:center;gap:6px}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd i{width:36px!important;height:36px!important;border-radius:50%!important;display:grid!important;place-items:center!important;background:hsl(333 22% 93%)!important;border:0!important;box-shadow:inset 0 1px 2px hsl(315 33% 18% / .14)!important;color:hsl(0 0% 100%)!important;margin:0!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd i svg{width:18px;height:18px}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd.ok i{background:hsl(90 14% 60%)!important;box-shadow:none!important}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd.no i{opacity:.55}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd small{font:500 12px var(--f-ui);color:var(--aura-muted)}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd.hoy small{color:var(--aura-ink);font-weight:700}
+html:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo #rsgo{width:auto!important;display:inline-flex!important;padding:0 28px!important;margin-top:18px!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd i{background:hsl(330 5% 16%)!important;box-shadow:inset 0 1px 2px hsl(0 0% 0% / .3)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rsd.ok i{background:hsl(90 14% 55%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo :is(.ct,.rsd.hoy small){color:hsl(330 18% 94%)!important}
+html[data-oscuro="1"]:not(#z1):not(#z2):not(#z3) body #view div.card.rsolo.rsolo.rsolo .rslink{color:hsl(334 60% 80%)}
+/* Fecha «Sábado, 2 de enero»: misma distancia bajo las pestañas en todas las páginas (Mi día es la referencia) */
+html:not(#z1):not(#z2) body #view.v-movimiento>.dstrip{margin-top:14px!important}
+@media(max-width:1099px){html:not(#z1):not(#z2) body #view .cyw .dstrip{margin-top:-4px!important}}
 </style>
 </head>
 <body>
@@ -8011,18 +8034,18 @@ function retoSoloEstado(u){const r=u.profile.retoSolo;if(!r)return null;
 function retoSoloHTML(u){const e=retoSoloEstado(u);
   if(!e)return `<div class="card rsolo"><p class="cj">${L2('Reto para empezar','Starter challenge')}</p><h2 class="ct">${L2('7 días de proteína','7 days of protein')}</h2>
     <p class="small muted" style="margin-top:6px">${L2('Llega al 90 % de tu proteína durante 7 días. Solo tú, sin presión: es la forma más fácil de coger el hábito.','Reach 90% of your protein for 7 days. Just you, no pressure: the easiest way to build the habit.')}</p>
-    <div class="rsdots">${[...Array(7)].map(()=>'<i></i>').join('')}</div>
+    <div class="rsdots">${[...Array(7)].map((_,i)=>`<span class="rsd"><i></i><small>${i+1}</small></span>`).join('')}</div>
     <button class="btn block" style="margin-top:14px" id="rsgo">${L2('Empezar hoy','Start today')}</button></div>`;
   const done=e.n>=7,DW=LANG==='en'?['S','M','T','W','T','F','S']:DOW;
-  return `<div class="card rsolo ${done?'done':''}"><div class="row between" style="align-items:center"><p class="cj">${L2('Tu reto en solitario','Your solo challenge')}</p><button class="btn ghost sm" id="rsx">${L2('Quitar','Remove')}</button></div>
+  return `<div class="card rsolo ${done?'done':''}"><div class="row between" style="align-items:center"><p class="cj">${L2('Tu reto en solitario','Your solo challenge')}</p><button class="rslink" id="rsx">${L2('Quitar','Remove')}</button></div>
     <h2 class="ct">${done?L2('¡Reto superado! 💜','Challenge complete! 💜'):`${e.n} ${L2('de 7 días de proteína','of 7 protein days')}`}</h2>
-    <div class="rsdots">${e.days.map((d,i)=>`<i class="${e.ok[i]===true?'ok':e.ok[i]===false?'no':''} ${d===today()?'hoy':''}" title="${d}"><span>${DW[parse(d).getDay()]}</span></i>`).join('')}</div>
+    <div class="rsdots">${e.days.map((d,i)=>`<span class="rsd ${e.ok[i]===true?'ok':e.ok[i]===false?'no':''} ${d===today()?'hoy':''}" title="${d}"><i>${e.ok[i]===true?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</i><small>${DW[parse(d).getDay()]}</small></span>`).join('')}</div>
     <p class="small muted" style="margin-top:10px">${done?L2('Siete días cuidando tu proteína. Tu cuerpo lo nota.','Seven days looking after your protein. Your body notices.'):e.fin?L2('Se acabó la semana. ¿Otra vuelta? Cada intento cuenta.','The week is over. Another round? Every try counts.'):L2('Llega al 90 % de tu proteína cada día. Los días se marcan solos con lo que registras.','Reach 90% of your protein each day. Days are marked automatically from what you log.')}</p>
     ${done||e.fin?`<button class="btn block" style="margin-top:12px" id="rsgo">${L2('Empezar otra semana','Start another week')}</button>`:''}</div>`;
 }
 function bindRetoSolo(u,redraw){
   const g=$('#rsgo');if(g)g.onclick=()=>{u.profile.retoSolo={id:'prot7',inicio:today()};save();buzz(15);toast(L2('¡Reto empezado! A por tu proteína cada día 💜','Challenge started! Go for your protein every day 💜'));redraw()};
-  const x=$('#rsx');if(x)x.onclick=()=>{delete u.profile.retoSolo;save();redraw()};
+  const x=$('#rsx');if(x)x.onclick=()=>{const prev=u.profile.retoSolo;delete u.profile.retoSolo;save();redraw();toastUndo(L2('Reto quitado','Challenge removed'),()=>{u.profile.retoSolo=prev;save();redraw()})};
   const e=retoSoloEstado(u);if(e&&e.n>=7&&!e.r.cel){e.r.cel=true;save();setTimeout(()=>celebrate('celebrar-trofeo',L2('¡Reto superado!','Challenge complete!'),L2('7 días llegando a tu proteína.','7 days hitting your protein.'),{n:200,ms:4500}),300)}
 }
 /* =========================================================
