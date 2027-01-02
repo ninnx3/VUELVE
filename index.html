@@ -5773,6 +5773,10 @@ html:not(#z1):not(#z2) body #view .edh h1.sr-only{position:absolute!important;wi
 .hbdr{display:grid;grid-template-columns:minmax(0,1fr) 44px 24px;align-items:center;gap:4px;border-bottom:1px solid var(--aura-divider);min-height:52px}
 .hbdr .hbd{width:30px;height:30px}.hbdr .hbd svg{width:17px;height:17px}
 .hbdr .hbn em{color:var(--aura-muted)}
+.hbwk2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hbmore2{color:var(--aura-muted)!important;font-size:14px!important}
+.hbmx-hoy .hbwd.sel{background:transparent}.hbmx-hoy .hbwd.sel b,.hbmx-hoy .hbwd.sel small{color:var(--aura-ink)}
+html[data-oscuro="1"] .hbmx-hoy .hbwd.sel b{color:hsl(330 18% 94%)}
 </style>
 </head>
 <body>
@@ -12196,9 +12200,9 @@ function habHoyHTML(u,date){const hs=hbAct(u),ws=weekStart(date),t=today();
     <div class="ntacts">${vol.length===1?`<button class="ntgo" data-hbvol="${vol[0].id}">Registrar hábito <span aria-hidden="true">→</span></button>`:vol.map(h=>`<button class="ntchip" data-hbvol="${h.id}">${hbIco(h.ic)} ${esc(h.n)}</button>`).join('')}</div></section>`:'';
   return `<section class="hbsec" id="hbsec" aria-labelledby="hbh"><div class="hbhd"><h2 id="hbh">Mis hábitos</h2>${hs.length?`<button class="hbadd" id="hbadd" aria-label="Añadir hábito">${ico('ui-plus','mi')}</button>`:''}</div>
     ${it&&hs.length?`<p class="hbint"><span>Tu intención esta semana</span>${esc(it.t)}</p>`:''}
-    ${hs.length?hbDiaLista(u,hs,date):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
+    ${hs.length?(UI.hbWeek?hbMatrix(u,hs,ws,date,{cls:'hbmx-hoy'})+hbLeyenda():hbDiaLista(u,hs,date)):`<div class="hbempty"><p>Elige uno o dos hábitos para empezar. Aquí no buscamos rachas perfectas: <b>lo importante es volver.</b></p><button class="btn block" id="hbadd">Añadir hábito</button></div>`}
     ${card}
-    ${hs.length?`<button class="hbweek" id="hbweek">Ver mi semana <span aria-hidden="true">→</span></button>`:''}</section>`}
+    ${hs.length?`<div class="hbwk2"><button class="hbweek" id="hbweek" aria-expanded="${!!UI.hbWeek}">${UI.hbWeek?'Ver solo hoy':'Ver mi semana'} <span aria-hidden="true">${UI.hbWeek?'↑':'↓'}</span></button>${UI.hbWeek?'<button class="hbweek hbmore2" id="hbcons2">Más en Mi constancia →</button>':''}</div>`:''}</section>`}
 /* Hoy: solo el día elegido en la tira de arriba (sin un segundo calendario). La semana completa está en Mi constancia. */
 function hbDiaLista(u,hs,date){return `<div class="hbday">${hs.map(h=>{const e=hbEst(u,h,date),nota=e==='d'?'Descanso':e==='p'?'En pausa':e==='pre'?'Aún no ha empezado':e==='v'?'Has vuelto':'';
   return `<div class="hbdr"><button type="button" class="hbn" data-hbed="${h.id}">${hbIco(h.ic)}<span>${esc(h.n)}${nota?`<em>${nota}</em>`:''}</span></button>${hbDot(u,h,date)}<button type="button" class="hbch" data-hbed="${h.id}" aria-label="Editar ${esc(h.n)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg></button></div>`}).join('')}</div>`}
@@ -12207,7 +12211,8 @@ function habHoyBind(u,redraw){const sec=$('#hbsec');if(!sec)return;redraw=redraw
   sec.querySelectorAll('[data-hpick]').forEach(b=>b.onclick=()=>{UI.date=b.dataset.hpick;redraw()});
   sec.querySelectorAll('[data-hbvol]').forEach(b=>b.onclick=()=>{const h=hbAll(u).find(x=>x.id===b.dataset.hbvol);if(!h)return;hbSet(u,h,today(),'h');redraw()});
   sec.querySelectorAll('#hbadd').forEach(b=>b.onclick=()=>hbCrear(u,redraw));
-  const w=sec.querySelector('#hbweek');if(w)w.onclick=()=>{UI.view='progreso';UI.pn1='cons';UI.pn3='semana';UI.cpRef=today();renderApp();setTimeout(()=>{const s=$('#hbcons');if(s)s.scrollIntoView({block:'start'})},60)};
+  const w=sec.querySelector('#hbweek');if(w)w.onclick=()=>{UI.hbWeek=!UI.hbWeek;const y=scrollY;redraw();scrollTo(0,y)};
+  const w2=sec.querySelector('#hbcons2');if(w2)w2.onclick=()=>{UI.view='progreso';UI.pn1='cons';UI.pn3='semana';UI.cpRef=today();renderApp();setTimeout(()=>{const s=$('#hbcons');if(s)s.scrollIntoView({block:'start'})},60)};
 }
 function hbBindDots(root,u,redraw){
   root.querySelectorAll('[data-hb][data-hd]').forEach(b=>b.onclick=()=>{const h=hbAll(u).find(x=>x.id===b.dataset.hb),d=b.dataset.hd;if(!h)return;
