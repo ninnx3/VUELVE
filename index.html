@@ -5918,6 +5918,23 @@ html[data-oscuro="1"] .mddgas summary b{color:hsl(330 18% 94%)}
 html[data-oscuro="1"] .hbinfo{color:hsl(334 60% 80%)}
 .mddn,.mddgas summary small{font-weight:400!important}
 @media (min-width:900px){html:not(#z1):not(#z2) body #view.v-diario{max-width:760px!important}}
+/* ¿Qué como ahora? · editar preferencias */
+html:not(#z1):not(#z2) body .ahedit{display:inline-flex;align-items:center;gap:8px;margin:-4px 0 20px;padding:10px 16px;min-height:44px;border:1px solid hsl(330 40% 80%);border-radius:999px;background:transparent;color:#711844;font:500 14px/1.25 var(--f-ui);text-align:left;cursor:pointer}
+html:not(#z1):not(#z2) body .ahedit svg{width:18px;height:18px;flex:none}
+html[data-oscuro="1"]:not(#z1) body .ahedit{color:hsl(334 60% 80%);border-color:hsl(334 20% 35%)}
+html:not(#z1):not(#z2) body .modal .sheet.ahsheet .ahh{font:400 22px/1.2 var(--f-display);margin:22px 0 6px}
+html:not(#z1):not(#z2) body .modal .sheet.ahsheet .ahh:first-of-type{margin-top:8px}
+html:not(#z1):not(#z2) body .ahsheet .ahp{font:400 14px/1.45 var(--f-ui);color:#656064;margin:0 0 10px}
+html:not(#z1):not(#z2) body .ahsheet .ahq{margin-top:4px}
+html:not(#z1):not(#z2) body .ahsheet .cmxchips{margin-top:12px}
+html:not(#z1):not(#z2) body .modal .sheet.ahsheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.ahsheet .rcxsearch{display:flex;align-items:center;gap:10px;border:1px solid var(--aura-divider);border-radius:12px;padding:0 14px;min-height:46px;background:var(--aura-canvas)}
+.ahsheet .rcxsearch svg{width:18px!important;height:18px!important;flex:none;color:var(--aura-muted)}
+html:not(#z1):not(#z2) body .ahsheet .rcxsearch input{flex:1;border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important;border-radius:0!important;font:400 16px var(--f-ui);color:var(--aura-ink);outline:none;min-width:0;width:auto}
+html[data-oscuro="1"] .ahsheet .rcxsearch{background:hsl(0 0% 100% / .04)}html[data-oscuro="1"] .ahsheet .rcxsearch input{color:hsl(330 18% 94%)!important}
+.ahsheet .cmxres{margin-top:6px}
+html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch input,html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch input:focus{border:0!important;box-shadow:none!important;outline:none!important;background:transparent!important;padding:10px 0!important;min-height:0!important;height:auto!important}
+html:not(#z1):not(#z2) body .modal .sheet.ahsheet .rcxsearch:focus-within{border-color:#711844}
 </style>
 </head>
 <body>
@@ -15859,10 +15876,12 @@ function ahIdeas(u,lib){const dz=(u.profile&&u.profile.dieta)||[],pr=(u.mealprep
 function vAhora(){const u=me();AH.meal=AH.meal||defaultMeal();
   const mias=(u.recetas||[]).filter(x=>!x.borrada).slice(0,4);
   $('#view').innerHTML=`<div class="mpx mnsub">${mnBack()}<h1 class="mnh1">¿Qué como ahora?</h1><p class="mnlead">Ideas para tu próxima comida, según tus preferencias y lo que tienes en casa.</p>
+    <button type="button" class="ahedit" id="ahedit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Editar preferencias y lo que tengo en casa</button>
     <div class="cmxtipos" role="group" aria-label="Comida">${MEAL_NAMES.map(m=>`<button type="button" data-ahm="${m}" class="${AH.meal===m?'on':''}" aria-pressed="${AH.meal===m}">${m}</button>`).join('')}</div>
     <div id="ahres"><p class="rcxmsg">Buscando ideas…</p></div>
     ${mias.length?`<h2 class="mnh2">De tus recetas</h2><div class="mnlist">${mias.map(x=>mnRecRow(x)).join('')}</div>`:''}</div>`;
   mnBindBack();
+  $('#ahedit').onclick=()=>ahAjustes(u,()=>{AH.seed=0;vAhora()});
   $$('[data-ahm]').forEach(b=>b.onclick=()=>{AH.meal=b.dataset.ahm;AH.seed=0;vAhora()});
   $$('.mnlist [data-myr]').forEach(b=>b.onclick=()=>mnMiReceta(u,b.dataset.myr));
   const draw=L=>{const I=ahIdeas(u,L),V=I.slice(0,6),casa=I.some(x=>x.usa);
@@ -16108,8 +16127,39 @@ function cmxMatch(u,lib,ings,fb){
     its.forEach(x=>{x.have=mine.some(m=>m.kw.every(w=>x.t.includes(w)))});
     const req=its.filter(x=>!x.opt),falta=req.filter(x=>!x.have),usa=its.filter(x=>x.have);
     return {r,its,req,falta,usa}}).filter(x=>x.usa.length).sort((a,b)=>a.falta.length-b.falta.length||b.usa.length-a.usa.length||a.r.nombre.localeCompare(b.r.nombre))}
-function cmxEnCasa(u){const mp=mpFor(u,weekStartLunes(today()))||u.mealprep;if(!mp||!mp.compraOk)return [];
+function cmxCompraCasa(u){const mp=mpFor(u,weekStartLunes(today()))||u.mealprep;if(!mp||!mp.compraOk)return [];
   return cpItems(mp).flatMap(s=>s.items).filter(i=>!i.pend).map(i=>i.name)}
+function cmxEnCasa(u){const a=[...(u.enCasa||[]),...cmxCompraCasa(u)],seen=new Set();return a.filter(n=>{const k=mpxN(n);if(seen.has(k))return false;seen.add(k);return true})}
+/* Ajustes de «¿Qué como ahora?»: tipo de menú, lo que evitar y lo que tengo en casa */
+function ahAjustes(u,redraw){
+  u.mealprep=u.mealprep||{};u.mealprep.prefs=u.mealprep.prefs||mpDefaults(u);const pr=u.mealprep.prefs;pr.evitar=pr.evitar||[];u.enCasa=u.enCasa||[];
+  const all=cmFoods(u);let q='';
+  const m=modal(`<div class="top"><b>Tus preferencias</b><button class="close" aria-label="Cerrar">✕</button></div><div id="ahab"></div><button class="btn block" id="ahok" style="margin-top:20px">Ver ideas</button>`,'ahsheet');
+  const draw=()=>{const compra=cmxCompraCasa(u);
+    m.querySelector('#ahab').innerHTML=`<h3 class="ahh">Tipo de menú</h3>${dietaPicker((u.profile&&u.profile.dieta)||[],'data-dta')}
+      <h3 class="ahh">Lo que prefieres evitar</h3><p class="ahp">Alergias, intolerancias o cosas que no te gustan.</p>
+      <div class="tags">${EVITAR.map(t=>`<button type="button" class="tag no ${pr.evitar.includes(t)?'on':''}" data-aev="${esc(t)}" aria-pressed="${pr.evitar.includes(t)}">${esc(t)}</button>`).join('')}</div>
+      <label class="f"><span>Otros</span><input class="in" id="ahevt" value="${esc(pr.evitarTxt||'')}" placeholder="Ej. no me gusta el cilantro"></label>
+      <h3 class="ahh">Lo que tengo en casa</h3><p class="ahp">Te proponemos primero las ideas que lo aprovechan.</p>
+      <label class="rcxsearch ahq">${mpxIco.search}<input id="ahcq" type="search" autocomplete="off" enterkeyhint="done" placeholder="Añadir alimento" aria-label="Añadir alimento que tengo en casa" value="${esc(q)}"></label><div id="ahcr" class="cmxres"></div>
+      ${u.enCasa.length?`<div class="cmxchips">${u.enCasa.map((n,k)=>`<span class="cmxchip">${esc(n)}<button type="button" data-acx="${k}" aria-label="Quitar ${esc(n)}">×</button></span>`).join('')}</div>`:''}
+      ${compra.length?`<p class="ahp" style="margin-top:12px">De tu lista de la compra (marcado «En casa»): ${esc(compra.slice(0,10).join(', '))}${compra.length>10?'…':''}</p>`:''}
+      ${!u.enCasa.length&&!compra.length?'<p class="ahp">Aún no has añadido nada.</p>':''}`;
+    m.querySelectorAll('[data-dta]').forEach(b=>b.onclick=()=>{u.profile.dieta=dietaToggle(u.profile.dieta||[],b.dataset.dta);save();draw()});
+    m.querySelectorAll('[data-aev]').forEach(b=>b.onclick=()=>{const v=b.dataset.aev,i=pr.evitar.indexOf(v);i<0?pr.evitar.push(v):pr.evitar.splice(i,1);save();draw()});
+    m.querySelector('#ahevt').onchange=e=>{pr.evitarTxt=e.target.value.trim();save()};
+    m.querySelectorAll('[data-acx]').forEach(b=>b.onclick=()=>{u.enCasa.splice(+b.dataset.acx,1);save();draw()});
+    const qi=m.querySelector('#ahcq'),res=m.querySelector('#ahcr');
+    const drawRes=()=>{const Q=mpxN(q);if(Q.length<2){res.innerHTML='';return}const qt=Q.split(/\s+/);
+      const ws=(n,t)=>new RegExp('(^|[^a-z0-9ñ])'+t).test(n),r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))}).map(f=>{const n=mpxN(f.n);return [f,(qt.every(t=>ws(n,t))?0:2)+(/ con | al | a la | · |guisad|asad|frit|empanad|rebozad|salsa|bebida|nugget|curry|kung|agridulce|delicias|milanesa|tortitas|cubana|ensalada|sopa|bocadillo|wrap|relleno/.test(n)?3:0),n.length]}).sort((x,y)=>x[1]-y[1]||x[2]-y[2]).map(x=>x[0]).slice(0,6);
+      res.innerHTML=r.length?r.map(f=>`<button type="button" class="rcxr" data-acadd="${esc(f.n.replace(/ \(.*\)$/,''))}"><span><b>${esc(f.n)}</b></span><i aria-hidden="true">+</i></button>`).join(''):`<button type="button" class="rcxr" data-acadd="${esc(q.trim())}"><span><b>Añadir «${esc(q.trim())}»</b></span><i aria-hidden="true">+</i></button>`;
+      res.querySelectorAll('[data-acadd]').forEach(b=>b.onclick=()=>{const n=b.dataset.acadd;if(n&&!u.enCasa.some(x=>mpxN(x)===mpxN(n)))u.enCasa.push(n);save();q='';draw();const ni=m.querySelector('#ahcq');if(ni)ni.focus()})};
+    qi.oninput=()=>{q=qi.value;drawRes()};
+    qi.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const b=res.querySelector('[data-acadd]');if(b)b.click()}};
+    drawRes()};
+  draw();
+  const fin=()=>{const t=m.querySelector('#ahevt');if(t)pr.evitarTxt=t.value.trim();save();m.remove();redraw()};
+  m.querySelector('#ahok').onclick=fin;m.querySelector('.close').onclick=fin}
 function cmxFoodFor(all,term,excl){const q=mpxN(term);if(q.length<2)return null;const qt=q.split(/\s+/);
   const r=all.filter(f=>{const n=mpxN(f.n);return qt.every(t=>n.includes(t))&&!excl.has(f.id)});
   const key=f=>{const n=mpxN(f.n);return [qt.every(t=>new RegExp('(^|[^a-z0-9])'+t+'([^a-z0-9]|$)').test(n))?0:1,/ con |^flan|^bebida|^tortitas|^salsa/.test(n)?1:0,n.length]};
